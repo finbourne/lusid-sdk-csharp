@@ -23,7 +23,7 @@ using OpenAPIDateConverter = Lusid.Sdk.Client.OpenAPIDateConverter;
 namespace Lusid.Sdk.Model
 {
     /// <summary>
-    /// The capital balances of one register line, in the commitment currency.
+    /// The capital balances of one register line, in the commitment currency, with what it paid outside the commitment in both currencies.
     /// </summary>
     [DataContract(Name = "FundPartnerBalances")]
     public partial class FundPartnerBalances : IEquatable<FundPartnerBalances>, IValidatableObject
@@ -45,7 +45,9 @@ namespace Lusid.Sdk.Model
         /// <param name="funded">The funded capital. (required).</param>
         /// <param name="outstandingCalls">Capital called but not yet paid in, counting capital that was returned as recallable and has since been recalled. Omitted while a line that has had returned capital marked recallable has not been rebuilt with recalled capital as a balance, since the figure could then miss an unpaid recall..</param>
         /// <param name="callCredit">The credit an equalisation kept against the line&#39;s future calls, less what later calls have drawn on it: a liability to the partner, not capital, until a call applies it. Zero when the line holds none..</param>
-        public FundPartnerBalances(decimal committed = default(decimal), decimal uncalledCommitment = default(decimal), decimal paidIn = default(decimal), decimal returned = default(decimal), decimal recallable = default(decimal), decimal unfunded = default(decimal), decimal funded = default(decimal), decimal? outstandingCalls = default(decimal?), decimal callCredit = default(decimal))
+        /// <param name="callsOutsideCommitment">The cumulative capital the partner has paid outside the commitment, in the commitment currency: the call components named outside it (by default equalisation interest and late-payment interest), counted when they are received. One total across every such component. It is neither paid-in capital nor a draw on the uncalled commitment, so it moves no other balance. Zero when the line has paid none..</param>
+        /// <param name="callsOutsideCommitmentPortfolioCcy">The capital the partner has paid outside the commitment, in the base currency of the portfolio that holds the register line: each receipt at the rate it was booked at, never re-translated at a later rate. Zero when the line has paid none..</param>
+        public FundPartnerBalances(decimal committed = default(decimal), decimal uncalledCommitment = default(decimal), decimal paidIn = default(decimal), decimal returned = default(decimal), decimal recallable = default(decimal), decimal unfunded = default(decimal), decimal funded = default(decimal), decimal? outstandingCalls = default(decimal?), decimal callCredit = default(decimal), decimal callsOutsideCommitment = default(decimal), decimal callsOutsideCommitmentPortfolioCcy = default(decimal))
         {
             this.Committed = committed;
             this.UncalledCommitment = uncalledCommitment;
@@ -56,6 +58,8 @@ namespace Lusid.Sdk.Model
             this.Funded = funded;
             this.OutstandingCalls = outstandingCalls;
             this.CallCredit = callCredit;
+            this.CallsOutsideCommitment = callsOutsideCommitment;
+            this.CallsOutsideCommitmentPortfolioCcy = callsOutsideCommitmentPortfolioCcy;
         }
 
         /// <summary>
@@ -122,6 +126,20 @@ namespace Lusid.Sdk.Model
         public decimal CallCredit { get; set; }
 
         /// <summary>
+        /// The cumulative capital the partner has paid outside the commitment, in the commitment currency: the call components named outside it (by default equalisation interest and late-payment interest), counted when they are received. One total across every such component. It is neither paid-in capital nor a draw on the uncalled commitment, so it moves no other balance. Zero when the line has paid none.
+        /// </summary>
+        /// <value>The cumulative capital the partner has paid outside the commitment, in the commitment currency: the call components named outside it (by default equalisation interest and late-payment interest), counted when they are received. One total across every such component. It is neither paid-in capital nor a draw on the uncalled commitment, so it moves no other balance. Zero when the line has paid none.</value>
+        [DataMember(Name = "callsOutsideCommitment", EmitDefaultValue = true)]
+        public decimal CallsOutsideCommitment { get; set; }
+
+        /// <summary>
+        /// The capital the partner has paid outside the commitment, in the base currency of the portfolio that holds the register line: each receipt at the rate it was booked at, never re-translated at a later rate. Zero when the line has paid none.
+        /// </summary>
+        /// <value>The capital the partner has paid outside the commitment, in the base currency of the portfolio that holds the register line: each receipt at the rate it was booked at, never re-translated at a later rate. Zero when the line has paid none.</value>
+        [DataMember(Name = "callsOutsideCommitmentPortfolioCcy", EmitDefaultValue = true)]
+        public decimal CallsOutsideCommitmentPortfolioCcy { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -138,6 +156,8 @@ namespace Lusid.Sdk.Model
             sb.Append("  Funded: ").Append(Funded).Append("\n");
             sb.Append("  OutstandingCalls: ").Append(OutstandingCalls).Append("\n");
             sb.Append("  CallCredit: ").Append(CallCredit).Append("\n");
+            sb.Append("  CallsOutsideCommitment: ").Append(CallsOutsideCommitment).Append("\n");
+            sb.Append("  CallsOutsideCommitmentPortfolioCcy: ").Append(CallsOutsideCommitmentPortfolioCcy).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -209,6 +229,14 @@ namespace Lusid.Sdk.Model
                 (
                     this.CallCredit == input.CallCredit ||
                     this.CallCredit.Equals(input.CallCredit)
+                ) && 
+                (
+                    this.CallsOutsideCommitment == input.CallsOutsideCommitment ||
+                    this.CallsOutsideCommitment.Equals(input.CallsOutsideCommitment)
+                ) && 
+                (
+                    this.CallsOutsideCommitmentPortfolioCcy == input.CallsOutsideCommitmentPortfolioCcy ||
+                    this.CallsOutsideCommitmentPortfolioCcy.Equals(input.CallsOutsideCommitmentPortfolioCcy)
                 );
         }
 
@@ -233,6 +261,8 @@ namespace Lusid.Sdk.Model
                     hashCode = (hashCode * 59) + this.OutstandingCalls.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.CallCredit.GetHashCode();
+                hashCode = (hashCode * 59) + this.CallsOutsideCommitment.GetHashCode();
+                hashCode = (hashCode * 59) + this.CallsOutsideCommitmentPortfolioCcy.GetHashCode();
                 return hashCode;
             }
         }

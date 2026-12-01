@@ -34,11 +34,13 @@ namespace Lusid.Sdk.Model
         /// <param name="value">The decision value. Null nullifies the decision. Available values: Acknowledge, FixAtSource, FixAsGroup, Accept, ForceMatch, Tolerate..</param>
         /// <param name="affirm">Whether to affirm an existing decision (e.g. after revisions were requested)..</param>
         /// <param name="coreRulesExcused">The ruleNames of the core rules excused by a ForceMatch. Identical on every group member; non-null only for ForceMatch..</param>
-        public RecResultDecisionUpdate(string value = default(string), bool affirm = default(bool), List<string> coreRulesExcused = default(List<string>))
+        /// <param name="propagateUntil">A date-time or cut label up to which the decision propagates to later instances. Exclusive: an instance instantiated on it does not receive the decision. Allowed with any decision value, not with affirm or without a value. Must be later than the asAtInstantiated of the result&#39;s instance. Identical on every member of a group decision. Recording a decision again replaces it; omitting it leaves none..</param>
+        public RecResultDecisionUpdate(string value = default(string), bool affirm = default(bool), List<string> coreRulesExcused = default(List<string>), DateTimeOrCutLabel propagateUntil = default(DateTimeOrCutLabel))
         {
             this.Value = value;
             this.Affirm = affirm;
             this.CoreRulesExcused = coreRulesExcused;
+            this.PropagateUntil = propagateUntil;
         }
 
         /// <summary>
@@ -63,6 +65,13 @@ namespace Lusid.Sdk.Model
         public List<string> CoreRulesExcused { get; set; }
 
         /// <summary>
+        /// A date-time or cut label up to which the decision propagates to later instances. Exclusive: an instance instantiated on it does not receive the decision. Allowed with any decision value, not with affirm or without a value. Must be later than the asAtInstantiated of the result&#39;s instance. Identical on every member of a group decision. Recording a decision again replaces it; omitting it leaves none.
+        /// </summary>
+        /// <value>A date-time or cut label up to which the decision propagates to later instances. Exclusive: an instance instantiated on it does not receive the decision. Allowed with any decision value, not with affirm or without a value. Must be later than the asAtInstantiated of the result&#39;s instance. Identical on every member of a group decision. Recording a decision again replaces it; omitting it leaves none.</value>
+        [DataMember(Name = "propagateUntil", EmitDefaultValue = true)]
+        public DateTimeOrCutLabel PropagateUntil { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -73,6 +82,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Value: ").Append(Value).Append("\n");
             sb.Append("  Affirm: ").Append(Affirm).Append("\n");
             sb.Append("  CoreRulesExcused: ").Append(CoreRulesExcused).Append("\n");
+            sb.Append("  PropagateUntil: ").Append(PropagateUntil).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -122,6 +132,11 @@ namespace Lusid.Sdk.Model
                     this.CoreRulesExcused != null &&
                     input.CoreRulesExcused != null &&
                     this.CoreRulesExcused.SequenceEqual(input.CoreRulesExcused)
+                ) && 
+                (
+                    this.PropagateUntil == input.PropagateUntil ||
+                    (this.PropagateUntil != null &&
+                    this.PropagateUntil.Equals(input.PropagateUntil))
                 );
         }
 
@@ -142,6 +157,10 @@ namespace Lusid.Sdk.Model
                 if (this.CoreRulesExcused != null)
                 {
                     hashCode = (hashCode * 59) + this.CoreRulesExcused.GetHashCode();
+                }
+                if (this.PropagateUntil != null)
+                {
+                    hashCode = (hashCode * 59) + this.PropagateUntil.GetHashCode();
                 }
                 return hashCode;
             }

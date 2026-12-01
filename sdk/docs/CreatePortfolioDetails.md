@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **ChargeableGainsRegime** | **string** | The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains. | [optional] 
 **AmortisationHorizon** | [**AmortisationHorizon**](AmortisationHorizon.md) |  | [optional] 
 **WhtParameters** | [**WhtParameters**](WhtParameters.md) |  | [optional] 
+**TimeZoneConventions** | [**PortfolioTimeZoneConventions**](PortfolioTimeZoneConventions.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -27,6 +28,8 @@ AmortisationHorizon? amortisationHorizon = new AmortisationHorizon();
 
 WhtParameters? whtParameters = new WhtParameters();
 
+PortfolioTimeZoneConventions? timeZoneConventions = new PortfolioTimeZoneConventions();
+
 
 CreatePortfolioDetails createPortfolioDetailsInstance = new CreatePortfolioDetails(
     corporateActionSourceId: corporateActionSourceId,
@@ -35,7 +38,8 @@ CreatePortfolioDetails createPortfolioDetailsInstance = new CreatePortfolioDetai
     holdingsFungibility: holdingsFungibility,
     chargeableGainsRegime: chargeableGainsRegime,
     amortisationHorizon: amortisationHorizon,
-    whtParameters: whtParameters);
+    whtParameters: whtParameters,
+    timeZoneConventions: timeZoneConventions);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

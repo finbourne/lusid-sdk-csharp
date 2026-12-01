@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Metric** | **string** |  | [optional] 
 **Aggregate** | **string** | Available values: Sum, Min, Max, Average, Count, CountDistinct, WeightedSum, SumAbsolute. | 
-**Denominator** | **string** | Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal, GroupNav, GroupGrossExposure, GroupFilteredSubsetTotal. | [optional] 
+**Denominator** | **string** | Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal. | [optional] 
 **DenominatorMetric** | **string** |  | [optional] 
 **WeightMetric** | **string** |  | [optional] 
 **DenominatorProperty** | **string** |  | [optional] 

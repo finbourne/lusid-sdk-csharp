@@ -38,7 +38,7 @@ namespace Lusid.Sdk.Model
         /// </summary>
         /// <param name="userId">The user who submitted the review. (required).</param>
         /// <param name="commentText">An optional comment from the submitter..</param>
-        /// <param name="asAtSubmitted">The asAt datetime at which the submission was made. (required).</param>
+        /// <param name="asAtSubmitted">The asAt the submission used. For a manual submission, this is the latest asAt when it was requested. For an automatic submission, this is the asAt of the review that triggered it. (required).</param>
         /// <param name="asAtSuperseded">The asAt datetime at which this entry was superseded. Null when it is the current standing entry..</param>
         public RecSubmission(string userId = default(string), string commentText = default(string), DateTimeOffset asAtSubmitted = default(DateTimeOffset), DateTimeOffset? asAtSuperseded = default(DateTimeOffset?))
         {
@@ -68,9 +68,9 @@ namespace Lusid.Sdk.Model
         public string CommentText { get; set; }
 
         /// <summary>
-        /// The asAt datetime at which the submission was made.
+        /// The asAt the submission used. For a manual submission, this is the latest asAt when it was requested. For an automatic submission, this is the asAt of the review that triggered it.
         /// </summary>
-        /// <value>The asAt datetime at which the submission was made.</value>
+        /// <value>The asAt the submission used. For a manual submission, this is the latest asAt when it was requested. For an automatic submission, this is the asAt of the review that triggered it.</value>
         [DataMember(Name = "asAtSubmitted", IsRequired = true, EmitDefaultValue = true)]
         public DateTimeOffset AsAtSubmitted { get; set; }
 

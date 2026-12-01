@@ -38,19 +38,20 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CallOnIntermediateSecuritiesEvent" /> class.
         /// </summary>
-        /// <param name="expiryDate">The date on which the issue ends..</param>
-        /// <param name="paymentDate">The payment date of the event..</param>
+        /// <param name="expiryDate">The date on which the issue ends.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="paymentDate">The payment date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="newInstrument">newInstrument (required).</param>
         /// <param name="unitsRatio">unitsRatio (required).</param>
         /// <param name="price">The price at which new units are purchased. (required).</param>
         /// <param name="exerciseCurrency">The currency of the exercise. (required).</param>
-        /// <param name="optionExerciseElections">Option exercise election for this event..</param>
-        /// <param name="lapseElections">Lapse election for this event..</param>
+        /// <param name="optionExerciseElections">Option exercise election for this event. (required).</param>
+        /// <param name="lapseElections">Lapse election for this event. (required).</param>
         /// <param name="oversubscribeElections">List of possible oversubscribe elections for this event (OVER) — subscribe for more than the entitled amount..</param>
         /// <param name="sellEntitlementElections">List of possible sell-entitlement elections for this event (SLLE) — sell the intermediate securities rather than exercise..</param>
         /// <param name="unknownProceedsElections">List of possible unknown-proceeds elections for this event (UNKNOWN) — the outturn is not yet known..</param>
-        /// <param name="instrumentEventType">The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent. (required) (default to InstrumentEventTypeEnum.CallOnIntermediateSecuritiesEvent).</param>
-        public CallOnIntermediateSecuritiesEvent(DateTimeOffset expiryDate = default(DateTimeOffset), DateTimeOffset paymentDate = default(DateTimeOffset), NewInstrument newInstrument = default(NewInstrument), UnitsRatio unitsRatio = default(UnitsRatio), decimal price = default(decimal), string exerciseCurrency = default(string), List<OptionExerciseElection> optionExerciseElections = default(List<OptionExerciseElection>), List<LapseElection> lapseElections = default(List<LapseElection>), List<OversubscribeElection> oversubscribeElections = default(List<OversubscribeElection>), List<SellEntitlementElection> sellEntitlementElections = default(List<SellEntitlementElection>), List<UnknownProceedsElection> unknownProceedsElections = default(List<UnknownProceedsElection>), InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
+        /// <param name="prorationRate">The proportion of the oversubscription (OVER) that the issuer accepted, from 0 to 1. Leave it empty until  the issuer announces it. While it is empty, only the exercise books. When it is supplied, the  oversubscription books the units instructed on the oversubscribe election multiplied by the units ratio and  this rate, rounded down. Only valid when the event has an oversubscribe election..</param>
+        /// <param name="instrumentEventType">The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent. (required) (default to InstrumentEventTypeEnum.CallOnIntermediateSecuritiesEvent).</param>
+        public CallOnIntermediateSecuritiesEvent(DateTimeOffset expiryDate = default(DateTimeOffset), DateTimeOffset paymentDate = default(DateTimeOffset), NewInstrument newInstrument = default(NewInstrument), UnitsRatio unitsRatio = default(UnitsRatio), decimal price = default(decimal), string exerciseCurrency = default(string), List<OptionExerciseElection> optionExerciseElections = default(List<OptionExerciseElection>), List<LapseElection> lapseElections = default(List<LapseElection>), List<OversubscribeElection> oversubscribeElections = default(List<OversubscribeElection>), List<SellEntitlementElection> sellEntitlementElections = default(List<SellEntitlementElection>), List<UnknownProceedsElection> unknownProceedsElections = default(List<UnknownProceedsElection>), decimal? prorationRate = default(decimal?), InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
         {
             // to ensure "newInstrument" is required (not null)
             if (newInstrument == null)
@@ -71,26 +72,37 @@ namespace Lusid.Sdk.Model
                 throw new ArgumentNullException("exerciseCurrency is a required property for CallOnIntermediateSecuritiesEvent and cannot be null");
             }
             this.ExerciseCurrency = exerciseCurrency;
+            // to ensure "optionExerciseElections" is required (not null)
+            if (optionExerciseElections == null)
+            {
+                throw new ArgumentNullException("optionExerciseElections is a required property for CallOnIntermediateSecuritiesEvent and cannot be null");
+            }
+            this.OptionExerciseElections = optionExerciseElections;
+            // to ensure "lapseElections" is required (not null)
+            if (lapseElections == null)
+            {
+                throw new ArgumentNullException("lapseElections is a required property for CallOnIntermediateSecuritiesEvent and cannot be null");
+            }
+            this.LapseElections = lapseElections;
             this.ExpiryDate = expiryDate;
             this.PaymentDate = paymentDate;
-            this.OptionExerciseElections = optionExerciseElections;
-            this.LapseElections = lapseElections;
             this.OversubscribeElections = oversubscribeElections;
             this.SellEntitlementElections = sellEntitlementElections;
             this.UnknownProceedsElections = unknownProceedsElections;
+            this.ProrationRate = prorationRate;
         }
 
         /// <summary>
-        /// The date on which the issue ends.
+        /// The date on which the issue ends.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The date on which the issue ends.</value>
+        /// <value>The date on which the issue ends.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "expiryDate", EmitDefaultValue = false)]
         public DateTimeOffset ExpiryDate { get; set; }
 
         /// <summary>
-        /// The payment date of the event.
+        /// The payment date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The payment date of the event.</value>
+        /// <value>The payment date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "paymentDate", EmitDefaultValue = false)]
         public DateTimeOffset PaymentDate { get; set; }
 
@@ -124,14 +136,14 @@ namespace Lusid.Sdk.Model
         /// Option exercise election for this event.
         /// </summary>
         /// <value>Option exercise election for this event.</value>
-        [DataMember(Name = "optionExerciseElections", EmitDefaultValue = true)]
+        [DataMember(Name = "optionExerciseElections", IsRequired = true, EmitDefaultValue = true)]
         public List<OptionExerciseElection> OptionExerciseElections { get; set; }
 
         /// <summary>
         /// Lapse election for this event.
         /// </summary>
         /// <value>Lapse election for this event.</value>
-        [DataMember(Name = "lapseElections", EmitDefaultValue = true)]
+        [DataMember(Name = "lapseElections", IsRequired = true, EmitDefaultValue = true)]
         public List<LapseElection> LapseElections { get; set; }
 
         /// <summary>
@@ -156,6 +168,13 @@ namespace Lusid.Sdk.Model
         public List<UnknownProceedsElection> UnknownProceedsElections { get; set; }
 
         /// <summary>
+        /// The proportion of the oversubscription (OVER) that the issuer accepted, from 0 to 1. Leave it empty until  the issuer announces it. While it is empty, only the exercise books. When it is supplied, the  oversubscription books the units instructed on the oversubscribe election multiplied by the units ratio and  this rate, rounded down. Only valid when the event has an oversubscribe election.
+        /// </summary>
+        /// <value>The proportion of the oversubscription (OVER) that the issuer accepted, from 0 to 1. Leave it empty until  the issuer announces it. While it is empty, only the exercise books. When it is supplied, the  oversubscription books the units instructed on the oversubscribe election multiplied by the units ratio and  this rate, rounded down. Only valid when the event has an oversubscribe election.</value>
+        [DataMember(Name = "prorationRate", EmitDefaultValue = true)]
+        public decimal? ProrationRate { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -175,6 +194,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  OversubscribeElections: ").Append(OversubscribeElections).Append("\n");
             sb.Append("  SellEntitlementElections: ").Append(SellEntitlementElections).Append("\n");
             sb.Append("  UnknownProceedsElections: ").Append(UnknownProceedsElections).Append("\n");
+            sb.Append("  ProrationRate: ").Append(ProrationRate).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -268,6 +288,11 @@ namespace Lusid.Sdk.Model
                     this.UnknownProceedsElections != null &&
                     input.UnknownProceedsElections != null &&
                     this.UnknownProceedsElections.SequenceEqual(input.UnknownProceedsElections)
+                ) && base.Equals(input) && 
+                (
+                    this.ProrationRate == input.ProrationRate ||
+                    (this.ProrationRate != null &&
+                    this.ProrationRate.Equals(input.ProrationRate))
                 );
         }
 
@@ -320,6 +345,10 @@ namespace Lusid.Sdk.Model
                 if (this.UnknownProceedsElections != null)
                 {
                     hashCode = (hashCode * 59) + this.UnknownProceedsElections.GetHashCode();
+                }
+                if (this.ProrationRate != null)
+                {
+                    hashCode = (hashCode * 59) + this.ProrationRate.GetHashCode();
                 }
                 return hashCode;
             }

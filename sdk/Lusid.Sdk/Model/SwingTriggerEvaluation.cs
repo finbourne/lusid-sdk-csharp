@@ -38,8 +38,9 @@ namespace Lusid.Sdk.Model
         /// </summary>
         /// <param name="fired">Whether the net cashflow was in the trigger&#39;s direction and above its threshold. (required).</param>
         /// <param name="threshold">The trigger&#39;s threshold. (required).</param>
-        /// <param name="metric">What the threshold measured: NetCashflowAbsolute or NetCashflowPctOfNav. (required).</param>
-        public SwingTriggerEvaluation(bool fired = default(bool), decimal threshold = default(decimal), string metric = default(string))
+        /// <param name="metric">What the threshold measured: NetCashflowAbsolute, NetCashflowPctOfNav or DilutionOfNav. (required).</param>
+        /// <param name="measure">For a DilutionOfNav trigger in the net cashflow&#39;s direction, the dilution of NAV measured, as a percentage of the previous valuation point&#39;s NAV. Absent when it could not be measured, for a trigger against the flow&#39;s direction, and for the other metrics, whose measure is the audit&#39;s netCashflow or netCashflowPctOfNav..</param>
+        public SwingTriggerEvaluation(bool fired = default(bool), decimal threshold = default(decimal), string metric = default(string), decimal? measure = default(decimal?))
         {
             this.Fired = fired;
             this.Threshold = threshold;
@@ -49,6 +50,7 @@ namespace Lusid.Sdk.Model
                 throw new ArgumentNullException("metric is a required property for SwingTriggerEvaluation and cannot be null");
             }
             this.Metric = metric;
+            this.Measure = measure;
         }
 
         /// <summary>
@@ -66,11 +68,18 @@ namespace Lusid.Sdk.Model
         public decimal Threshold { get; set; }
 
         /// <summary>
-        /// What the threshold measured: NetCashflowAbsolute or NetCashflowPctOfNav.
+        /// What the threshold measured: NetCashflowAbsolute, NetCashflowPctOfNav or DilutionOfNav.
         /// </summary>
-        /// <value>What the threshold measured: NetCashflowAbsolute or NetCashflowPctOfNav.</value>
+        /// <value>What the threshold measured: NetCashflowAbsolute, NetCashflowPctOfNav or DilutionOfNav.</value>
         [DataMember(Name = "metric", IsRequired = true, EmitDefaultValue = true)]
         public string Metric { get; set; }
+
+        /// <summary>
+        /// For a DilutionOfNav trigger in the net cashflow&#39;s direction, the dilution of NAV measured, as a percentage of the previous valuation point&#39;s NAV. Absent when it could not be measured, for a trigger against the flow&#39;s direction, and for the other metrics, whose measure is the audit&#39;s netCashflow or netCashflowPctOfNav.
+        /// </summary>
+        /// <value>For a DilutionOfNav trigger in the net cashflow&#39;s direction, the dilution of NAV measured, as a percentage of the previous valuation point&#39;s NAV. Absent when it could not be measured, for a trigger against the flow&#39;s direction, and for the other metrics, whose measure is the audit&#39;s netCashflow or netCashflowPctOfNav.</value>
+        [DataMember(Name = "measure", EmitDefaultValue = true)]
+        public decimal? Measure { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -83,6 +92,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Fired: ").Append(Fired).Append("\n");
             sb.Append("  Threshold: ").Append(Threshold).Append("\n");
             sb.Append("  Metric: ").Append(Metric).Append("\n");
+            sb.Append("  Measure: ").Append(Measure).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -130,6 +140,11 @@ namespace Lusid.Sdk.Model
                     this.Metric == input.Metric ||
                     (this.Metric != null &&
                     this.Metric.Equals(input.Metric))
+                ) && 
+                (
+                    this.Measure == input.Measure ||
+                    (this.Measure != null &&
+                    this.Measure.Equals(input.Measure))
                 );
         }
 
@@ -147,6 +162,10 @@ namespace Lusid.Sdk.Model
                 if (this.Metric != null)
                 {
                     hashCode = (hashCode * 59) + this.Metric.GetHashCode();
+                }
+                if (this.Measure != null)
+                {
+                    hashCode = (hashCode * 59) + this.Measure.GetHashCode();
                 }
                 return hashCode;
             }

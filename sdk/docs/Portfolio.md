@@ -36,6 +36,7 @@ Name | Type | Description | Notes
 **ChargeableGainsRegime** | **string** | The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio&#39;s accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains. | [optional] 
 **AmortisationHorizon** | [**AmortisationHorizon**](AmortisationHorizon.md) |  | [optional] 
 **WhtParameters** | [**WhtParameters**](WhtParameters.md) |  | [optional] 
+**TimeZoneConventions** | [**PortfolioTimeZoneConventions**](PortfolioTimeZoneConventions.md) |  | [optional] 
 **Links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] 
 
 ```csharp
@@ -80,6 +81,8 @@ AmortisationHorizon? amortisationHorizon = new AmortisationHorizon();
 
 WhtParameters? whtParameters = new WhtParameters();
 
+PortfolioTimeZoneConventions? timeZoneConventions = new PortfolioTimeZoneConventions();
+
 List<Link> links = new List<Link>();
 
 Portfolio portfolioInstance = new Portfolio(
@@ -114,6 +117,7 @@ Portfolio portfolioInstance = new Portfolio(
     chargeableGainsRegime: chargeableGainsRegime,
     amortisationHorizon: amortisationHorizon,
     whtParameters: whtParameters,
+    timeZoneConventions: timeZoneConventions,
     links: links);
 ```
 

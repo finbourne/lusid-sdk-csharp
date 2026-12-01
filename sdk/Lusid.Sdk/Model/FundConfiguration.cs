@@ -52,8 +52,9 @@ namespace Lusid.Sdk.Model
         /// <param name="partnershipAccounting">partnershipAccounting.</param>
         /// <param name="fundTerms">fundTerms.</param>
         /// <param name="closings">The register of fund closings (first close, subsequent closes, final close) for partnership funds using this configuration..</param>
+        /// <param name="splitMappings">How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split..</param>
         /// <param name="links">links.</param>
-        public FundConfiguration(string href = default(string), ResourceId id = default(ResourceId), string displayName = default(string), string description = default(string), List<ComponentFilter> dealingFilters = default(List<ComponentFilter>), List<ComponentFilter> pnlFilters = default(List<ComponentFilter>), List<ComponentFilter> backOutFilters = default(List<ComponentFilter>), List<ExternalFeeComponentFilter> externalFeeFilters = default(List<ExternalFeeComponentFilter>), Dictionary<string, Property> properties = default(Dictionary<string, Property>), ModelVersion varVersion = default(ModelVersion), List<BucketSetDefinition> bucketSets = default(List<BucketSetDefinition>), string apportionmentBucketSet = default(string), ApportionmentMethodProperty apportionmentMethodProperty = default(ApportionmentMethodProperty), PartnershipAccountingConfiguration partnershipAccounting = default(PartnershipAccountingConfiguration), FundTerms fundTerms = default(FundTerms), List<FundClosing> closings = default(List<FundClosing>), List<Link> links = default(List<Link>))
+        public FundConfiguration(string href = default(string), ResourceId id = default(ResourceId), string displayName = default(string), string description = default(string), List<ComponentFilter> dealingFilters = default(List<ComponentFilter>), List<ComponentFilter> pnlFilters = default(List<ComponentFilter>), List<ComponentFilter> backOutFilters = default(List<ComponentFilter>), List<ExternalFeeComponentFilter> externalFeeFilters = default(List<ExternalFeeComponentFilter>), Dictionary<string, Property> properties = default(Dictionary<string, Property>), ModelVersion varVersion = default(ModelVersion), List<BucketSetDefinition> bucketSets = default(List<BucketSetDefinition>), string apportionmentBucketSet = default(string), ApportionmentMethodProperty apportionmentMethodProperty = default(ApportionmentMethodProperty), PartnershipAccountingConfiguration partnershipAccounting = default(PartnershipAccountingConfiguration), FundTerms fundTerms = default(FundTerms), List<FundClosing> closings = default(List<FundClosing>), List<SplitMapping> splitMappings = default(List<SplitMapping>), List<Link> links = default(List<Link>))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -76,6 +77,7 @@ namespace Lusid.Sdk.Model
             this.PartnershipAccounting = partnershipAccounting;
             this.FundTerms = fundTerms;
             this.Closings = closings;
+            this.SplitMappings = splitMappings;
             this.Links = links;
         }
 
@@ -187,6 +189,13 @@ namespace Lusid.Sdk.Model
         public List<FundClosing> Closings { get; set; }
 
         /// <summary>
+        /// How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split.
+        /// </summary>
+        /// <value>How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split.</value>
+        [DataMember(Name = "splitMappings", EmitDefaultValue = true)]
+        public List<SplitMapping> SplitMappings { get; set; }
+
+        /// <summary>
         /// Gets or Sets Links
         /// </summary>
         [DataMember(Name = "links", EmitDefaultValue = true)]
@@ -216,6 +225,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  PartnershipAccounting: ").Append(PartnershipAccounting).Append("\n");
             sb.Append("  FundTerms: ").Append(FundTerms).Append("\n");
             sb.Append("  Closings: ").Append(Closings).Append("\n");
+            sb.Append("  SplitMappings: ").Append(SplitMappings).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -340,6 +350,12 @@ namespace Lusid.Sdk.Model
                     this.Closings.SequenceEqual(input.Closings)
                 ) && 
                 (
+                    this.SplitMappings == input.SplitMappings ||
+                    this.SplitMappings != null &&
+                    input.SplitMappings != null &&
+                    this.SplitMappings.SequenceEqual(input.SplitMappings)
+                ) && 
+                (
                     this.Links == input.Links ||
                     this.Links != null &&
                     input.Links != null &&
@@ -419,6 +435,10 @@ namespace Lusid.Sdk.Model
                 if (this.Closings != null)
                 {
                     hashCode = (hashCode * 59) + this.Closings.GetHashCode();
+                }
+                if (this.SplitMappings != null)
+                {
+                    hashCode = (hashCode * 59) + this.SplitMappings.GetHashCode();
                 }
                 if (this.Links != null)
                 {

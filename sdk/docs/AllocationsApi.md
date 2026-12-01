@@ -4,8 +4,8 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**DeleteAllocation**](AllocationsApi.md#deleteallocation) | **DELETE** /api/allocations/{scope}/{code} | [EARLY ACCESS] DeleteAllocation: Delete allocation |
-| [**GetAllocation**](AllocationsApi.md#getallocation) | **GET** /api/allocations/{scope}/{code} | [EARLY ACCESS] GetAllocation: Get Allocation |
+| [**DeleteAllocation**](AllocationsApi.md#deleteallocation) | **DELETE** /api/allocations/{scope}/{code} | DeleteAllocation: Delete allocation |
+| [**GetAllocation**](AllocationsApi.md#getallocation) | **GET** /api/allocations/{scope}/{code} | GetAllocation: Get Allocation |
 | [**ListAllocations**](AllocationsApi.md#listallocations) | **GET** /api/allocations | ListAllocations: List Allocations |
 | [**UpsertAllocations**](AllocationsApi.md#upsertallocations) | **POST** /api/allocations | UpsertAllocations: Upsert Allocations |
 
@@ -13,7 +13,7 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 # **DeleteAllocation**
 > DeletedEntityResponse DeleteAllocation (string scope, string code)
 
-[EARLY ACCESS] DeleteAllocation: Delete allocation
+DeleteAllocation: Delete allocation
 
 Delete an allocation. Deletion will be valid from the allocation's creation datetime.  This means that the allocation will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -64,7 +64,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // DeletedEntityResponse result = apiInstance.DeleteAllocation(scope, code, opts: opts);
 
-                // [EARLY ACCESS] DeleteAllocation: Delete allocation
+                // DeleteAllocation: Delete allocation
                 DeletedEntityResponse result = apiInstance.DeleteAllocation(scope, code);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -84,7 +84,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] DeleteAllocation: Delete allocation
+    // DeleteAllocation: Delete allocation
     ApiResponse<DeletedEntityResponse> response = apiInstance.DeleteAllocationWithHttpInfo(scope, code);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
@@ -128,7 +128,7 @@ catch (ApiException e)
 # **GetAllocation**
 > Allocation GetAllocation (string scope, string code, DateTimeOffset? asAt = null, List<string>? propertyKeys = null)
 
-[EARLY ACCESS] GetAllocation: Get Allocation
+GetAllocation: Get Allocation
 
 Fetch an Allocation matching the provided identifier
 
@@ -181,7 +181,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // Allocation result = apiInstance.GetAllocation(scope, code, asAt, propertyKeys, opts: opts);
 
-                // [EARLY ACCESS] GetAllocation: Get Allocation
+                // GetAllocation: Get Allocation
                 Allocation result = apiInstance.GetAllocation(scope, code, asAt, propertyKeys);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -201,7 +201,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] GetAllocation: Get Allocation
+    // GetAllocation: Get Allocation
     ApiResponse<Allocation> response = apiInstance.GetAllocationWithHttpInfo(scope, code, asAt, propertyKeys);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));

@@ -39,7 +39,10 @@ namespace Lusid.Sdk.Model
         /// <param name="status">The review workflow state: NotRequired, Required or Reviewed. The review configuration sets it. A run sets it to Required when a Force Match no longer holds. Available values: NotRequired, Required, Reviewed. (required).</param>
         /// <param name="decision">The recorded review decision. Null until a decision is made. Available values: Acknowledge, FixAtSource, FixAsGroup, Accept, ForceMatch, Tolerate..</param>
         /// <param name="decisionGroup">decisionGroup.</param>
-        public RecResultReview(string status = default(string), string decision = default(string), RecResultDecisionGroup decisionGroup = default(RecResultDecisionGroup))
+        /// <param name="asAtDecided">When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed..</param>
+        /// <param name="propagateUntil">The propagation date given with the decision, or null if none was given..</param>
+        /// <param name="propagated">Whether the decision was propagated from the previous instance rather than recorded by a person. (required).</param>
+        public RecResultReview(string status = default(string), string decision = default(string), RecResultDecisionGroup decisionGroup = default(RecResultDecisionGroup), DateTimeOffset? asAtDecided = default(DateTimeOffset?), DateTimeOffset? propagateUntil = default(DateTimeOffset?), bool propagated = default(bool))
         {
             // to ensure "status" is required (not null)
             if (status == null)
@@ -47,8 +50,11 @@ namespace Lusid.Sdk.Model
                 throw new ArgumentNullException("status is a required property for RecResultReview and cannot be null");
             }
             this.Status = status;
+            this.Propagated = propagated;
             this.Decision = decision;
             this.DecisionGroup = decisionGroup;
+            this.AsAtDecided = asAtDecided;
+            this.PropagateUntil = propagateUntil;
         }
 
         /// <summary>
@@ -72,6 +78,27 @@ namespace Lusid.Sdk.Model
         public RecResultDecisionGroup DecisionGroup { get; set; }
 
         /// <summary>
+        /// When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed.
+        /// </summary>
+        /// <value>When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed.</value>
+        [DataMember(Name = "asAtDecided", EmitDefaultValue = true)]
+        public DateTimeOffset? AsAtDecided { get; set; }
+
+        /// <summary>
+        /// The propagation date given with the decision, or null if none was given.
+        /// </summary>
+        /// <value>The propagation date given with the decision, or null if none was given.</value>
+        [DataMember(Name = "propagateUntil", EmitDefaultValue = true)]
+        public DateTimeOffset? PropagateUntil { get; set; }
+
+        /// <summary>
+        /// Whether the decision was propagated from the previous instance rather than recorded by a person.
+        /// </summary>
+        /// <value>Whether the decision was propagated from the previous instance rather than recorded by a person.</value>
+        [DataMember(Name = "propagated", IsRequired = true, EmitDefaultValue = true)]
+        public bool Propagated { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -82,6 +109,9 @@ namespace Lusid.Sdk.Model
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  Decision: ").Append(Decision).Append("\n");
             sb.Append("  DecisionGroup: ").Append(DecisionGroup).Append("\n");
+            sb.Append("  AsAtDecided: ").Append(AsAtDecided).Append("\n");
+            sb.Append("  PropagateUntil: ").Append(PropagateUntil).Append("\n");
+            sb.Append("  Propagated: ").Append(Propagated).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -131,6 +161,20 @@ namespace Lusid.Sdk.Model
                     this.DecisionGroup == input.DecisionGroup ||
                     (this.DecisionGroup != null &&
                     this.DecisionGroup.Equals(input.DecisionGroup))
+                ) && 
+                (
+                    this.AsAtDecided == input.AsAtDecided ||
+                    (this.AsAtDecided != null &&
+                    this.AsAtDecided.Equals(input.AsAtDecided))
+                ) && 
+                (
+                    this.PropagateUntil == input.PropagateUntil ||
+                    (this.PropagateUntil != null &&
+                    this.PropagateUntil.Equals(input.PropagateUntil))
+                ) && 
+                (
+                    this.Propagated == input.Propagated ||
+                    this.Propagated.Equals(input.Propagated)
                 );
         }
 
@@ -155,6 +199,15 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.DecisionGroup.GetHashCode();
                 }
+                if (this.AsAtDecided != null)
+                {
+                    hashCode = (hashCode * 59) + this.AsAtDecided.GetHashCode();
+                }
+                if (this.PropagateUntil != null)
+                {
+                    hashCode = (hashCode * 59) + this.PropagateUntil.GetHashCode();
+                }
+                hashCode = (hashCode * 59) + this.Propagated.GetHashCode();
                 return hashCode;
             }
         }

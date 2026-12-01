@@ -4,16 +4,16 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**DeleteBlock**](BlocksApi.md#deleteblock) | **DELETE** /api/blocks/{scope}/{code} | [EARLY ACCESS] DeleteBlock: Delete block |
-| [**GetBlock**](BlocksApi.md#getblock) | **GET** /api/blocks/{scope}/{code} | [EARLY ACCESS] GetBlock: Get Block |
-| [**ListBlocks**](BlocksApi.md#listblocks) | **GET** /api/blocks | [EARLY ACCESS] ListBlocks: List Blocks |
-| [**UpsertBlocks**](BlocksApi.md#upsertblocks) | **POST** /api/blocks | [EARLY ACCESS] UpsertBlocks: Upsert Block |
+| [**DeleteBlock**](BlocksApi.md#deleteblock) | **DELETE** /api/blocks/{scope}/{code} | DeleteBlock: Delete block |
+| [**GetBlock**](BlocksApi.md#getblock) | **GET** /api/blocks/{scope}/{code} | GetBlock: Get Block |
+| [**ListBlocks**](BlocksApi.md#listblocks) | **GET** /api/blocks | ListBlocks: List Blocks |
+| [**UpsertBlocks**](BlocksApi.md#upsertblocks) | **POST** /api/blocks | UpsertBlocks: Upsert Block |
 
 <a id="deleteblock"></a>
 # **DeleteBlock**
 > DeletedEntityResponse DeleteBlock (string scope, string code)
 
-[EARLY ACCESS] DeleteBlock: Delete block
+DeleteBlock: Delete block
 
 Delete an block. Deletion will be valid from the block's creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -64,7 +64,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // DeletedEntityResponse result = apiInstance.DeleteBlock(scope, code, opts: opts);
 
-                // [EARLY ACCESS] DeleteBlock: Delete block
+                // DeleteBlock: Delete block
                 DeletedEntityResponse result = apiInstance.DeleteBlock(scope, code);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -84,7 +84,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] DeleteBlock: Delete block
+    // DeleteBlock: Delete block
     ApiResponse<DeletedEntityResponse> response = apiInstance.DeleteBlockWithHttpInfo(scope, code);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
@@ -128,7 +128,7 @@ catch (ApiException e)
 # **GetBlock**
 > Block GetBlock (string scope, string code, DateTimeOffset? asAt = null, List<string>? propertyKeys = null)
 
-[EARLY ACCESS] GetBlock: Get Block
+GetBlock: Get Block
 
 Fetch a Block that matches the specified identifier
 
@@ -181,7 +181,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // Block result = apiInstance.GetBlock(scope, code, asAt, propertyKeys, opts: opts);
 
-                // [EARLY ACCESS] GetBlock: Get Block
+                // GetBlock: Get Block
                 Block result = apiInstance.GetBlock(scope, code, asAt, propertyKeys);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -201,7 +201,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] GetBlock: Get Block
+    // GetBlock: Get Block
     ApiResponse<Block> response = apiInstance.GetBlockWithHttpInfo(scope, code, asAt, propertyKeys);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
@@ -247,7 +247,7 @@ catch (ApiException e)
 # **ListBlocks**
 > PagedResourceListOfBlock ListBlocks (DateTimeOffset? asAt = null, string? page = null, List<string>? sortBy = null, int? limit = null, string? filter = null, List<string>? propertyKeys = null)
 
-[EARLY ACCESS] ListBlocks: List Blocks
+ListBlocks: List Blocks
 
 Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).
 
@@ -302,7 +302,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // PagedResourceListOfBlock result = apiInstance.ListBlocks(asAt, page, sortBy, limit, filter, propertyKeys, opts: opts);
 
-                // [EARLY ACCESS] ListBlocks: List Blocks
+                // ListBlocks: List Blocks
                 PagedResourceListOfBlock result = apiInstance.ListBlocks(asAt, page, sortBy, limit, filter, propertyKeys);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -322,7 +322,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] ListBlocks: List Blocks
+    // ListBlocks: List Blocks
     ApiResponse<PagedResourceListOfBlock> response = apiInstance.ListBlocksWithHttpInfo(asAt, page, sortBy, limit, filter, propertyKeys);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
@@ -370,7 +370,7 @@ catch (ApiException e)
 # **UpsertBlocks**
 > ResourceListOfBlock UpsertBlocks (BlockSetRequest? blockSetRequest = null)
 
-[EARLY ACCESS] UpsertBlocks: Upsert Block
+UpsertBlocks: Upsert Block
 
 Upsert; update existing blocks with given ids, or create new blocks otherwise.
 
@@ -420,7 +420,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // ResourceListOfBlock result = apiInstance.UpsertBlocks(blockSetRequest, opts: opts);
 
-                // [EARLY ACCESS] UpsertBlocks: Upsert Block
+                // UpsertBlocks: Upsert Block
                 ResourceListOfBlock result = apiInstance.UpsertBlocks(blockSetRequest);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -440,7 +440,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] UpsertBlocks: Upsert Block
+    // UpsertBlocks: Upsert Block
     ApiResponse<ResourceListOfBlock> response = apiInstance.UpsertBlocksWithHttpInfo(blockSetRequest);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));

@@ -52,8 +52,9 @@ namespace Lusid.Sdk.Model
         /// <param name="payableAmount">The accrued balance that became payable at this valuation point: the previous valuation point&#39;s AccruedBalance plus the accrual through the end of the PayableDate, less what the fund&#39;s own transactions tagged with the fee&#39;s code in a Transaction/&lt;fund scope&gt;/FeeCode property deemed payable on or before it. Several payable dates in one window give one combined payable. Never negative: zero when the window holds no payable date, or when the balance due is not positive, as when tagged transactions already deemed more than was due. A share class&#39;s PayableAmount is its share of the fund&#39;s, apportioned by each class&#39;s balance due before deems, so the classes&#39; add up to the fund&#39;s..</param>
         /// <param name="accruedBalance">The amount accrued and not yet payable. It resets on a payable date, unlike TotalAccrual, and the total consideration of each of the fund&#39;s transactions in the valuation point&#39;s window tagged with the fee&#39;s code in a Transaction/&lt;fund scope&gt;/FeeCode property comes off it. A negative balance, from deeming more than was due, nets off later accruals before anything is payable again, as a prepaid fee does..</param>
         /// <param name="previousAccruedBalance">The previous valuation point&#39;s AccruedBalance..</param>
+        /// <param name="calculationDetails">calculationDetails.</param>
         /// <param name="links">links.</param>
-        public FeeAccrual(DateTimeOffset effectiveAt = default(DateTimeOffset), string code = default(string), string name = default(string), decimal calculationBase = default(decimal), decimal amount = default(decimal), decimal previousAccrual = default(decimal), decimal previousTotalAccrual = default(decimal), decimal totalAccrual = default(decimal), decimal capPeriodAccrual = default(decimal), bool feeCapApplied = default(bool), bool feeFloorApplied = default(bool), bool isPayableDate = default(bool), DateTimeOffset? payableDate = default(DateTimeOffset?), decimal payableAmount = default(decimal), decimal accruedBalance = default(decimal), decimal previousAccruedBalance = default(decimal), List<Link> links = default(List<Link>))
+        public FeeAccrual(DateTimeOffset effectiveAt = default(DateTimeOffset), string code = default(string), string name = default(string), decimal calculationBase = default(decimal), decimal amount = default(decimal), decimal previousAccrual = default(decimal), decimal previousTotalAccrual = default(decimal), decimal totalAccrual = default(decimal), decimal capPeriodAccrual = default(decimal), bool feeCapApplied = default(bool), bool feeFloorApplied = default(bool), bool isPayableDate = default(bool), DateTimeOffset? payableDate = default(DateTimeOffset?), decimal payableAmount = default(decimal), decimal accruedBalance = default(decimal), decimal previousAccruedBalance = default(decimal), FeeCalculationDetails calculationDetails = default(FeeCalculationDetails), List<Link> links = default(List<Link>))
         {
             this.EffectiveAt = effectiveAt;
             // to ensure "code" is required (not null)
@@ -81,6 +82,7 @@ namespace Lusid.Sdk.Model
             this.PayableAmount = payableAmount;
             this.AccruedBalance = accruedBalance;
             this.PreviousAccruedBalance = previousAccruedBalance;
+            this.CalculationDetails = calculationDetails;
             this.Links = links;
         }
 
@@ -197,6 +199,12 @@ namespace Lusid.Sdk.Model
         public decimal PreviousAccruedBalance { get; set; }
 
         /// <summary>
+        /// Gets or Sets CalculationDetails
+        /// </summary>
+        [DataMember(Name = "calculationDetails", EmitDefaultValue = false)]
+        public FeeCalculationDetails CalculationDetails { get; set; }
+
+        /// <summary>
         /// Gets or Sets Links
         /// </summary>
         [DataMember(Name = "links", EmitDefaultValue = true)]
@@ -226,6 +234,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  PayableAmount: ").Append(PayableAmount).Append("\n");
             sb.Append("  AccruedBalance: ").Append(AccruedBalance).Append("\n");
             sb.Append("  PreviousAccruedBalance: ").Append(PreviousAccruedBalance).Append("\n");
+            sb.Append("  CalculationDetails: ").Append(CalculationDetails).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -331,6 +340,11 @@ namespace Lusid.Sdk.Model
                     this.PreviousAccruedBalance.Equals(input.PreviousAccruedBalance)
                 ) && 
                 (
+                    this.CalculationDetails == input.CalculationDetails ||
+                    (this.CalculationDetails != null &&
+                    this.CalculationDetails.Equals(input.CalculationDetails))
+                ) && 
+                (
                     this.Links == input.Links ||
                     this.Links != null &&
                     input.Links != null &&
@@ -375,6 +389,10 @@ namespace Lusid.Sdk.Model
                 hashCode = (hashCode * 59) + this.PayableAmount.GetHashCode();
                 hashCode = (hashCode * 59) + this.AccruedBalance.GetHashCode();
                 hashCode = (hashCode * 59) + this.PreviousAccruedBalance.GetHashCode();
+                if (this.CalculationDetails != null)
+                {
+                    hashCode = (hashCode * 59) + this.CalculationDetails.GetHashCode();
+                }
                 if (this.Links != null)
                 {
                     hashCode = (hashCode * 59) + this.Links.GetHashCode();

@@ -4,7 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Status** | **string** | The Status of the Nav Type. Available values: Active, Inactive. | 
+**Status** | **string** | The Status of the Nav Type: Active, Inactive or InFlux. A follower added to a leader that already has finalised valuation points is InFlux until those points have been back-filled for it; it cannot be reported on while InFlux. Available values: Active, Inactive, InFlux. | 
+**ReportingFromValuationPointCode** | **string** | The code of the earliest of the leader&#39;s finalised valuation points a back-filled follower Nav Type can be reported from. That point carries the true-up of every earlier period the back-fill could not value and is reported with the status Initialising. Read-only; not set on a leader, on a follower that needed no back-fill, or while the follower is InFlux. | [optional] 
 **Code** | **string** | The Code for the Nav Type. Must be unique within the Fund. | [optional] 
 **DisplayName** | **string** | The Display Name for the Nav Type. Must be unique within the Fund. | [optional] 
 **Description** | **string** | The Description for the Nav Type. | [optional] 
@@ -35,6 +36,7 @@ using Lusid.Sdk.Model;
 using System;
 
 string status = "status";
+string reportingFromValuationPointCode = "example reportingFromValuationPointCode";
 string code = "example code";
 string displayName = "example displayName";
 string description = "example description";
@@ -66,6 +68,7 @@ string cashCostReliefMethod = "example cashCostReliefMethod";
 
 NavType navTypeInstance = new NavType(
     status: status,
+    reportingFromValuationPointCode: reportingFromValuationPointCode,
     code: code,
     displayName: displayName,
     description: description,

@@ -71,8 +71,8 @@ Class | Method | HTTP request | Description
 *AllocationMapsApi* | [**RemoveAllocationMapException**](docs/AllocationMapsApi.md#removeallocationmapexception) | **DELETE** /api/allocationmaps/{scope}/{code}/exceptions/{investorRecordId} | [EARLY ACCESS] RemoveAllocationMapException: Remove an exception from an Allocation Map.
 *AllocationMapsApi* | [**ResolveAllocationMap**](docs/AllocationMapsApi.md#resolveallocationmap) | **POST** /api/allocationmaps/{scope}/{code}/resolve | [EARLY ACCESS] ResolveAllocationMap: Resolve an Allocation Map.
 *AllocationMapsApi* | [**UpsertAllocationMap**](docs/AllocationMapsApi.md#upsertallocationmap) | **PUT** /api/allocationmaps/{scope}/{code} | [EARLY ACCESS] UpsertAllocationMap: Upsert an Allocation Map.
-*AllocationsApi* | [**DeleteAllocation**](docs/AllocationsApi.md#deleteallocation) | **DELETE** /api/allocations/{scope}/{code} | [EARLY ACCESS] DeleteAllocation: Delete allocation
-*AllocationsApi* | [**GetAllocation**](docs/AllocationsApi.md#getallocation) | **GET** /api/allocations/{scope}/{code} | [EARLY ACCESS] GetAllocation: Get Allocation
+*AllocationsApi* | [**DeleteAllocation**](docs/AllocationsApi.md#deleteallocation) | **DELETE** /api/allocations/{scope}/{code} | DeleteAllocation: Delete allocation
+*AllocationsApi* | [**GetAllocation**](docs/AllocationsApi.md#getallocation) | **GET** /api/allocations/{scope}/{code} | GetAllocation: Get Allocation
 *AllocationsApi* | [**ListAllocations**](docs/AllocationsApi.md#listallocations) | **GET** /api/allocations | ListAllocations: List Allocations
 *AllocationsApi* | [**UpsertAllocations**](docs/AllocationsApi.md#upsertallocations) | **POST** /api/allocations | UpsertAllocations: Upsert Allocations
 *AmortisationRuleSetsApi* | [**CreateAmortisationRuleSet**](docs/AmortisationRuleSetsApi.md#createamortisationruleset) | **POST** /api/amortisation/rulesets/{scope} | [EXPERIMENTAL] CreateAmortisationRuleSet: Create an amortisation rule set.
@@ -88,10 +88,10 @@ Class | Method | HTTP request | Description
 *ApplicationMetadataApi* | [**GetLusidVersions**](docs/ApplicationMetadataApi.md#getlusidversions) | **GET** /api/metadata/versions | GetLusidVersions: Get LUSID versions
 *ApplicationMetadataApi* | [**ListAccessControlledResources**](docs/ApplicationMetadataApi.md#listaccesscontrolledresources) | **GET** /api/metadata/access/resources | ListAccessControlledResources: Get resources available for access control
 *ApplicationMetadataApi* | [**ListApiEndpoints**](docs/ApplicationMetadataApi.md#listapiendpoints) | **GET** /api/metadata/endpoints | ListApiEndpoints: Get the API endpoints available
-*BlocksApi* | [**DeleteBlock**](docs/BlocksApi.md#deleteblock) | **DELETE** /api/blocks/{scope}/{code} | [EARLY ACCESS] DeleteBlock: Delete block
-*BlocksApi* | [**GetBlock**](docs/BlocksApi.md#getblock) | **GET** /api/blocks/{scope}/{code} | [EARLY ACCESS] GetBlock: Get Block
-*BlocksApi* | [**ListBlocks**](docs/BlocksApi.md#listblocks) | **GET** /api/blocks | [EARLY ACCESS] ListBlocks: List Blocks
-*BlocksApi* | [**UpsertBlocks**](docs/BlocksApi.md#upsertblocks) | **POST** /api/blocks | [EARLY ACCESS] UpsertBlocks: Upsert Block
+*BlocksApi* | [**DeleteBlock**](docs/BlocksApi.md#deleteblock) | **DELETE** /api/blocks/{scope}/{code} | DeleteBlock: Delete block
+*BlocksApi* | [**GetBlock**](docs/BlocksApi.md#getblock) | **GET** /api/blocks/{scope}/{code} | GetBlock: Get Block
+*BlocksApi* | [**ListBlocks**](docs/BlocksApi.md#listblocks) | **GET** /api/blocks | ListBlocks: List Blocks
+*BlocksApi* | [**UpsertBlocks**](docs/BlocksApi.md#upsertblocks) | **POST** /api/blocks | UpsertBlocks: Upsert Block
 *CalendarsApi* | [**AddBusinessDaysToDate**](docs/CalendarsApi.md#addbusinessdaystodate) | **POST** /api/calendars/businessday/{scope}/add | [EARLY ACCESS] AddBusinessDaysToDate: Adds the requested number of Business Days to the provided date.
 *CalendarsApi* | [**AddDateToCalendar**](docs/CalendarsApi.md#adddatetocalendar) | **PUT** /api/calendars/generic/{scope}/{code}/dates | AddDateToCalendar: Add a date to a calendar
 *CalendarsApi* | [**BatchUpsertDatesForCalendar**](docs/CalendarsApi.md#batchupsertdatesforcalendar) | **POST** /api/calendars/generic/{scope}/{code}/dates/$batchUpsert | BatchUpsertDatesForCalendar: Batch upsert dates to a calendar
@@ -183,11 +183,13 @@ Class | Method | HTTP request | Description
 *ComplexMarketDataApi* | [**UpsertComplexMarketData**](docs/ComplexMarketDataApi.md#upsertcomplexmarketdata) | **POST** /api/complexmarketdata/{scope} | UpsertComplexMarketData: Upsert a set of complex market data items. This creates or updates the data in Lusid.
 *ComplianceApi* | [**CreateComplianceTemplate**](docs/ComplianceApi.md#createcompliancetemplate) | **POST** /api/compliance/templates/{scope} | [EARLY ACCESS] CreateComplianceTemplate: Create a Compliance Rule Template
 *ComplianceApi* | [**DeleteComplianceRule**](docs/ComplianceApi.md#deletecompliancerule) | **DELETE** /api/compliance/rules/{scope}/{code} | [EARLY ACCESS] DeleteComplianceRule: Delete compliance rule.
+*ComplianceApi* | [**DeleteComplianceRuleGroupV3**](docs/ComplianceApi.md#deletecompliancerulegroupv3) | **DELETE** /api/compliance/v3/rulegroups/{scope}/{code} | [EXPERIMENTAL] DeleteComplianceRuleGroupV3: [EXPERIMENTAL] Delete a V3 compliance rule group.
 *ComplianceApi* | [**DeleteComplianceRuleV3**](docs/ComplianceApi.md#deletecompliancerulev3) | **DELETE** /api/compliance/v3/rules/{scope}/{code} | [EXPERIMENTAL] DeleteComplianceRuleV3: [EXPERIMENTAL] Delete a V3 compliance rule.
 *ComplianceApi* | [**DeleteComplianceTemplate**](docs/ComplianceApi.md#deletecompliancetemplate) | **DELETE** /api/compliance/templates/{scope}/{code} | [EARLY ACCESS] DeleteComplianceTemplate: Delete a ComplianceRuleTemplate
 *ComplianceApi* | [**DescribeComplianceRuleV3**](docs/ComplianceApi.md#describecompliancerulev3) | **GET** /api/compliance/v3/rules/{scope}/{code}/$describe | [EXPERIMENTAL] DescribeComplianceRuleV3: [EXPERIMENTAL] Describe a V3 compliance rule in plain English.
 *ComplianceApi* | [**GetComplianceRule**](docs/ComplianceApi.md#getcompliancerule) | **GET** /api/compliance/rules/{scope}/{code} | [EARLY ACCESS] GetComplianceRule: Get compliance rule.
 *ComplianceApi* | [**GetComplianceRuleBreakdown**](docs/ComplianceApi.md#getcompliancerulebreakdown) | **GET** /api/compliance/runs/breakdown/{runScope}/{runCode}/{ruleScope}/{ruleCode} | [EARLY ACCESS] GetComplianceRuleBreakdown: Get the position-level breakdown for a single rule of a compliance run.
+*ComplianceApi* | [**GetComplianceRuleGroupV3**](docs/ComplianceApi.md#getcompliancerulegroupv3) | **GET** /api/compliance/v3/rulegroups/{scope}/{code} | [EXPERIMENTAL] GetComplianceRuleGroupV3: [EXPERIMENTAL] Get a V3 compliance rule group.
 *ComplianceApi* | [**GetComplianceRuleResult**](docs/ComplianceApi.md#getcomplianceruleresult) | **GET** /api/compliance/runs/summary/{runScope}/{runCode}/{ruleScope}/{ruleCode} | [EARLY ACCESS] GetComplianceRuleResult: Get detailed results for a specific rule within a compliance run.
 *ComplianceApi* | [**GetComplianceRuleV3**](docs/ComplianceApi.md#getcompliancerulev3) | **GET** /api/compliance/v3/rules/{scope}/{code} | [EXPERIMENTAL] GetComplianceRuleV3: [EXPERIMENTAL] Get a V3 compliance rule.
 *ComplianceApi* | [**GetComplianceTemplate**](docs/ComplianceApi.md#getcompliancetemplate) | **GET** /api/compliance/templates/{scope}/{code} | [EARLY ACCESS] GetComplianceTemplate: Get the requested compliance template.
@@ -204,6 +206,7 @@ Class | Method | HTTP request | Description
 *ComplianceApi* | [**RunComplianceV3PreTrade**](docs/ComplianceApi.md#runcompliancev3pretrade) | **POST** /api/compliance/v3/runs/$pretrade | [EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios.
 *ComplianceApi* | [**UpdateComplianceTemplate**](docs/ComplianceApi.md#updatecompliancetemplate) | **PUT** /api/compliance/templates/{scope}/{code} | [EARLY ACCESS] UpdateComplianceTemplate: Update a ComplianceRuleTemplate
 *ComplianceApi* | [**UpsertComplianceRule**](docs/ComplianceApi.md#upsertcompliancerule) | **POST** /api/compliance/rules | [EARLY ACCESS] UpsertComplianceRule: Upsert a compliance rule.
+*ComplianceApi* | [**UpsertComplianceRuleGroupV3**](docs/ComplianceApi.md#upsertcompliancerulegroupv3) | **POST** /api/compliance/v3/rulegroups | [EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group.
 *ComplianceApi* | [**UpsertComplianceRuleV3**](docs/ComplianceApi.md#upsertcompliancerulev3) | **POST** /api/compliance/v3/rules | [EXPERIMENTAL] UpsertComplianceRuleV3: [EXPERIMENTAL] Upsert a V3 compliance rule.
 *ComplianceApi* | [**UpsertComplianceRunSummary**](docs/ComplianceApi.md#upsertcompliancerunsummary) | **POST** /api/compliance/runs/summary | [EARLY ACCESS] UpsertComplianceRunSummary: Upsert a compliance run summary.
 *ComplianceApi* | [**ValidateComplianceRuleV3**](docs/ComplianceApi.md#validatecompliancerulev3) | **POST** /api/compliance/v3/rules/$validate | [EXPERIMENTAL] ValidateComplianceRuleV3: [EXPERIMENTAL] Validate a V3 compliance rule definition.
@@ -328,8 +331,8 @@ Class | Method | HTTP request | Description
 *EntityResolversApi* | [**DeleteEntityResolver**](docs/EntityResolversApi.md#deleteentityresolver) | **DELETE** /api/entityresolvers/{scope}/{code} | [EXPERIMENTAL] DeleteEntityResolver: Delete an Entity Resolver
 *EntityResolversApi* | [**GetEntityResolver**](docs/EntityResolversApi.md#getentityresolver) | **GET** /api/entityresolvers/{scope}/{code} | [EXPERIMENTAL] GetEntityResolver: Get a single Entity Resolver
 *EntityResolversApi* | [**UpdateEntityResolver**](docs/EntityResolversApi.md#updateentityresolver) | **PUT** /api/entityresolvers/{scope}/{code} | [EXPERIMENTAL] UpdateEntityResolver: Update an Entity Resolver
-*ExecutionsApi* | [**DeleteExecution**](docs/ExecutionsApi.md#deleteexecution) | **DELETE** /api/executions/{scope}/{code} | [EARLY ACCESS] DeleteExecution: Delete execution
-*ExecutionsApi* | [**GetExecution**](docs/ExecutionsApi.md#getexecution) | **GET** /api/executions/{scope}/{code} | [EARLY ACCESS] GetExecution: Get Execution
+*ExecutionsApi* | [**DeleteExecution**](docs/ExecutionsApi.md#deleteexecution) | **DELETE** /api/executions/{scope}/{code} | DeleteExecution: Delete execution
+*ExecutionsApi* | [**GetExecution**](docs/ExecutionsApi.md#getexecution) | **GET** /api/executions/{scope}/{code} | GetExecution: Get Execution
 *ExecutionsApi* | [**ListExecutions**](docs/ExecutionsApi.md#listexecutions) | **GET** /api/executions | ListExecutions: List Executions
 *ExecutionsApi* | [**UpsertExecutions**](docs/ExecutionsApi.md#upsertexecutions) | **POST** /api/executions | UpsertExecutions: Upsert Execution
 *FeeTypesApi* | [**CreateFeeType**](docs/FeeTypesApi.md#createfeetype) | **POST** /api/feetypes/{scope} | [EARLY ACCESS] CreateFeeType: Create a FeeType.
@@ -344,7 +347,6 @@ Class | Method | HTTP request | Description
 *FundConfigurationApi* | [**ListFundConfigurations**](docs/FundConfigurationApi.md#listfundconfigurations) | **GET** /api/fundconfigurations | [EARLY ACCESS] ListFundConfigurations: List FundConfiguration.
 *FundConfigurationApi* | [**PatchFundConfiguration**](docs/FundConfigurationApi.md#patchfundconfiguration) | **PATCH** /api/fundconfigurations/{scope}/{code} | [EARLY ACCESS] PatchFundConfiguration: Patch Fund Configuration.
 *FundConfigurationApi* | [**UpsertFundConfigurationProperties**](docs/FundConfigurationApi.md#upsertfundconfigurationproperties) | **POST** /api/fundconfigurations/{scope}/{code}/properties/$upsert | [EARLY ACCESS] UpsertFundConfigurationProperties: Upsert FundConfiguration properties
-*FundGroupsApi* | [**GetFundGroupTrialBalance**](docs/FundGroupsApi.md#getfundgrouptrialbalance) | **POST** /api/fundgroups/{scope}/{code}/trialbalance/$query | [EARLY ACCESS] GetFundGroupTrialBalance: Get the Trial Balance for a group of Funds.
 *FundStructuresApi* | [**AddFundStructureMember**](docs/FundStructuresApi.md#addfundstructuremember) | **POST** /api/fundstructures/{scope}/{code}/members | [EARLY ACCESS] AddFundStructureMember: Add a member to a Fund Structure.
 *FundStructuresApi* | [**CloseFundStructure**](docs/FundStructuresApi.md#closefundstructure) | **POST** /api/fundstructures/{scope}/{code}/$close | [EARLY ACCESS] CloseFundStructure: [EXPERIMENTAL] CloseFundStructure: Finalise a valuation point across a Fund Structure.
 *FundStructuresApi* | [**CreateFundStructure**](docs/FundStructuresApi.md#createfundstructure) | **POST** /api/fundstructures/{scope} | [EARLY ACCESS] CreateFundStructure: Create a Fund Structure.
@@ -365,15 +367,16 @@ Class | Method | HTTP request | Description
 *FundsApi* | [**AdvanceTaxReturn**](docs/FundsApi.md#advancetaxreturn) | **POST** /api/funds/{scope}/{code}/tax/return/advance | [EARLY ACCESS] AdvanceTaxReturn: [EARLY ACCESS] AdvanceTaxReturn: Advance the tax return one workflow step.
 *FundsApi* | [**ApproveTaxProvision**](docs/FundsApi.md#approvetaxprovision) | **POST** /api/funds/{scope}/{code}/valuationpoints/{diaryEntryCode}/tax/provision/approve | [EARLY ACCESS] ApproveTaxProvision: [EARLY ACCESS] ApproveTaxProvision: Approve the deferred-tax provision of a Valuation Point.
 *FundsApi* | [**CalculateManagementFees**](docs/FundsApi.md#calculatemanagementfees) | **POST** /api/funds/{scope}/{code}/fees/$calculate | [EARLY ACCESS] CalculateManagementFees: [EXPERIMENTAL] CalculateManagementFees: Calculate the management fee per partner for a period.
+*FundsApi* | [**CancelAdjustHoldingsForFund**](docs/FundsApi.md#canceladjustholdingsforfund) | **DELETE** /api/funds/{scope}/{code}/holdings | [EXPERIMENTAL] CancelAdjustHoldingsForFund: Cancel adjust holdings for Fund
 *FundsApi* | [**CheckPartnershipTransactionTypes**](docs/FundsApi.md#checkpartnershiptransactiontypes) | **GET** /api/funds/{scope}/{code}/partnershipaccounting/typecheck | [EARLY ACCESS] CheckPartnershipTransactionTypes: [EXPERIMENTAL] CheckPartnershipTransactionTypes: Check the Fund's transaction types against its partnership configuration pack.
-*FundsApi* | [**CreateFacility**](docs/FundsApi.md#createfacility) | **POST** /api/funds/{scope}/{code}/facilities | [EXPERIMENTAL] CreateFacility: [EXPERIMENTAL] CreateFacility: Create a Facility.
+*FundsApi* | [**CreateFacility**](docs/FundsApi.md#createfacility) | **POST** /api/funds/{scope}/{code}/facilities | [EARLY ACCESS] CreateFacility: [EARLY ACCESS] CreateFacility: Create a Facility.
 *FundsApi* | [**CreateFee**](docs/FundsApi.md#createfee) | **POST** /api/funds/{scope}/{code}/fees | [EARLY ACCESS] CreateFee: Create a Fee.
 *FundsApi* | [**CreateFund**](docs/FundsApi.md#createfund) | **POST** /api/funds/{scope} | [EARLY ACCESS] CreateFund: Create a Fund.
 *FundsApi* | [**CreateFundV2**](docs/FundsApi.md#createfundv2) | **POST** /api/funds/v2/{scope} | [EARLY ACCESS] CreateFundV2: Create a Fund V2 (Preview).
 *FundsApi* | [**CreateValuationPoint**](docs/FundsApi.md#createvaluationpoint) | **POST** /api/funds/{scope}/{code}/valuationpoints/$create | [EARLY ACCESS] CreateValuationPoint: Create a Valuation Point.
 *FundsApi* | [**DeactivateNavTypes**](docs/FundsApi.md#deactivatenavtypes) | **POST** /api/funds/{scope}/{code}/deactivateNavTypes | [EARLY ACCESS] DeactivateNavTypes: Deactivate NAV types on a Fund.
 *FundsApi* | [**DeleteBookmark**](docs/FundsApi.md#deletebookmark) | **DELETE** /api/funds/{scope}/{code}/bookmarks/{bookmarkCode} | [EARLY ACCESS] DeleteBookmark: Delete a Bookmark.
-*FundsApi* | [**DeleteFacility**](docs/FundsApi.md#deletefacility) | **DELETE** /api/funds/{scope}/{code}/facilities/{facilityCode} | [EXPERIMENTAL] DeleteFacility: [EXPERIMENTAL] DeleteFacility: Delete a Facility.
+*FundsApi* | [**DeleteFacility**](docs/FundsApi.md#deletefacility) | **DELETE** /api/funds/{scope}/{code}/facilities/{facilityCode} | [EARLY ACCESS] DeleteFacility: [EARLY ACCESS] DeleteFacility: Delete a Facility.
 *FundsApi* | [**DeleteFee**](docs/FundsApi.md#deletefee) | **DELETE** /api/funds/{scope}/{code}/fees/{feeCode} | [EARLY ACCESS] DeleteFee: Delete a Fee.
 *FundsApi* | [**DeleteFund**](docs/FundsApi.md#deletefund) | **DELETE** /api/funds/{scope}/{code} | [EARLY ACCESS] DeleteFund: Delete a Fund.
 *FundsApi* | [**DeleteNavActivityAdjustments**](docs/FundsApi.md#deletenavactivityadjustments) | **POST** /api/funds/{scope}/{code}/navAdjustment/$delete | [EARLY ACCESS] DeleteNavActivityAdjustments: Delete Nav activity adjustments.
@@ -384,7 +387,7 @@ Class | Method | HTTP request | Description
 *FundsApi* | [**FinaliseCandidateValuationPoint**](docs/FundsApi.md#finalisecandidatevaluationpoint) | **POST** /api/funds/{scope}/{code}/valuationpoints/$finalisecandidate | [EARLY ACCESS] FinaliseCandidateValuationPoint: Finalise a Candidate Valuation Point.
 *FundsApi* | [**GetA2BDataForFund**](docs/FundsApi.md#geta2bdataforfund) | **POST** /api/funds/{scope}/{code}/valuationpoints/a2b/$query | [EARLY ACCESS] GetA2BDataForFund: Get A2B data for a Fund.
 *FundsApi* | [**GetA2BMovementsForFund**](docs/FundsApi.md#geta2bmovementsforfund) | **POST** /api/funds/{scope}/{code}/valuationpoints/a2bmovements/$query | [EARLY ACCESS] GetA2BMovementsForFund: Get A2B movements for transaction portfolios in a Fund.
-*FundsApi* | [**GetFacility**](docs/FundsApi.md#getfacility) | **GET** /api/funds/{scope}/{code}/facilities/{facilityCode} | [EXPERIMENTAL] GetFacility: [EXPERIMENTAL] GetFacility: Get a Facility for a specified Fund.
+*FundsApi* | [**GetFacility**](docs/FundsApi.md#getfacility) | **GET** /api/funds/{scope}/{code}/facilities/{facilityCode} | [EARLY ACCESS] GetFacility: [EARLY ACCESS] GetFacility: Get a Facility for a specified Fund.
 *FundsApi* | [**GetFee**](docs/FundsApi.md#getfee) | **GET** /api/funds/{scope}/{code}/fees/{feeCode} | [EARLY ACCESS] GetFee: Get a Fee for a specified Fund.
 *FundsApi* | [**GetFeeProperties**](docs/FundsApi.md#getfeeproperties) | **GET** /api/funds/{scope}/{code}/fees/{feeCode}/properties | [EARLY ACCESS] GetFeeProperties: Get Fee properties.
 *FundsApi* | [**GetFund**](docs/FundsApi.md#getfund) | **GET** /api/funds/{scope}/{code} | [EARLY ACCESS] GetFund: Get a Fund.
@@ -399,7 +402,7 @@ Class | Method | HTTP request | Description
 *FundsApi* | [**GetPartnerUnfundedReconciliation**](docs/FundsApi.md#getpartnerunfundedreconciliation) | **GET** /api/funds/{scope}/{code}/partners/{investorRecordId}/unfundedreconciliation | [EARLY ACCESS] GetPartnerUnfundedReconciliation: [EARLY ACCESS] GetPartnerUnfundedReconciliation: Get a partner's unfunded commitment statement.
 *FundsApi* | [**GetPartners**](docs/FundsApi.md#getpartners) | **GET** /api/funds/{scope}/{code}/partners | [EARLY ACCESS] GetPartners: [EARLY ACCESS] GetPartners: Get the partners of a partnership fund.
 *FundsApi* | [**GetPartnershipConfigPack**](docs/FundsApi.md#getpartnershipconfigpack) | **GET** /api/funds/{scope}/{code}/partnershipaccounting/configpack | [EARLY ACCESS] GetPartnershipConfigPack: [EXPERIMENTAL] GetPartnershipConfigPack: Get the partnership configuration pack of a Fund.
-*FundsApi* | [**GetRegistryForFund**](docs/FundsApi.md#getregistryforfund) | **GET** /api/funds/{scope}/{code}/registry | [EXPERIMENTAL] GetRegistryForFund: [EXPERIMENTAL] GetRegistryForFund: Get the registry of a Fund.
+*FundsApi* | [**GetRegistryForFund**](docs/FundsApi.md#getregistryforfund) | **GET** /api/funds/{scope}/{code}/registry | [EARLY ACCESS] GetRegistryForFund: [EARLY ACCESS] GetRegistryForFund: Get the registry of a Fund.
 *FundsApi* | [**GetSeries**](docs/FundsApi.md#getseries) | **GET** /api/funds/{scope}/{code}/series | [EARLY ACCESS] GetSeries: [EARLY ACCESS] GetSeries: List the Series of a Fund.
 *FundsApi* | [**GetTaxDeemedDisposal**](docs/FundsApi.md#gettaxdeemeddisposal) | **GET** /api/funds/{scope}/{code}/tax/deemed-disposals/{holdingId}/{date} | [EARLY ACCESS] GetTaxDeemedDisposal: [EARLY ACCESS] GetTaxDeemedDisposal: Get one deemed disposal.
 *FundsApi* | [**GetTaxDeemedDisposals**](docs/FundsApi.md#gettaxdeemeddisposals) | **GET** /api/funds/{scope}/{code}/tax/deemed-disposals | [EARLY ACCESS] GetTaxDeemedDisposals: [EARLY ACCESS] GetTaxDeemedDisposals: List the deemed disposals of a Fund or company.
@@ -418,7 +421,7 @@ Class | Method | HTTP request | Description
 *FundsApi* | [**GetValuationPointTransactions**](docs/FundsApi.md#getvaluationpointtransactions) | **POST** /api/funds/{scope}/{code}/valuationpoints/transactions/$query | [EARLY ACCESS] GetValuationPointTransactions: Get the Transactions for the given Fund.
 *FundsApi* | [**GetValuationPointTrialBalance**](docs/FundsApi.md#getvaluationpointtrialbalance) | **POST** /api/funds/{scope}/{code}/valuationpoints/trialbalance/$query | [EARLY ACCESS] GetValuationPointTrialBalance: Get Trial Balance for the given Fund.
 *FundsApi* | [**GetValuationPointUnsettledTransactions**](docs/FundsApi.md#getvaluationpointunsettledtransactions) | **POST** /api/funds/{scope}/{code}/valuationpoints/unsettledtransactions/$query | [EARLY ACCESS] GetValuationPointUnsettledTransactions: Get Unsettled Transactions for the given Fund.
-*FundsApi* | [**ListFacilities**](docs/FundsApi.md#listfacilities) | **GET** /api/funds/{scope}/{code}/facilities | [EXPERIMENTAL] ListFacilities: [EXPERIMENTAL] ListFacilities: List Facilities for a specified Fund.
+*FundsApi* | [**ListFacilities**](docs/FundsApi.md#listfacilities) | **GET** /api/funds/{scope}/{code}/facilities | [EARLY ACCESS] ListFacilities: [EARLY ACCESS] ListFacilities: List Facilities for a specified Fund.
 *FundsApi* | [**ListFees**](docs/FundsApi.md#listfees) | **GET** /api/funds/{scope}/{code}/fees | [EARLY ACCESS] ListFees: List Fees for a specified Fund.
 *FundsApi* | [**ListFundCalendar**](docs/FundsApi.md#listfundcalendar) | **GET** /api/funds/{scope}/{code}/calendar | [EARLY ACCESS] ListFundCalendar: List Fund Calendar.
 *FundsApi* | [**ListFundCalendarEntries**](docs/FundsApi.md#listfundcalendarentries) | **GET** /api/funds/{scope}/{code}/calendars | [EARLY ACCESS] ListFundCalendarEntries: List Fund Calendar Entries.
@@ -435,18 +438,19 @@ Class | Method | HTTP request | Description
 *FundsApi* | [**ListValuationPointOverview**](docs/FundsApi.md#listvaluationpointoverview) | **GET** /api/funds/{scope}/{code}/valuationPointOverview | [EARLY ACCESS] ListValuationPointOverview: List Valuation Points Overview for a given Fund.
 *FundsApi* | [**PatchFee**](docs/FundsApi.md#patchfee) | **PATCH** /api/funds/{scope}/{code}/fees/{feeCode} | [EARLY ACCESS] PatchFee: Patch Fee.
 *FundsApi* | [**PatchFund**](docs/FundsApi.md#patchfund) | **PATCH** /api/funds/{scope}/{code} | [EARLY ACCESS] PatchFund: Patch a Fund.
+*FundsApi* | [**PatchNavType**](docs/FundsApi.md#patchnavtype) | **PATCH** /api/funds/{scope}/{code}/navtypes/{navTypeCode} | [EXPERIMENTAL] PatchNavType: Patch a NAV type of a Fund.
 *FundsApi* | [**ProducePartnerStatement**](docs/FundsApi.md#producepartnerstatement) | **POST** /api/funds/{scope}/{code}/partners/{investorRecordId}/statements | [EARLY ACCESS] ProducePartnerStatement: [EXPERIMENTAL] ProducePartnerStatement: Produce a partner's capital statement for a period.
 *FundsApi* | [**QueryCashStatement**](docs/FundsApi.md#querycashstatement) | **POST** /api/funds/{scope}/{code}/valuationpoints/cashstatement/$query | [DEPRECATED] QueryCashStatement: [DEPRECATED] QueryCashStatement: Query cash statement for a Fund valuation point.
 *FundsApi* | [**QueryCashStatementLocalCurrency**](docs/FundsApi.md#querycashstatementlocalcurrency) | **POST** /api/funds/{scope}/{code}/valuationpoints/cashstatementlocalcurrency/$query | [EARLY ACCESS] QueryCashStatementLocalCurrency: [EXPERIMENTAL] QueryCashStatementLocalCurrency: Query the local-currency cash statement for a Fund valuation point.
 *FundsApi* | [**ReactivateNavTypes**](docs/FundsApi.md#reactivatenavtypes) | **POST** /api/funds/{scope}/{code}/reactivateNavTypes | [EXPERIMENTAL] ReactivateNavTypes: [EXPERIMENTAL] ReactivateNavTypes: Reactivate previously deactivated NAV types on a Fund.
-*FundsApi* | [**ReseedFacilityBalance**](docs/FundsApi.md#reseedfacilitybalance) | **POST** /api/funds/{scope}/{code}/facilities/{facilityCode}/$reseed | [EXPERIMENTAL] ReseedFacilityBalance: [EXPERIMENTAL] ReseedFacilityBalance: Re-seed a Facility's balance from its booked draws and repayments.
+*FundsApi* | [**ReseedFacilityBalance**](docs/FundsApi.md#reseedfacilitybalance) | **POST** /api/funds/{scope}/{code}/facilities/{facilityCode}/$reseed | [EARLY ACCESS] ReseedFacilityBalance: [EARLY ACCESS] ReseedFacilityBalance: Re-seed a Facility's balance from its booked draws and repayments.
 *FundsApi* | [**ResplitPrepaidManagementFees**](docs/FundsApi.md#resplitprepaidmanagementfees) | **POST** /api/funds/{scope}/{code}/fees/$resplit | [EARLY ACCESS] ResplitPrepaidManagementFees: [EXPERIMENTAL] ResplitPrepaidManagementFees: Re-split the Fund's prepaid management fee periods.
 *FundsApi* | [**RevertValuationPointToEstimate**](docs/FundsApi.md#revertvaluationpointtoestimate) | **POST** /api/funds/{scope}/{code}/valuationpoints/$reverttoestimate | [EARLY ACCESS] RevertValuationPointToEstimate: Reverts a Final Valuation Point to Estimate.
 *FundsApi* | [**RunPartnerAllocations**](docs/FundsApi.md#runpartnerallocations) | **POST** /api/funds/{scope}/{code}/partnerallocations/$run | [EARLY ACCESS] RunPartnerAllocations: [EXPERIMENTAL] RunPartnerAllocations: Allocate a period's income to the Fund's partners.
 *FundsApi* | [**SendBackTaxReturn**](docs/FundsApi.md#sendbacktaxreturn) | **POST** /api/funds/{scope}/{code}/tax/return/send-back | [EARLY ACCESS] SendBackTaxReturn: [EARLY ACCESS] SendBackTaxReturn: Send the tax return back one workflow step.
 *FundsApi* | [**SetHoldingsForFund**](docs/FundsApi.md#setholdingsforfund) | **PUT** /api/funds/{scope}/{code}/holdings | [EXPERIMENTAL] SetHoldingsForFund: Set holdings for a Fund.
 *FundsApi* | [**SetShareClassInstruments**](docs/FundsApi.md#setshareclassinstruments) | **PUT** /api/funds/{scope}/{code}/shareclasses | [EARLY ACCESS] SetShareClassInstruments: Set the ShareClass Instruments on a Fund.
-*FundsApi* | [**UpdateFacility**](docs/FundsApi.md#updatefacility) | **PUT** /api/funds/{scope}/{code}/facilities/{facilityCode} | [EXPERIMENTAL] UpdateFacility: [EXPERIMENTAL] UpdateFacility: Update a Facility.
+*FundsApi* | [**UpdateFacility**](docs/FundsApi.md#updatefacility) | **PUT** /api/funds/{scope}/{code}/facilities/{facilityCode} | [EARLY ACCESS] UpdateFacility: [EARLY ACCESS] UpdateFacility: Update a Facility.
 *FundsApi* | [**UpdateValuationPoint**](docs/FundsApi.md#updatevaluationpoint) | **PUT** /api/funds/{scope}/{code}/valuationpoints | [EARLY ACCESS] UpdateValuationPoint: Update a Valuation Point.
 *FundsApi* | [**UpsertBookmark**](docs/FundsApi.md#upsertbookmark) | **POST** /api/funds/{scope}/{code}/bookmarks | [EARLY ACCESS] UpsertBookmark: Upsert a bookmark.
 *FundsApi* | [**UpsertDiaryEntryTypeValuationPoint**](docs/FundsApi.md#upsertdiaryentrytypevaluationpoint) | **POST** /api/funds/{scope}/{code}/valuationpoints | [EARLY ACCESS] UpsertDiaryEntryTypeValuationPoint: Upsert a Valuation Point.
@@ -554,28 +558,28 @@ Class | Method | HTTP request | Description
 *MarketDataFieldConfigurationApi* | [**GetMarketDataFieldConfiguration**](docs/MarketDataFieldConfigurationApi.md#getmarketdatafieldconfiguration) | **GET** /api/marketdata/fieldconfiguration/{marketDataCategory} | [EARLY ACCESS] GetMarketDataFieldConfiguration: Get a Market Data Field Configuration
 *MarketDataFieldConfigurationApi* | [**UpdateMarketDataFieldConfiguration**](docs/MarketDataFieldConfigurationApi.md#updatemarketdatafieldconfiguration) | **POST** /api/marketdata/fieldconfiguration/{marketDataCategory}/$update | [EARLY ACCESS] UpdateMarketDataFieldConfiguration: Update a Market Data Field Configuration
 *OrderGraphApi* | [**ListOrderGraphBlocks**](docs/OrderGraphApi.md#listordergraphblocks) | **GET** /api/ordergraph/blocks | ListOrderGraphBlocks: Lists blocks that pass the filter provided, and builds a summary picture of the state of their associated order entities.
-*OrderGraphApi* | [**ListOrderGraphPlacementChildren**](docs/OrderGraphApi.md#listordergraphplacementchildren) | **GET** /api/ordergraph/placementchildren/{scope}/{code} | [EARLY ACCESS] ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities.
+*OrderGraphApi* | [**ListOrderGraphPlacementChildren**](docs/OrderGraphApi.md#listordergraphplacementchildren) | **GET** /api/ordergraph/placementchildren/{scope}/{code} | ListOrderGraphPlacementChildren: Lists all placements for the parent placement specified by the scope and code, and builds a summary picture of the state of their associated order entities.
 *OrderGraphApi* | [**ListOrderGraphPlacements**](docs/OrderGraphApi.md#listordergraphplacements) | **GET** /api/ordergraph/placements | ListOrderGraphPlacements: Lists placements that pass the filter provided, and builds a summary picture of the state of their associated order entities.
 *OrderInstructionsApi* | [**DeleteOrderInstruction**](docs/OrderInstructionsApi.md#deleteorderinstruction) | **DELETE** /api/orderinstructions/{scope}/{code} | DeleteOrderInstruction: Delete orderInstruction
 *OrderInstructionsApi* | [**GetOrderInstruction**](docs/OrderInstructionsApi.md#getorderinstruction) | **GET** /api/orderinstructions/{scope}/{code} | GetOrderInstruction: Get OrderInstruction
 *OrderInstructionsApi* | [**ListOrderInstructions**](docs/OrderInstructionsApi.md#listorderinstructions) | **GET** /api/orderinstructions | ListOrderInstructions: List OrderInstructions
 *OrderInstructionsApi* | [**UpsertOrderInstructions**](docs/OrderInstructionsApi.md#upsertorderinstructions) | **POST** /api/orderinstructions | UpsertOrderInstructions: Upsert OrderInstruction
 *OrderManagementApi* | [**BookTransactions**](docs/OrderManagementApi.md#booktransactions) | **POST** /api/ordermanagement/booktransactions | BookTransactions: Books transactions using specific allocations as a source.
-*OrderManagementApi* | [**CancelOrders**](docs/OrderManagementApi.md#cancelorders) | **POST** /api/ordermanagement/cancelorders | [EARLY ACCESS] CancelOrders: Cancel existing orders
-*OrderManagementApi* | [**CancelOrdersAndMoveRemaining**](docs/OrderManagementApi.md#cancelordersandmoveremaining) | **POST** /api/ordermanagement/cancelordersandmoveremaining | [EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
-*OrderManagementApi* | [**CancelPlacements**](docs/OrderManagementApi.md#cancelplacements) | **POST** /api/ordermanagement/$cancelplacements | [EARLY ACCESS] CancelPlacements: Cancel existing placements
+*OrderManagementApi* | [**CancelOrders**](docs/OrderManagementApi.md#cancelorders) | **POST** /api/ordermanagement/cancelorders | CancelOrders: Cancel existing orders
+*OrderManagementApi* | [**CancelOrdersAndMoveRemaining**](docs/OrderManagementApi.md#cancelordersandmoveremaining) | **POST** /api/ordermanagement/cancelordersandmoveremaining | CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
+*OrderManagementApi* | [**CancelPlacements**](docs/OrderManagementApi.md#cancelplacements) | **POST** /api/ordermanagement/$cancelplacements | CancelPlacements: Cancel existing placements
 *OrderManagementApi* | [**CreateOrders**](docs/OrderManagementApi.md#createorders) | **POST** /api/ordermanagement/createorders | CreateOrders: Create Orders and create/update Block
 *OrderManagementApi* | [**GetOrderHistory**](docs/OrderManagementApi.md#getorderhistory) | **GET** /api/ordermanagement/order/{scope}/{code}/$history | GetOrderHistory: Get the history of an order and related entity changes
-*OrderManagementApi* | [**MoveOrders**](docs/OrderManagementApi.md#moveorders) | **POST** /api/ordermanagement/moveorders | [EARLY ACCESS] MoveOrders: Move orders to new or existing block
-*OrderManagementApi* | [**PlaceBlocks**](docs/OrderManagementApi.md#placeblocks) | **POST** /api/ordermanagement/placeblocks | [EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests.
+*OrderManagementApi* | [**MoveOrders**](docs/OrderManagementApi.md#moveorders) | **POST** /api/ordermanagement/moveorders | MoveOrders: Move orders to new or existing block
+*OrderManagementApi* | [**PlaceBlocks**](docs/OrderManagementApi.md#placeblocks) | **POST** /api/ordermanagement/placeblocks | PlaceBlocks: Places blocks for a given list of placement requests.
 *OrderManagementApi* | [**PreviewBlocks**](docs/OrderManagementApi.md#previewblocks) | **POST** /api/ordermanagement/$previewblocks | PreviewBlocks: Preview the blocks a set of orders would form
 *OrderManagementApi* | [**RunAllocationService**](docs/OrderManagementApi.md#runallocationservice) | **POST** /api/ordermanagement/allocate | RunAllocationService: Runs the Allocation Service
 *OrderManagementApi* | [**RunAllocationServiceWithWeights**](docs/OrderManagementApi.md#runallocationservicewithweights) | **POST** /api/ordermanagement/allocate/weighted | RunAllocationServiceWithWeights: Runs the Allocation Service with portfolio weights
 *OrderManagementApi* | [**SweepBlocks**](docs/OrderManagementApi.md#sweepblocks) | **POST** /api/ordermanagement/sweepblocks | [EXPERIMENTAL] SweepBlocks: Sweeps specified blocks, for each block that meets the requirements. The request may be partially successful.
-*OrderManagementApi* | [**UpdateOrders**](docs/OrderManagementApi.md#updateorders) | **POST** /api/ordermanagement/updateorders | [EARLY ACCESS] UpdateOrders: Update existing orders
-*OrderManagementApi* | [**UpdatePlacements**](docs/OrderManagementApi.md#updateplacements) | **POST** /api/ordermanagement/$updateplacements | [EARLY ACCESS] UpdatePlacements: Update existing placements
-*OrdersApi* | [**DeleteOrder**](docs/OrdersApi.md#deleteorder) | **DELETE** /api/orders/{scope}/{code} | [EARLY ACCESS] DeleteOrder: Delete order
-*OrdersApi* | [**GetOrder**](docs/OrdersApi.md#getorder) | **GET** /api/orders/{scope}/{code} | [EARLY ACCESS] GetOrder: Get Order
+*OrderManagementApi* | [**UpdateOrders**](docs/OrderManagementApi.md#updateorders) | **POST** /api/ordermanagement/updateorders | UpdateOrders: Update existing orders
+*OrderManagementApi* | [**UpdatePlacements**](docs/OrderManagementApi.md#updateplacements) | **POST** /api/ordermanagement/$updateplacements | UpdatePlacements: Update existing placements
+*OrdersApi* | [**DeleteOrder**](docs/OrdersApi.md#deleteorder) | **DELETE** /api/orders/{scope}/{code} | DeleteOrder: Delete order
+*OrdersApi* | [**GetOrder**](docs/OrdersApi.md#getorder) | **GET** /api/orders/{scope}/{code} | GetOrder: Get Order
 *OrdersApi* | [**ListOrders**](docs/OrdersApi.md#listorders) | **GET** /api/orders | ListOrders: List Orders
 *OrdersApi* | [**UpsertOrders**](docs/OrdersApi.md#upsertorders) | **POST** /api/orders | UpsertOrders: Upsert Order
 *PackagesApi* | [**DeletePackage**](docs/PackagesApi.md#deletepackage) | **DELETE** /api/packages/{scope}/{code} | [EXPERIMENTAL] DeletePackage: Delete package
@@ -610,10 +614,10 @@ Class | Method | HTTP request | Description
 *PersonsApi* | [**UpsertPerson**](docs/PersonsApi.md#upsertperson) | **POST** /api/persons | UpsertPerson: Upsert Person
 *PersonsApi* | [**UpsertPersonAccessMetadata**](docs/PersonsApi.md#upsertpersonaccessmetadata) | **PUT** /api/persons/{idTypeScope}/{idTypeCode}/{code}/metadata/{metadataKey} | [EARLY ACCESS] UpsertPersonAccessMetadata: Upsert a Person Access Metadata entry associated with a specific metadataKey. This creates or updates the data in LUSID.
 *PersonsApi* | [**UpsertPersons**](docs/PersonsApi.md#upsertpersons) | **POST** /api/persons/$batchUpsert | [EARLY ACCESS] UpsertPersons: Batch upsert Persons
-*PlacementsApi* | [**DeletePlacement**](docs/PlacementsApi.md#deleteplacement) | **DELETE** /api/placements/{scope}/{code} | [EARLY ACCESS] DeletePlacement: Delete placement
-*PlacementsApi* | [**GetPlacement**](docs/PlacementsApi.md#getplacement) | **GET** /api/placements/{scope}/{code} | [EARLY ACCESS] GetPlacement: Get Placement
-*PlacementsApi* | [**ListPlacements**](docs/PlacementsApi.md#listplacements) | **GET** /api/placements | [EARLY ACCESS] ListPlacements: List Placements
-*PlacementsApi* | [**UpsertPlacements**](docs/PlacementsApi.md#upsertplacements) | **POST** /api/placements | [EARLY ACCESS] UpsertPlacements: Upsert Placement
+*PlacementsApi* | [**DeletePlacement**](docs/PlacementsApi.md#deleteplacement) | **DELETE** /api/placements/{scope}/{code} | DeletePlacement: Delete placement
+*PlacementsApi* | [**GetPlacement**](docs/PlacementsApi.md#getplacement) | **GET** /api/placements/{scope}/{code} | GetPlacement: Get Placement
+*PlacementsApi* | [**ListPlacements**](docs/PlacementsApi.md#listplacements) | **GET** /api/placements | ListPlacements: List Placements
+*PlacementsApi* | [**UpsertPlacements**](docs/PlacementsApi.md#upsertplacements) | **POST** /api/placements | UpsertPlacements: Upsert Placement
 *PortfolioGroupsApi* | [**AddPortfolioToGroup**](docs/PortfolioGroupsApi.md#addportfoliotogroup) | **POST** /api/portfoliogroups/{scope}/{code}/portfolios | [EARLY ACCESS] AddPortfolioToGroup: Add portfolio to group
 *PortfolioGroupsApi* | [**AddSubGroupToGroup**](docs/PortfolioGroupsApi.md#addsubgrouptogroup) | **POST** /api/portfoliogroups/{scope}/{code}/subgroups | [EARLY ACCESS] AddSubGroupToGroup: Add sub group to group
 *PortfolioGroupsApi* | [**BuildTransactionsForPortfolioGroup**](docs/PortfolioGroupsApi.md#buildtransactionsforportfoliogroup) | **POST** /api/portfoliogroups/{scope}/{code}/transactions/$build | BuildTransactionsForPortfolioGroup: Build transactions for transaction portfolios in a portfolio group
@@ -733,6 +737,7 @@ Class | Method | HTTP request | Description
 *RecsApi* | [**GetRecInstance**](docs/RecsApi.md#getrecinstance) | **GET** /api/recs/instances/{instanceIdType}/{instanceIdValue} | [EXPERIMENTAL] GetRecInstance: GetRecInstance
 *RecsApi* | [**GetRecResult**](docs/RecsApi.md#getrecresult) | **GET** /api/recs/results/{instanceIdType}/{instanceIdValue}/{id} | [EXPERIMENTAL] GetRecResult: GetRecResult
 *RecsApi* | [**GetRecResultSet**](docs/RecsApi.md#getrecresultset) | **GET** /api/recs/resultsets/{entityUniqueId} | [EXPERIMENTAL] GetRecResultSet: GetRecResultSet
+*RecsApi* | [**GetRecResultStreak**](docs/RecsApi.md#getrecresultstreak) | **GET** /api/recs/results/{instanceIdType}/{instanceIdValue}/{id}/streak | [EXPERIMENTAL] GetRecResultStreak: GetRecResultStreak
 *RecsApi* | [**InstantiateRec**](docs/RecsApi.md#instantiaterec) | **POST** /api/recs/instances | [EXPERIMENTAL] InstantiateRec: InstantiateRec
 *RecsApi* | [**ListMatchingRulesets**](docs/RecsApi.md#listmatchingrulesets) | **GET** /api/recs/matchingrulesets | [EXPERIMENTAL] ListMatchingRulesets: ListMatchingRulesets
 *RecsApi* | [**ListRecDefinitions**](docs/RecsApi.md#listrecdefinitions) | **GET** /api/recs/definitions | [EXPERIMENTAL] ListRecDefinitions: ListRecDefinitions
@@ -924,7 +929,7 @@ Class | Method | HTTP request | Description
 *TransactionPortfoliosApi* | [**GetPortfolioCashFlows**](docs/TransactionPortfoliosApi.md#getportfoliocashflows) | **GET** /api/transactionportfolios/{scope}/{code}/cashflows | GetPortfolioCashFlows: Get portfolio cash flows
 *TransactionPortfoliosApi* | [**GetPortfolioCashLadder**](docs/TransactionPortfoliosApi.md#getportfoliocashladder) | **GET** /api/transactionportfolios/{scope}/{code}/cashladder | GetPortfolioCashLadder: Get portfolio cash ladder
 *TransactionPortfoliosApi* | [**GetPortfolioCashStatement**](docs/TransactionPortfoliosApi.md#getportfoliocashstatement) | **GET** /api/transactionportfolios/{scope}/{code}/cashstatement | GetPortfolioCashStatement: Get portfolio cash statement
-*TransactionPortfoliosApi* | [**GetRegistry**](docs/TransactionPortfoliosApi.md#getregistry) | **GET** /api/transactionportfolios/{scope}/{code}/registry | [EXPERIMENTAL] GetRegistry: [EXPERIMENTAL] GetRegistry: Get the registry of a transaction portfolio.
+*TransactionPortfoliosApi* | [**GetRegistry**](docs/TransactionPortfoliosApi.md#getregistry) | **GET** /api/transactionportfolios/{scope}/{code}/registry | [EARLY ACCESS] GetRegistry: [EARLY ACCESS] GetRegistry: Get the registry of a transaction portfolio.
 *TransactionPortfoliosApi* | [**GetTransactionHistory**](docs/TransactionPortfoliosApi.md#gettransactionhistory) | **GET** /api/transactionportfolios/{scope}/{code}/transactions/{transactionId}/history | GetTransactionHistory: Get the history of a transaction
 *TransactionPortfoliosApi* | [**GetTransactionSettlementStatus**](docs/TransactionPortfoliosApi.md#gettransactionsettlementstatus) | **GET** /api/transactionportfolios/{scope}/{code}/transactions/{transactionId}/settlementstatus | [EARLY ACCESS] GetTransactionSettlementStatus: Get transaction settlement status
 *TransactionPortfoliosApi* | [**GetTransactions**](docs/TransactionPortfoliosApi.md#gettransactions) | **GET** /api/transactionportfolios/{scope}/{code}/transactions | GetTransactions: Get transactions
@@ -958,9 +963,12 @@ Class | Method | HTTP request | Description
 *TransfersApi* | [**ListTransfers**](docs/TransfersApi.md#listtransfers) | **GET** /api/transfers | [EXPERIMENTAL] ListTransfers: List transfers
 *TranslationApi* | [**TranslateInstrumentDefinitions**](docs/TranslationApi.md#translateinstrumentdefinitions) | **POST** /api/translation/instrumentdefinitions | [EXPERIMENTAL] TranslateInstrumentDefinitions: Translate instruments
 *TranslationApi* | [**TranslateTradeTickets**](docs/TranslationApi.md#translatetradetickets) | **POST** /api/translation/tradetickets | [EXPERIMENTAL] TranslateTradeTickets: Translate trade ticket
+*WithholdingTaxApi* | [**BatchDeleteWithholdingTaxDeMinimisCutOffs**](docs/WithholdingTaxApi.md#batchdeletewithholdingtaxdeminimiscutoffs) | **POST** /api/withholdingtax/deminimiscutoffs/{scope}/{code}/$batchDelete | [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset.
 *WithholdingTaxApi* | [**BatchDeleteWithholdingTaxRates**](docs/WithholdingTaxApi.md#batchdeletewithholdingtaxrates) | **POST** /api/withholdingtax/rates/{scope}/{code}/$batchDelete | [EARLY ACCESS] BatchDeleteWithholdingTaxRates: Batch delete Withholding Tax rate rows from a rate dataset.
+*WithholdingTaxApi* | [**BatchUpsertWithholdingTaxDeMinimisCutOffs**](docs/WithholdingTaxApi.md#batchupsertwithholdingtaxdeminimiscutoffs) | **POST** /api/withholdingtax/deminimiscutoffs/{scope}/{code}/$batchUpsert | [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs.
 *WithholdingTaxApi* | [**BatchUpsertWithholdingTaxRates**](docs/WithholdingTaxApi.md#batchupsertwithholdingtaxrates) | **POST** /api/withholdingtax/rates/{scope}/{code}/$batchUpsert | [EARLY ACCESS] BatchUpsertWithholdingTaxRates: Batch upsert Withholding Tax rate rows, applying the write-time gates before any row lands.
 *WithholdingTaxApi* | [**CreateWithholdingTaxDatasetDefinitions**](docs/WithholdingTaxApi.md#createwithholdingtaxdatasetdefinitions) | **POST** /api/withholdingtax/datasetdefinitions | [EARLY ACCESS] CreateWithholdingTaxDatasetDefinitions: Create the Withholding Tax dataset definitions.
+*WithholdingTaxApi* | [**CreateWithholdingTaxDeMinimisCutOffDatasetDefinition**](docs/WithholdingTaxApi.md#createwithholdingtaxdeminimiscutoffdatasetdefinition) | **POST** /api/withholdingtax/datasetdefinitions/deminimiscutoff | [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition.
 *WithholdingTaxApi* | [**DeleteWithholdingTaxConfiguration**](docs/WithholdingTaxApi.md#deletewithholdingtaxconfiguration) | **DELETE** /api/withholdingtax/configurations/{scope}/{code} | [EARLY ACCESS] DeleteWithholdingTaxConfiguration: Delete a Withholding Tax Configuration.
 *WithholdingTaxApi* | [**DeleteWithholdingTaxDatasetDefinition**](docs/WithholdingTaxApi.md#deletewithholdingtaxdatasetdefinition) | **DELETE** /api/withholdingtax/datasetdefinitions/{scope}/{code} | [EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition.
 *WithholdingTaxApi* | [**GetWithholdingTaxConfiguration**](docs/WithholdingTaxApi.md#getwithholdingtaxconfiguration) | **GET** /api/withholdingtax/configurations/{scope}/{code} | [EARLY ACCESS] GetWithholdingTaxConfiguration: Get a Withholding Tax Configuration.
@@ -968,6 +976,7 @@ Class | Method | HTTP request | Description
 *WithholdingTaxApi* | [**ListWithholdingTaxConfigurations**](docs/WithholdingTaxApi.md#listwithholdingtaxconfigurations) | **GET** /api/withholdingtax/configurations | [EARLY ACCESS] ListWithholdingTaxConfigurations: List Withholding Tax Configurations.
 *WithholdingTaxApi* | [**ListWithholdingTaxDatasetDefinitions**](docs/WithholdingTaxApi.md#listwithholdingtaxdatasetdefinitions) | **GET** /api/withholdingtax/datasetdefinitions | [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions.
 *WithholdingTaxApi* | [**PatchWithholdingTaxDatasetDefinition**](docs/WithholdingTaxApi.md#patchwithholdingtaxdatasetdefinition) | **PATCH** /api/withholdingtax/datasetdefinitions/{scope}/{code} | [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition.
+*WithholdingTaxApi* | [**QueryWithholdingTaxClaims**](docs/WithholdingTaxApi.md#querywithholdingtaxclaims) | **POST** /api/withholdingtax/claims/$query | [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios.
 *WithholdingTaxApi* | [**ResolveWithholdingTax**](docs/WithholdingTaxApi.md#resolvewithholdingtax) | **POST** /api/withholdingtax/$resolve | [EARLY ACCESS] ResolveWithholdingTax: Resolve the Withholding Tax rate that booking would apply.
 *WithholdingTaxApi* | [**UpsertWithholdingTaxConfiguration**](docs/WithholdingTaxApi.md#upsertwithholdingtaxconfiguration) | **POST** /api/withholdingtax/configurations/{scope}/{code} | [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration.
 *WorkspaceApi* | [**CreateItem**](docs/WorkspaceApi.md#createitem) | **POST** /api/workspaces/{visibility}/{workspaceName}/items | CreateItem: Create a new item in a workspace.
@@ -1062,6 +1071,8 @@ Class | Method | HTTP request | Description
  - [AllocationEventBookingWarning](docs/AllocationEventBookingWarning.md)
  - [AllocationEventComponent](docs/AllocationEventComponent.md)
  - [AllocationEventDealFunding](docs/AllocationEventDealFunding.md)
+ - [AllocationEventDefaulter](docs/AllocationEventDefaulter.md)
+ - [AllocationEventDefaulterRequest](docs/AllocationEventDefaulterRequest.md)
  - [AllocationEventEqualisation](docs/AllocationEventEqualisation.md)
  - [AllocationEventEqualisationFeeCatchUp](docs/AllocationEventEqualisationFeeCatchUp.md)
  - [AllocationEventEqualisationMark](docs/AllocationEventEqualisationMark.md)
@@ -1177,6 +1188,7 @@ Class | Method | HTTP request | Description
  - [BatchUpsertPropertyDefinitionPropertiesResponse](docs/BatchUpsertPropertyDefinitionPropertiesResponse.md)
  - [BatchUpsertRelationalDatasetsResponse](docs/BatchUpsertRelationalDatasetsResponse.md)
  - [BatchUpsertTransactionSettlementInstructionResponse](docs/BatchUpsertTransactionSettlementInstructionResponse.md)
+ - [BatchUpsertWithholdingTaxDeMinimisCutOffsResponse](docs/BatchUpsertWithholdingTaxDeMinimisCutOffsResponse.md)
  - [BatchUpsertWithholdingTaxRatesResponse](docs/BatchUpsertWithholdingTaxRatesResponse.md)
  - [Block](docs/Block.md)
  - [BlockAndOrderIdRequest](docs/BlockAndOrderIdRequest.md)
@@ -1348,6 +1360,7 @@ Class | Method | HTTP request | Description
  - [ComplexMarketDataActivityAdjustment](docs/ComplexMarketDataActivityAdjustment.md)
  - [ComplexMarketDataId](docs/ComplexMarketDataId.md)
  - [ComplianceBreachedOrderInfo](docs/ComplianceBreachedOrderInfo.md)
+ - [ComplianceBreakdownGroupCounts](docs/ComplianceBreakdownGroupCounts.md)
  - [ComplianceComparison](docs/ComplianceComparison.md)
  - [ComplianceComparisonOperand](docs/ComplianceComparisonOperand.md)
  - [ComplianceGroupKey](docs/ComplianceGroupKey.md)
@@ -1360,6 +1373,8 @@ Class | Method | HTTP request | Description
  - [ComplianceRuleBreakdownWithContributions](docs/ComplianceRuleBreakdownWithContributions.md)
  - [ComplianceRuleContribution](docs/ComplianceRuleContribution.md)
  - [ComplianceRuleEntity](docs/ComplianceRuleEntity.md)
+ - [ComplianceRuleGroupV3Response](docs/ComplianceRuleGroupV3Response.md)
+ - [ComplianceRulePortfolioResult](docs/ComplianceRulePortfolioResult.md)
  - [ComplianceRuleResponse](docs/ComplianceRuleResponse.md)
  - [ComplianceRuleResult](docs/ComplianceRuleResult.md)
  - [ComplianceRuleResultDetail](docs/ComplianceRuleResultDetail.md)
@@ -1486,6 +1501,7 @@ Class | Method | HTTP request | Description
  - [CreateValuationPointRequest](docs/CreateValuationPointRequest.md)
  - [CreateWithholdingTaxDataset](docs/CreateWithholdingTaxDataset.md)
  - [CreateWithholdingTaxDatasetDefinitionsRequest](docs/CreateWithholdingTaxDatasetDefinitionsRequest.md)
+ - [CreateWithholdingTaxDeMinimisCutOffDatasetRequest](docs/CreateWithholdingTaxDeMinimisCutOffDatasetRequest.md)
  - [CreditDefaultSwap](docs/CreditDefaultSwap.md)
  - [CreditPremiumCashFlowEvent](docs/CreditPremiumCashFlowEvent.md)
  - [CreditRating](docs/CreditRating.md)
@@ -1553,6 +1569,7 @@ Class | Method | HTTP request | Description
  - [DecimalListComplianceParameter](docs/DecimalListComplianceParameter.md)
  - [DecoratedComplianceRunSummary](docs/DecoratedComplianceRunSummary.md)
  - [DecoratedComplianceRunSummaryRequest](docs/DecoratedComplianceRunSummaryRequest.md)
+ - [DecreaseInValueEvent](docs/DecreaseInValueEvent.md)
  - [DeemedDisposalDefinition](docs/DeemedDisposalDefinition.md)
  - [DeemedDisposalDefinitionRequest](docs/DeemedDisposalDefinitionRequest.md)
  - [DeleteAccountsResponse](docs/DeleteAccountsResponse.md)
@@ -1568,6 +1585,7 @@ Class | Method | HTTP request | Description
  - [DeleteTransferAgencyOrderRequest](docs/DeleteTransferAgencyOrderRequest.md)
  - [DeleteTransferAgencyOrderResult](docs/DeleteTransferAgencyOrderResult.md)
  - [DeleteTransferAgencyOrdersResponse](docs/DeleteTransferAgencyOrdersResponse.md)
+ - [DeleteWithholdingTaxDeMinimisCutOffRequest](docs/DeleteWithholdingTaxDeMinimisCutOffRequest.md)
  - [DeleteWithholdingTaxRateRequest](docs/DeleteWithholdingTaxRateRequest.md)
  - [DeletedEntityResponse](docs/DeletedEntityResponse.md)
  - [DelistingEvent](docs/DelistingEvent.md)
@@ -1585,6 +1603,7 @@ Class | Method | HTTP request | Description
  - [DialectSchema](docs/DialectSchema.md)
  - [DiaryEntry](docs/DiaryEntry.md)
  - [DiaryEntryRequest](docs/DiaryEntryRequest.md)
+ - [DilutionOfNavMeasurement](docs/DilutionOfNavMeasurement.md)
  - [DirectionSpreads](docs/DirectionSpreads.md)
  - [DiscountFactorCurveData](docs/DiscountFactorCurveData.md)
  - [DiscountingDependency](docs/DiscountingDependency.md)
@@ -1675,8 +1694,10 @@ Class | Method | HTTP request | Description
  - [FacilityReseedResult](docs/FacilityReseedResult.md)
  - [Fee](docs/Fee.md)
  - [FeeAccrual](docs/FeeAccrual.md)
+ - [FeeCalculationDetails](docs/FeeCalculationDetails.md)
  - [FeeCalculationRequest](docs/FeeCalculationRequest.md)
  - [FeeDefinition](docs/FeeDefinition.md)
+ - [FeeHoldingContribution](docs/FeeHoldingContribution.md)
  - [FeeProperties](docs/FeeProperties.md)
  - [FeeRateTier](docs/FeeRateTier.md)
  - [FeeRequest](docs/FeeRequest.md)
@@ -1739,12 +1760,6 @@ Class | Method | HTTP request | Description
  - [FundDetails](docs/FundDetails.md)
  - [FundDistributionEvent](docs/FundDistributionEvent.md)
  - [FundEstimateValuationPoint](docs/FundEstimateValuationPoint.md)
- - [FundGroupReportOutput](docs/FundGroupReportOutput.md)
- - [FundGroupReportResult](docs/FundGroupReportResult.md)
- - [FundGroupReportValuationPoint](docs/FundGroupReportValuationPoint.md)
- - [FundGroupTrialBalance](docs/FundGroupTrialBalance.md)
- - [FundGroupTrialBalanceRequest](docs/FundGroupTrialBalanceRequest.md)
- - [FundGroupTrialBalanceResponse](docs/FundGroupTrialBalanceResponse.md)
  - [FundIdList](docs/FundIdList.md)
  - [FundInstrument](docs/FundInstrument.md)
  - [FundJournalEntryLine](docs/FundJournalEntryLine.md)
@@ -2003,6 +2018,7 @@ Class | Method | HTTP request | Description
  - [LusidTradeTicket](docs/LusidTradeTicket.md)
  - [LusidUniqueId](docs/LusidUniqueId.md)
  - [LusidValidationProblemDetails](docs/LusidValidationProblemDetails.md)
+ - [ManagementFeeCurrencyTotals](docs/ManagementFeeCurrencyTotals.md)
  - [ManagementFeeLine](docs/ManagementFeeLine.md)
  - [ManagementFeeOffset](docs/ManagementFeeOffset.md)
  - [ManagementFeePrepaidSplit](docs/ManagementFeePrepaidSplit.md)
@@ -2096,6 +2112,7 @@ Class | Method | HTTP request | Description
  - [NextValueInSequenceResponse](docs/NextValueInSequenceResponse.md)
  - [NoticeConvention](docs/NoticeConvention.md)
  - [NumericComparisonType](docs/NumericComparisonType.md)
+ - [OddLotSalePurchaseEvent](docs/OddLotSalePurchaseEvent.md)
  - [OpaqueDependency](docs/OpaqueDependency.md)
  - [OpaqueMarketData](docs/OpaqueMarketData.md)
  - [OpaqueModelOptions](docs/OpaqueModelOptions.md)
@@ -2240,6 +2257,7 @@ Class | Method | HTTP request | Description
  - [PagedResourceListOfRecInstance](docs/PagedResourceListOfRecInstance.md)
  - [PagedResourceListOfRecResult](docs/PagedResourceListOfRecResult.md)
  - [PagedResourceListOfRecResultSet](docs/PagedResourceListOfRecResultSet.md)
+ - [PagedResourceListOfRecResultStreakMember](docs/PagedResourceListOfRecResultStreakMember.md)
  - [PagedResourceListOfReconciliation](docs/PagedResourceListOfReconciliation.md)
  - [PagedResourceListOfReferenceListResponse](docs/PagedResourceListOfReferenceListResponse.md)
  - [PagedResourceListOfRelationalDataPointResponse](docs/PagedResourceListOfRelationalDataPointResponse.md)
@@ -2359,6 +2377,7 @@ Class | Method | HTTP request | Description
  - [PortfolioSettlementConfiguration](docs/PortfolioSettlementConfiguration.md)
  - [PortfolioSettlementInstruction](docs/PortfolioSettlementInstruction.md)
  - [PortfolioSettlementInstructionAdjustment](docs/PortfolioSettlementInstructionAdjustment.md)
+ - [PortfolioTimeZoneConventions](docs/PortfolioTimeZoneConventions.md)
  - [PortfolioTradeTicket](docs/PortfolioTradeTicket.md)
  - [PortfolioTransaction](docs/PortfolioTransaction.md)
  - [PortfolioTransactionAdjustment](docs/PortfolioTransactionAdjustment.md)
@@ -2396,6 +2415,7 @@ Class | Method | HTTP request | Description
  - [PricingMethodologyEngineProposal](docs/PricingMethodologyEngineProposal.md)
  - [PricingMethodologyOverride](docs/PricingMethodologyOverride.md)
  - [PricingMethodologyOverrideRequest](docs/PricingMethodologyOverrideRequest.md)
+ - [PricingMethodologyOverrideTier](docs/PricingMethodologyOverrideTier.md)
  - [PricingMethodologyResult](docs/PricingMethodologyResult.md)
  - [PricingModel](docs/PricingModel.md)
  - [PricingOptions](docs/PricingOptions.md)
@@ -2443,6 +2463,7 @@ Class | Method | HTTP request | Description
  - [QueryInstrumentEventsRequest](docs/QueryInstrumentEventsRequest.md)
  - [QueryRelationalDatasetRequest](docs/QueryRelationalDatasetRequest.md)
  - [QueryTradeTicketsRequest](docs/QueryTradeTicketsRequest.md)
+ - [QueryWithholdingTaxClaimsRequest](docs/QueryWithholdingTaxClaimsRequest.md)
  - [QueryableKey](docs/QueryableKey.md)
  - [QueryableKeysForMetricsRequest](docs/QueryableKeysForMetricsRequest.md)
  - [QueryableKeysForMetricsResponse](docs/QueryableKeysForMetricsResponse.md)
@@ -2522,6 +2543,7 @@ Class | Method | HTTP request | Description
  - [RecResultSetApprovalDecisionRequest](docs/RecResultSetApprovalDecisionRequest.md)
  - [RecResultSettlementActivityItem](docs/RecResultSettlementActivityItem.md)
  - [RecResultStreak](docs/RecResultStreak.md)
+ - [RecResultStreakMember](docs/RecResultStreakMember.md)
  - [RecResultStreakPredecessor](docs/RecResultStreakPredecessor.md)
  - [RecResultSubStreak](docs/RecResultSubStreak.md)
  - [RecResultTransactionItem](docs/RecResultTransactionItem.md)
@@ -2690,6 +2712,7 @@ Class | Method | HTTP request | Description
  - [ResourceListOfTransfer](docs/ResourceListOfTransfer.md)
  - [ResourceListOfValueType](docs/ResourceListOfValueType.md)
  - [ResourceListOfVirtualTransactionOverrideRecord](docs/ResourceListOfVirtualTransactionOverrideRecord.md)
+ - [ResourceListOfWithholdingTaxClaim](docs/ResourceListOfWithholdingTaxClaim.md)
  - [ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery](docs/ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery.md)
  - [ResourceListWithWarningsOfFundPartner](docs/ResourceListWithWarningsOfFundPartner.md)
  - [ResourceListWithWarningsOfPartnerCapitalAccount](docs/ResourceListWithWarningsOfPartnerCapitalAccount.md)
@@ -2815,6 +2838,8 @@ Class | Method | HTTP request | Description
  - [SortOrder](docs/SortOrder.md)
  - [SpecificHoldingPricingInfo](docs/SpecificHoldingPricingInfo.md)
  - [SpinOffEvent](docs/SpinOffEvent.md)
+ - [SplitMapping](docs/SplitMapping.md)
+ - [SplitRateRounding](docs/SplitRateRounding.md)
  - [StagedModification](docs/StagedModification.md)
  - [StagedModificationDecision](docs/StagedModificationDecision.md)
  - [StagedModificationDecisionRequest](docs/StagedModificationDecisionRequest.md)
@@ -2837,6 +2862,8 @@ Class | Method | HTTP request | Description
  - [StringComplianceParameter](docs/StringComplianceParameter.md)
  - [StringList](docs/StringList.md)
  - [StringListComplianceParameter](docs/StringListComplianceParameter.md)
+ - [StringMapList](docs/StringMapList.md)
+ - [StringMapPair](docs/StringMapPair.md)
  - [StripBond](docs/StripBond.md)
  - [StripBondCashflowEvent](docs/StripBondCashflowEvent.md)
  - [StripBondModelOptions](docs/StripBondModelOptions.md)
@@ -3053,6 +3080,7 @@ Class | Method | HTTP request | Description
  - [UpsertCdsFlowConventionsRequest](docs/UpsertCdsFlowConventionsRequest.md)
  - [UpsertCollateralAgreementRequest](docs/UpsertCollateralAgreementRequest.md)
  - [UpsertComplexMarketDataRequest](docs/UpsertComplexMarketDataRequest.md)
+ - [UpsertComplianceRuleGroupV3Request](docs/UpsertComplianceRuleGroupV3Request.md)
  - [UpsertComplianceRuleRequest](docs/UpsertComplianceRuleRequest.md)
  - [UpsertComplianceRuleV3Request](docs/UpsertComplianceRuleV3Request.md)
  - [UpsertComplianceRunSummaryRequest](docs/UpsertComplianceRunSummaryRequest.md)
@@ -3122,6 +3150,7 @@ Class | Method | HTTP request | Description
  - [UpsertValuationPointRequest](docs/UpsertValuationPointRequest.md)
  - [UpsertVirtualTransactionOverrideResponse](docs/UpsertVirtualTransactionOverrideResponse.md)
  - [UpsertWithholdingTaxConfigurationRequest](docs/UpsertWithholdingTaxConfigurationRequest.md)
+ - [UpsertWithholdingTaxDeMinimisCutOffRequest](docs/UpsertWithholdingTaxDeMinimisCutOffRequest.md)
  - [UpsertWithholdingTaxRateRequest](docs/UpsertWithholdingTaxRateRequest.md)
  - [User](docs/User.md)
  - [ValuationAddressKeyTemplate](docs/ValuationAddressKeyTemplate.md)
@@ -3185,9 +3214,11 @@ Class | Method | HTTP request | Description
  - [WholeLoanFacility](docs/WholeLoanFacility.md)
  - [WhtParameters](docs/WhtParameters.md)
  - [WithholdingTaxAlternativeMatch](docs/WithholdingTaxAlternativeMatch.md)
+ - [WithholdingTaxClaim](docs/WithholdingTaxClaim.md)
  - [WithholdingTaxConfiguration](docs/WithholdingTaxConfiguration.md)
  - [WithholdingTaxDataset](docs/WithholdingTaxDataset.md)
  - [WithholdingTaxDatasetDefinitions](docs/WithholdingTaxDatasetDefinitions.md)
+ - [WithholdingTaxDeMinimisCutOff](docs/WithholdingTaxDeMinimisCutOff.md)
  - [WithholdingTaxMatchedRule](docs/WithholdingTaxMatchedRule.md)
  - [WithholdingTaxRateResponse](docs/WithholdingTaxRateResponse.md)
  - [WithholdingTaxRateSplit](docs/WithholdingTaxRateSplit.md)

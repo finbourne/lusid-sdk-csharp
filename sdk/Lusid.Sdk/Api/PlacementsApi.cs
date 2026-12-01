@@ -32,7 +32,7 @@ namespace Lusid.Sdk.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// [EARLY ACCESS] DeletePlacement: Delete placement
+        /// DeletePlacement: Delete placement
         /// </summary>
         /// <remarks>
         /// Delete an placement. Deletion will be valid from the placement&#39;s creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
@@ -46,7 +46,7 @@ namespace Lusid.Sdk.Api
         DeletedEntityResponse DeletePlacement(string scope, string code, int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] DeletePlacement: Delete placement
+        /// DeletePlacement: Delete placement
         /// </summary>
         /// <remarks>
         /// Delete an placement. Deletion will be valid from the placement&#39;s creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
@@ -59,7 +59,7 @@ namespace Lusid.Sdk.Api
         /// <returns>ApiResponse of DeletedEntityResponse</returns>
         Lusid.Sdk.Client.ApiResponse<DeletedEntityResponse> DeletePlacementWithHttpInfo(string scope, string code, int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] GetPlacement: Get Placement
+        /// GetPlacement: Get Placement
         /// </summary>
         /// <remarks>
         /// Fetch a Placement that matches the specified identifier
@@ -75,7 +75,7 @@ namespace Lusid.Sdk.Api
         Placement GetPlacement(string scope, string code, DateTimeOffset? asAt = default(DateTimeOffset?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] GetPlacement: Get Placement
+        /// GetPlacement: Get Placement
         /// </summary>
         /// <remarks>
         /// Fetch a Placement that matches the specified identifier
@@ -90,7 +90,7 @@ namespace Lusid.Sdk.Api
         /// <returns>ApiResponse of Placement</returns>
         Lusid.Sdk.Client.ApiResponse<Placement> GetPlacementWithHttpInfo(string scope, string code, DateTimeOffset? asAt = default(DateTimeOffset?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] ListPlacements: List Placements
+        /// ListPlacements: List Placements
         /// </summary>
         /// <remarks>
         /// Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
@@ -108,7 +108,7 @@ namespace Lusid.Sdk.Api
         PagedResourceListOfPlacement ListPlacements(DateTimeOffset? asAt = default(DateTimeOffset?), string? page = default(string?), List<string>? sortBy = default(List<string>?), int? limit = default(int?), string? filter = default(string?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] ListPlacements: List Placements
+        /// ListPlacements: List Placements
         /// </summary>
         /// <remarks>
         /// Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
@@ -125,7 +125,7 @@ namespace Lusid.Sdk.Api
         /// <returns>ApiResponse of PagedResourceListOfPlacement</returns>
         Lusid.Sdk.Client.ApiResponse<PagedResourceListOfPlacement> ListPlacementsWithHttpInfo(DateTimeOffset? asAt = default(DateTimeOffset?), string? page = default(string?), List<string>? sortBy = default(List<string>?), int? limit = default(int?), string? filter = default(string?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] UpsertPlacements: Upsert Placement
+        /// UpsertPlacements: Upsert Placement
         /// </summary>
         /// <remarks>
         /// Upsert; update existing placements with given ids, or create new placements otherwise.
@@ -138,7 +138,7 @@ namespace Lusid.Sdk.Api
         ResourceListOfPlacement UpsertPlacements(PlacementSetRequest? placementSetRequest = default(PlacementSetRequest?), int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] UpsertPlacements: Upsert Placement
+        /// UpsertPlacements: Upsert Placement
         /// </summary>
         /// <remarks>
         /// Upsert; update existing placements with given ids, or create new placements otherwise.
@@ -159,7 +159,7 @@ namespace Lusid.Sdk.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// [EARLY ACCESS] DeletePlacement: Delete placement
+        /// DeletePlacement: Delete placement
         /// </summary>
         /// <remarks>
         /// Delete an placement. Deletion will be valid from the placement&#39;s creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
@@ -174,7 +174,7 @@ namespace Lusid.Sdk.Api
         System.Threading.Tasks.Task<DeletedEntityResponse> DeletePlacementAsync(string scope, string code, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] DeletePlacement: Delete placement
+        /// DeletePlacement: Delete placement
         /// </summary>
         /// <remarks>
         /// Delete an placement. Deletion will be valid from the placement&#39;s creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
@@ -188,7 +188,7 @@ namespace Lusid.Sdk.Api
         /// <returns>Task of ApiResponse (DeletedEntityResponse)</returns>
         System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<DeletedEntityResponse>> DeletePlacementWithHttpInfoAsync(string scope, string code, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] GetPlacement: Get Placement
+        /// GetPlacement: Get Placement
         /// </summary>
         /// <remarks>
         /// Fetch a Placement that matches the specified identifier
@@ -205,7 +205,7 @@ namespace Lusid.Sdk.Api
         System.Threading.Tasks.Task<Placement> GetPlacementAsync(string scope, string code, DateTimeOffset? asAt = default(DateTimeOffset?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] GetPlacement: Get Placement
+        /// GetPlacement: Get Placement
         /// </summary>
         /// <remarks>
         /// Fetch a Placement that matches the specified identifier
@@ -221,7 +221,7 @@ namespace Lusid.Sdk.Api
         /// <returns>Task of ApiResponse (Placement)</returns>
         System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<Placement>> GetPlacementWithHttpInfoAsync(string scope, string code, DateTimeOffset? asAt = default(DateTimeOffset?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] ListPlacements: List Placements
+        /// ListPlacements: List Placements
         /// </summary>
         /// <remarks>
         /// Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
@@ -240,7 +240,7 @@ namespace Lusid.Sdk.Api
         System.Threading.Tasks.Task<PagedResourceListOfPlacement> ListPlacementsAsync(DateTimeOffset? asAt = default(DateTimeOffset?), string? page = default(string?), List<string>? sortBy = default(List<string>?), int? limit = default(int?), string? filter = default(string?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] ListPlacements: List Placements
+        /// ListPlacements: List Placements
         /// </summary>
         /// <remarks>
         /// Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
@@ -258,7 +258,7 @@ namespace Lusid.Sdk.Api
         /// <returns>Task of ApiResponse (PagedResourceListOfPlacement)</returns>
         System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<PagedResourceListOfPlacement>> ListPlacementsWithHttpInfoAsync(DateTimeOffset? asAt = default(DateTimeOffset?), string? page = default(string?), List<string>? sortBy = default(List<string>?), int? limit = default(int?), string? filter = default(string?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] UpsertPlacements: Upsert Placement
+        /// UpsertPlacements: Upsert Placement
         /// </summary>
         /// <remarks>
         /// Upsert; update existing placements with given ids, or create new placements otherwise.
@@ -272,7 +272,7 @@ namespace Lusid.Sdk.Api
         System.Threading.Tasks.Task<ResourceListOfPlacement> UpsertPlacementsAsync(PlacementSetRequest? placementSetRequest = default(PlacementSetRequest?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] UpsertPlacements: Upsert Placement
+        /// UpsertPlacements: Upsert Placement
         /// </summary>
         /// <remarks>
         /// Upsert; update existing placements with given ids, or create new placements otherwise.
@@ -408,7 +408,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] DeletePlacement: Delete placement Delete an placement. Deletion will be valid from the placement&#39;s creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
+        /// DeletePlacement: Delete placement Delete an placement. Deletion will be valid from the placement&#39;s creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The placement scope.</param>
@@ -423,7 +423,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] DeletePlacement: Delete placement Delete an placement. Deletion will be valid from the placement&#39;s creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
+        /// DeletePlacement: Delete placement Delete an placement. Deletion will be valid from the placement&#39;s creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The placement scope.</param>
@@ -517,7 +517,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] DeletePlacement: Delete placement Delete an placement. Deletion will be valid from the placement&#39;s creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
+        /// DeletePlacement: Delete placement Delete an placement. Deletion will be valid from the placement&#39;s creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The placement scope.</param>
@@ -533,7 +533,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] DeletePlacement: Delete placement Delete an placement. Deletion will be valid from the placement&#39;s creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
+        /// DeletePlacement: Delete placement Delete an placement. Deletion will be valid from the placement&#39;s creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The placement scope.</param>
@@ -630,7 +630,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] GetPlacement: Get Placement Fetch a Placement that matches the specified identifier
+        /// GetPlacement: Get Placement Fetch a Placement that matches the specified identifier
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope to which the placement belongs.</param>
@@ -647,7 +647,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] GetPlacement: Get Placement Fetch a Placement that matches the specified identifier
+        /// GetPlacement: Get Placement Fetch a Placement that matches the specified identifier
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope to which the placement belongs.</param>
@@ -753,7 +753,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] GetPlacement: Get Placement Fetch a Placement that matches the specified identifier
+        /// GetPlacement: Get Placement Fetch a Placement that matches the specified identifier
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope to which the placement belongs.</param>
@@ -771,7 +771,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] GetPlacement: Get Placement Fetch a Placement that matches the specified identifier
+        /// GetPlacement: Get Placement Fetch a Placement that matches the specified identifier
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope to which the placement belongs.</param>
@@ -878,7 +878,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] ListPlacements: List Placements Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
+        /// ListPlacements: List Placements Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="asAt">The asAt datetime at which to retrieve the placement. Defaults to return the latest version of the placement if not specified. (optional)</param>
@@ -897,7 +897,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] ListPlacements: List Placements Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
+        /// ListPlacements: List Placements Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="asAt">The asAt datetime at which to retrieve the placement. Defaults to return the latest version of the placement if not specified. (optional)</param>
@@ -1011,7 +1011,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] ListPlacements: List Placements Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
+        /// ListPlacements: List Placements Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="asAt">The asAt datetime at which to retrieve the placement. Defaults to return the latest version of the placement if not specified. (optional)</param>
@@ -1031,7 +1031,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] ListPlacements: List Placements Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
+        /// ListPlacements: List Placements Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="asAt">The asAt datetime at which to retrieve the placement. Defaults to return the latest version of the placement if not specified. (optional)</param>
@@ -1142,7 +1142,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpsertPlacements: Upsert Placement Upsert; update existing placements with given ids, or create new placements otherwise.
+        /// UpsertPlacements: Upsert Placement Upsert; update existing placements with given ids, or create new placements otherwise.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="placementSetRequest">The collection of placement requests. (optional)</param>
@@ -1156,7 +1156,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpsertPlacements: Upsert Placement Upsert; update existing placements with given ids, or create new placements otherwise.
+        /// UpsertPlacements: Upsert Placement Upsert; update existing placements with given ids, or create new placements otherwise.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="placementSetRequest">The collection of placement requests. (optional)</param>
@@ -1240,7 +1240,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpsertPlacements: Upsert Placement Upsert; update existing placements with given ids, or create new placements otherwise.
+        /// UpsertPlacements: Upsert Placement Upsert; update existing placements with given ids, or create new placements otherwise.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="placementSetRequest">The collection of placement requests. (optional)</param>
@@ -1255,7 +1255,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpsertPlacements: Upsert Placement Upsert; update existing placements with given ids, or create new placements otherwise.
+        /// UpsertPlacements: Upsert Placement Upsert; update existing placements with given ids, or create new placements otherwise.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="placementSetRequest">The collection of placement requests. (optional)</param>

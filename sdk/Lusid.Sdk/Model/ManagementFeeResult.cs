@@ -41,11 +41,12 @@ namespace Lusid.Sdk.Model
         /// <param name="periodEnd">The end of the fee period, inclusive. (required).</param>
         /// <param name="basis">The capital base the fee is charged on. Available values: Auto, CommittedCapital, InvestedCapital. Auto charges on committed capital until the investment period ends and on invested capital after. (required).</param>
         /// <param name="lines">The fee per partner. (required).</param>
-        /// <param name="totals">totals (required).</param>
+        /// <param name="totals">totals.</param>
         /// <param name="bookedTransactionIds">The identifiers of the transactions booked, if any. (required).</param>
         /// <param name="fundTransactionIds">The identifiers of the fee transactions the run holds in the fund&#39;s own books, one per partner and fee component, when the run was booked..</param>
         /// <param name="warnings">What booking the run noticed but did not refuse, each starting with its code, for example a payment to the manager on the fee payable in a currency other than the fee&#39;s, which settles none of the payable an offset is set against (FeePaymentCurrencyIgnored), or a prepaid period in the year to the run&#39;s period end whose split between the fee payable and the receivable from the manager is out of date, because a payment to the manager was booked, amended or cancelled since it was derived (FeePrepaidSplitStale): its balances are provisional until the period is re-split. Absent when there is nothing to warn of..</param>
-        public ManagementFeeResult(ResourceId fundId = default(ResourceId), DateTimeOffset periodStart = default(DateTimeOffset), DateTimeOffset periodEnd = default(DateTimeOffset), string basis = default(string), List<ManagementFeeLine> lines = default(List<ManagementFeeLine>), ManagementFeeTotals totals = default(ManagementFeeTotals), List<string> bookedTransactionIds = default(List<string>), List<string> fundTransactionIds = default(List<string>), List<string> warnings = default(List<string>))
+        /// <param name="totalsByCurrency">The totals per currency the partners are charged the fee in, on every run, whether they are charged in one currency or several..</param>
+        public ManagementFeeResult(ResourceId fundId = default(ResourceId), DateTimeOffset periodStart = default(DateTimeOffset), DateTimeOffset periodEnd = default(DateTimeOffset), string basis = default(string), List<ManagementFeeLine> lines = default(List<ManagementFeeLine>), ManagementFeeTotals totals = default(ManagementFeeTotals), List<string> bookedTransactionIds = default(List<string>), List<string> fundTransactionIds = default(List<string>), List<string> warnings = default(List<string>), List<ManagementFeeCurrencyTotals> totalsByCurrency = default(List<ManagementFeeCurrencyTotals>))
         {
             // to ensure "fundId" is required (not null)
             if (fundId == null)
@@ -67,20 +68,16 @@ namespace Lusid.Sdk.Model
                 throw new ArgumentNullException("lines is a required property for ManagementFeeResult and cannot be null");
             }
             this.Lines = lines;
-            // to ensure "totals" is required (not null)
-            if (totals == null)
-            {
-                throw new ArgumentNullException("totals is a required property for ManagementFeeResult and cannot be null");
-            }
-            this.Totals = totals;
             // to ensure "bookedTransactionIds" is required (not null)
             if (bookedTransactionIds == null)
             {
                 throw new ArgumentNullException("bookedTransactionIds is a required property for ManagementFeeResult and cannot be null");
             }
             this.BookedTransactionIds = bookedTransactionIds;
+            this.Totals = totals;
             this.FundTransactionIds = fundTransactionIds;
             this.Warnings = warnings;
+            this.TotalsByCurrency = totalsByCurrency;
         }
 
         /// <summary>
@@ -120,7 +117,7 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Gets or Sets Totals
         /// </summary>
-        [DataMember(Name = "totals", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "totals", EmitDefaultValue = false)]
         public ManagementFeeTotals Totals { get; set; }
 
         /// <summary>
@@ -145,6 +142,13 @@ namespace Lusid.Sdk.Model
         public List<string> Warnings { get; set; }
 
         /// <summary>
+        /// The totals per currency the partners are charged the fee in, on every run, whether they are charged in one currency or several.
+        /// </summary>
+        /// <value>The totals per currency the partners are charged the fee in, on every run, whether they are charged in one currency or several.</value>
+        [DataMember(Name = "totalsByCurrency", EmitDefaultValue = true)]
+        public List<ManagementFeeCurrencyTotals> TotalsByCurrency { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -161,6 +165,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  BookedTransactionIds: ").Append(BookedTransactionIds).Append("\n");
             sb.Append("  FundTransactionIds: ").Append(FundTransactionIds).Append("\n");
             sb.Append("  Warnings: ").Append(Warnings).Append("\n");
+            sb.Append("  TotalsByCurrency: ").Append(TotalsByCurrency).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -244,6 +249,12 @@ namespace Lusid.Sdk.Model
                     this.Warnings != null &&
                     input.Warnings != null &&
                     this.Warnings.SequenceEqual(input.Warnings)
+                ) && 
+                (
+                    this.TotalsByCurrency == input.TotalsByCurrency ||
+                    this.TotalsByCurrency != null &&
+                    input.TotalsByCurrency != null &&
+                    this.TotalsByCurrency.SequenceEqual(input.TotalsByCurrency)
                 );
         }
 
@@ -291,6 +302,10 @@ namespace Lusid.Sdk.Model
                 if (this.Warnings != null)
                 {
                     hashCode = (hashCode * 59) + this.Warnings.GetHashCode();
+                }
+                if (this.TotalsByCurrency != null)
+                {
+                    hashCode = (hashCode * 59) + this.TotalsByCurrency.GetHashCode();
                 }
                 return hashCode;
             }

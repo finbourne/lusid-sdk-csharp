@@ -40,12 +40,13 @@ namespace Lusid.Sdk.Model
         /// <param name="basisAmount">The capital the fee was charged on. (required).</param>
         /// <param name="rate">The annual fee rate applied. (required).</param>
         /// <param name="dayCountFraction">The fraction of a year the period covers, on an ACT/365 basis. (required).</param>
-        /// <param name="gross">The fee before offsets. (required).</param>
+        /// <param name="gross">The fee before offsets, rounded to the minor unit of the currency the fee is charged in. (required).</param>
         /// <param name="offset">The offset applied to the fee. (required).</param>
         /// <param name="net">The fee after offsets. (required).</param>
         /// <param name="carriedForward">Offset in excess of the fee, carried forward to the next period. (required).</param>
         /// <param name="waived">Whether the partner is fee-exempt and the fee was waived. (required).</param>
-        public ManagementFeeLine(string investorRecordId = default(string), decimal basisAmount = default(decimal), decimal rate = default(decimal), decimal dayCountFraction = default(decimal), decimal gross = default(decimal), decimal offset = default(decimal), decimal net = default(decimal), decimal carriedForward = default(decimal), bool waived = default(bool))
+        /// <param name="currency">The currency the fee is charged in and rounded to: the partner&#39;s commitment currency, or the fund&#39;s base currency when the partner names none..</param>
+        public ManagementFeeLine(string investorRecordId = default(string), decimal basisAmount = default(decimal), decimal rate = default(decimal), decimal dayCountFraction = default(decimal), decimal gross = default(decimal), decimal offset = default(decimal), decimal net = default(decimal), decimal carriedForward = default(decimal), bool waived = default(bool), string currency = default(string))
         {
             // to ensure "investorRecordId" is required (not null)
             if (investorRecordId == null)
@@ -61,6 +62,7 @@ namespace Lusid.Sdk.Model
             this.Net = net;
             this.CarriedForward = carriedForward;
             this.Waived = waived;
+            this.Currency = currency;
         }
 
         /// <summary>
@@ -92,9 +94,9 @@ namespace Lusid.Sdk.Model
         public decimal DayCountFraction { get; set; }
 
         /// <summary>
-        /// The fee before offsets.
+        /// The fee before offsets, rounded to the minor unit of the currency the fee is charged in.
         /// </summary>
-        /// <value>The fee before offsets.</value>
+        /// <value>The fee before offsets, rounded to the minor unit of the currency the fee is charged in.</value>
         [DataMember(Name = "gross", IsRequired = true, EmitDefaultValue = true)]
         public decimal Gross { get; set; }
 
@@ -127,6 +129,13 @@ namespace Lusid.Sdk.Model
         public bool Waived { get; set; }
 
         /// <summary>
+        /// The currency the fee is charged in and rounded to: the partner&#39;s commitment currency, or the fund&#39;s base currency when the partner names none.
+        /// </summary>
+        /// <value>The currency the fee is charged in and rounded to: the partner&#39;s commitment currency, or the fund&#39;s base currency when the partner names none.</value>
+        [DataMember(Name = "currency", EmitDefaultValue = true)]
+        public string Currency { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -143,6 +152,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Net: ").Append(Net).Append("\n");
             sb.Append("  CarriedForward: ").Append(CarriedForward).Append("\n");
             sb.Append("  Waived: ").Append(Waived).Append("\n");
+            sb.Append("  Currency: ").Append(Currency).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -214,6 +224,11 @@ namespace Lusid.Sdk.Model
                 (
                     this.Waived == input.Waived ||
                     this.Waived.Equals(input.Waived)
+                ) && 
+                (
+                    this.Currency == input.Currency ||
+                    (this.Currency != null &&
+                    this.Currency.Equals(input.Currency))
                 );
         }
 
@@ -238,6 +253,10 @@ namespace Lusid.Sdk.Model
                 hashCode = (hashCode * 59) + this.Net.GetHashCode();
                 hashCode = (hashCode * 59) + this.CarriedForward.GetHashCode();
                 hashCode = (hashCode * 59) + this.Waived.GetHashCode();
+                if (this.Currency != null)
+                {
+                    hashCode = (hashCode * 59) + this.Currency.GetHashCode();
+                }
                 return hashCode;
             }
         }

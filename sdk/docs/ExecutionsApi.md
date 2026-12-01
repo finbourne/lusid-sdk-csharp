@@ -4,8 +4,8 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**DeleteExecution**](ExecutionsApi.md#deleteexecution) | **DELETE** /api/executions/{scope}/{code} | [EARLY ACCESS] DeleteExecution: Delete execution |
-| [**GetExecution**](ExecutionsApi.md#getexecution) | **GET** /api/executions/{scope}/{code} | [EARLY ACCESS] GetExecution: Get Execution |
+| [**DeleteExecution**](ExecutionsApi.md#deleteexecution) | **DELETE** /api/executions/{scope}/{code} | DeleteExecution: Delete execution |
+| [**GetExecution**](ExecutionsApi.md#getexecution) | **GET** /api/executions/{scope}/{code} | GetExecution: Get Execution |
 | [**ListExecutions**](ExecutionsApi.md#listexecutions) | **GET** /api/executions | ListExecutions: List Executions |
 | [**UpsertExecutions**](ExecutionsApi.md#upsertexecutions) | **POST** /api/executions | UpsertExecutions: Upsert Execution |
 
@@ -13,7 +13,7 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 # **DeleteExecution**
 > DeletedEntityResponse DeleteExecution (string scope, string code)
 
-[EARLY ACCESS] DeleteExecution: Delete execution
+DeleteExecution: Delete execution
 
 Delete an execution. Deletion will be valid from the execution's creation datetime.  This means that the execution will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -64,7 +64,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // DeletedEntityResponse result = apiInstance.DeleteExecution(scope, code, opts: opts);
 
-                // [EARLY ACCESS] DeleteExecution: Delete execution
+                // DeleteExecution: Delete execution
                 DeletedEntityResponse result = apiInstance.DeleteExecution(scope, code);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -84,7 +84,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] DeleteExecution: Delete execution
+    // DeleteExecution: Delete execution
     ApiResponse<DeletedEntityResponse> response = apiInstance.DeleteExecutionWithHttpInfo(scope, code);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
@@ -128,7 +128,7 @@ catch (ApiException e)
 # **GetExecution**
 > Execution GetExecution (string scope, string code, DateTimeOffset? asAt = null, List<string>? propertyKeys = null)
 
-[EARLY ACCESS] GetExecution: Get Execution
+GetExecution: Get Execution
 
 Fetch a Execution that matches the specified identifier
 
@@ -181,7 +181,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // Execution result = apiInstance.GetExecution(scope, code, asAt, propertyKeys, opts: opts);
 
-                // [EARLY ACCESS] GetExecution: Get Execution
+                // GetExecution: Get Execution
                 Execution result = apiInstance.GetExecution(scope, code, asAt, propertyKeys);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -201,7 +201,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] GetExecution: Get Execution
+    // GetExecution: Get Execution
     ApiResponse<Execution> response = apiInstance.GetExecutionWithHttpInfo(scope, code, asAt, propertyKeys);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));

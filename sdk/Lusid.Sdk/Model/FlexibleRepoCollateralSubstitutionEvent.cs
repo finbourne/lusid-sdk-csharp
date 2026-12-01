@@ -48,8 +48,10 @@ namespace Lusid.Sdk.Model
         /// <param name="deferCashPayment">Only valid if AdjustCollateralUnits is false. If true, the residual cash payment is deferred to repo maturity.  Defaults to false..</param>
         /// <param name="accrueDeferredCashPayment">Only valid if DeferCashPayment is true. If true, the deferred cash payment accrues interest at the repo rate  until maturity. Defaults to false..</param>
         /// <param name="payAccruedRepoInterestAtSubstitution">If true, the repo interest accrued from the repo start date to the entitlement date is paid on the settlement  date, and repo interest resets and resumes from the entitlement date to maturity. Defaults to false..</param>
-        /// <param name="instrumentEventType">The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent. (required) (default to InstrumentEventTypeEnum.FlexibleRepoCollateralSubstitutionEvent).</param>
-        public FlexibleRepoCollateralSubstitutionEvent(DateTimeOffset entitlementDate = default(DateTimeOffset), DateTimeOffset settlementDate = default(DateTimeOffset), List<CollateralSubstitutionConstituent> collateralOut = default(List<CollateralSubstitutionConstituent>), List<CollateralSubstitutionConstituent> collateralIn = default(List<CollateralSubstitutionConstituent>), decimal? amount = default(decimal?), string amountType = default(string), bool adjustCollateralUnits = default(bool), bool deferCashPayment = default(bool), bool accrueDeferredCashPayment = default(bool), bool payAccruedRepoInterestAtSubstitution = default(bool), InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
+        /// <param name="cashPaymentAmount">The cash paid on the settlement date, per unit of the FlexibleRepo held, for the difference between the dirty  market value of the incoming collateral and that of the outgoing collateral. Signed from the repo holder&#39;s  point of view: positive is received, negative is paid.  Optional. If left empty, will be resolved internally from the collateral&#39;s market value on the settlement  date, which may need market data. A supplied amount must be given when the event is first upserted: a stored  event cannot be amended..</param>
+        /// <param name="cashPaymentCurrency">The currency of CashPaymentAmount. Must be the repo currency. Required when CashPaymentAmount is supplied;  otherwise optional, and resolved internally to the repo currency alongside the amount..</param>
+        /// <param name="instrumentEventType">The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent. (required) (default to InstrumentEventTypeEnum.FlexibleRepoCollateralSubstitutionEvent).</param>
+        public FlexibleRepoCollateralSubstitutionEvent(DateTimeOffset entitlementDate = default(DateTimeOffset), DateTimeOffset settlementDate = default(DateTimeOffset), List<CollateralSubstitutionConstituent> collateralOut = default(List<CollateralSubstitutionConstituent>), List<CollateralSubstitutionConstituent> collateralIn = default(List<CollateralSubstitutionConstituent>), decimal? amount = default(decimal?), string amountType = default(string), bool adjustCollateralUnits = default(bool), bool deferCashPayment = default(bool), bool accrueDeferredCashPayment = default(bool), bool payAccruedRepoInterestAtSubstitution = default(bool), decimal? cashPaymentAmount = default(decimal?), string cashPaymentCurrency = default(string), InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
         {
             // to ensure "collateralIn" is required (not null)
             if (collateralIn == null)
@@ -66,6 +68,8 @@ namespace Lusid.Sdk.Model
             this.DeferCashPayment = deferCashPayment;
             this.AccrueDeferredCashPayment = accrueDeferredCashPayment;
             this.PayAccruedRepoInterestAtSubstitution = payAccruedRepoInterestAtSubstitution;
+            this.CashPaymentAmount = cashPaymentAmount;
+            this.CashPaymentCurrency = cashPaymentCurrency;
         }
 
         /// <summary>
@@ -139,6 +143,20 @@ namespace Lusid.Sdk.Model
         public bool PayAccruedRepoInterestAtSubstitution { get; set; }
 
         /// <summary>
+        /// The cash paid on the settlement date, per unit of the FlexibleRepo held, for the difference between the dirty  market value of the incoming collateral and that of the outgoing collateral. Signed from the repo holder&#39;s  point of view: positive is received, negative is paid.  Optional. If left empty, will be resolved internally from the collateral&#39;s market value on the settlement  date, which may need market data. A supplied amount must be given when the event is first upserted: a stored  event cannot be amended.
+        /// </summary>
+        /// <value>The cash paid on the settlement date, per unit of the FlexibleRepo held, for the difference between the dirty  market value of the incoming collateral and that of the outgoing collateral. Signed from the repo holder&#39;s  point of view: positive is received, negative is paid.  Optional. If left empty, will be resolved internally from the collateral&#39;s market value on the settlement  date, which may need market data. A supplied amount must be given when the event is first upserted: a stored  event cannot be amended.</value>
+        [DataMember(Name = "cashPaymentAmount", EmitDefaultValue = true)]
+        public decimal? CashPaymentAmount { get; set; }
+
+        /// <summary>
+        /// The currency of CashPaymentAmount. Must be the repo currency. Required when CashPaymentAmount is supplied;  otherwise optional, and resolved internally to the repo currency alongside the amount.
+        /// </summary>
+        /// <value>The currency of CashPaymentAmount. Must be the repo currency. Required when CashPaymentAmount is supplied;  otherwise optional, and resolved internally to the repo currency alongside the amount.</value>
+        [DataMember(Name = "cashPaymentCurrency", EmitDefaultValue = true)]
+        public string CashPaymentCurrency { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -157,6 +175,8 @@ namespace Lusid.Sdk.Model
             sb.Append("  DeferCashPayment: ").Append(DeferCashPayment).Append("\n");
             sb.Append("  AccrueDeferredCashPayment: ").Append(AccrueDeferredCashPayment).Append("\n");
             sb.Append("  PayAccruedRepoInterestAtSubstitution: ").Append(PayAccruedRepoInterestAtSubstitution).Append("\n");
+            sb.Append("  CashPaymentAmount: ").Append(CashPaymentAmount).Append("\n");
+            sb.Append("  CashPaymentCurrency: ").Append(CashPaymentCurrency).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -239,6 +259,16 @@ namespace Lusid.Sdk.Model
                 (
                     this.PayAccruedRepoInterestAtSubstitution == input.PayAccruedRepoInterestAtSubstitution ||
                     this.PayAccruedRepoInterestAtSubstitution.Equals(input.PayAccruedRepoInterestAtSubstitution)
+                ) && base.Equals(input) && 
+                (
+                    this.CashPaymentAmount == input.CashPaymentAmount ||
+                    (this.CashPaymentAmount != null &&
+                    this.CashPaymentAmount.Equals(input.CashPaymentAmount))
+                ) && base.Equals(input) && 
+                (
+                    this.CashPaymentCurrency == input.CashPaymentCurrency ||
+                    (this.CashPaymentCurrency != null &&
+                    this.CashPaymentCurrency.Equals(input.CashPaymentCurrency))
                 );
         }
 
@@ -279,6 +309,14 @@ namespace Lusid.Sdk.Model
                 hashCode = (hashCode * 59) + this.DeferCashPayment.GetHashCode();
                 hashCode = (hashCode * 59) + this.AccrueDeferredCashPayment.GetHashCode();
                 hashCode = (hashCode * 59) + this.PayAccruedRepoInterestAtSubstitution.GetHashCode();
+                if (this.CashPaymentAmount != null)
+                {
+                    hashCode = (hashCode * 59) + this.CashPaymentAmount.GetHashCode();
+                }
+                if (this.CashPaymentCurrency != null)
+                {
+                    hashCode = (hashCode * 59) + this.CashPaymentCurrency.GetHashCode();
+                }
                 return hashCode;
             }
         }

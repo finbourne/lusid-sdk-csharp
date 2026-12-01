@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **PartnershipAccounting** | [**PartnershipAccountingConfiguration**](PartnershipAccountingConfiguration.md) |  | [optional] 
 **FundTerms** | [**FundTerms**](FundTerms.md) |  | [optional] 
 **Closings** | [**List&lt;FundClosing&gt;**](FundClosing.md) | The register of fund closings (first close, subsequent closes, final close) for partnership funds using this configuration. | [optional] 
+**SplitMappings** | [**List&lt;SplitMapping&gt;**](SplitMapping.md) | How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -40,6 +41,7 @@ PartnershipAccountingConfiguration? partnershipAccounting = new PartnershipAccou
 FundTerms? fundTerms = new FundTerms();
 
 List<FundClosing> closings = new List<FundClosing>();
+List<SplitMapping> splitMappings = new List<SplitMapping>();
 
 FundConfigurationRequest fundConfigurationRequestInstance = new FundConfigurationRequest(
     code: code,
@@ -55,7 +57,8 @@ FundConfigurationRequest fundConfigurationRequestInstance = new FundConfiguratio
     apportionmentMethodProperty: apportionmentMethodProperty,
     partnershipAccounting: partnershipAccounting,
     fundTerms: fundTerms,
-    closings: closings);
+    closings: closings,
+    splitMappings: splitMappings);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

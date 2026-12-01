@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **Portfolio** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **Side** | **string** | Whether the record owes on its own line (LP) or as a feeder&#39;s roll-up on the master (ROLLUP). | [optional] 
 **RefundPayable** | **decimal** | What the fund still owes the investor record back: receipts beyond what it owed, less the refunds paid out. Zero once the event is reversed, when the reversal&#39;s own refund takes over. | [optional] 
+**Defaulted** | **decimal** | What a booked Default on the call moved to the defaulted state: still owed by the investor record, but no longer counted in outstanding as capital the fund expects. The general ledger does not move. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -23,7 +24,7 @@ string investorRecordId = "example investorRecordId";decimal? called = "example 
 string bucket = "example bucket";
 ResourceId? portfolio = new ResourceId();
 
-string side = "example side";decimal? refundPayable = "example refundPayable";
+string side = "example side";decimal? refundPayable = "example refundPayable";decimal? defaulted = "example defaulted";
 
 AllocationReceivable allocationReceivableInstance = new AllocationReceivable(
     investorRecordId: investorRecordId,
@@ -34,7 +35,8 @@ AllocationReceivable allocationReceivableInstance = new AllocationReceivable(
     bucket: bucket,
     portfolio: portfolio,
     side: side,
-    refundPayable: refundPayable);
+    refundPayable: refundPayable,
+    defaulted: defaulted);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

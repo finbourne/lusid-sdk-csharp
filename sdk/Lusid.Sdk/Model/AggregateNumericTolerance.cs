@@ -43,7 +43,8 @@ namespace Lusid.Sdk.Model
         /// <param name="offset">How the threshold should be applied to the reference side value. Defaults to Either. Available values: Above, Below, Either..</param>
         /// <param name="toleranceType">Polymorphic discriminator. Supported types: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric, CoreMatchingSet. Available values: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric, CoreMatchingSet. (required).</param>
         /// <param name="ruleName">The reference name of the rule that this tolerance relaxes. (required).</param>
-        public AggregateNumericTolerance(string referenceSide = default(string), decimal? absoluteThreshold = default(decimal?), decimal? relativeThreshold = default(decimal?), string thresholdPriority = default(string), string offset = default(string), string toleranceType = default(string), string ruleName = default(string))
+        /// <param name="condition">A condition over the core rule values of a pair, e.g. CoreRules[Currency].leftValue eq &#39;JPY&#39;. CoreRules[&lt;rule&gt;] without a side holds if it holds on either side. For each pair, the first numeric tolerance of the rule whose condition holds is the only one that applies. If its threshold rejects the difference, a later tolerance cannot accept it. If no condition holds, the values must agree exactly. Omit the condition to apply the tolerance to every pair. A rule can have at most one tolerance without a condition, and no two tolerances with the same condition..</param>
+        public AggregateNumericTolerance(string referenceSide = default(string), decimal? absoluteThreshold = default(decimal?), decimal? relativeThreshold = default(decimal?), string thresholdPriority = default(string), string offset = default(string), string toleranceType = default(string), string ruleName = default(string), string condition = default(string))
         {
             // to ensure "referenceSide" is required (not null)
             if (referenceSide == null)
@@ -67,6 +68,7 @@ namespace Lusid.Sdk.Model
             this.RelativeThreshold = relativeThreshold;
             this.ThresholdPriority = thresholdPriority;
             this.Offset = offset;
+            this.Condition = condition;
         }
 
         /// <summary>
@@ -119,6 +121,13 @@ namespace Lusid.Sdk.Model
         public string RuleName { get; set; }
 
         /// <summary>
+        /// A condition over the core rule values of a pair, e.g. CoreRules[Currency].leftValue eq &#39;JPY&#39;. CoreRules[&lt;rule&gt;] without a side holds if it holds on either side. For each pair, the first numeric tolerance of the rule whose condition holds is the only one that applies. If its threshold rejects the difference, a later tolerance cannot accept it. If no condition holds, the values must agree exactly. Omit the condition to apply the tolerance to every pair. A rule can have at most one tolerance without a condition, and no two tolerances with the same condition.
+        /// </summary>
+        /// <value>A condition over the core rule values of a pair, e.g. CoreRules[Currency].leftValue eq &#39;JPY&#39;. CoreRules[&lt;rule&gt;] without a side holds if it holds on either side. For each pair, the first numeric tolerance of the rule whose condition holds is the only one that applies. If its threshold rejects the difference, a later tolerance cannot accept it. If no condition holds, the values must agree exactly. Omit the condition to apply the tolerance to every pair. A rule can have at most one tolerance without a condition, and no two tolerances with the same condition.</value>
+        [DataMember(Name = "condition", EmitDefaultValue = true)]
+        public string Condition { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -133,6 +142,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Offset: ").Append(Offset).Append("\n");
             sb.Append("  ToleranceType: ").Append(ToleranceType).Append("\n");
             sb.Append("  RuleName: ").Append(RuleName).Append("\n");
+            sb.Append("  Condition: ").Append(Condition).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -202,6 +212,11 @@ namespace Lusid.Sdk.Model
                     this.RuleName == input.RuleName ||
                     (this.RuleName != null &&
                     this.RuleName.Equals(input.RuleName))
+                ) && 
+                (
+                    this.Condition == input.Condition ||
+                    (this.Condition != null &&
+                    this.Condition.Equals(input.Condition))
                 );
         }
 
@@ -242,6 +257,10 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.RuleName.GetHashCode();
                 }
+                if (this.Condition != null)
+                {
+                    hashCode = (hashCode * 59) + this.Condition.GetHashCode();
+                }
                 return hashCode;
             }
         }
@@ -275,6 +294,18 @@ namespace Lusid.Sdk.Model
             if (this.RuleName != null && this.RuleName.Length < 1)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for RuleName, length must be greater than 1.", new [] { "RuleName" });
+            }
+
+            // Condition (string) maxLength
+            if (this.Condition != null && this.Condition.Length > 16384)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Condition, length must be less than 16384.", new [] { "Condition" });
+            }
+
+            // Condition (string) minLength
+            if (this.Condition != null && this.Condition.Length < 0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Condition, length must be greater than 0.", new [] { "Condition" });
             }
 
             yield break;

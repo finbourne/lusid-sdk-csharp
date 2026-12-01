@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Decision** | **string** | The decision made. Available values: Approve, RequestRevisions. | 
 **Reason** | **string** | Rationale for the decision. | [optional] 
 **UserId** | **string** | The approver who made the decision. | 
-**AsAtDecided** | **DateTimeOffset** | The asAt datetime at which the decision was made. | 
+**AsAtDecided** | **DateTimeOffset** | The asAt the decision used. This is the latest asAt when it was requested. | 
 **AsAtSuperseded** | **DateTimeOffset?** | The asAt datetime at which this entry was superseded. Null when it is the current standing entry. | [optional] 
 
 ```csharp

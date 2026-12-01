@@ -38,7 +38,7 @@ namespace Lusid.Sdk.Model
         /// </summary>
         /// <param name="metric">metric.</param>
         /// <param name="aggregate">Available values: Sum, Min, Max, Average, Count, CountDistinct, WeightedSum, SumAbsolute. (required).</param>
-        /// <param name="denominator">Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal, GroupNav, GroupGrossExposure, GroupFilteredSubsetTotal..</param>
+        /// <param name="denominator">Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal..</param>
         /// <param name="denominatorMetric">denominatorMetric.</param>
         /// <param name="weightMetric">weightMetric.</param>
         /// <param name="denominatorProperty">denominatorProperty.</param>
@@ -73,9 +73,9 @@ namespace Lusid.Sdk.Model
         public string Aggregate { get; set; }
 
         /// <summary>
-        /// Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal, GroupNav, GroupGrossExposure, GroupFilteredSubsetTotal.
+        /// Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal.
         /// </summary>
-        /// <value>Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal, GroupNav, GroupGrossExposure, GroupFilteredSubsetTotal.</value>
+        /// <value>Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal.</value>
         [DataMember(Name = "denominator", EmitDefaultValue = true)]
         public string Denominator { get; set; }
 

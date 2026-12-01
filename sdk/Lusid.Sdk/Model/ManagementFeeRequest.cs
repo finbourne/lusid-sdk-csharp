@@ -39,7 +39,7 @@ namespace Lusid.Sdk.Model
         /// <param name="periodStart">The start of the fee period, exclusive. (required).</param>
         /// <param name="periodEnd">The end of the fee period, inclusive. (required).</param>
         /// <param name="basis">The capital base the fee is charged on. Available values: Auto, CommittedCapital, InvestedCapital. Auto charges on committed capital until the investment period ends and on invested capital after..</param>
-        /// <param name="offsets">Fee income received by the manager that offsets the management fee..</param>
+        /// <param name="offsets">Fee income received by the manager that offsets the management fee. A run with an offset is refused when the partners bearing a fee in the period are charged in more than one currency..</param>
         /// <param name="book">When true, the net fee per partner is booked..</param>
         /// <param name="prepaid">When true with book, the period&#39;s fee is booked in advance: the fund prepays each partner&#39;s gross fee per component against the fee payable at the period&#39;s start, and the partnership ledger is not charged. Offsets are not prepaid. Fee runs accruing inside the period then charge the fee against the prepayment, up to its balance and at the prepayment&#39;s rate, and any excess against the payable; an offset arising inside the period reduces the payable, and any part of it above the payable is booked as a receivable from the manager. Defaults to false..</param>
         public ManagementFeeRequest(DateTimeOffset periodStart = default(DateTimeOffset), DateTimeOffset periodEnd = default(DateTimeOffset), string basis = default(string), List<ManagementFeeOffset> offsets = default(List<ManagementFeeOffset>), bool book = default(bool), bool prepaid = default(bool))
@@ -74,9 +74,9 @@ namespace Lusid.Sdk.Model
         public string Basis { get; set; }
 
         /// <summary>
-        /// Fee income received by the manager that offsets the management fee.
+        /// Fee income received by the manager that offsets the management fee. A run with an offset is refused when the partners bearing a fee in the period are charged in more than one currency.
         /// </summary>
-        /// <value>Fee income received by the manager that offsets the management fee.</value>
+        /// <value>Fee income received by the manager that offsets the management fee. A run with an offset is refused when the partners bearing a fee in the period are charged in more than one currency.</value>
         [DataMember(Name = "offsets", EmitDefaultValue = true)]
         public List<ManagementFeeOffset> Offsets { get; set; }
 

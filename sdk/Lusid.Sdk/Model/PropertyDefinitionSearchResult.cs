@@ -582,262 +582,274 @@ namespace Lusid.Sdk.Model
             ComplianceRule = 57,
 
             /// <summary>
+            /// Enum ComplianceRuleGroupV3 for value: ComplianceRuleGroupV3
+            /// </summary>
+            [EnumMember(Value = "ComplianceRuleGroupV3")]
+            ComplianceRuleGroupV3 = 58,
+
+            /// <summary>
             /// Enum ComplianceRunInfo for value: ComplianceRunInfo
             /// </summary>
             [EnumMember(Value = "ComplianceRunInfo")]
-            ComplianceRunInfo = 58,
+            ComplianceRunInfo = 59,
 
             /// <summary>
             /// Enum CorporateActionSource for value: CorporateActionSource
             /// </summary>
             [EnumMember(Value = "CorporateActionSource")]
-            CorporateActionSource = 59,
+            CorporateActionSource = 60,
 
             /// <summary>
             /// Enum CounterpartyAgreement for value: CounterpartyAgreement
             /// </summary>
             [EnumMember(Value = "CounterpartyAgreement")]
-            CounterpartyAgreement = 60,
+            CounterpartyAgreement = 61,
 
             /// <summary>
             /// Enum CustomEntityDefinition for value: CustomEntityDefinition
             /// </summary>
             [EnumMember(Value = "CustomEntityDefinition")]
-            CustomEntityDefinition = 61,
+            CustomEntityDefinition = 62,
 
             /// <summary>
             /// Enum DataType for value: DataType
             /// </summary>
             [EnumMember(Value = "DataType")]
-            DataType = 62,
+            DataType = 63,
 
             /// <summary>
             /// Enum Dialect for value: Dialect
             /// </summary>
             [EnumMember(Value = "Dialect")]
-            Dialect = 63,
+            Dialect = 64,
 
             /// <summary>
             /// Enum EventHandler for value: EventHandler
             /// </summary>
             [EnumMember(Value = "EventHandler")]
-            EventHandler = 64,
+            EventHandler = 65,
 
             /// <summary>
             /// Enum GeneralLedgerProfile for value: GeneralLedgerProfile
             /// </summary>
             [EnumMember(Value = "GeneralLedgerProfile")]
-            GeneralLedgerProfile = 65,
+            GeneralLedgerProfile = 66,
 
             /// <summary>
             /// Enum PostingModule for value: PostingModule
             /// </summary>
             [EnumMember(Value = "PostingModule")]
-            PostingModule = 66,
+            PostingModule = 67,
 
             /// <summary>
             /// Enum Quote for value: Quote
             /// </summary>
             [EnumMember(Value = "Quote")]
-            Quote = 67,
+            Quote = 68,
 
             /// <summary>
             /// Enum RecipeComposer for value: RecipeComposer
             /// </summary>
             [EnumMember(Value = "RecipeComposer")]
-            RecipeComposer = 68,
+            RecipeComposer = 69,
 
             /// <summary>
             /// Enum ReconciliationRunBreak for value: ReconciliationRunBreak
             /// </summary>
             [EnumMember(Value = "ReconciliationRunBreak")]
-            ReconciliationRunBreak = 69,
+            ReconciliationRunBreak = 70,
 
             /// <summary>
             /// Enum ReferenceList for value: ReferenceList
             /// </summary>
             [EnumMember(Value = "ReferenceList")]
-            ReferenceList = 70,
+            ReferenceList = 71,
 
             /// <summary>
             /// Enum RelationDefinition for value: RelationDefinition
             /// </summary>
             [EnumMember(Value = "RelationDefinition")]
-            RelationDefinition = 71,
+            RelationDefinition = 72,
 
             /// <summary>
             /// Enum ReturnBlockIndex for value: ReturnBlockIndex
             /// </summary>
             [EnumMember(Value = "ReturnBlockIndex")]
-            ReturnBlockIndex = 72,
+            ReturnBlockIndex = 73,
 
             /// <summary>
             /// Enum SRSDocument for value: SRSDocument
             /// </summary>
             [EnumMember(Value = "SRSDocument")]
-            SRSDocument = 73,
+            SRSDocument = 74,
 
             /// <summary>
             /// Enum SRSIndex for value: SRSIndex
             /// </summary>
             [EnumMember(Value = "SRSIndex")]
-            SRSIndex = 74,
+            SRSIndex = 75,
 
             /// <summary>
             /// Enum TransactionTemplate for value: TransactionTemplate
             /// </summary>
             [EnumMember(Value = "TransactionTemplate")]
-            TransactionTemplate = 75,
+            TransactionTemplate = 76,
 
             /// <summary>
             /// Enum TransactionTemplateScope for value: TransactionTemplateScope
             /// </summary>
             [EnumMember(Value = "TransactionTemplateScope")]
-            TransactionTemplateScope = 76,
+            TransactionTemplateScope = 77,
 
             /// <summary>
             /// Enum TransactionType for value: TransactionType
             /// </summary>
             [EnumMember(Value = "TransactionType")]
-            TransactionType = 77,
+            TransactionType = 78,
 
             /// <summary>
             /// Enum TransactionTypeConfig for value: TransactionTypeConfig
             /// </summary>
             [EnumMember(Value = "TransactionTypeConfig")]
-            TransactionTypeConfig = 78,
+            TransactionTypeConfig = 79,
 
             /// <summary>
             /// Enum TranslationScript for value: TranslationScript
             /// </summary>
             [EnumMember(Value = "TranslationScript")]
-            TranslationScript = 79,
+            TranslationScript = 80,
 
             /// <summary>
             /// Enum TaskDefinition for value: TaskDefinition
             /// </summary>
             [EnumMember(Value = "TaskDefinition")]
-            TaskDefinition = 80,
+            TaskDefinition = 81,
 
             /// <summary>
             /// Enum TaskInstance for value: TaskInstance
             /// </summary>
             [EnumMember(Value = "TaskInstance")]
-            TaskInstance = 81,
+            TaskInstance = 82,
 
             /// <summary>
             /// Enum Worker for value: Worker
             /// </summary>
             [EnumMember(Value = "Worker")]
-            Worker = 82,
+            Worker = 83,
 
             /// <summary>
             /// Enum Workflow for value: Workflow
             /// </summary>
             [EnumMember(Value = "Workflow")]
-            Workflow = 83,
+            Workflow = 84,
 
             /// <summary>
             /// Enum StagingRuleSet for value: StagingRuleSet
             /// </summary>
             [EnumMember(Value = "StagingRuleSet")]
-            StagingRuleSet = 84,
+            StagingRuleSet = 85,
 
             /// <summary>
             /// Enum IdentifierDefinition for value: IdentifierDefinition
             /// </summary>
             [EnumMember(Value = "IdentifierDefinition")]
-            IdentifierDefinition = 85,
+            IdentifierDefinition = 86,
 
             /// <summary>
             /// Enum SettlementInstruction for value: SettlementInstruction
             /// </summary>
             [EnumMember(Value = "SettlementInstruction")]
-            SettlementInstruction = 86,
+            SettlementInstruction = 87,
 
             /// <summary>
             /// Enum TransactionFeeType for value: TransactionFeeType
             /// </summary>
             [EnumMember(Value = "TransactionFeeType")]
-            TransactionFeeType = 87,
+            TransactionFeeType = 88,
 
             /// <summary>
             /// Enum AllocationMethod for value: AllocationMethod
             /// </summary>
             [EnumMember(Value = "AllocationMethod")]
-            AllocationMethod = 88,
+            AllocationMethod = 89,
 
             /// <summary>
             /// Enum TransactionFee for value: TransactionFee
             /// </summary>
             [EnumMember(Value = "TransactionFee")]
-            TransactionFee = 89,
+            TransactionFee = 90,
 
             /// <summary>
             /// Enum Subscription for value: Subscription
             /// </summary>
             [EnumMember(Value = "Subscription")]
-            Subscription = 90,
+            Subscription = 91,
 
             /// <summary>
             /// Enum ScenarioDefinition for value: ScenarioDefinition
             /// </summary>
             [EnumMember(Value = "ScenarioDefinition")]
-            ScenarioDefinition = 91,
+            ScenarioDefinition = 92,
 
             /// <summary>
             /// Enum PaymentInstruction for value: PaymentInstruction
             /// </summary>
             [EnumMember(Value = "PaymentInstruction")]
-            PaymentInstruction = 92,
+            PaymentInstruction = 93,
 
             /// <summary>
             /// Enum Transfer for value: Transfer
             /// </summary>
             [EnumMember(Value = "Transfer")]
-            Transfer = 93,
+            Transfer = 94,
 
             /// <summary>
             /// Enum CurrencyGroup for value: CurrencyGroup
             /// </summary>
             [EnumMember(Value = "CurrencyGroup")]
-            CurrencyGroup = 94,
+            CurrencyGroup = 95,
 
             /// <summary>
             /// Enum RecDefinition for value: RecDefinition
             /// </summary>
             [EnumMember(Value = "RecDefinition")]
-            RecDefinition = 95,
+            RecDefinition = 96,
 
             /// <summary>
             /// Enum RecResult for value: RecResult
             /// </summary>
             [EnumMember(Value = "RecResult")]
-            RecResult = 96,
+            RecResult = 97,
 
             /// <summary>
             /// Enum JournalEntry for value: JournalEntry
             /// </summary>
             [EnumMember(Value = "JournalEntry")]
-            JournalEntry = 97,
+            JournalEntry = 98,
 
             /// <summary>
             /// Enum CollateralAgreement for value: CollateralAgreement
             /// </summary>
             [EnumMember(Value = "CollateralAgreement")]
-            CollateralAgreement = 98,
+            CollateralAgreement = 99,
 
             /// <summary>
             /// Enum EligibleCollateralSchedule for value: EligibleCollateralSchedule
             /// </summary>
             [EnumMember(Value = "EligibleCollateralSchedule")]
-            EligibleCollateralSchedule = 99,
+            EligibleCollateralSchedule = 100,
 
             /// <summary>
             /// Enum RelationalDatasetDefinition for value: RelationalDatasetDefinition
             /// </summary>
             [EnumMember(Value = "RelationalDatasetDefinition")]
-            RelationalDatasetDefinition = 100
+            RelationalDatasetDefinition = 101,
+
+            /// <summary>
+            /// Enum ComplianceRuleV3 for value: ComplianceRuleV3
+            /// </summary>
+            [EnumMember(Value = "ComplianceRuleV3")]
+            ComplianceRuleV3 = 102
         }
 
         /// <summary>

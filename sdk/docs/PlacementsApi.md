@@ -4,16 +4,16 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**DeletePlacement**](PlacementsApi.md#deleteplacement) | **DELETE** /api/placements/{scope}/{code} | [EARLY ACCESS] DeletePlacement: Delete placement |
-| [**GetPlacement**](PlacementsApi.md#getplacement) | **GET** /api/placements/{scope}/{code} | [EARLY ACCESS] GetPlacement: Get Placement |
-| [**ListPlacements**](PlacementsApi.md#listplacements) | **GET** /api/placements | [EARLY ACCESS] ListPlacements: List Placements |
-| [**UpsertPlacements**](PlacementsApi.md#upsertplacements) | **POST** /api/placements | [EARLY ACCESS] UpsertPlacements: Upsert Placement |
+| [**DeletePlacement**](PlacementsApi.md#deleteplacement) | **DELETE** /api/placements/{scope}/{code} | DeletePlacement: Delete placement |
+| [**GetPlacement**](PlacementsApi.md#getplacement) | **GET** /api/placements/{scope}/{code} | GetPlacement: Get Placement |
+| [**ListPlacements**](PlacementsApi.md#listplacements) | **GET** /api/placements | ListPlacements: List Placements |
+| [**UpsertPlacements**](PlacementsApi.md#upsertplacements) | **POST** /api/placements | UpsertPlacements: Upsert Placement |
 
 <a id="deleteplacement"></a>
 # **DeletePlacement**
 > DeletedEntityResponse DeletePlacement (string scope, string code)
 
-[EARLY ACCESS] DeletePlacement: Delete placement
+DeletePlacement: Delete placement
 
 Delete an placement. Deletion will be valid from the placement's creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -64,7 +64,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // DeletedEntityResponse result = apiInstance.DeletePlacement(scope, code, opts: opts);
 
-                // [EARLY ACCESS] DeletePlacement: Delete placement
+                // DeletePlacement: Delete placement
                 DeletedEntityResponse result = apiInstance.DeletePlacement(scope, code);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -84,7 +84,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] DeletePlacement: Delete placement
+    // DeletePlacement: Delete placement
     ApiResponse<DeletedEntityResponse> response = apiInstance.DeletePlacementWithHttpInfo(scope, code);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
@@ -128,7 +128,7 @@ catch (ApiException e)
 # **GetPlacement**
 > Placement GetPlacement (string scope, string code, DateTimeOffset? asAt = null, List<string>? propertyKeys = null)
 
-[EARLY ACCESS] GetPlacement: Get Placement
+GetPlacement: Get Placement
 
 Fetch a Placement that matches the specified identifier
 
@@ -181,7 +181,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // Placement result = apiInstance.GetPlacement(scope, code, asAt, propertyKeys, opts: opts);
 
-                // [EARLY ACCESS] GetPlacement: Get Placement
+                // GetPlacement: Get Placement
                 Placement result = apiInstance.GetPlacement(scope, code, asAt, propertyKeys);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -201,7 +201,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] GetPlacement: Get Placement
+    // GetPlacement: Get Placement
     ApiResponse<Placement> response = apiInstance.GetPlacementWithHttpInfo(scope, code, asAt, propertyKeys);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
@@ -247,7 +247,7 @@ catch (ApiException e)
 # **ListPlacements**
 > PagedResourceListOfPlacement ListPlacements (DateTimeOffset? asAt = null, string? page = null, List<string>? sortBy = null, int? limit = null, string? filter = null, List<string>? propertyKeys = null)
 
-[EARLY ACCESS] ListPlacements: List Placements
+ListPlacements: List Placements
 
 Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
 
@@ -302,7 +302,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // PagedResourceListOfPlacement result = apiInstance.ListPlacements(asAt, page, sortBy, limit, filter, propertyKeys, opts: opts);
 
-                // [EARLY ACCESS] ListPlacements: List Placements
+                // ListPlacements: List Placements
                 PagedResourceListOfPlacement result = apiInstance.ListPlacements(asAt, page, sortBy, limit, filter, propertyKeys);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -322,7 +322,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] ListPlacements: List Placements
+    // ListPlacements: List Placements
     ApiResponse<PagedResourceListOfPlacement> response = apiInstance.ListPlacementsWithHttpInfo(asAt, page, sortBy, limit, filter, propertyKeys);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
@@ -370,7 +370,7 @@ catch (ApiException e)
 # **UpsertPlacements**
 > ResourceListOfPlacement UpsertPlacements (PlacementSetRequest? placementSetRequest = null)
 
-[EARLY ACCESS] UpsertPlacements: Upsert Placement
+UpsertPlacements: Upsert Placement
 
 Upsert; update existing placements with given ids, or create new placements otherwise.
 
@@ -420,7 +420,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // ResourceListOfPlacement result = apiInstance.UpsertPlacements(placementSetRequest, opts: opts);
 
-                // [EARLY ACCESS] UpsertPlacements: Upsert Placement
+                // UpsertPlacements: Upsert Placement
                 ResourceListOfPlacement result = apiInstance.UpsertPlacements(placementSetRequest);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -440,7 +440,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] UpsertPlacements: Upsert Placement
+    // UpsertPlacements: Upsert Placement
     ApiResponse<ResourceListOfPlacement> response = apiInstance.UpsertPlacementsWithHttpInfo(placementSetRequest);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));

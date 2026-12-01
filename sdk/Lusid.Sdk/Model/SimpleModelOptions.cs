@@ -40,11 +40,13 @@ namespace Lusid.Sdk.Model
         /// </summary>
         /// <param name="assumeAccruedIsZero">Disable calculation for accrued interest  The simple static pricer will attempt to calculate accrued interest where an instrument is present  and the accrued is requested. This may no be what is desired. If the user is sure they just want lookup  pricing then they can disable the accrued interest calculation attempt.  If set, the override accrued will be used if given but the calculation for accrued will just return zero.  This will also disable requesting any required instrument dependencies (e.g. resets) that might be required  to calculate accrued..</param>
         /// <param name="priceIsParOffset">Interpret the instrument&#39;s price quote as an offset from par rather than as a currency value for  one unit of notional. The unit value becomes (price - basis) / basis, so a quote at par gives a  unit value of zero. The basis is taken from the quote&#39;s own scale factor, or 100 when the quote carries none.  This is not the treatment a bond price receives: a bond price is a proportion of par and scales  its value, whereas here only the distance from par carries value.  Supported for an interest rate swap only; setting it for any other instrument type fails the  valuation.  Quotes provided must have a quote type of either Price or DirtyPrice. The resulting unit  value is then the clean PV for a Price quote and the dirty PV for a DirtyPrice quote,  with accrued giving the other.  The quote must describe the swap as it is defined. The legs&#39; pay and receive directions do not  sign the value taken from the quote, so a swap booked the other way round is expected to be  quoted the other side of par..</param>
+        /// <param name="setAccruedZeroIfPricedDirty">When true, and the instrument&#39;s TradingConventions.PriceQuotationType is Dirty, the instrument&#39;s price  quote is read as a dirty price and accrued interest is reported as 0. Accrued interest is not calculated,  and rate fixings needed only for the accrual are not requested. Transactions calculated with this recipe  also see accrued as 0. Cashflows and instrument events are not affected. Applies to Bond, ComplexBond,  InflationLinkedBond and InterestRateSwap. Defaults to false..</param>
         /// <param name="modelOptionsType">Available values: Invalid, OpaqueModelOptions, EmptyModelOptions, IndexModelOptions, FxForwardModelOptions, FundingLegModelOptions, EquityModelOptions, CdsModelOptions, FlexibleLoanPricerOptions, HullWhiteModelOptions, BondLookupModelOptions, BondForwardModelOptions, SimpleModelOptions, StripBondModelOptions. (required) (default to ModelOptionsTypeEnum.SimpleModelOptions).</param>
-        public SimpleModelOptions(bool assumeAccruedIsZero = default(bool), bool priceIsParOffset = default(bool), ModelOptionsTypeEnum modelOptionsType = default(ModelOptionsTypeEnum)) : base(modelOptionsType)
+        public SimpleModelOptions(bool assumeAccruedIsZero = default(bool), bool priceIsParOffset = default(bool), bool setAccruedZeroIfPricedDirty = default(bool), ModelOptionsTypeEnum modelOptionsType = default(ModelOptionsTypeEnum)) : base(modelOptionsType)
         {
             this.AssumeAccruedIsZero = assumeAccruedIsZero;
             this.PriceIsParOffset = priceIsParOffset;
+            this.SetAccruedZeroIfPricedDirty = setAccruedZeroIfPricedDirty;
         }
 
         /// <summary>
@@ -62,6 +64,13 @@ namespace Lusid.Sdk.Model
         public bool PriceIsParOffset { get; set; }
 
         /// <summary>
+        /// When true, and the instrument&#39;s TradingConventions.PriceQuotationType is Dirty, the instrument&#39;s price  quote is read as a dirty price and accrued interest is reported as 0. Accrued interest is not calculated,  and rate fixings needed only for the accrual are not requested. Transactions calculated with this recipe  also see accrued as 0. Cashflows and instrument events are not affected. Applies to Bond, ComplexBond,  InflationLinkedBond and InterestRateSwap. Defaults to false.
+        /// </summary>
+        /// <value>When true, and the instrument&#39;s TradingConventions.PriceQuotationType is Dirty, the instrument&#39;s price  quote is read as a dirty price and accrued interest is reported as 0. Accrued interest is not calculated,  and rate fixings needed only for the accrual are not requested. Transactions calculated with this recipe  also see accrued as 0. Cashflows and instrument events are not affected. Applies to Bond, ComplexBond,  InflationLinkedBond and InterestRateSwap. Defaults to false.</value>
+        [DataMember(Name = "setAccruedZeroIfPricedDirty", EmitDefaultValue = true)]
+        public bool SetAccruedZeroIfPricedDirty { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -72,6 +81,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  AssumeAccruedIsZero: ").Append(AssumeAccruedIsZero).Append("\n");
             sb.Append("  PriceIsParOffset: ").Append(PriceIsParOffset).Append("\n");
+            sb.Append("  SetAccruedZeroIfPricedDirty: ").Append(SetAccruedZeroIfPricedDirty).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -114,6 +124,10 @@ namespace Lusid.Sdk.Model
                 (
                     this.PriceIsParOffset == input.PriceIsParOffset ||
                     this.PriceIsParOffset.Equals(input.PriceIsParOffset)
+                ) && base.Equals(input) && 
+                (
+                    this.SetAccruedZeroIfPricedDirty == input.SetAccruedZeroIfPricedDirty ||
+                    this.SetAccruedZeroIfPricedDirty.Equals(input.SetAccruedZeroIfPricedDirty)
                 );
         }
 
@@ -128,6 +142,7 @@ namespace Lusid.Sdk.Model
                 int hashCode = base.GetHashCode();
                 hashCode = (hashCode * 59) + this.AssumeAccruedIsZero.GetHashCode();
                 hashCode = (hashCode * 59) + this.PriceIsParOffset.GetHashCode();
+                hashCode = (hashCode * 59) + this.SetAccruedZeroIfPricedDirty.GetHashCode();
                 return hashCode;
             }
         }

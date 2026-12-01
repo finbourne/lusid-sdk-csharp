@@ -49,7 +49,7 @@ namespace Lusid.Sdk.Model
         /// <param name="costPortfolioCcy">costPortfolioCcy (required).</param>
         /// <param name="currency">The commitment currency of the line..</param>
         /// <param name="holdingId">A single identifier for the line within the portfolio, constructed from the LusidInstrumentId, sub-holding keys and currency..</param>
-        /// <param name="investorRecordId">The identifier of the investor record the line belongs to, as the register shows it. (required).</param>
+        /// <param name="investorRecordId">The identifier of the investor record the line belongs to, as the partners register serves it: the value of its Instrument/default/FundEntityId property when it has one, otherwise the InvestorEntityId its CapitalInterest declares when that is a single value, otherwise its LUSID instrument id. An InvestorEntityId in the &#39;idTypeScope/idTypeCode/value&#39; form is served as the LUSID instrument id until the partner routes accept that form. (required).</param>
         /// <param name="commitmentLineId">The identifier of the commitment (register) line, as its capital-interest instrument declares it. (required).</param>
         /// <param name="committed">The committed capital, in the commitment currency. (required).</param>
         /// <param name="uncalledCommitment">The commitment not yet called, in the commitment currency. (required).</param>
@@ -206,9 +206,9 @@ namespace Lusid.Sdk.Model
         public long? HoldingId { get; set; }
 
         /// <summary>
-        /// The identifier of the investor record the line belongs to, as the register shows it.
+        /// The identifier of the investor record the line belongs to, as the partners register serves it: the value of its Instrument/default/FundEntityId property when it has one, otherwise the InvestorEntityId its CapitalInterest declares when that is a single value, otherwise its LUSID instrument id. An InvestorEntityId in the &#39;idTypeScope/idTypeCode/value&#39; form is served as the LUSID instrument id until the partner routes accept that form.
         /// </summary>
-        /// <value>The identifier of the investor record the line belongs to, as the register shows it.</value>
+        /// <value>The identifier of the investor record the line belongs to, as the partners register serves it: the value of its Instrument/default/FundEntityId property when it has one, otherwise the InvestorEntityId its CapitalInterest declares when that is a single value, otherwise its LUSID instrument id. An InvestorEntityId in the &#39;idTypeScope/idTypeCode/value&#39; form is served as the LUSID instrument id until the partner routes accept that form.</value>
         [DataMember(Name = "investorRecordId", IsRequired = true, EmitDefaultValue = true)]
         public string InvestorRecordId { get; set; }
 

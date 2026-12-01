@@ -38,13 +38,13 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="RepurchaseOfferEvent" /> class.
         /// </summary>
-        /// <param name="paymentDate">Payment date of the event..</param>
-        /// <param name="marketDeadlineDate">Date set by the issuer or by an agent of the issuer as the latest date to respond to the offer. Must be before or equal to the PaymentDate..</param>
-        /// <param name="repurchaseQuantity">Quantity of the security to be repurchased. (required).</param>
+        /// <param name="paymentDate">Payment date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="marketDeadlineDate">Date set by the issuer or by an agent of the issuer as the latest date to respond to the offer. Must be before or equal to the PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="repurchaseQuantity">Optional.  The quantity of the security that the offer announces across all holders.  It does not scale the booking of a holder, which follows the units that the holder instructed.  If not set, nothing is booked for a holding with no election instruction, under any election..</param>
         /// <param name="cashOfferElections">List of possible CashOfferElections for this event.    - The event requires at least one election of any type.    - Any number of CashOfferElections may be supplied.    - At most one election on the event may be the default, and at most one may be chosen. (required).</param>
         /// <param name="lapseElections">List of possible LapseElections for this event. Allows the user to opt out of the offer.    - The event requires at least one election of any type.    - Any number of LapseElections may be supplied.    - At most one election on the event may be the default, and at most one may be chosen. (required).</param>
         /// <param name="tenderOfferElections">List of possible TenderOfferElections for this event.    - The event requires at least one election of any type.    - Any number of TenderOfferElections may be supplied.    - At most one election on the event may be the default, and at most one may be chosen. (required).</param>
-        /// <param name="prorationRate">The fraction used to calculate a proportional adjustment for RepurchaseQuantity when a full period is not used.  Defaults to 1 if not set. Must be greater than 0 and less than or equal to 1. (default to 1D).</param>
+        /// <param name="prorationRate">The share of the units each holder instructed that the offeror accepts.  Defaults to 1 if not set. Must be greater than 0 and less than or equal to 1.  An entry in ElectionProrationRates replaces it for that election. (default to 1D).</param>
         /// <param name="responseDeadlineDate">Date set by the account servicer as the latest date to respond to the offer.  Optional. If set, must be before or equal to MarketDeadlineDate.  Defaults to MarketDeadlineDate if not set..</param>
         /// <param name="earlyResponseDeadline">Optional CTEN early-tender deadline. If set, must be on or before ResponseDeadlineDate.  Used for bond tender offers where early tenders attract a premium..</param>
         /// <param name="minPieceSize">Bond-specific minimum instructable face amount. Optional.  Must be strictly positive when set..</param>
@@ -62,10 +62,11 @@ namespace Lusid.Sdk.Model
         /// <param name="fractionalUnitsCashCurrency">The currency of the cash paid in lieu of fractionalUnits..</param>
         /// <param name="fractionalUnitsRoundingConvention">The convention used to round the fractional units entitlement. Defaults to Floor. Available values: Floor, Ceiling, RoundHalfUp, RoundHalfDown, RoundToDecimalPlaces, BuyUp, BankerRounding..</param>
         /// <param name="fractionalUnitsDecimalPlaces">The number of decimal places to round to when FractionalUnitsRoundingConvention is RoundToDecimalPlaces..</param>
-        /// <param name="instrumentEventType">The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent. (required) (default to InstrumentEventTypeEnum.RepurchaseOfferEvent).</param>
-        public RepurchaseOfferEvent(DateTimeOffset paymentDate = default(DateTimeOffset), DateTimeOffset marketDeadlineDate = default(DateTimeOffset), decimal repurchaseQuantity = default(decimal), List<CashOfferElection> cashOfferElections = default(List<CashOfferElection>), List<LapseElection> lapseElections = default(List<LapseElection>), List<TenderOfferElection> tenderOfferElections = default(List<TenderOfferElection>), decimal prorationRate = (decimal)1D, DateTimeOffset? responseDeadlineDate = default(DateTimeOffset?), DateTimeOffset? earlyResponseDeadline = default(DateTimeOffset?), decimal? minPieceSize = default(decimal?), decimal? minIncrement = default(decimal?), decimal? accruedInterestPerUnit = default(decimal?), List<ConsentAndTenderElection> consentAndTenderElections = default(List<ConsentAndTenderElection>), List<ConsentGrantedElection> consentGrantedElections = default(List<ConsentGrantedElection>), List<ConsentDeniedElection> consentDeniedElections = default(List<ConsentDeniedElection>), List<AbstainElection> abstainElections = default(List<AbstainElection>), List<UnknownProceedsElection> unknownProceedsElections = default(List<UnknownProceedsElection>), List<SecurityOfferElection> securityOfferElections = default(List<SecurityOfferElection>), List<CashAndSecurityOfferElection> cashAndSecurityOfferElections = default(List<CashAndSecurityOfferElection>), NewInstrument newInstrument = default(NewInstrument), decimal? fractionalUnitsCashPrice = default(decimal?), string fractionalUnitsCashCurrency = default(string), string fractionalUnitsRoundingConvention = default(string), int? fractionalUnitsDecimalPlaces = default(int?), InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
+        /// <param name="electionProrationRates">Optional proration rates per election, keyed by election key. An entry replaces ProrationRate for that  election. An election without an entry uses ProrationRate. Each key must name a CashOffer, TenderOffer,  ConsentAndTender, SecurityOffer or CashAndSecurityOffer election of this event, one time, with a rate  that is greater than 0 and less than or equal to 1..</param>
+        /// <param name="acceptedQuantityRounding">How the accepted quantity is placed on the tradable lot that MinPieceSize and MinIncrement set. RoundDown  rounds it down to the lot, or to a whole unit when no lot size is given, and the remainder stays in the  holding. CashInLieu accepts the unrounded quantity. When omitted, a quantity that is off the lot, or below  MinPieceSize, accepts nothing. Available values: RoundDown, CashInLieu..</param>
+        /// <param name="instrumentEventType">The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent. (required) (default to InstrumentEventTypeEnum.RepurchaseOfferEvent).</param>
+        public RepurchaseOfferEvent(DateTimeOffset paymentDate = default(DateTimeOffset), DateTimeOffset marketDeadlineDate = default(DateTimeOffset), decimal? repurchaseQuantity = default(decimal?), List<CashOfferElection> cashOfferElections = default(List<CashOfferElection>), List<LapseElection> lapseElections = default(List<LapseElection>), List<TenderOfferElection> tenderOfferElections = default(List<TenderOfferElection>), decimal prorationRate = (decimal)1D, DateTimeOffset? responseDeadlineDate = default(DateTimeOffset?), DateTimeOffset? earlyResponseDeadline = default(DateTimeOffset?), decimal? minPieceSize = default(decimal?), decimal? minIncrement = default(decimal?), decimal? accruedInterestPerUnit = default(decimal?), List<ConsentAndTenderElection> consentAndTenderElections = default(List<ConsentAndTenderElection>), List<ConsentGrantedElection> consentGrantedElections = default(List<ConsentGrantedElection>), List<ConsentDeniedElection> consentDeniedElections = default(List<ConsentDeniedElection>), List<AbstainElection> abstainElections = default(List<AbstainElection>), List<UnknownProceedsElection> unknownProceedsElections = default(List<UnknownProceedsElection>), List<SecurityOfferElection> securityOfferElections = default(List<SecurityOfferElection>), List<CashAndSecurityOfferElection> cashAndSecurityOfferElections = default(List<CashAndSecurityOfferElection>), NewInstrument newInstrument = default(NewInstrument), decimal? fractionalUnitsCashPrice = default(decimal?), string fractionalUnitsCashCurrency = default(string), string fractionalUnitsRoundingConvention = default(string), int? fractionalUnitsDecimalPlaces = default(int?), List<ElectionProrationRate> electionProrationRates = default(List<ElectionProrationRate>), string acceptedQuantityRounding = default(string), InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
         {
-            this.RepurchaseQuantity = repurchaseQuantity;
             // to ensure "cashOfferElections" is required (not null)
             if (cashOfferElections == null)
             {
@@ -86,6 +87,7 @@ namespace Lusid.Sdk.Model
             this.TenderOfferElections = tenderOfferElections;
             this.PaymentDate = paymentDate;
             this.MarketDeadlineDate = marketDeadlineDate;
+            this.RepurchaseQuantity = repurchaseQuantity;
             this.ProrationRate = prorationRate;
             this.ResponseDeadlineDate = responseDeadlineDate;
             this.EarlyResponseDeadline = earlyResponseDeadline;
@@ -104,28 +106,30 @@ namespace Lusid.Sdk.Model
             this.FractionalUnitsCashCurrency = fractionalUnitsCashCurrency;
             this.FractionalUnitsRoundingConvention = fractionalUnitsRoundingConvention;
             this.FractionalUnitsDecimalPlaces = fractionalUnitsDecimalPlaces;
+            this.ElectionProrationRates = electionProrationRates;
+            this.AcceptedQuantityRounding = acceptedQuantityRounding;
         }
 
         /// <summary>
-        /// Payment date of the event.
+        /// Payment date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>Payment date of the event.</value>
+        /// <value>Payment date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "paymentDate", EmitDefaultValue = false)]
         public DateTimeOffset PaymentDate { get; set; }
 
         /// <summary>
-        /// Date set by the issuer or by an agent of the issuer as the latest date to respond to the offer. Must be before or equal to the PaymentDate.
+        /// Date set by the issuer or by an agent of the issuer as the latest date to respond to the offer. Must be before or equal to the PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>Date set by the issuer or by an agent of the issuer as the latest date to respond to the offer. Must be before or equal to the PaymentDate.</value>
+        /// <value>Date set by the issuer or by an agent of the issuer as the latest date to respond to the offer. Must be before or equal to the PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "marketDeadlineDate", EmitDefaultValue = false)]
         public DateTimeOffset MarketDeadlineDate { get; set; }
 
         /// <summary>
-        /// Quantity of the security to be repurchased.
+        /// Optional.  The quantity of the security that the offer announces across all holders.  It does not scale the booking of a holder, which follows the units that the holder instructed.  If not set, nothing is booked for a holding with no election instruction, under any election.
         /// </summary>
-        /// <value>Quantity of the security to be repurchased.</value>
-        [DataMember(Name = "repurchaseQuantity", IsRequired = true, EmitDefaultValue = true)]
-        public decimal RepurchaseQuantity { get; set; }
+        /// <value>Optional.  The quantity of the security that the offer announces across all holders.  It does not scale the booking of a holder, which follows the units that the holder instructed.  If not set, nothing is booked for a holding with no election instruction, under any election.</value>
+        [DataMember(Name = "repurchaseQuantity", EmitDefaultValue = true)]
+        public decimal? RepurchaseQuantity { get; set; }
 
         /// <summary>
         /// List of possible CashOfferElections for this event.    - The event requires at least one election of any type.    - Any number of CashOfferElections may be supplied.    - At most one election on the event may be the default, and at most one may be chosen.
@@ -149,9 +153,9 @@ namespace Lusid.Sdk.Model
         public List<TenderOfferElection> TenderOfferElections { get; set; }
 
         /// <summary>
-        /// The fraction used to calculate a proportional adjustment for RepurchaseQuantity when a full period is not used.  Defaults to 1 if not set. Must be greater than 0 and less than or equal to 1.
+        /// The share of the units each holder instructed that the offeror accepts.  Defaults to 1 if not set. Must be greater than 0 and less than or equal to 1.  An entry in ElectionProrationRates replaces it for that election.
         /// </summary>
-        /// <value>The fraction used to calculate a proportional adjustment for RepurchaseQuantity when a full period is not used.  Defaults to 1 if not set. Must be greater than 0 and less than or equal to 1.</value>
+        /// <value>The share of the units each holder instructed that the offeror accepts.  Defaults to 1 if not set. Must be greater than 0 and less than or equal to 1.  An entry in ElectionProrationRates replaces it for that election.</value>
         [DataMember(Name = "prorationRate", EmitDefaultValue = true)]
         public decimal ProrationRate { get; set; }
 
@@ -274,6 +278,20 @@ namespace Lusid.Sdk.Model
         public int? FractionalUnitsDecimalPlaces { get; set; }
 
         /// <summary>
+        /// Optional proration rates per election, keyed by election key. An entry replaces ProrationRate for that  election. An election without an entry uses ProrationRate. Each key must name a CashOffer, TenderOffer,  ConsentAndTender, SecurityOffer or CashAndSecurityOffer election of this event, one time, with a rate  that is greater than 0 and less than or equal to 1.
+        /// </summary>
+        /// <value>Optional proration rates per election, keyed by election key. An entry replaces ProrationRate for that  election. An election without an entry uses ProrationRate. Each key must name a CashOffer, TenderOffer,  ConsentAndTender, SecurityOffer or CashAndSecurityOffer election of this event, one time, with a rate  that is greater than 0 and less than or equal to 1.</value>
+        [DataMember(Name = "electionProrationRates", EmitDefaultValue = true)]
+        public List<ElectionProrationRate> ElectionProrationRates { get; set; }
+
+        /// <summary>
+        /// How the accepted quantity is placed on the tradable lot that MinPieceSize and MinIncrement set. RoundDown  rounds it down to the lot, or to a whole unit when no lot size is given, and the remainder stays in the  holding. CashInLieu accepts the unrounded quantity. When omitted, a quantity that is off the lot, or below  MinPieceSize, accepts nothing. Available values: RoundDown, CashInLieu.
+        /// </summary>
+        /// <value>How the accepted quantity is placed on the tradable lot that MinPieceSize and MinIncrement set. RoundDown  rounds it down to the lot, or to a whole unit when no lot size is given, and the remainder stays in the  holding. CashInLieu accepts the unrounded quantity. When omitted, a quantity that is off the lot, or below  MinPieceSize, accepts nothing. Available values: RoundDown, CashInLieu.</value>
+        [DataMember(Name = "acceptedQuantityRounding", EmitDefaultValue = true)]
+        public string AcceptedQuantityRounding { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -306,6 +324,8 @@ namespace Lusid.Sdk.Model
             sb.Append("  FractionalUnitsCashCurrency: ").Append(FractionalUnitsCashCurrency).Append("\n");
             sb.Append("  FractionalUnitsRoundingConvention: ").Append(FractionalUnitsRoundingConvention).Append("\n");
             sb.Append("  FractionalUnitsDecimalPlaces: ").Append(FractionalUnitsDecimalPlaces).Append("\n");
+            sb.Append("  ElectionProrationRates: ").Append(ElectionProrationRates).Append("\n");
+            sb.Append("  AcceptedQuantityRounding: ").Append(AcceptedQuantityRounding).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -353,7 +373,8 @@ namespace Lusid.Sdk.Model
                 ) && base.Equals(input) && 
                 (
                     this.RepurchaseQuantity == input.RepurchaseQuantity ||
-                    this.RepurchaseQuantity.Equals(input.RepurchaseQuantity)
+                    (this.RepurchaseQuantity != null &&
+                    this.RepurchaseQuantity.Equals(input.RepurchaseQuantity))
                 ) && base.Equals(input) && 
                 (
                     this.CashOfferElections == input.CashOfferElections ||
@@ -468,6 +489,17 @@ namespace Lusid.Sdk.Model
                     this.FractionalUnitsDecimalPlaces == input.FractionalUnitsDecimalPlaces ||
                     (this.FractionalUnitsDecimalPlaces != null &&
                     this.FractionalUnitsDecimalPlaces.Equals(input.FractionalUnitsDecimalPlaces))
+                ) && base.Equals(input) && 
+                (
+                    this.ElectionProrationRates == input.ElectionProrationRates ||
+                    this.ElectionProrationRates != null &&
+                    input.ElectionProrationRates != null &&
+                    this.ElectionProrationRates.SequenceEqual(input.ElectionProrationRates)
+                ) && base.Equals(input) && 
+                (
+                    this.AcceptedQuantityRounding == input.AcceptedQuantityRounding ||
+                    (this.AcceptedQuantityRounding != null &&
+                    this.AcceptedQuantityRounding.Equals(input.AcceptedQuantityRounding))
                 );
         }
 
@@ -488,7 +520,10 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.MarketDeadlineDate.GetHashCode();
                 }
-                hashCode = (hashCode * 59) + this.RepurchaseQuantity.GetHashCode();
+                if (this.RepurchaseQuantity != null)
+                {
+                    hashCode = (hashCode * 59) + this.RepurchaseQuantity.GetHashCode();
+                }
                 if (this.CashOfferElections != null)
                 {
                     hashCode = (hashCode * 59) + this.CashOfferElections.GetHashCode();
@@ -569,6 +604,14 @@ namespace Lusid.Sdk.Model
                 if (this.FractionalUnitsDecimalPlaces != null)
                 {
                     hashCode = (hashCode * 59) + this.FractionalUnitsDecimalPlaces.GetHashCode();
+                }
+                if (this.ElectionProrationRates != null)
+                {
+                    hashCode = (hashCode * 59) + this.ElectionProrationRates.GetHashCode();
+                }
+                if (this.AcceptedQuantityRounding != null)
+                {
+                    hashCode = (hashCode * 59) + this.AcceptedQuantityRounding.GetHashCode();
                 }
                 return hashCode;
             }

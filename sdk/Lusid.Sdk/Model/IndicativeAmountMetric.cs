@@ -23,7 +23,7 @@ using OpenAPIDateConverter = Lusid.Sdk.Client.OpenAPIDateConverter;
 namespace Lusid.Sdk.Model
 {
     /// <summary>
-    /// The amount a seed amount has grown to by the end of each period of the grid: the seed amount multiplied by  one plus the return since the start of the requested range, geometrically linking the period returns, or  by one plus the return over a window looking back from each period when one is given.
+    /// The amount a seed amount grows to: the seed amount multiplied by one plus the return over the metric&#39;s  window. Without a window that is the return of each period, as for the lookback &#39;PERIODRETURN&#39;, so every  period starts again from the seed amount.
     /// </summary>
     [DataContract(Name = "IndicativeAmountMetric")]
     public partial class IndicativeAmountMetric : IEquatable<IndicativeAmountMetric>, IValidatableObject
@@ -189,9 +189,9 @@ namespace Lusid.Sdk.Model
         IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // SeedAmount (string) maxLength
-            if (this.SeedAmount != null && this.SeedAmount.Length > 64)
+            if (this.SeedAmount != null && this.SeedAmount.Length > 256)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SeedAmount, length must be less than 64.", new [] { "SeedAmount" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SeedAmount, length must be less than 256.", new [] { "SeedAmount" });
             }
 
             // SeedAmount (string) minLength

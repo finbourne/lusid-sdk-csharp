@@ -38,13 +38,14 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="DrawingEvent" /> class.
         /// </summary>
-        /// <param name="paymentDate">Date the cash actually flows for the drawn portion of the holding..</param>
-        /// <param name="effectiveDate">Lottery Date (&#x3D; Record Date). Holdings are snapshotted at the close of this date to determine the affected balance..</param>
+        /// <param name="paymentDate">Date the cash actually flows for the drawn portion of the holding.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="effectiveDate">Lottery Date (&#x3D; Record Date). Holdings are snapshotted at the close of this date to determine the affected balance.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="affectedAmount">Affected face amount (AFFB) — the lottery-selected portion of the holding that is redeemed, applied uniformly  to every portfolio holding the instrument. Optional: because the lottery selects per holder, AFFB is normally  supplied per portfolio via an instrument event instruction instead. When supplied it must be strictly positive.  A portfolio with neither an instruction nor an event-level value is treated as unaffected (UNAF)..</param>
-        /// <param name="pricePerUnit">Redemption price per unit (OFFR / 100). Clean price convention.  Optional: AFFB is typically known before the issuer publishes OFFR, so a null price is permitted on upsert..</param>
+        /// <param name="pricePerUnit">Redemption price per unit of face (OFFR / 100). A clean price: accrued interest is paid separately and is set by  AccruedInterestPerUnit, never folded into this price.  Optional: AFFB is typically known before the issuer publishes OFFR, so a null price is permitted on upsert..</param>
         /// <param name="currency">Settlement currency for the redemption. (required).</param>
-        /// <param name="instrumentEventType">The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent. (required) (default to InstrumentEventTypeEnum.DrawingEvent).</param>
-        public DrawingEvent(DateTimeOffset paymentDate = default(DateTimeOffset), DateTimeOffset effectiveDate = default(DateTimeOffset), decimal? affectedAmount = default(decimal?), decimal? pricePerUnit = default(decimal?), string currency = default(string), InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
+        /// <param name="accruedInterestPerUnit">Accrued interest paid on the drawn units, per unit held (not per unit of face), with the same meaning as on  EarlyRedemptionEvent and TenderEvent. Optional: if left empty on a Bond or ComplexBond, LUSID sets it to the  bond&#39;s accrued interest per unit on the PaymentDate, or to zero when that is negative. Must not be negative..</param>
+        /// <param name="instrumentEventType">The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent. (required) (default to InstrumentEventTypeEnum.DrawingEvent).</param>
+        public DrawingEvent(DateTimeOffset paymentDate = default(DateTimeOffset), DateTimeOffset effectiveDate = default(DateTimeOffset), decimal? affectedAmount = default(decimal?), decimal? pricePerUnit = default(decimal?), string currency = default(string), decimal? accruedInterestPerUnit = default(decimal?), InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
         {
             // to ensure "currency" is required (not null)
             if (currency == null)
@@ -56,19 +57,20 @@ namespace Lusid.Sdk.Model
             this.EffectiveDate = effectiveDate;
             this.AffectedAmount = affectedAmount;
             this.PricePerUnit = pricePerUnit;
+            this.AccruedInterestPerUnit = accruedInterestPerUnit;
         }
 
         /// <summary>
-        /// Date the cash actually flows for the drawn portion of the holding.
+        /// Date the cash actually flows for the drawn portion of the holding.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>Date the cash actually flows for the drawn portion of the holding.</value>
+        /// <value>Date the cash actually flows for the drawn portion of the holding.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "paymentDate", EmitDefaultValue = false)]
         public DateTimeOffset PaymentDate { get; set; }
 
         /// <summary>
-        /// Lottery Date (&#x3D; Record Date). Holdings are snapshotted at the close of this date to determine the affected balance.
+        /// Lottery Date (&#x3D; Record Date). Holdings are snapshotted at the close of this date to determine the affected balance.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>Lottery Date (&#x3D; Record Date). Holdings are snapshotted at the close of this date to determine the affected balance.</value>
+        /// <value>Lottery Date (&#x3D; Record Date). Holdings are snapshotted at the close of this date to determine the affected balance.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "effectiveDate", EmitDefaultValue = false)]
         public DateTimeOffset EffectiveDate { get; set; }
 
@@ -80,9 +82,9 @@ namespace Lusid.Sdk.Model
         public decimal? AffectedAmount { get; set; }
 
         /// <summary>
-        /// Redemption price per unit (OFFR / 100). Clean price convention.  Optional: AFFB is typically known before the issuer publishes OFFR, so a null price is permitted on upsert.
+        /// Redemption price per unit of face (OFFR / 100). A clean price: accrued interest is paid separately and is set by  AccruedInterestPerUnit, never folded into this price.  Optional: AFFB is typically known before the issuer publishes OFFR, so a null price is permitted on upsert.
         /// </summary>
-        /// <value>Redemption price per unit (OFFR / 100). Clean price convention.  Optional: AFFB is typically known before the issuer publishes OFFR, so a null price is permitted on upsert.</value>
+        /// <value>Redemption price per unit of face (OFFR / 100). A clean price: accrued interest is paid separately and is set by  AccruedInterestPerUnit, never folded into this price.  Optional: AFFB is typically known before the issuer publishes OFFR, so a null price is permitted on upsert.</value>
         [DataMember(Name = "pricePerUnit", EmitDefaultValue = true)]
         public decimal? PricePerUnit { get; set; }
 
@@ -92,6 +94,13 @@ namespace Lusid.Sdk.Model
         /// <value>Settlement currency for the redemption.</value>
         [DataMember(Name = "currency", IsRequired = true, EmitDefaultValue = true)]
         public string Currency { get; set; }
+
+        /// <summary>
+        /// Accrued interest paid on the drawn units, per unit held (not per unit of face), with the same meaning as on  EarlyRedemptionEvent and TenderEvent. Optional: if left empty on a Bond or ComplexBond, LUSID sets it to the  bond&#39;s accrued interest per unit on the PaymentDate, or to zero when that is negative. Must not be negative.
+        /// </summary>
+        /// <value>Accrued interest paid on the drawn units, per unit held (not per unit of face), with the same meaning as on  EarlyRedemptionEvent and TenderEvent. Optional: if left empty on a Bond or ComplexBond, LUSID sets it to the  bond&#39;s accrued interest per unit on the PaymentDate, or to zero when that is negative. Must not be negative.</value>
+        [DataMember(Name = "accruedInterestPerUnit", EmitDefaultValue = true)]
+        public decimal? AccruedInterestPerUnit { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -107,6 +116,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  AffectedAmount: ").Append(AffectedAmount).Append("\n");
             sb.Append("  PricePerUnit: ").Append(PricePerUnit).Append("\n");
             sb.Append("  Currency: ").Append(Currency).Append("\n");
+            sb.Append("  AccruedInterestPerUnit: ").Append(AccruedInterestPerUnit).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -166,6 +176,11 @@ namespace Lusid.Sdk.Model
                     this.Currency == input.Currency ||
                     (this.Currency != null &&
                     this.Currency.Equals(input.Currency))
+                ) && base.Equals(input) && 
+                (
+                    this.AccruedInterestPerUnit == input.AccruedInterestPerUnit ||
+                    (this.AccruedInterestPerUnit != null &&
+                    this.AccruedInterestPerUnit.Equals(input.AccruedInterestPerUnit))
                 );
         }
 
@@ -197,6 +212,10 @@ namespace Lusid.Sdk.Model
                 if (this.Currency != null)
                 {
                     hashCode = (hashCode * 59) + this.Currency.GetHashCode();
+                }
+                if (this.AccruedInterestPerUnit != null)
+                {
+                    hashCode = (hashCode * 59) + this.AccruedInterestPerUnit.GetHashCode();
                 }
                 return hashCode;
             }

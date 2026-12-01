@@ -38,9 +38,10 @@ namespace Lusid.Sdk.Model
         /// <param name="holidayCalendars">The holiday calendar(s) that should be used in determining the date schedule.  Holiday calendar(s) are supplied by their names, for example, \&quot;CoppClark\&quot;.   Note that when the calendars are not available (e.g. when the user has insufficient permissions),   a recipe setting will be used to determine whether the whole batch should then fail or whether the calendar not being available should simply be ignored..</param>
         /// <param name="valuationDateTimes">If given, this is the exact set of dates on which to perform a valuation. This will replace/override all other specified values if given..</param>
         /// <param name="businessDayConvention">When Tenor is given and is not equal to \&quot;1D\&quot;, there may be cases where \&quot;date + tenor\&quot; land on non-business days around month end.  In that case, the BusinessDayConvention, e.g. modified following \&quot;MF\&quot; would be applied to determine the next GBD..</param>
+        /// <param name="varTimeZone">The IANA timezone identifier (e.g. \&quot;America/New_York\&quot;, \&quot;Asia/Hong_Kong\&quot;) to use when flooring  day-based lookback windows to local midnight. When not set, the time zone of the portfolios being  valued is used: they must all resolve to the same time zone, where a portfolio with no time zone  conventions counts as UTC, as does a reference portfolio, otherwise the request is rejected.  A portfolio group is valued in UTC unless this is set..</param>
         /// <param name="timelineId">timelineId.</param>
         /// <param name="closedPeriodId">Unique identifier for a closed period within a given timeline. If this field is specified, the TimelineId  field must also be specified. If given, this field defines the effective date of the request as the  EffectiveEnd of the given closed period..</param>
-        public ValuationSchedule(DateTimeOrCutLabel effectiveFrom = default(DateTimeOrCutLabel), DateTimeOrCutLabel effectiveAt = default(DateTimeOrCutLabel), string tenor = default(string), string rollConvention = default(string), List<string> holidayCalendars = default(List<string>), List<string> valuationDateTimes = default(List<string>), string businessDayConvention = default(string), ResourceId timelineId = default(ResourceId), string closedPeriodId = default(string))
+        public ValuationSchedule(DateTimeOrCutLabel effectiveFrom = default(DateTimeOrCutLabel), DateTimeOrCutLabel effectiveAt = default(DateTimeOrCutLabel), string tenor = default(string), string rollConvention = default(string), List<string> holidayCalendars = default(List<string>), List<string> valuationDateTimes = default(List<string>), string businessDayConvention = default(string), string varTimeZone = default(string), ResourceId timelineId = default(ResourceId), string closedPeriodId = default(string))
         {
             this.EffectiveFrom = effectiveFrom;
             this.EffectiveAt = effectiveAt;
@@ -49,6 +50,7 @@ namespace Lusid.Sdk.Model
             this.HolidayCalendars = holidayCalendars;
             this.ValuationDateTimes = valuationDateTimes;
             this.BusinessDayConvention = businessDayConvention;
+            this.VarTimeZone = varTimeZone;
             this.TimelineId = timelineId;
             this.ClosedPeriodId = closedPeriodId;
         }
@@ -103,6 +105,13 @@ namespace Lusid.Sdk.Model
         public string BusinessDayConvention { get; set; }
 
         /// <summary>
+        /// The IANA timezone identifier (e.g. \&quot;America/New_York\&quot;, \&quot;Asia/Hong_Kong\&quot;) to use when flooring  day-based lookback windows to local midnight. When not set, the time zone of the portfolios being  valued is used: they must all resolve to the same time zone, where a portfolio with no time zone  conventions counts as UTC, as does a reference portfolio, otherwise the request is rejected.  A portfolio group is valued in UTC unless this is set.
+        /// </summary>
+        /// <value>The IANA timezone identifier (e.g. \&quot;America/New_York\&quot;, \&quot;Asia/Hong_Kong\&quot;) to use when flooring  day-based lookback windows to local midnight. When not set, the time zone of the portfolios being  valued is used: they must all resolve to the same time zone, where a portfolio with no time zone  conventions counts as UTC, as does a reference portfolio, otherwise the request is rejected.  A portfolio group is valued in UTC unless this is set.</value>
+        [DataMember(Name = "timeZone", EmitDefaultValue = true)]
+        public string VarTimeZone { get; set; }
+
+        /// <summary>
         /// Gets or Sets TimelineId
         /// </summary>
         [DataMember(Name = "timelineId", EmitDefaultValue = false)]
@@ -130,6 +139,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  HolidayCalendars: ").Append(HolidayCalendars).Append("\n");
             sb.Append("  ValuationDateTimes: ").Append(ValuationDateTimes).Append("\n");
             sb.Append("  BusinessDayConvention: ").Append(BusinessDayConvention).Append("\n");
+            sb.Append("  VarTimeZone: ").Append(VarTimeZone).Append("\n");
             sb.Append("  TimelineId: ").Append(TimelineId).Append("\n");
             sb.Append("  ClosedPeriodId: ").Append(ClosedPeriodId).Append("\n");
             sb.Append("}\n");
@@ -205,6 +215,11 @@ namespace Lusid.Sdk.Model
                     this.BusinessDayConvention.Equals(input.BusinessDayConvention))
                 ) && 
                 (
+                    this.VarTimeZone == input.VarTimeZone ||
+                    (this.VarTimeZone != null &&
+                    this.VarTimeZone.Equals(input.VarTimeZone))
+                ) && 
+                (
                     this.TimelineId == input.TimelineId ||
                     (this.TimelineId != null &&
                     this.TimelineId.Equals(input.TimelineId))
@@ -252,6 +267,10 @@ namespace Lusid.Sdk.Model
                 if (this.BusinessDayConvention != null)
                 {
                     hashCode = (hashCode * 59) + this.BusinessDayConvention.GetHashCode();
+                }
+                if (this.VarTimeZone != null)
+                {
+                    hashCode = (hashCode * 59) + this.VarTimeZone.GetHashCode();
                 }
                 if (this.TimelineId != null)
                 {
@@ -306,6 +325,18 @@ namespace Lusid.Sdk.Model
             if (this.BusinessDayConvention != null && this.BusinessDayConvention.Length < 0)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for BusinessDayConvention, length must be greater than 0.", new [] { "BusinessDayConvention" });
+            }
+
+            // VarTimeZone (string) maxLength
+            if (this.VarTimeZone != null && this.VarTimeZone.Length > 50)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VarTimeZone, length must be less than 50.", new [] { "VarTimeZone" });
+            }
+
+            // VarTimeZone (string) minLength
+            if (this.VarTimeZone != null && this.VarTimeZone.Length < 0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VarTimeZone, length must be greater than 0.", new [] { "VarTimeZone" });
             }
 
             // ClosedPeriodId (string) maxLength

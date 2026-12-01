@@ -39,7 +39,7 @@ namespace Lusid.Sdk.Model
         /// <param name="href">The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime..</param>
         /// <param name="valuationPointCode">The code of the Valuation Point..</param>
         /// <param name="navTypeCode">The navTypeCode of the Fund Calendar Entry. This is the code of the NAV type that this Calendar Entry is associated with..</param>
-        /// <param name="status">The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Unofficial. (required).</param>
+        /// <param name="status">The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Initialising, Unofficial. (required).</param>
         /// <param name="applyClearDown">Indicates whether a clear down was applied when the Valuation Point was created..</param>
         /// <param name="effectiveAt">The effective time of the Valuation Point. (required).</param>
         /// <param name="previous">previous.</param>
@@ -87,9 +87,9 @@ namespace Lusid.Sdk.Model
         public string NavTypeCode { get; set; }
 
         /// <summary>
-        /// The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Unofficial.
+        /// The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Initialising, Unofficial.
         /// </summary>
-        /// <value>The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Unofficial.</value>
+        /// <value>The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Initialising, Unofficial.</value>
         [DataMember(Name = "status", IsRequired = true, EmitDefaultValue = true)]
         public string Status { get; set; }
 

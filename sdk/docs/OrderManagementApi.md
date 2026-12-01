@@ -5,19 +5,19 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
 | [**BookTransactions**](OrderManagementApi.md#booktransactions) | **POST** /api/ordermanagement/booktransactions | BookTransactions: Books transactions using specific allocations as a source. |
-| [**CancelOrders**](OrderManagementApi.md#cancelorders) | **POST** /api/ordermanagement/cancelorders | [EARLY ACCESS] CancelOrders: Cancel existing orders |
-| [**CancelOrdersAndMoveRemaining**](OrderManagementApi.md#cancelordersandmoveremaining) | **POST** /api/ordermanagement/cancelordersandmoveremaining | [EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks |
-| [**CancelPlacements**](OrderManagementApi.md#cancelplacements) | **POST** /api/ordermanagement/$cancelplacements | [EARLY ACCESS] CancelPlacements: Cancel existing placements |
+| [**CancelOrders**](OrderManagementApi.md#cancelorders) | **POST** /api/ordermanagement/cancelorders | CancelOrders: Cancel existing orders |
+| [**CancelOrdersAndMoveRemaining**](OrderManagementApi.md#cancelordersandmoveremaining) | **POST** /api/ordermanagement/cancelordersandmoveremaining | CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks |
+| [**CancelPlacements**](OrderManagementApi.md#cancelplacements) | **POST** /api/ordermanagement/$cancelplacements | CancelPlacements: Cancel existing placements |
 | [**CreateOrders**](OrderManagementApi.md#createorders) | **POST** /api/ordermanagement/createorders | CreateOrders: Create Orders and create/update Block |
 | [**GetOrderHistory**](OrderManagementApi.md#getorderhistory) | **GET** /api/ordermanagement/order/{scope}/{code}/$history | GetOrderHistory: Get the history of an order and related entity changes |
-| [**MoveOrders**](OrderManagementApi.md#moveorders) | **POST** /api/ordermanagement/moveorders | [EARLY ACCESS] MoveOrders: Move orders to new or existing block |
-| [**PlaceBlocks**](OrderManagementApi.md#placeblocks) | **POST** /api/ordermanagement/placeblocks | [EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests. |
+| [**MoveOrders**](OrderManagementApi.md#moveorders) | **POST** /api/ordermanagement/moveorders | MoveOrders: Move orders to new or existing block |
+| [**PlaceBlocks**](OrderManagementApi.md#placeblocks) | **POST** /api/ordermanagement/placeblocks | PlaceBlocks: Places blocks for a given list of placement requests. |
 | [**PreviewBlocks**](OrderManagementApi.md#previewblocks) | **POST** /api/ordermanagement/$previewblocks | PreviewBlocks: Preview the blocks a set of orders would form |
 | [**RunAllocationService**](OrderManagementApi.md#runallocationservice) | **POST** /api/ordermanagement/allocate | RunAllocationService: Runs the Allocation Service |
 | [**RunAllocationServiceWithWeights**](OrderManagementApi.md#runallocationservicewithweights) | **POST** /api/ordermanagement/allocate/weighted | RunAllocationServiceWithWeights: Runs the Allocation Service with portfolio weights |
 | [**SweepBlocks**](OrderManagementApi.md#sweepblocks) | **POST** /api/ordermanagement/sweepblocks | [EXPERIMENTAL] SweepBlocks: Sweeps specified blocks, for each block that meets the requirements. The request may be partially successful. |
-| [**UpdateOrders**](OrderManagementApi.md#updateorders) | **POST** /api/ordermanagement/updateorders | [EARLY ACCESS] UpdateOrders: Update existing orders |
-| [**UpdatePlacements**](OrderManagementApi.md#updateplacements) | **POST** /api/ordermanagement/$updateplacements | [EARLY ACCESS] UpdatePlacements: Update existing placements |
+| [**UpdateOrders**](OrderManagementApi.md#updateorders) | **POST** /api/ordermanagement/updateorders | UpdateOrders: Update existing orders |
+| [**UpdatePlacements**](OrderManagementApi.md#updateplacements) | **POST** /api/ordermanagement/$updateplacements | UpdatePlacements: Update existing placements |
 
 <a id="booktransactions"></a>
 # **BookTransactions**
@@ -140,7 +140,7 @@ catch (ApiException e)
 # **CancelOrders**
 > CancelOrdersResponse CancelOrders (Dictionary<string, ResourceId> requestBody)
 
-[EARLY ACCESS] CancelOrders: Cancel existing orders
+CancelOrders: Cancel existing orders
 
 The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
 
@@ -190,7 +190,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // CancelOrdersResponse result = apiInstance.CancelOrders(requestBody, opts: opts);
 
-                // [EARLY ACCESS] CancelOrders: Cancel existing orders
+                // CancelOrders: Cancel existing orders
                 CancelOrdersResponse result = apiInstance.CancelOrders(requestBody);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -210,7 +210,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] CancelOrders: Cancel existing orders
+    // CancelOrders: Cancel existing orders
     ApiResponse<CancelOrdersResponse> response = apiInstance.CancelOrdersWithHttpInfo(requestBody);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
@@ -253,7 +253,7 @@ catch (ApiException e)
 # **CancelOrdersAndMoveRemaining**
 > CancelOrdersAndMoveRemainingResponse CancelOrdersAndMoveRemaining (Dictionary<string, CancelOrdersAndMoveRemainingRequest> requestBody)
 
-[EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
+CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
 
 Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.
 
@@ -303,7 +303,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // CancelOrdersAndMoveRemainingResponse result = apiInstance.CancelOrdersAndMoveRemaining(requestBody, opts: opts);
 
-                // [EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
+                // CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
                 CancelOrdersAndMoveRemainingResponse result = apiInstance.CancelOrdersAndMoveRemaining(requestBody);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -323,7 +323,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
+    // CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
     ApiResponse<CancelOrdersAndMoveRemainingResponse> response = apiInstance.CancelOrdersAndMoveRemainingWithHttpInfo(requestBody);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
@@ -366,7 +366,7 @@ catch (ApiException e)
 # **CancelPlacements**
 > CancelPlacementsResponse CancelPlacements (Dictionary<string, ResourceId> requestBody)
 
-[EARLY ACCESS] CancelPlacements: Cancel existing placements
+CancelPlacements: Cancel existing placements
 
 The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
 
@@ -416,7 +416,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // CancelPlacementsResponse result = apiInstance.CancelPlacements(requestBody, opts: opts);
 
-                // [EARLY ACCESS] CancelPlacements: Cancel existing placements
+                // CancelPlacements: Cancel existing placements
                 CancelPlacementsResponse result = apiInstance.CancelPlacements(requestBody);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -436,7 +436,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] CancelPlacements: Cancel existing placements
+    // CancelPlacements: Cancel existing placements
     ApiResponse<CancelPlacementsResponse> response = apiInstance.CancelPlacementsWithHttpInfo(requestBody);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
@@ -710,7 +710,7 @@ catch (ApiException e)
 # **MoveOrders**
 > ResourceListOfMovedOrderToDifferentBlockResponse MoveOrders (MoveOrdersToDifferentBlocksRequest moveOrdersToDifferentBlocksRequest)
 
-[EARLY ACCESS] MoveOrders: Move orders to new or existing block
+MoveOrders: Move orders to new or existing block
 
 Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.
 
@@ -760,7 +760,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // ResourceListOfMovedOrderToDifferentBlockResponse result = apiInstance.MoveOrders(moveOrdersToDifferentBlocksRequest, opts: opts);
 
-                // [EARLY ACCESS] MoveOrders: Move orders to new or existing block
+                // MoveOrders: Move orders to new or existing block
                 ResourceListOfMovedOrderToDifferentBlockResponse result = apiInstance.MoveOrders(moveOrdersToDifferentBlocksRequest);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -780,7 +780,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] MoveOrders: Move orders to new or existing block
+    // MoveOrders: Move orders to new or existing block
     ApiResponse<ResourceListOfMovedOrderToDifferentBlockResponse> response = apiInstance.MoveOrdersWithHttpInfo(moveOrdersToDifferentBlocksRequest);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
@@ -823,7 +823,7 @@ catch (ApiException e)
 # **PlaceBlocks**
 > ResourceListOfPlacement PlaceBlocks (PlaceBlocksRequest? placeBlocksRequest = null)
 
-[EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests.
+PlaceBlocks: Places blocks for a given list of placement requests.
 
 The referenced block's existence will be verified.
 
@@ -873,7 +873,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // ResourceListOfPlacement result = apiInstance.PlaceBlocks(placeBlocksRequest, opts: opts);
 
-                // [EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests.
+                // PlaceBlocks: Places blocks for a given list of placement requests.
                 ResourceListOfPlacement result = apiInstance.PlaceBlocks(placeBlocksRequest);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -893,7 +893,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests.
+    // PlaceBlocks: Places blocks for a given list of placement requests.
     ApiResponse<ResourceListOfPlacement> response = apiInstance.PlaceBlocksWithHttpInfo(placeBlocksRequest);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
@@ -1400,7 +1400,7 @@ catch (ApiException e)
 # **UpdateOrders**
 > UpdateOrdersResponse UpdateOrders (Dictionary<string, OrderUpdateRequest> requestBody)
 
-[EARLY ACCESS] UpdateOrders: Update existing orders
+UpdateOrders: Update existing orders
 
 The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
 
@@ -1450,7 +1450,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // UpdateOrdersResponse result = apiInstance.UpdateOrders(requestBody, opts: opts);
 
-                // [EARLY ACCESS] UpdateOrders: Update existing orders
+                // UpdateOrders: Update existing orders
                 UpdateOrdersResponse result = apiInstance.UpdateOrders(requestBody);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -1470,7 +1470,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] UpdateOrders: Update existing orders
+    // UpdateOrders: Update existing orders
     ApiResponse<UpdateOrdersResponse> response = apiInstance.UpdateOrdersWithHttpInfo(requestBody);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
@@ -1513,7 +1513,7 @@ catch (ApiException e)
 # **UpdatePlacements**
 > UpdatePlacementsResponse UpdatePlacements (Dictionary<string, PlacementUpdateRequest> requestBody)
 
-[EARLY ACCESS] UpdatePlacements: Update existing placements
+UpdatePlacements: Update existing placements
 
 The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
 
@@ -1563,7 +1563,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // UpdatePlacementsResponse result = apiInstance.UpdatePlacements(requestBody, opts: opts);
 
-                // [EARLY ACCESS] UpdatePlacements: Update existing placements
+                // UpdatePlacements: Update existing placements
                 UpdatePlacementsResponse result = apiInstance.UpdatePlacements(requestBody);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -1583,7 +1583,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] UpdatePlacements: Update existing placements
+    // UpdatePlacements: Update existing placements
     ApiResponse<UpdatePlacementsResponse> response = apiInstance.UpdatePlacementsWithHttpInfo(requestBody);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));

@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **PayableAmount** | **decimal** | The accrued balance that became payable at this valuation point: the previous valuation point&#39;s AccruedBalance plus the accrual through the end of the PayableDate, less what the fund&#39;s own transactions tagged with the fee&#39;s code in a Transaction/&lt;fund scope&gt;/FeeCode property deemed payable on or before it. Several payable dates in one window give one combined payable. Never negative: zero when the window holds no payable date, or when the balance due is not positive, as when tagged transactions already deemed more than was due. A share class&#39;s PayableAmount is its share of the fund&#39;s, apportioned by each class&#39;s balance due before deems, so the classes&#39; add up to the fund&#39;s. | [optional] 
 **AccruedBalance** | **decimal** | The amount accrued and not yet payable. It resets on a payable date, unlike TotalAccrual, and the total consideration of each of the fund&#39;s transactions in the valuation point&#39;s window tagged with the fee&#39;s code in a Transaction/&lt;fund scope&gt;/FeeCode property comes off it. A negative balance, from deeming more than was due, nets off later accruals before anything is payable again, as a prepaid fee does. | [optional] 
 **PreviousAccruedBalance** | **decimal** | The previous valuation point&#39;s AccruedBalance. | [optional] 
+**CalculationDetails** | [**FeeCalculationDetails**](FeeCalculationDetails.md) |  | [optional] 
 **Links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] 
 
 ```csharp
@@ -31,6 +32,8 @@ string name = "name";decimal? calculationBase = "example calculationBase";decima
 bool feeCapApplied = //"True";
 bool feeFloorApplied = //"True";
 bool isPayableDate = //"True";decimal? payableAmount = "example payableAmount";decimal? accruedBalance = "example accruedBalance";decimal? previousAccruedBalance = "example previousAccruedBalance";
+FeeCalculationDetails? calculationDetails = new FeeCalculationDetails();
+
 List<Link> links = new List<Link>();
 
 FeeAccrual feeAccrualInstance = new FeeAccrual(
@@ -50,6 +53,7 @@ FeeAccrual feeAccrualInstance = new FeeAccrual(
     payableAmount: payableAmount,
     accruedBalance: accruedBalance,
     previousAccruedBalance: previousAccruedBalance,
+    calculationDetails: calculationDetails,
     links: links);
 ```
 

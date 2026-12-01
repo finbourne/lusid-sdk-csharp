@@ -70,8 +70,11 @@ namespace Lusid.Sdk.Model
         /// <param name="receipts">The cash received against the event, in the order it was recorded..</param>
         /// <param name="refundPayments">The refunds paid out against the event to investors whose receipts exceeded what they owed, in the order they were recorded..</param>
         /// <param name="transferees">For a Transfer event, each transferee the booking gives a line: the line, and the investment account it is opened under. On a dry run, the account and line the booking would create; on a booking, what it created. Empty on every other event..</param>
+        /// <param name="defaultedEventId">defaultedEventId.</param>
+        /// <param name="defaulters">For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none..</param>
+        /// <param name="uncoveredShortfall">For a Default event, the part of the shortfall that no line could be overcalled for, which stays with the defaulters. Zero when the overcall covers the shortfall; the whole shortfall when every line on the call defaults..</param>
         /// <param name="links">links.</param>
-        public AllocationEvent(string href = default(string), ResourceId id = default(ResourceId), string description = default(string), ResourceId allocationMapId = default(ResourceId), string eventType = default(string), decimal amount = default(decimal), string currency = default(string), DateTimeOffset eventDate = default(DateTimeOffset), string status = default(string), string basisSource = default(string), List<AllocationMapAllocation> allocations = default(List<AllocationMapAllocation>), string bookingReference = default(string), DateTimeOffset? bookedAt = default(DateTimeOffset?), string reallocationReason = default(string), List<AllocationEventComponent> components = default(List<AllocationEventComponent>), List<AllocationEventRoundingResidual> residuals = default(List<AllocationEventRoundingResidual>), AllocationEventBasisDiagnostics basisDiagnostics = default(AllocationEventBasisDiagnostics), List<string> writtenIds = default(List<string>), List<AllocationEventBookingError> bookingErrors = default(List<AllocationEventBookingError>), List<AllocationEventBookingWarning> warnings = default(List<AllocationEventBookingWarning>), List<AllocationEventTransfer> transfers = default(List<AllocationEventTransfer>), AllocationEventEqualisation equalisation = default(AllocationEventEqualisation), List<AllocationEventUseOfProceeds> useOfProceeds = default(List<AllocationEventUseOfProceeds>), AllocationEventDealFunding dealFunding = default(AllocationEventDealFunding), ModelVersion varVersion = default(ModelVersion), ResourceId parentAllocationEventId = default(ResourceId), ResourceId replaces = default(ResourceId), AllocationEventReversal reversal = default(AllocationEventReversal), DateTimeOffset? noticeDate = default(DateTimeOffset?), DateTimeOffset? dueDate = default(DateTimeOffset?), DateTimeOffset? settlementDate = default(DateTimeOffset?), List<AllocationEventReceipt> receipts = default(List<AllocationEventReceipt>), List<AllocationEventRefundPayment> refundPayments = default(List<AllocationEventRefundPayment>), List<AllocationEventTransferee> transferees = default(List<AllocationEventTransferee>), List<Link> links = default(List<Link>))
+        public AllocationEvent(string href = default(string), ResourceId id = default(ResourceId), string description = default(string), ResourceId allocationMapId = default(ResourceId), string eventType = default(string), decimal amount = default(decimal), string currency = default(string), DateTimeOffset eventDate = default(DateTimeOffset), string status = default(string), string basisSource = default(string), List<AllocationMapAllocation> allocations = default(List<AllocationMapAllocation>), string bookingReference = default(string), DateTimeOffset? bookedAt = default(DateTimeOffset?), string reallocationReason = default(string), List<AllocationEventComponent> components = default(List<AllocationEventComponent>), List<AllocationEventRoundingResidual> residuals = default(List<AllocationEventRoundingResidual>), AllocationEventBasisDiagnostics basisDiagnostics = default(AllocationEventBasisDiagnostics), List<string> writtenIds = default(List<string>), List<AllocationEventBookingError> bookingErrors = default(List<AllocationEventBookingError>), List<AllocationEventBookingWarning> warnings = default(List<AllocationEventBookingWarning>), List<AllocationEventTransfer> transfers = default(List<AllocationEventTransfer>), AllocationEventEqualisation equalisation = default(AllocationEventEqualisation), List<AllocationEventUseOfProceeds> useOfProceeds = default(List<AllocationEventUseOfProceeds>), AllocationEventDealFunding dealFunding = default(AllocationEventDealFunding), ModelVersion varVersion = default(ModelVersion), ResourceId parentAllocationEventId = default(ResourceId), ResourceId replaces = default(ResourceId), AllocationEventReversal reversal = default(AllocationEventReversal), DateTimeOffset? noticeDate = default(DateTimeOffset?), DateTimeOffset? dueDate = default(DateTimeOffset?), DateTimeOffset? settlementDate = default(DateTimeOffset?), List<AllocationEventReceipt> receipts = default(List<AllocationEventReceipt>), List<AllocationEventRefundPayment> refundPayments = default(List<AllocationEventRefundPayment>), List<AllocationEventTransferee> transferees = default(List<AllocationEventTransferee>), ResourceId defaultedEventId = default(ResourceId), List<AllocationEventDefaulter> defaulters = default(List<AllocationEventDefaulter>), decimal? uncoveredShortfall = default(decimal?), List<Link> links = default(List<Link>))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -137,6 +140,9 @@ namespace Lusid.Sdk.Model
             this.Receipts = receipts;
             this.RefundPayments = refundPayments;
             this.Transferees = transferees;
+            this.DefaultedEventId = defaultedEventId;
+            this.Defaulters = defaulters;
+            this.UncoveredShortfall = uncoveredShortfall;
             this.Links = links;
         }
 
@@ -370,6 +376,26 @@ namespace Lusid.Sdk.Model
         public List<AllocationEventTransferee> Transferees { get; set; }
 
         /// <summary>
+        /// Gets or Sets DefaultedEventId
+        /// </summary>
+        [DataMember(Name = "defaultedEventId", EmitDefaultValue = false)]
+        public ResourceId DefaultedEventId { get; set; }
+
+        /// <summary>
+        /// For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none.
+        /// </summary>
+        /// <value>For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none.</value>
+        [DataMember(Name = "defaulters", EmitDefaultValue = true)]
+        public List<AllocationEventDefaulter> Defaulters { get; set; }
+
+        /// <summary>
+        /// For a Default event, the part of the shortfall that no line could be overcalled for, which stays with the defaulters. Zero when the overcall covers the shortfall; the whole shortfall when every line on the call defaults.
+        /// </summary>
+        /// <value>For a Default event, the part of the shortfall that no line could be overcalled for, which stays with the defaulters. Zero when the overcall covers the shortfall; the whole shortfall when every line on the call defaults.</value>
+        [DataMember(Name = "uncoveredShortfall", EmitDefaultValue = true)]
+        public decimal? UncoveredShortfall { get; set; }
+
+        /// <summary>
         /// Gets or Sets Links
         /// </summary>
         [DataMember(Name = "links", EmitDefaultValue = true)]
@@ -417,6 +443,9 @@ namespace Lusid.Sdk.Model
             sb.Append("  Receipts: ").Append(Receipts).Append("\n");
             sb.Append("  RefundPayments: ").Append(RefundPayments).Append("\n");
             sb.Append("  Transferees: ").Append(Transferees).Append("\n");
+            sb.Append("  DefaultedEventId: ").Append(DefaultedEventId).Append("\n");
+            sb.Append("  Defaulters: ").Append(Defaulters).Append("\n");
+            sb.Append("  UncoveredShortfall: ").Append(UncoveredShortfall).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -634,6 +663,22 @@ namespace Lusid.Sdk.Model
                     this.Transferees.SequenceEqual(input.Transferees)
                 ) && 
                 (
+                    this.DefaultedEventId == input.DefaultedEventId ||
+                    (this.DefaultedEventId != null &&
+                    this.DefaultedEventId.Equals(input.DefaultedEventId))
+                ) && 
+                (
+                    this.Defaulters == input.Defaulters ||
+                    this.Defaulters != null &&
+                    input.Defaulters != null &&
+                    this.Defaulters.SequenceEqual(input.Defaulters)
+                ) && 
+                (
+                    this.UncoveredShortfall == input.UncoveredShortfall ||
+                    (this.UncoveredShortfall != null &&
+                    this.UncoveredShortfall.Equals(input.UncoveredShortfall))
+                ) && 
+                (
                     this.Links == input.Links ||
                     this.Links != null &&
                     input.Links != null &&
@@ -782,6 +827,18 @@ namespace Lusid.Sdk.Model
                 if (this.Transferees != null)
                 {
                     hashCode = (hashCode * 59) + this.Transferees.GetHashCode();
+                }
+                if (this.DefaultedEventId != null)
+                {
+                    hashCode = (hashCode * 59) + this.DefaultedEventId.GetHashCode();
+                }
+                if (this.Defaulters != null)
+                {
+                    hashCode = (hashCode * 59) + this.Defaulters.GetHashCode();
+                }
+                if (this.UncoveredShortfall != null)
+                {
+                    hashCode = (hashCode * 59) + this.UncoveredShortfall.GetHashCode();
                 }
                 if (this.Links != null)
                 {

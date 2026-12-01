@@ -15,6 +15,8 @@ Name | Type | Description | Notes
 **RuleDescription** | **string** |  | 
 **Outcome** | **string** |  | 
 **Properties** | [**Dictionary&lt;string, PerpetualProperty&gt;**](PerpetualProperty.md) |  | [optional] 
+**PortfolioResults** | [**List&lt;ComplianceRulePortfolioResult&gt;**](ComplianceRulePortfolioResult.md) |  | [optional] 
+**PortfolioResultsAvailable** | **bool** |  | 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -31,6 +33,8 @@ string ruleName = "ruleName";
 string ruleDescription = "ruleDescription";
 string outcome = "outcome";
 Dictionary<string, PerpetualProperty> properties = new Dictionary<string, PerpetualProperty>();
+List<ComplianceRulePortfolioResult> portfolioResults = new List<ComplianceRulePortfolioResult>();
+bool portfolioResultsAvailable = //"True";
 
 ComplianceRuleResultDetail complianceRuleResultDetailInstance = new ComplianceRuleResultDetail(
     ruleId: ruleId,
@@ -43,7 +47,9 @@ ComplianceRuleResultDetail complianceRuleResultDetailInstance = new ComplianceRu
     ruleName: ruleName,
     ruleDescription: ruleDescription,
     outcome: outcome,
-    properties: properties);
+    properties: properties,
+    portfolioResults: portfolioResults,
+    portfolioResultsAvailable: portfolioResultsAvailable);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

@@ -414,7 +414,9 @@ namespace Lusid.Sdk.Client
             T result = response.Data;
             string rawContent = response.Content;
             
-            var errorDescription = response.ErrorException?.ToString() ?? response.ErrorMessage;
+            var errorDescription = response.IsSuccessStatusCode && response.ErrorException != null
+                ? $"Unable to read response with status code {response.StatusCode}: {response.ErrorException.Message}"
+                : response.ErrorException?.ToString() ?? response.ErrorMessage;
             var transformed = new ApiResponse<T>(response.StatusCode, new Multimap<string, string>(StringComparer.OrdinalIgnoreCase), result, rawContent)
             {
                 ErrorText = errorDescription
@@ -429,6 +431,50 @@ namespace Lusid.Sdk.Client
             }
             
             return transformed;
+        }
+
+        private static bool IsRawResultType(Type type) =>
+            type == typeof(Stream) || type == typeof(byte[]) || type == typeof(string);
+
+        private static void SetResponseData<T>(Response<T> response)
+        {
+            if (response.IsSuccessStatusCode && IsRawResultType(typeof(T)) &&
+                response.ResponseStatus == ResponseStatus.Error && response.RawBytes != null)
+            {
+                response.ResponseStatus = ResponseStatus.Completed;
+                response.ErrorException = null;
+                response.ErrorMessage = null;
+            }
+
+            if (!response.IsSuccessful)
+            {
+                return;
+            }
+
+            // if the response type is oneOf/anyOf, call FromJSON to deserialize the data
+            if (typeof(Lusid.Sdk.Model.AbstractOpenAPISchema).IsAssignableFrom(typeof(T)))
+            {
+                try
+                {
+                    response.Data = (T) typeof(T).GetMethod("FromJson").Invoke(null, new object[] { response.Content });
+                }
+                catch (Exception ex)
+                {
+                    throw ex.InnerException != null ? ex.InnerException : ex;
+                }
+            }
+            else if (typeof(T) == typeof(Stream)) // for binary response
+            {
+                response.Data = (T)(object)new MemoryStream(response.RawBytes ?? Array.Empty<byte>());
+            }
+            else if (typeof(T) == typeof(byte[])) // for byte response
+            {
+                response.Data = (T)(object)response.RawBytes;
+            }
+            else if (typeof(T) == typeof(string)) // for string response
+            {
+                response.Data = (T)(object)response.Content;
+            }
         }
 
         private ApiResponse<T> Exec<T>(Request request, RequestOptions options, IReadableConfiguration configuration)
@@ -483,33 +529,7 @@ namespace Lusid.Sdk.Client
                 response = client.Execute<T>(request);
             }
 
-            if (response.IsSuccessful)
-            {
-                // if the response type is oneOf/anyOf, call FromJSON to deserialize the data
-                if (typeof(Lusid.Sdk.Model.AbstractOpenAPISchema).IsAssignableFrom(typeof(T)))
-                {
-                    try
-                    {
-                        response.Data = (T) typeof(T).GetMethod("FromJson").Invoke(null, new object[] { response.Content });
-                    }
-                    catch (Exception ex)
-                    {
-                        throw ex.InnerException != null ? ex.InnerException : ex;
-                    }
-                }
-                else if (typeof(T).Name == "Stream") // for binary response
-                {
-                    response.Data = (T)(object)new MemoryStream(response.RawBytes);
-                }
-                else if (typeof(T).Name == "Byte[]") // for byte response
-                {
-                    response.Data = (T)(object)response.RawBytes;
-                }
-                else if (typeof(T).Name == "String") // for string response
-                {
-                    response.Data = (T)(object)response.Content;
-                }
-            }
+            SetResponseData(response);
 
             InterceptResponse(request, response);
 
@@ -583,22 +603,7 @@ namespace Lusid.Sdk.Client
                 response = await client.ExecuteAsync<T>(request, cancellationToken).ConfigureAwait(false);
             }
 
-            if (response.IsSuccessful)
-            {
-                // if the response type is oneOf/anyOf, call FromJSON to deserialize the data
-                if (typeof(Lusid.Sdk.Model.AbstractOpenAPISchema).IsAssignableFrom(typeof(T)))
-                {
-                    response.Data = (T) typeof(T).GetMethod("FromJson").Invoke(null, new object[] { response.Content });
-                }
-                else if (typeof(T).Name == "Stream") // for binary response
-                {
-                    response.Data = (T)(object)new MemoryStream(response.RawBytes);
-                }
-                else if (typeof(T).Name == "Byte[]") // for byte response
-                {
-                    response.Data = (T)(object)response.RawBytes;
-                }
-            }
+            SetResponseData(response);
 
             InterceptResponse(request, response);
 

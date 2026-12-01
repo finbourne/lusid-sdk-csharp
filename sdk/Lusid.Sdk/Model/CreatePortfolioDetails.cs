@@ -38,7 +38,8 @@ namespace Lusid.Sdk.Model
         /// <param name="chargeableGainsRegime">The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains..</param>
         /// <param name="amortisationHorizon">amortisationHorizon.</param>
         /// <param name="whtParameters">whtParameters.</param>
-        public CreatePortfolioDetails(ResourceId corporateActionSourceId = default(ResourceId), string taxLotSelectionCostBasis = default(string), FractionalUnitsTrueUpConfiguration fractionalUnitsTrueUpConfiguration = default(FractionalUnitsTrueUpConfiguration), string holdingsFungibility = default(string), string chargeableGainsRegime = default(string), AmortisationHorizon amortisationHorizon = default(AmortisationHorizon), WhtParameters whtParameters = default(WhtParameters))
+        /// <param name="timeZoneConventions">timeZoneConventions.</param>
+        public CreatePortfolioDetails(ResourceId corporateActionSourceId = default(ResourceId), string taxLotSelectionCostBasis = default(string), FractionalUnitsTrueUpConfiguration fractionalUnitsTrueUpConfiguration = default(FractionalUnitsTrueUpConfiguration), string holdingsFungibility = default(string), string chargeableGainsRegime = default(string), AmortisationHorizon amortisationHorizon = default(AmortisationHorizon), WhtParameters whtParameters = default(WhtParameters), PortfolioTimeZoneConventions timeZoneConventions = default(PortfolioTimeZoneConventions))
         {
             this.CorporateActionSourceId = corporateActionSourceId;
             this.TaxLotSelectionCostBasis = taxLotSelectionCostBasis;
@@ -47,6 +48,7 @@ namespace Lusid.Sdk.Model
             this.ChargeableGainsRegime = chargeableGainsRegime;
             this.AmortisationHorizon = amortisationHorizon;
             this.WhtParameters = whtParameters;
+            this.TimeZoneConventions = timeZoneConventions;
         }
 
         /// <summary>
@@ -95,6 +97,12 @@ namespace Lusid.Sdk.Model
         public WhtParameters WhtParameters { get; set; }
 
         /// <summary>
+        /// Gets or Sets TimeZoneConventions
+        /// </summary>
+        [DataMember(Name = "timeZoneConventions", EmitDefaultValue = false)]
+        public PortfolioTimeZoneConventions TimeZoneConventions { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -109,6 +117,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  ChargeableGainsRegime: ").Append(ChargeableGainsRegime).Append("\n");
             sb.Append("  AmortisationHorizon: ").Append(AmortisationHorizon).Append("\n");
             sb.Append("  WhtParameters: ").Append(WhtParameters).Append("\n");
+            sb.Append("  TimeZoneConventions: ").Append(TimeZoneConventions).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -178,6 +187,11 @@ namespace Lusid.Sdk.Model
                     this.WhtParameters == input.WhtParameters ||
                     (this.WhtParameters != null &&
                     this.WhtParameters.Equals(input.WhtParameters))
+                ) && 
+                (
+                    this.TimeZoneConventions == input.TimeZoneConventions ||
+                    (this.TimeZoneConventions != null &&
+                    this.TimeZoneConventions.Equals(input.TimeZoneConventions))
                 );
         }
 
@@ -217,6 +231,10 @@ namespace Lusid.Sdk.Model
                 if (this.WhtParameters != null)
                 {
                     hashCode = (hashCode * 59) + this.WhtParameters.GetHashCode();
+                }
+                if (this.TimeZoneConventions != null)
+                {
+                    hashCode = (hashCode * 59) + this.TimeZoneConventions.GetHashCode();
                 }
                 return hashCode;
             }

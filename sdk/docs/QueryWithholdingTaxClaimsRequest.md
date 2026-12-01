@@ -1,0 +1,28 @@
+# Lusid.Sdk.Model.QueryWithholdingTaxClaimsRequest
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**PortfolioEntityIds** | [**List&lt;PortfolioEntityId&gt;**](PortfolioEntityId.md) | The portfolios and portfolio groups to list claims for. The request is refused if the caller may not read one of them, or one of their sub-holding keys. | 
+**TradeDateFrom** | [**DateTimeOrCutLabel**](DateTimeOrCutLabel.md) | The earliest dividend trade date to list claims for, as a datetime or cut label. Defaults to the claims of every dividend up to tradeDateTo. | [optional] 
+**TradeDateTo** | [**DateTimeOrCutLabel**](DateTimeOrCutLabel.md) | The latest dividend trade date to list claims for, as a datetime or cut label. Defaults to the effective datetime, and a later date also lists up to the effective datetime. | [optional] 
+**EffectiveAt** | [**DateTimeOrCutLabel**](DateTimeOrCutLabel.md) | The effective datetime or cut label of the list. Each claim shows what was received and written off up to this datetime, and its age at this datetime. Defaults to the current LUSID system datetime. | [optional] 
+
+```csharp
+using Lusid.Sdk.Model;
+using System;
+
+List<PortfolioEntityId> portfolioEntityIds = new List<PortfolioEntityId>();
+DateTimeOrCutLabel tradeDateFrom = "example tradeDateFrom";
+DateTimeOrCutLabel tradeDateTo = "example tradeDateTo";
+DateTimeOrCutLabel effectiveAt = "example effectiveAt";
+
+QueryWithholdingTaxClaimsRequest queryWithholdingTaxClaimsRequestInstance = new QueryWithholdingTaxClaimsRequest(
+    portfolioEntityIds: portfolioEntityIds,
+    tradeDateFrom: tradeDateFrom,
+    tradeDateTo: tradeDateTo,
+    effectiveAt: effectiveAt);
+```
+
+[Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

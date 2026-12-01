@@ -158,7 +158,25 @@ namespace Lusid.Sdk.Model
         /// Enum EffectiveYield for value: EffectiveYield
         /// </summary>
         [EnumMember(Value = "EffectiveYield")]
-        EffectiveYield = 22
+        EffectiveYield = 22,
+
+        /// <summary>
+        /// Enum WeightedAverageCoupon for value: WeightedAverageCoupon
+        /// </summary>
+        [EnumMember(Value = "WeightedAverageCoupon")]
+        WeightedAverageCoupon = 23,
+
+        /// <summary>
+        /// Enum WeightedAverageMaturity for value: WeightedAverageMaturity
+        /// </summary>
+        [EnumMember(Value = "WeightedAverageMaturity")]
+        WeightedAverageMaturity = 24,
+
+        /// <summary>
+        /// Enum ConstantPrepaymentRate for value: ConstantPrepaymentRate
+        /// </summary>
+        [EnumMember(Value = "ConstantPrepaymentRate")]
+        ConstantPrepaymentRate = 25
     }
 
 }

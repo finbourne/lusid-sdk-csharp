@@ -38,8 +38,8 @@ namespace Lusid.Sdk.Model
         /// </summary>
         /// <param name="scope">The scope of the relational dataset definition. (required).</param>
         /// <param name="code">The code of the relational dataset definition. Together with the scope this uniquely identifies the definition. (required).</param>
-        /// <param name="datasetType">Which of the two rate tables this dataset is: Anomaly or Main. Set when the dataset is created through the withholding tax dataset definitions endpoint and never changed afterwards. Available values: Anomaly, Main..</param>
-        /// <param name="dimensions">The dimensions created on this dataset as series identifiers, as stored. The mandatory core is not returned here; read the full field schema from the relational dataset definition at Href. (required).</param>
+        /// <param name="datasetType">The kind of withholding tax dataset this is: Anomaly or Main for one of the two rate tables, or DeMinimisCutOff for a de minimis cut-off dataset. Set when the dataset is created through a withholding tax dataset definitions endpoint and never changed afterwards. Available values: Anomaly, Main, DeMinimisCutOff..</param>
+        /// <param name="dimensions">The customer-defined dimensions created on this dataset as series identifiers, as stored. A de minimis cut-off dataset has none. The fields that LUSID adds are not returned here; read the full field schema from the relational dataset definition at Href. (required).</param>
         /// <param name="href">The specific Uri of the relational dataset definition..</param>
         /// <param name="varVersion">varVersion.</param>
         /// <param name="links">links.</param>
@@ -84,16 +84,16 @@ namespace Lusid.Sdk.Model
         public string Code { get; set; }
 
         /// <summary>
-        /// Which of the two rate tables this dataset is: Anomaly or Main. Set when the dataset is created through the withholding tax dataset definitions endpoint and never changed afterwards. Available values: Anomaly, Main.
+        /// The kind of withholding tax dataset this is: Anomaly or Main for one of the two rate tables, or DeMinimisCutOff for a de minimis cut-off dataset. Set when the dataset is created through a withholding tax dataset definitions endpoint and never changed afterwards. Available values: Anomaly, Main, DeMinimisCutOff.
         /// </summary>
-        /// <value>Which of the two rate tables this dataset is: Anomaly or Main. Set when the dataset is created through the withholding tax dataset definitions endpoint and never changed afterwards. Available values: Anomaly, Main.</value>
+        /// <value>The kind of withholding tax dataset this is: Anomaly or Main for one of the two rate tables, or DeMinimisCutOff for a de minimis cut-off dataset. Set when the dataset is created through a withholding tax dataset definitions endpoint and never changed afterwards. Available values: Anomaly, Main, DeMinimisCutOff.</value>
         [DataMember(Name = "datasetType", EmitDefaultValue = true)]
         public string DatasetType { get; set; }
 
         /// <summary>
-        /// The dimensions created on this dataset as series identifiers, as stored. The mandatory core is not returned here; read the full field schema from the relational dataset definition at Href.
+        /// The customer-defined dimensions created on this dataset as series identifiers, as stored. A de minimis cut-off dataset has none. The fields that LUSID adds are not returned here; read the full field schema from the relational dataset definition at Href.
         /// </summary>
-        /// <value>The dimensions created on this dataset as series identifiers, as stored. The mandatory core is not returned here; read the full field schema from the relational dataset definition at Href.</value>
+        /// <value>The customer-defined dimensions created on this dataset as series identifiers, as stored. A de minimis cut-off dataset has none. The fields that LUSID adds are not returned here; read the full field schema from the relational dataset definition at Href.</value>
         [DataMember(Name = "dimensions", IsRequired = true, EmitDefaultValue = true)]
         public List<SeriesIdentifierField> Dimensions { get; set; }
 

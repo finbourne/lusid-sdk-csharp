@@ -368,6 +368,47 @@ namespace Lusid.Sdk.Api
         /// <returns>ApiResponse of RecResultSet</returns>
         Lusid.Sdk.Client.ApiResponse<RecResultSet> GetRecResultSetWithHttpInfo(string entityUniqueId, DateTimeOffset? asAt = default(DateTimeOffset?), bool? includePreviousRuns = default(bool?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
+        /// [EXPERIMENTAL] GetRecResultStreak: GetRecResultStreak
+        /// </summary>
+        /// <remarks>
+        /// List every member of a rec result&#39;s streak, the result itself included, read from the stored predecessor links. Each member is a full result, tagged with the streaks it shares with the requested result and where it sits relative to it.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="instanceIdType">How the instance was created: \&quot;WorkflowServiceTaskId\&quot; or \&quot;Manual\&quot;. Available values: WorkflowServiceTaskId, Manual.</param>
+        /// <param name="instanceIdValue">The unique identifier of the rec instance.</param>
+        /// <param name="id">The id of the rec result, e.g. \&quot;Holding-break-3\&quot;.</param>
+        /// <param name="asAt">The asAt datetime at which to read the streak and its members. Defaults to latest if not specified. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing members from a previous call. If a pagination token is provided the filter, sortBy and asAt fields must not have changed since the original request. (optional)</param>
+        /// <param name="limit">When paginating, limit the number of returned members to this many. Defaults to 100 if not specified. (optional)</param>
+        /// <param name="filter">Expression to filter the members, on relation, streakTypes and any field under result. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)</param>
+        /// <param name="sortBy">A list of field names suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. Defaults to result.asAtInstantiated DESC, newest instance first. (optional)</param>
+        /// <param name="propertyKeys">The property keys to decorate onto each member&#39;s result. The keys its matching ruleset populates always come back, so list only others here. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>PagedResourceListOfRecResultStreakMember</returns>
+        PagedResourceListOfRecResultStreakMember GetRecResultStreak(string instanceIdType, string instanceIdValue, string id, DateTimeOffset? asAt = default(DateTimeOffset?), string? page = default(string?), int? limit = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetRecResultStreak: GetRecResultStreak
+        /// </summary>
+        /// <remarks>
+        /// List every member of a rec result&#39;s streak, the result itself included, read from the stored predecessor links. Each member is a full result, tagged with the streaks it shares with the requested result and where it sits relative to it.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="instanceIdType">How the instance was created: \&quot;WorkflowServiceTaskId\&quot; or \&quot;Manual\&quot;. Available values: WorkflowServiceTaskId, Manual.</param>
+        /// <param name="instanceIdValue">The unique identifier of the rec instance.</param>
+        /// <param name="id">The id of the rec result, e.g. \&quot;Holding-break-3\&quot;.</param>
+        /// <param name="asAt">The asAt datetime at which to read the streak and its members. Defaults to latest if not specified. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing members from a previous call. If a pagination token is provided the filter, sortBy and asAt fields must not have changed since the original request. (optional)</param>
+        /// <param name="limit">When paginating, limit the number of returned members to this many. Defaults to 100 if not specified. (optional)</param>
+        /// <param name="filter">Expression to filter the members, on relation, streakTypes and any field under result. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)</param>
+        /// <param name="sortBy">A list of field names suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. Defaults to result.asAtInstantiated DESC, newest instance first. (optional)</param>
+        /// <param name="propertyKeys">The property keys to decorate onto each member&#39;s result. The keys its matching ruleset populates always come back, so list only others here. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of PagedResourceListOfRecResultStreakMember</returns>
+        Lusid.Sdk.Client.ApiResponse<PagedResourceListOfRecResultStreakMember> GetRecResultStreakWithHttpInfo(string instanceIdType, string instanceIdValue, string id, DateTimeOffset? asAt = default(DateTimeOffset?), string? page = default(string?), int? limit = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
+        /// <summary>
         /// [EXPERIMENTAL] InstantiateRec: InstantiateRec
         /// </summary>
         /// <remarks>
@@ -1075,6 +1116,49 @@ namespace Lusid.Sdk.Api
         /// <param name="opts">Options for this request.</param>
         /// <returns>Task of ApiResponse (RecResultSet)</returns>
         System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<RecResultSet>> GetRecResultSetWithHttpInfoAsync(string entityUniqueId, DateTimeOffset? asAt = default(DateTimeOffset?), bool? includePreviousRuns = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+        /// <summary>
+        /// [EXPERIMENTAL] GetRecResultStreak: GetRecResultStreak
+        /// </summary>
+        /// <remarks>
+        /// List every member of a rec result&#39;s streak, the result itself included, read from the stored predecessor links. Each member is a full result, tagged with the streaks it shares with the requested result and where it sits relative to it.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="instanceIdType">How the instance was created: \&quot;WorkflowServiceTaskId\&quot; or \&quot;Manual\&quot;. Available values: WorkflowServiceTaskId, Manual.</param>
+        /// <param name="instanceIdValue">The unique identifier of the rec instance.</param>
+        /// <param name="id">The id of the rec result, e.g. \&quot;Holding-break-3\&quot;.</param>
+        /// <param name="asAt">The asAt datetime at which to read the streak and its members. Defaults to latest if not specified. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing members from a previous call. If a pagination token is provided the filter, sortBy and asAt fields must not have changed since the original request. (optional)</param>
+        /// <param name="limit">When paginating, limit the number of returned members to this many. Defaults to 100 if not specified. (optional)</param>
+        /// <param name="filter">Expression to filter the members, on relation, streakTypes and any field under result. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)</param>
+        /// <param name="sortBy">A list of field names suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. Defaults to result.asAtInstantiated DESC, newest instance first. (optional)</param>
+        /// <param name="propertyKeys">The property keys to decorate onto each member&#39;s result. The keys its matching ruleset populates always come back, so list only others here. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of PagedResourceListOfRecResultStreakMember</returns>
+        System.Threading.Tasks.Task<PagedResourceListOfRecResultStreakMember> GetRecResultStreakAsync(string instanceIdType, string instanceIdValue, string id, DateTimeOffset? asAt = default(DateTimeOffset?), string? page = default(string?), int? limit = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetRecResultStreak: GetRecResultStreak
+        /// </summary>
+        /// <remarks>
+        /// List every member of a rec result&#39;s streak, the result itself included, read from the stored predecessor links. Each member is a full result, tagged with the streaks it shares with the requested result and where it sits relative to it.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="instanceIdType">How the instance was created: \&quot;WorkflowServiceTaskId\&quot; or \&quot;Manual\&quot;. Available values: WorkflowServiceTaskId, Manual.</param>
+        /// <param name="instanceIdValue">The unique identifier of the rec instance.</param>
+        /// <param name="id">The id of the rec result, e.g. \&quot;Holding-break-3\&quot;.</param>
+        /// <param name="asAt">The asAt datetime at which to read the streak and its members. Defaults to latest if not specified. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing members from a previous call. If a pagination token is provided the filter, sortBy and asAt fields must not have changed since the original request. (optional)</param>
+        /// <param name="limit">When paginating, limit the number of returned members to this many. Defaults to 100 if not specified. (optional)</param>
+        /// <param name="filter">Expression to filter the members, on relation, streakTypes and any field under result. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)</param>
+        /// <param name="sortBy">A list of field names suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. Defaults to result.asAtInstantiated DESC, newest instance first. (optional)</param>
+        /// <param name="propertyKeys">The property keys to decorate onto each member&#39;s result. The keys its matching ruleset populates always come back, so list only others here. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (PagedResourceListOfRecResultStreakMember)</returns>
+        System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<PagedResourceListOfRecResultStreakMember>> GetRecResultStreakWithHttpInfoAsync(string instanceIdType, string instanceIdValue, string id, DateTimeOffset? asAt = default(DateTimeOffset?), string? page = default(string?), int? limit = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
         /// [EXPERIMENTAL] InstantiateRec: InstantiateRec
         /// </summary>
@@ -4312,6 +4396,324 @@ namespace Lusid.Sdk.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetRecResultSet", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetRecResultStreak: GetRecResultStreak List every member of a rec result&#39;s streak, the result itself included, read from the stored predecessor links. Each member is a full result, tagged with the streaks it shares with the requested result and where it sits relative to it.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="instanceIdType">How the instance was created: \&quot;WorkflowServiceTaskId\&quot; or \&quot;Manual\&quot;. Available values: WorkflowServiceTaskId, Manual.</param>
+        /// <param name="instanceIdValue">The unique identifier of the rec instance.</param>
+        /// <param name="id">The id of the rec result, e.g. \&quot;Holding-break-3\&quot;.</param>
+        /// <param name="asAt">The asAt datetime at which to read the streak and its members. Defaults to latest if not specified. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing members from a previous call. If a pagination token is provided the filter, sortBy and asAt fields must not have changed since the original request. (optional)</param>
+        /// <param name="limit">When paginating, limit the number of returned members to this many. Defaults to 100 if not specified. (optional)</param>
+        /// <param name="filter">Expression to filter the members, on relation, streakTypes and any field under result. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)</param>
+        /// <param name="sortBy">A list of field names suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. Defaults to result.asAtInstantiated DESC, newest instance first. (optional)</param>
+        /// <param name="propertyKeys">The property keys to decorate onto each member&#39;s result. The keys its matching ruleset populates always come back, so list only others here. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>PagedResourceListOfRecResultStreakMember</returns>
+        public PagedResourceListOfRecResultStreakMember GetRecResultStreak(string instanceIdType, string instanceIdValue, string id, DateTimeOffset? asAt = default(DateTimeOffset?), string? page = default(string?), int? limit = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            Lusid.Sdk.Client.ApiResponse<PagedResourceListOfRecResultStreakMember> localVarResponse = GetRecResultStreakWithHttpInfo(instanceIdType, instanceIdValue, id, asAt, page, limit, filter, sortBy, propertyKeys, opts: opts);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetRecResultStreak: GetRecResultStreak List every member of a rec result&#39;s streak, the result itself included, read from the stored predecessor links. Each member is a full result, tagged with the streaks it shares with the requested result and where it sits relative to it.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="instanceIdType">How the instance was created: \&quot;WorkflowServiceTaskId\&quot; or \&quot;Manual\&quot;. Available values: WorkflowServiceTaskId, Manual.</param>
+        /// <param name="instanceIdValue">The unique identifier of the rec instance.</param>
+        /// <param name="id">The id of the rec result, e.g. \&quot;Holding-break-3\&quot;.</param>
+        /// <param name="asAt">The asAt datetime at which to read the streak and its members. Defaults to latest if not specified. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing members from a previous call. If a pagination token is provided the filter, sortBy and asAt fields must not have changed since the original request. (optional)</param>
+        /// <param name="limit">When paginating, limit the number of returned members to this many. Defaults to 100 if not specified. (optional)</param>
+        /// <param name="filter">Expression to filter the members, on relation, streakTypes and any field under result. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)</param>
+        /// <param name="sortBy">A list of field names suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. Defaults to result.asAtInstantiated DESC, newest instance first. (optional)</param>
+        /// <param name="propertyKeys">The property keys to decorate onto each member&#39;s result. The keys its matching ruleset populates always come back, so list only others here. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of PagedResourceListOfRecResultStreakMember</returns>
+        public Lusid.Sdk.Client.ApiResponse<PagedResourceListOfRecResultStreakMember> GetRecResultStreakWithHttpInfo(string instanceIdType, string instanceIdValue, string id, DateTimeOffset? asAt = default(DateTimeOffset?), string? page = default(string?), int? limit = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'instanceIdType' is set
+            if (instanceIdType == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'instanceIdType' when calling RecsApi->GetRecResultStreak");
+            }
+
+            // verify the required parameter 'instanceIdValue' is set
+            if (instanceIdValue == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'instanceIdValue' when calling RecsApi->GetRecResultStreak");
+            }
+
+            // verify the required parameter 'id' is set
+            if (id == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'id' when calling RecsApi->GetRecResultStreak");
+            }
+
+            Lusid.Sdk.Client.RequestOptions localVarRequestOptions = new Lusid.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Lusid.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Lusid.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("instanceIdType", Lusid.Sdk.Client.ClientUtils.ParameterToString(instanceIdType)); // path parameter
+            localVarRequestOptions.PathParameters.Add("instanceIdValue", Lusid.Sdk.Client.ClientUtils.ParameterToString(instanceIdValue)); // path parameter
+            localVarRequestOptions.PathParameters.Add("id", Lusid.Sdk.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (asAt != null)
+            {
+
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "asAt", asAt));
+            }
+            if (page != null)
+            {
+
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (filter != null)
+            {
+
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "filter", filter));
+            }
+            if (sortBy != null)
+            {
+
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("multi", "sortBy", sortBy));
+            }
+            if (propertyKeys != null)
+            {
+
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("multi", "propertyKeys", propertyKeys));
+            }
+
+            localVarRequestOptions.Operation = "RecsApi.GetRecResultStreak";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<PagedResourceListOfRecResultStreakMember>("/api/recs/results/{instanceIdType}/{instanceIdValue}/{id}/streak", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetRecResultStreak", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetRecResultStreak: GetRecResultStreak List every member of a rec result&#39;s streak, the result itself included, read from the stored predecessor links. Each member is a full result, tagged with the streaks it shares with the requested result and where it sits relative to it.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="instanceIdType">How the instance was created: \&quot;WorkflowServiceTaskId\&quot; or \&quot;Manual\&quot;. Available values: WorkflowServiceTaskId, Manual.</param>
+        /// <param name="instanceIdValue">The unique identifier of the rec instance.</param>
+        /// <param name="id">The id of the rec result, e.g. \&quot;Holding-break-3\&quot;.</param>
+        /// <param name="asAt">The asAt datetime at which to read the streak and its members. Defaults to latest if not specified. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing members from a previous call. If a pagination token is provided the filter, sortBy and asAt fields must not have changed since the original request. (optional)</param>
+        /// <param name="limit">When paginating, limit the number of returned members to this many. Defaults to 100 if not specified. (optional)</param>
+        /// <param name="filter">Expression to filter the members, on relation, streakTypes and any field under result. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)</param>
+        /// <param name="sortBy">A list of field names suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. Defaults to result.asAtInstantiated DESC, newest instance first. (optional)</param>
+        /// <param name="propertyKeys">The property keys to decorate onto each member&#39;s result. The keys its matching ruleset populates always come back, so list only others here. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of PagedResourceListOfRecResultStreakMember</returns>
+        public async System.Threading.Tasks.Task<PagedResourceListOfRecResultStreakMember> GetRecResultStreakAsync(string instanceIdType, string instanceIdValue, string id, DateTimeOffset? asAt = default(DateTimeOffset?), string? page = default(string?), int? limit = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            Lusid.Sdk.Client.ApiResponse<PagedResourceListOfRecResultStreakMember> localVarResponse = await GetRecResultStreakWithHttpInfoAsync(instanceIdType, instanceIdValue, id, asAt, page, limit, filter, sortBy, propertyKeys, operationIndex, cancellationToken, opts).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetRecResultStreak: GetRecResultStreak List every member of a rec result&#39;s streak, the result itself included, read from the stored predecessor links. Each member is a full result, tagged with the streaks it shares with the requested result and where it sits relative to it.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="instanceIdType">How the instance was created: \&quot;WorkflowServiceTaskId\&quot; or \&quot;Manual\&quot;. Available values: WorkflowServiceTaskId, Manual.</param>
+        /// <param name="instanceIdValue">The unique identifier of the rec instance.</param>
+        /// <param name="id">The id of the rec result, e.g. \&quot;Holding-break-3\&quot;.</param>
+        /// <param name="asAt">The asAt datetime at which to read the streak and its members. Defaults to latest if not specified. (optional)</param>
+        /// <param name="page">The pagination token to use to continue listing members from a previous call. If a pagination token is provided the filter, sortBy and asAt fields must not have changed since the original request. (optional)</param>
+        /// <param name="limit">When paginating, limit the number of returned members to this many. Defaults to 100 if not specified. (optional)</param>
+        /// <param name="filter">Expression to filter the members, on relation, streakTypes and any field under result. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)</param>
+        /// <param name="sortBy">A list of field names suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. Defaults to result.asAtInstantiated DESC, newest instance first. (optional)</param>
+        /// <param name="propertyKeys">The property keys to decorate onto each member&#39;s result. The keys its matching ruleset populates always come back, so list only others here. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (PagedResourceListOfRecResultStreakMember)</returns>
+        public async System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<PagedResourceListOfRecResultStreakMember>> GetRecResultStreakWithHttpInfoAsync(string instanceIdType, string instanceIdValue, string id, DateTimeOffset? asAt = default(DateTimeOffset?), string? page = default(string?), int? limit = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'instanceIdType' is set
+            if (instanceIdType == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'instanceIdType' when calling RecsApi->GetRecResultStreak");
+            }
+
+            // verify the required parameter 'instanceIdValue' is set
+            if (instanceIdValue == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'instanceIdValue' when calling RecsApi->GetRecResultStreak");
+            }
+
+            // verify the required parameter 'id' is set
+            if (id == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'id' when calling RecsApi->GetRecResultStreak");
+            }
+
+
+            Lusid.Sdk.Client.RequestOptions localVarRequestOptions = new Lusid.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Lusid.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Lusid.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("instanceIdType", Lusid.Sdk.Client.ClientUtils.ParameterToString(instanceIdType)); // path parameter
+            localVarRequestOptions.PathParameters.Add("instanceIdValue", Lusid.Sdk.Client.ClientUtils.ParameterToString(instanceIdValue)); // path parameter
+            localVarRequestOptions.PathParameters.Add("id", Lusid.Sdk.Client.ClientUtils.ParameterToString(id)); // path parameter
+            if (asAt != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "asAt", asAt));
+            }
+            if (page != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "page", page));
+            }
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (filter != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "filter", filter));
+            }
+            if (sortBy != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("multi", "sortBy", sortBy));
+            }
+            if (propertyKeys != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("multi", "propertyKeys", propertyKeys));
+            }
+
+            localVarRequestOptions.Operation = "RecsApi.GetRecResultStreak";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.GetAsync<PagedResourceListOfRecResultStreakMember>("/api/recs/results/{instanceIdType}/{instanceIdValue}/{id}/streak", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetRecResultStreak", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;

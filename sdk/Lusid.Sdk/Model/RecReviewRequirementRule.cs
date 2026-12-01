@@ -37,7 +37,7 @@ namespace Lusid.Sdk.Model
         /// Initializes a new instance of the <see cref="RecReviewRequirementRule" /> class.
         /// </summary>
         /// <param name="reviewRequirement">Whether this category&#39;s results need reviewing. Available values: Required, NotRequired. (required).</param>
-        /// <param name="overrideCondition">A boolean expression over a rec result, e.g. \&quot;resultType eq &#39;Cross&#39;\&quot;. Where it holds for a result, that result is treated as the opposite of the category&#39;s reviewRequirement. Null means the requirement applies to every result in the category..</param>
+        /// <param name="overrideCondition">A boolean expression over a rec result, e.g. \&quot;resultType eq &#39;Cross&#39;\&quot;. Where it holds for a result, that result is treated as the opposite of the category&#39;s reviewRequirement. Null means the requirement applies to every result in the category. Each run evaluates it after it stamps the result&#39;s streak, so a condition on streak fields sees this run&#39;s streak..</param>
         public RecReviewRequirementRule(string reviewRequirement = default(string), string overrideCondition = default(string))
         {
             // to ensure "reviewRequirement" is required (not null)
@@ -57,9 +57,9 @@ namespace Lusid.Sdk.Model
         public string ReviewRequirement { get; set; }
 
         /// <summary>
-        /// A boolean expression over a rec result, e.g. \&quot;resultType eq &#39;Cross&#39;\&quot;. Where it holds for a result, that result is treated as the opposite of the category&#39;s reviewRequirement. Null means the requirement applies to every result in the category.
+        /// A boolean expression over a rec result, e.g. \&quot;resultType eq &#39;Cross&#39;\&quot;. Where it holds for a result, that result is treated as the opposite of the category&#39;s reviewRequirement. Null means the requirement applies to every result in the category. Each run evaluates it after it stamps the result&#39;s streak, so a condition on streak fields sees this run&#39;s streak.
         /// </summary>
-        /// <value>A boolean expression over a rec result, e.g. \&quot;resultType eq &#39;Cross&#39;\&quot;. Where it holds for a result, that result is treated as the opposite of the category&#39;s reviewRequirement. Null means the requirement applies to every result in the category.</value>
+        /// <value>A boolean expression over a rec result, e.g. \&quot;resultType eq &#39;Cross&#39;\&quot;. Where it holds for a result, that result is treated as the opposite of the category&#39;s reviewRequirement. Null means the requirement applies to every result in the category. Each run evaluates it after it stamps the result&#39;s streak, so a condition on streak fields sees this run&#39;s streak.</value>
         [DataMember(Name = "overrideCondition", EmitDefaultValue = true)]
         public string OverrideCondition { get; set; }
 

@@ -76,7 +76,7 @@ namespace Lusid.Sdk.Model
         /// <param name="previousEntry">previousEntry.</param>
         /// <param name="effectiveAt">The effective at of the Calendar Entry..</param>
         /// <param name="entryType">The type of the Fund Calendar Entry. Available values: FinalisedValuationPoint, FundEstimateValuationPoint, FundBookmark. (required).</param>
-        /// <param name="status">The status of the Fund Calendar Entry. Can be &#39;Estimate&#39;, &#39;Unofficial&#39; or &#39;Final&#39;..</param>
+        /// <param name="status">The status of the Fund Calendar Entry. Can be &#39;Estimate&#39;, &#39;Unofficial&#39;, &#39;Final&#39; or, on a back-filled follower Nav Type&#39;s reporting-from point, &#39;Initialising&#39;..</param>
         /// <param name="applyClearDown">Set to true if that closed period should have the clear down applied..</param>
         /// <param name="leaderNavTypeCode">The code of the Nav Type that this Nav Type will follow when set..</param>
         /// <param name="variants">The variants of the Estimate Valuation Point. .</param>
@@ -139,9 +139,9 @@ namespace Lusid.Sdk.Model
         public DateTimeOffset EffectiveAt { get; set; }
 
         /// <summary>
-        /// The status of the Fund Calendar Entry. Can be &#39;Estimate&#39;, &#39;Unofficial&#39; or &#39;Final&#39;.
+        /// The status of the Fund Calendar Entry. Can be &#39;Estimate&#39;, &#39;Unofficial&#39;, &#39;Final&#39; or, on a back-filled follower Nav Type&#39;s reporting-from point, &#39;Initialising&#39;.
         /// </summary>
-        /// <value>The status of the Fund Calendar Entry. Can be &#39;Estimate&#39;, &#39;Unofficial&#39; or &#39;Final&#39;.</value>
+        /// <value>The status of the Fund Calendar Entry. Can be &#39;Estimate&#39;, &#39;Unofficial&#39;, &#39;Final&#39; or, on a back-filled follower Nav Type&#39;s reporting-from point, &#39;Initialising&#39;.</value>
         [DataMember(Name = "status", EmitDefaultValue = true)]
         public string Status { get; set; }
 

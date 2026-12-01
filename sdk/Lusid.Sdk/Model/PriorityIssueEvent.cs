@@ -40,14 +40,14 @@ namespace Lusid.Sdk.Model
         /// </summary>
         /// <param name="announcementDate">Date on which the priority issue was announced. Optional, informational..</param>
         /// <param name="exDate">First business day on which the security trades without the entitlement. Optional.  When not supplied, transaction-template generation falls back to RecordDate.</param>
-        /// <param name="recordDate">The entitlement determination date — holders of record on this date are eligible to subscribe..</param>
-        /// <param name="responseDeadline">The account-servicer instruction deadline. Must be less than or equal to MarketDeadline..</param>
-        /// <param name="marketDeadline">The issuer-agent deadline..</param>
-        /// <param name="paymentDate">Date on which cash is debited and the new securities are credited..</param>
+        /// <param name="recordDate">The entitlement determination date — holders of record on this date are eligible to subscribe.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="responseDeadline">The account-servicer instruction deadline. Must be less than or equal to MarketDeadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="marketDeadline">The issuer-agent deadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="paymentDate">Date on which cash is debited and the new securities are credited.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="securitySettlementDate">Date the security leg settles when it differs from the cash leg. Optional.  When not supplied, transaction-template generation falls back to PaymentDate.</param>
-        /// <param name="subscriptionPrice">The subscription price per new unit. Applies to both SECU and OVER subscriptions.  Must be greater than zero. For Bond and ComplexBond it is per unit of face, e.g. 0.97 for 97% of par..</param>
-        /// <param name="subscriptionCurrency">Currency of the SubscriptionPrice..</param>
-        /// <param name="newInstrument">newInstrument.</param>
+        /// <param name="subscriptionPrice">The subscription price per new unit. Applies to both SECU and OVER subscriptions.  Must be greater than zero. For Bond and ComplexBond it is per unit of face, e.g. 0.97 for 97% of par. (required).</param>
+        /// <param name="subscriptionCurrency">Currency of the SubscriptionPrice. (required).</param>
+        /// <param name="newInstrument">newInstrument (required).</param>
         /// <param name="prorationRate">The proration rate applied to OVER subscriptions when the offer is oversubscribed.  Treated as 1 (full allocation) when not supplied. Must be greater than 0 and less than  or equal to 1. SECU basic entitlement is never prorated..</param>
         /// <param name="fractionalUnitsCashPrice">Price per fractional unit used to compute cash-in-lieu for fractional entitlement remainders.  When not supplied, fractional residuals are discarded with no cash-in-lieu.  Forms an optional pair with FractionalUnitsCashCurrency — both must be supplied together..</param>
         /// <param name="fractionalUnitsCashCurrency">Currency of FractionalUnitsCashPrice. Required if and only if FractionalUnitsCashPrice is supplied..</param>
@@ -55,9 +55,22 @@ namespace Lusid.Sdk.Model
         /// <param name="fractionalUnitsDecimalPlaces">The number of decimal places to round to when FractionalUnitsRoundingConvention is RoundToDecimalPlaces..</param>
         /// <param name="securityOfferElections">Security offer elections — exactly one entry keyed &#39;SECU&#39; (basic entitlement) and an optional  entry keyed &#39;OVER&#39; (over-subscription) when the issuer offers the over-subscription facility..</param>
         /// <param name="lapseElections">Lapse elections — exactly one entry keyed &#39;NOAC&#39;, recording the holder&#39;s explicit no-action election..</param>
-        /// <param name="instrumentEventType">The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent. (required) (default to InstrumentEventTypeEnum.PriorityIssueEvent).</param>
+        /// <param name="instrumentEventType">The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent. (required) (default to InstrumentEventTypeEnum.PriorityIssueEvent).</param>
         public PriorityIssueEvent(DateTimeOffset? announcementDate = default(DateTimeOffset?), DateTimeOffset? exDate = default(DateTimeOffset?), DateTimeOffset recordDate = default(DateTimeOffset), DateTimeOffset responseDeadline = default(DateTimeOffset), DateTimeOffset marketDeadline = default(DateTimeOffset), DateTimeOffset paymentDate = default(DateTimeOffset), DateTimeOffset? securitySettlementDate = default(DateTimeOffset?), decimal subscriptionPrice = default(decimal), string subscriptionCurrency = default(string), NewInstrument newInstrument = default(NewInstrument), decimal? prorationRate = default(decimal?), decimal? fractionalUnitsCashPrice = default(decimal?), string fractionalUnitsCashCurrency = default(string), string fractionalUnitsRoundingConvention = default(string), int? fractionalUnitsDecimalPlaces = default(int?), List<SecurityOfferElection> securityOfferElections = default(List<SecurityOfferElection>), List<LapseElection> lapseElections = default(List<LapseElection>), InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
         {
+            this.SubscriptionPrice = subscriptionPrice;
+            // to ensure "subscriptionCurrency" is required (not null)
+            if (subscriptionCurrency == null)
+            {
+                throw new ArgumentNullException("subscriptionCurrency is a required property for PriorityIssueEvent and cannot be null");
+            }
+            this.SubscriptionCurrency = subscriptionCurrency;
+            // to ensure "newInstrument" is required (not null)
+            if (newInstrument == null)
+            {
+                throw new ArgumentNullException("newInstrument is a required property for PriorityIssueEvent and cannot be null");
+            }
+            this.NewInstrument = newInstrument;
             this.AnnouncementDate = announcementDate;
             this.ExDate = exDate;
             this.RecordDate = recordDate;
@@ -65,9 +78,6 @@ namespace Lusid.Sdk.Model
             this.MarketDeadline = marketDeadline;
             this.PaymentDate = paymentDate;
             this.SecuritySettlementDate = securitySettlementDate;
-            this.SubscriptionPrice = subscriptionPrice;
-            this.SubscriptionCurrency = subscriptionCurrency;
-            this.NewInstrument = newInstrument;
             this.ProrationRate = prorationRate;
             this.FractionalUnitsCashPrice = fractionalUnitsCashPrice;
             this.FractionalUnitsCashCurrency = fractionalUnitsCashCurrency;
@@ -92,30 +102,30 @@ namespace Lusid.Sdk.Model
         public DateTimeOffset? ExDate { get; set; }
 
         /// <summary>
-        /// The entitlement determination date — holders of record on this date are eligible to subscribe.
+        /// The entitlement determination date — holders of record on this date are eligible to subscribe.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The entitlement determination date — holders of record on this date are eligible to subscribe.</value>
+        /// <value>The entitlement determination date — holders of record on this date are eligible to subscribe.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "recordDate", EmitDefaultValue = false)]
         public DateTimeOffset RecordDate { get; set; }
 
         /// <summary>
-        /// The account-servicer instruction deadline. Must be less than or equal to MarketDeadline.
+        /// The account-servicer instruction deadline. Must be less than or equal to MarketDeadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The account-servicer instruction deadline. Must be less than or equal to MarketDeadline.</value>
+        /// <value>The account-servicer instruction deadline. Must be less than or equal to MarketDeadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "responseDeadline", EmitDefaultValue = false)]
         public DateTimeOffset ResponseDeadline { get; set; }
 
         /// <summary>
-        /// The issuer-agent deadline.
+        /// The issuer-agent deadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The issuer-agent deadline.</value>
+        /// <value>The issuer-agent deadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "marketDeadline", EmitDefaultValue = false)]
         public DateTimeOffset MarketDeadline { get; set; }
 
         /// <summary>
-        /// Date on which cash is debited and the new securities are credited.
+        /// Date on which cash is debited and the new securities are credited.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>Date on which cash is debited and the new securities are credited.</value>
+        /// <value>Date on which cash is debited and the new securities are credited.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "paymentDate", EmitDefaultValue = false)]
         public DateTimeOffset PaymentDate { get; set; }
 
@@ -130,20 +140,20 @@ namespace Lusid.Sdk.Model
         /// The subscription price per new unit. Applies to both SECU and OVER subscriptions.  Must be greater than zero. For Bond and ComplexBond it is per unit of face, e.g. 0.97 for 97% of par.
         /// </summary>
         /// <value>The subscription price per new unit. Applies to both SECU and OVER subscriptions.  Must be greater than zero. For Bond and ComplexBond it is per unit of face, e.g. 0.97 for 97% of par.</value>
-        [DataMember(Name = "subscriptionPrice", EmitDefaultValue = true)]
+        [DataMember(Name = "subscriptionPrice", IsRequired = true, EmitDefaultValue = true)]
         public decimal SubscriptionPrice { get; set; }
 
         /// <summary>
         /// Currency of the SubscriptionPrice.
         /// </summary>
         /// <value>Currency of the SubscriptionPrice.</value>
-        [DataMember(Name = "subscriptionCurrency", EmitDefaultValue = true)]
+        [DataMember(Name = "subscriptionCurrency", IsRequired = true, EmitDefaultValue = true)]
         public string SubscriptionCurrency { get; set; }
 
         /// <summary>
         /// Gets or Sets NewInstrument
         /// </summary>
-        [DataMember(Name = "newInstrument", EmitDefaultValue = false)]
+        [DataMember(Name = "newInstrument", IsRequired = true, EmitDefaultValue = true)]
         public NewInstrument NewInstrument { get; set; }
 
         /// <summary>

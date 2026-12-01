@@ -40,7 +40,7 @@ namespace Lusid.Sdk.Model
         /// <param name="decision">The decision made. Available values: Approve, RequestRevisions. (required).</param>
         /// <param name="reason">Rationale for the decision..</param>
         /// <param name="userId">The approver who made the decision. (required).</param>
-        /// <param name="asAtDecided">The asAt datetime at which the decision was made. (required).</param>
+        /// <param name="asAtDecided">The asAt the decision used. This is the latest asAt when it was requested. (required).</param>
         /// <param name="asAtSuperseded">The asAt datetime at which this entry was superseded. Null when it is the current standing entry..</param>
         public RecApprovalDecision(string approvalCode = default(string), string decision = default(string), string reason = default(string), string userId = default(string), DateTimeOffset asAtDecided = default(DateTimeOffset), DateTimeOffset? asAtSuperseded = default(DateTimeOffset?))
         {
@@ -96,9 +96,9 @@ namespace Lusid.Sdk.Model
         public string UserId { get; set; }
 
         /// <summary>
-        /// The asAt datetime at which the decision was made.
+        /// The asAt the decision used. This is the latest asAt when it was requested.
         /// </summary>
-        /// <value>The asAt datetime at which the decision was made.</value>
+        /// <value>The asAt the decision used. This is the latest asAt when it was requested.</value>
         [DataMember(Name = "asAtDecided", IsRequired = true, EmitDefaultValue = true)]
         public DateTimeOffset AsAtDecided { get; set; }
 

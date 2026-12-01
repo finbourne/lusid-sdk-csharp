@@ -16,6 +16,7 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 | [**GetRecInstance**](RecsApi.md#getrecinstance) | **GET** /api/recs/instances/{instanceIdType}/{instanceIdValue} | [EXPERIMENTAL] GetRecInstance: GetRecInstance |
 | [**GetRecResult**](RecsApi.md#getrecresult) | **GET** /api/recs/results/{instanceIdType}/{instanceIdValue}/{id} | [EXPERIMENTAL] GetRecResult: GetRecResult |
 | [**GetRecResultSet**](RecsApi.md#getrecresultset) | **GET** /api/recs/resultsets/{entityUniqueId} | [EXPERIMENTAL] GetRecResultSet: GetRecResultSet |
+| [**GetRecResultStreak**](RecsApi.md#getrecresultstreak) | **GET** /api/recs/results/{instanceIdType}/{instanceIdValue}/{id}/streak | [EXPERIMENTAL] GetRecResultStreak: GetRecResultStreak |
 | [**InstantiateRec**](RecsApi.md#instantiaterec) | **POST** /api/recs/instances | [EXPERIMENTAL] InstantiateRec: InstantiateRec |
 | [**ListMatchingRulesets**](RecsApi.md#listmatchingrulesets) | **GET** /api/recs/matchingrulesets | [EXPERIMENTAL] ListMatchingRulesets: ListMatchingRulesets |
 | [**ListRecDefinitions**](RecsApi.md#listrecdefinitions) | **GET** /api/recs/definitions | [EXPERIMENTAL] ListRecDefinitions: ListRecDefinitions |
@@ -1415,6 +1416,135 @@ catch (ApiException e)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The requested rec result set. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
+<a id="getrecresultstreak"></a>
+# **GetRecResultStreak**
+> PagedResourceListOfRecResultStreakMember GetRecResultStreak (string instanceIdType, string instanceIdValue, string id, DateTimeOffset? asAt = null, string? page = null, int? limit = null, string? filter = null, List<string>? sortBy = null, List<string>? propertyKeys = null)
+
+[EXPERIMENTAL] GetRecResultStreak: GetRecResultStreak
+
+List every member of a rec result's streak, the result itself included, read from the stored predecessor links. Each member is a full result, tagged with the streaks it shares with the requested result and where it sits relative to it.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using Lusid.Sdk.Api;
+using Lusid.Sdk.Client;
+using Lusid.Sdk.Extensions;
+using Lusid.Sdk.Model;
+using Newtonsoft.Json;
+
+namespace Examples
+{
+    public static class Program
+    {
+        public static void Main()
+        {
+            var secretsFilename = "secrets.json";
+            var path = Path.Combine(Directory.GetCurrentDirectory(), secretsFilename);
+            // Replace with the relevant values
+            File.WriteAllText(
+                path, 
+                @"{
+                    ""api"": {
+                        ""tokenUrl"": ""<your-token-url>"",
+                        ""lusidUrl"": ""https://<your-domain>.lusid.com/api"",
+                        ""username"": ""<your-username>"",
+                        ""password"": ""<your-password>"",
+                        ""clientId"": ""<your-client-id>"",
+                        ""clientSecret"": ""<your-client-secret>""
+                    }
+                }");
+
+            // uncomment the below to use configuration overrides
+            // var opts = new ConfigurationOptions();
+            // opts.TimeoutMs = 30_000;
+
+            // uncomment the below to use an api factory with overrides
+            // var apiInstance = ApiFactoryBuilder.Build(secretsFilename, opts: opts).Api<RecsApi>();
+
+            var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<RecsApi>();
+            var instanceIdType = "instanceIdType_example";  // string | How the instance was created: \"WorkflowServiceTaskId\" or \"Manual\". Available values: WorkflowServiceTaskId, Manual.
+            var instanceIdValue = "instanceIdValue_example";  // string | The unique identifier of the rec instance.
+            var id = "id_example";  // string | The id of the rec result, e.g. \"Holding-break-3\".
+            var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? | The asAt datetime at which to read the streak and its members. Defaults to latest if not specified. (optional) 
+            var page = "page_example";  // string? | The pagination token to use to continue listing members from a previous call. If a pagination token is provided the filter, sortBy and asAt fields must not have changed since the original request. (optional) 
+            var limit = 56;  // int? | When paginating, limit the number of returned members to this many. Defaults to 100 if not specified. (optional) 
+            var filter = "filter_example";  // string? | Expression to filter the members, on relation, streakTypes and any field under result. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional) 
+            var sortBy = new List<string>?(); // List<string>? | A list of field names suffixed by \" ASC\" or \" DESC\". Defaults to result.asAtInstantiated DESC, newest instance first. (optional) 
+            var propertyKeys = new List<string>?(); // List<string>? | The property keys to decorate onto each member's result. The keys its matching ruleset populates always come back, so list only others here. (optional) 
+
+            try
+            {
+                // uncomment the below to set overrides at the request level
+                // PagedResourceListOfRecResultStreakMember result = apiInstance.GetRecResultStreak(instanceIdType, instanceIdValue, id, asAt, page, limit, filter, sortBy, propertyKeys, opts: opts);
+
+                // [EXPERIMENTAL] GetRecResultStreak: GetRecResultStreak
+                PagedResourceListOfRecResultStreakMember result = apiInstance.GetRecResultStreak(instanceIdType, instanceIdValue, id, asAt, page, limit, filter, sortBy, propertyKeys);
+                Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+            }
+            catch (ApiException e)
+            {
+                Console.WriteLine("Exception when calling RecsApi.GetRecResultStreak: " + e.Message);
+                Console.WriteLine("Status Code: " + e.ErrorCode);
+                Console.WriteLine(e.StackTrace);
+            }
+        }
+    }
+}
+```
+#### Using the GetRecResultStreakWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // [EXPERIMENTAL] GetRecResultStreak: GetRecResultStreak
+    ApiResponse<PagedResourceListOfRecResultStreakMember> response = apiInstance.GetRecResultStreakWithHttpInfo(instanceIdType, instanceIdValue, id, asAt, page, limit, filter, sortBy, propertyKeys);
+    Console.WriteLine("Status Code: " + response.StatusCode);
+    Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+    Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+}
+catch (ApiException e)
+{
+    Console.WriteLine("Exception when calling RecsApi.GetRecResultStreakWithHttpInfo: " + e.Message);
+    Console.WriteLine("Status Code: " + e.ErrorCode);
+    Console.WriteLine(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **instanceIdType** | **string** | How the instance was created: \&quot;WorkflowServiceTaskId\&quot; or \&quot;Manual\&quot;. Available values: WorkflowServiceTaskId, Manual. |  |
+| **instanceIdValue** | **string** | The unique identifier of the rec instance. |  |
+| **id** | **string** | The id of the rec result, e.g. \&quot;Holding-break-3\&quot;. |  |
+| **asAt** | **DateTimeOffset?** | The asAt datetime at which to read the streak and its members. Defaults to latest if not specified. | [optional]  |
+| **page** | **string?** | The pagination token to use to continue listing members from a previous call. If a pagination token is provided the filter, sortBy and asAt fields must not have changed since the original request. | [optional]  |
+| **limit** | **int?** | When paginating, limit the number of returned members to this many. Defaults to 100 if not specified. | [optional]  |
+| **filter** | **string?** | Expression to filter the members, on relation, streakTypes and any field under result. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. | [optional]  |
+| **sortBy** | [**List&lt;string&gt;?**](string.md) | A list of field names suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. Defaults to result.asAtInstantiated DESC, newest instance first. | [optional]  |
+| **propertyKeys** | [**List&lt;string&gt;?**](string.md) | The property keys to decorate onto each member&#39;s result. The keys its matching ruleset populates always come back, so list only others here. | [optional]  |
+
+### Return type
+
+[**PagedResourceListOfRecResultStreakMember**](PagedResourceListOfRecResultStreakMember.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The members of the rec result&#39;s streak. |  -  |
 | **400** | The details of the input related failure |  -  |
 | **0** | Error response |  -  |
 

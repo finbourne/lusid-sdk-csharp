@@ -1,11 +1,11 @@
 # Lusid.Sdk.Model.ManagementFeeTotals
-The management fee totals over every partner.
+The management fee totals over every partner, when the fee-bearing partners are all charged in one currency.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Gross** | **decimal** | The fee before offsets. | 
+**Gross** | **decimal** | The fee before offsets, rounded to the minor unit of the currency the fee is charged in. | 
 **Offset** | **decimal** | The offset applied to the fee. | 
 **Net** | **decimal** | The fee after offsets. | 
 **CarriedForward** | **decimal** | Offset in excess of the fee, carried forward to the next period. | 

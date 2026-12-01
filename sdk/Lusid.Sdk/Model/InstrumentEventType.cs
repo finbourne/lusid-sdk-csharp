@@ -819,7 +819,19 @@ namespace Lusid.Sdk.Model
         /// Enum FlexibleRepoCollateralSubstitutionEvent for value: FlexibleRepoCollateralSubstitutionEvent
         /// </summary>
         [EnumMember(Value = "FlexibleRepoCollateralSubstitutionEvent")]
-        FlexibleRepoCollateralSubstitutionEvent = 132
+        FlexibleRepoCollateralSubstitutionEvent = 132,
+
+        /// <summary>
+        /// Enum DecreaseInValueEvent for value: DecreaseInValueEvent
+        /// </summary>
+        [EnumMember(Value = "DecreaseInValueEvent")]
+        DecreaseInValueEvent = 133,
+
+        /// <summary>
+        /// Enum OddLotSalePurchaseEvent for value: OddLotSalePurchaseEvent
+        /// </summary>
+        [EnumMember(Value = "OddLotSalePurchaseEvent")]
+        OddLotSalePurchaseEvent = 134
     }
 
 }

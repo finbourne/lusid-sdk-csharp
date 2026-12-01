@@ -40,7 +40,8 @@ namespace Lusid.Sdk.Model
         /// <param name="holidayCalendars">The holiday calendar(s) that should be used in determining the date schedule.  Holiday calendar(s) are supplied by their names, for example, \&quot;CoppClark\&quot;.  Note that when the calendars are not available (e.g. when the user has insufficient permissions),  a recipe setting will be used to determine whether the whole batch should then fail or whether the calendar not being available should simply be ignored..</param>
         /// <param name="valuationDateTimes">If given, this is the exact set of dates on which to perform a valuation. This will replace/override all other specified values if given..</param>
         /// <param name="businessDayConvention">When Tenor is given and is not equal to \&quot;1D\&quot;, there may be cases where \&quot;date + tenor\&quot; land on non-business days around month end.  In that case, the BusinessDayConvention, e.g. modified following \&quot;MF\&quot; would be applied to determine the next GBD..</param>
-        public FundValuationSchedule(DateTimeOrCutLabel effectiveFrom = default(DateTimeOrCutLabel), DateTimeOrCutLabel effectiveAt = default(DateTimeOrCutLabel), string diaryEntry = default(string), string variant = default(string), string tenor = default(string), string rollConvention = default(string), List<string> holidayCalendars = default(List<string>), List<string> valuationDateTimes = default(List<string>), string businessDayConvention = default(string))
+        /// <param name="varTimeZone">The IANA timezone identifier (e.g. \&quot;America/New_York\&quot;, \&quot;Asia/Hong_Kong\&quot;) to use when flooring  day-based lookback windows to local midnight. When not set, day-boundary flooring uses UTC..</param>
+        public FundValuationSchedule(DateTimeOrCutLabel effectiveFrom = default(DateTimeOrCutLabel), DateTimeOrCutLabel effectiveAt = default(DateTimeOrCutLabel), string diaryEntry = default(string), string variant = default(string), string tenor = default(string), string rollConvention = default(string), List<string> holidayCalendars = default(List<string>), List<string> valuationDateTimes = default(List<string>), string businessDayConvention = default(string), string varTimeZone = default(string))
         {
             this.EffectiveFrom = effectiveFrom;
             this.EffectiveAt = effectiveAt;
@@ -51,6 +52,7 @@ namespace Lusid.Sdk.Model
             this.HolidayCalendars = holidayCalendars;
             this.ValuationDateTimes = valuationDateTimes;
             this.BusinessDayConvention = businessDayConvention;
+            this.VarTimeZone = varTimeZone;
         }
 
         /// <summary>
@@ -117,6 +119,13 @@ namespace Lusid.Sdk.Model
         public string BusinessDayConvention { get; set; }
 
         /// <summary>
+        /// The IANA timezone identifier (e.g. \&quot;America/New_York\&quot;, \&quot;Asia/Hong_Kong\&quot;) to use when flooring  day-based lookback windows to local midnight. When not set, day-boundary flooring uses UTC.
+        /// </summary>
+        /// <value>The IANA timezone identifier (e.g. \&quot;America/New_York\&quot;, \&quot;Asia/Hong_Kong\&quot;) to use when flooring  day-based lookback windows to local midnight. When not set, day-boundary flooring uses UTC.</value>
+        [DataMember(Name = "timeZone", EmitDefaultValue = true)]
+        public string VarTimeZone { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -133,6 +142,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  HolidayCalendars: ").Append(HolidayCalendars).Append("\n");
             sb.Append("  ValuationDateTimes: ").Append(ValuationDateTimes).Append("\n");
             sb.Append("  BusinessDayConvention: ").Append(BusinessDayConvention).Append("\n");
+            sb.Append("  VarTimeZone: ").Append(VarTimeZone).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -214,6 +224,11 @@ namespace Lusid.Sdk.Model
                     this.BusinessDayConvention == input.BusinessDayConvention ||
                     (this.BusinessDayConvention != null &&
                     this.BusinessDayConvention.Equals(input.BusinessDayConvention))
+                ) && 
+                (
+                    this.VarTimeZone == input.VarTimeZone ||
+                    (this.VarTimeZone != null &&
+                    this.VarTimeZone.Equals(input.VarTimeZone))
                 );
         }
 
@@ -261,6 +276,10 @@ namespace Lusid.Sdk.Model
                 if (this.BusinessDayConvention != null)
                 {
                     hashCode = (hashCode * 59) + this.BusinessDayConvention.GetHashCode();
+                }
+                if (this.VarTimeZone != null)
+                {
+                    hashCode = (hashCode * 59) + this.VarTimeZone.GetHashCode();
                 }
                 return hashCode;
             }
@@ -345,6 +364,18 @@ namespace Lusid.Sdk.Model
             if (this.BusinessDayConvention != null && this.BusinessDayConvention.Length < 0)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for BusinessDayConvention, length must be greater than 0.", new [] { "BusinessDayConvention" });
+            }
+
+            // VarTimeZone (string) maxLength
+            if (this.VarTimeZone != null && this.VarTimeZone.Length > 50)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VarTimeZone, length must be less than 50.", new [] { "VarTimeZone" });
+            }
+
+            // VarTimeZone (string) minLength
+            if (this.VarTimeZone != null && this.VarTimeZone.Length < 0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VarTimeZone, length must be greater than 0.", new [] { "VarTimeZone" });
             }
 
             yield break;

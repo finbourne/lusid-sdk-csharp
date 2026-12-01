@@ -40,27 +40,27 @@ namespace Lusid.Sdk.Model
         /// </summary>
         /// <param name="agreedCleanPrice">The agreed price, percent of par, carried from the definition; rejected where it differs from the  instrument&#39;s own value. (required).</param>
         /// <param name="contractSize">Face amount per unit, carried from the definition; rejected where it differs from the instrument&#39;s  own value. (required).</param>
-        /// <param name="redemptionAccrued">Accrued paid on the underlying&#39;s redemption, percent of par, at full precision. Required, not  resolved: the forward cannot read the underlying&#39;s accrual. Nullable so that absence is detectable,  zero staying a legitimate supplied value (a bond trading flat); null is rejected..</param>
-        /// <param name="redemptionPrice">The price the underlying was redeemed at, percent of par. Must be supplied: it comes from the  underlying&#39;s own redemption. Nullable so that absence is detectable; null is rejected, and zero is  legal (a write-off or liquidation may recover nothing)..</param>
-        /// <param name="settlementAccrued">Accrued the buyer would have paid at the forward&#39;s own maturity date - the invoice date it escaped,  not this event&#39;s settlement date. Nullable so that absence is detectable; null is rejected..</param>
+        /// <param name="redemptionAccrued">Accrued paid on the underlying&#39;s redemption, percent of par, at full precision. Required, not  resolved: the forward cannot read the underlying&#39;s accrual. Nullable so that absence is detectable,  zero staying a legitimate supplied value (a bond trading flat); null is rejected. (required).</param>
+        /// <param name="redemptionPrice">The price the underlying was redeemed at, percent of par. Must be supplied: it comes from the  underlying&#39;s own redemption. Nullable so that absence is detectable; null is rejected, and zero is  legal (a write-off or liquidation may recover nothing). (required).</param>
+        /// <param name="settlementAccrued">Accrued the buyer would have paid at the forward&#39;s own maturity date - the invoice date it escaped,  not this event&#39;s settlement date. Nullable so that absence is detectable; null is rejected. (required).</param>
         /// <param name="settlementAmountPerUnit">The net termination amount per unit. A supplied value wins; null is computed as  ((redemptionPrice + redemptionAccrued) - (agreedCleanPrice + settlementAccrued)) / 100 x contractSize,  which is undiscounted - where the confirmation nets on a discounted basis, supply the agreed figure.  Negative is valid and means the holder pays; it must not be floored..</param>
         /// <param name="settlementCurrency">Currency the net amount settles in. (required).</param>
-        /// <param name="settlementDate">The date the net termination amount settles..</param>
-        /// <param name="terminationDate">The date the termination takes effect, being the effective date of the underlying&#39;s redemption.  Required, not defaulted: the forward cannot read the underlying&#39;s redemption..</param>
-        /// <param name="instrumentEventType">The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent. (required) (default to InstrumentEventTypeEnum.BondForwardTerminationEvent).</param>
-        public BondForwardTerminationEvent(decimal agreedCleanPrice = default(decimal), decimal contractSize = default(decimal), decimal? redemptionAccrued = default(decimal?), decimal? redemptionPrice = default(decimal?), decimal? settlementAccrued = default(decimal?), decimal? settlementAmountPerUnit = default(decimal?), string settlementCurrency = default(string), DateTimeOffset settlementDate = default(DateTimeOffset), DateTimeOffset terminationDate = default(DateTimeOffset), InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
+        /// <param name="settlementDate">The date the net termination amount settles.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="terminationDate">The date the termination takes effect, being the effective date of the underlying&#39;s redemption.  Required, not defaulted: the forward cannot read the underlying&#39;s redemption.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
+        /// <param name="instrumentEventType">The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent. (required) (default to InstrumentEventTypeEnum.BondForwardTerminationEvent).</param>
+        public BondForwardTerminationEvent(decimal agreedCleanPrice = default(decimal), decimal contractSize = default(decimal), decimal redemptionAccrued = default(decimal), decimal redemptionPrice = default(decimal), decimal settlementAccrued = default(decimal), decimal? settlementAmountPerUnit = default(decimal?), string settlementCurrency = default(string), DateTimeOffset settlementDate = default(DateTimeOffset), DateTimeOffset terminationDate = default(DateTimeOffset), InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
         {
             this.AgreedCleanPrice = agreedCleanPrice;
             this.ContractSize = contractSize;
+            this.RedemptionAccrued = redemptionAccrued;
+            this.RedemptionPrice = redemptionPrice;
+            this.SettlementAccrued = settlementAccrued;
             // to ensure "settlementCurrency" is required (not null)
             if (settlementCurrency == null)
             {
                 throw new ArgumentNullException("settlementCurrency is a required property for BondForwardTerminationEvent and cannot be null");
             }
             this.SettlementCurrency = settlementCurrency;
-            this.RedemptionAccrued = redemptionAccrued;
-            this.RedemptionPrice = redemptionPrice;
-            this.SettlementAccrued = settlementAccrued;
             this.SettlementAmountPerUnit = settlementAmountPerUnit;
             this.SettlementDate = settlementDate;
             this.TerminationDate = terminationDate;
@@ -84,22 +84,22 @@ namespace Lusid.Sdk.Model
         /// Accrued paid on the underlying&#39;s redemption, percent of par, at full precision. Required, not  resolved: the forward cannot read the underlying&#39;s accrual. Nullable so that absence is detectable,  zero staying a legitimate supplied value (a bond trading flat); null is rejected.
         /// </summary>
         /// <value>Accrued paid on the underlying&#39;s redemption, percent of par, at full precision. Required, not  resolved: the forward cannot read the underlying&#39;s accrual. Nullable so that absence is detectable,  zero staying a legitimate supplied value (a bond trading flat); null is rejected.</value>
-        [DataMember(Name = "redemptionAccrued", EmitDefaultValue = true)]
-        public decimal? RedemptionAccrued { get; set; }
+        [DataMember(Name = "redemptionAccrued", IsRequired = true, EmitDefaultValue = true)]
+        public decimal RedemptionAccrued { get; set; }
 
         /// <summary>
         /// The price the underlying was redeemed at, percent of par. Must be supplied: it comes from the  underlying&#39;s own redemption. Nullable so that absence is detectable; null is rejected, and zero is  legal (a write-off or liquidation may recover nothing).
         /// </summary>
         /// <value>The price the underlying was redeemed at, percent of par. Must be supplied: it comes from the  underlying&#39;s own redemption. Nullable so that absence is detectable; null is rejected, and zero is  legal (a write-off or liquidation may recover nothing).</value>
-        [DataMember(Name = "redemptionPrice", EmitDefaultValue = true)]
-        public decimal? RedemptionPrice { get; set; }
+        [DataMember(Name = "redemptionPrice", IsRequired = true, EmitDefaultValue = true)]
+        public decimal RedemptionPrice { get; set; }
 
         /// <summary>
         /// Accrued the buyer would have paid at the forward&#39;s own maturity date - the invoice date it escaped,  not this event&#39;s settlement date. Nullable so that absence is detectable; null is rejected.
         /// </summary>
         /// <value>Accrued the buyer would have paid at the forward&#39;s own maturity date - the invoice date it escaped,  not this event&#39;s settlement date. Nullable so that absence is detectable; null is rejected.</value>
-        [DataMember(Name = "settlementAccrued", EmitDefaultValue = true)]
-        public decimal? SettlementAccrued { get; set; }
+        [DataMember(Name = "settlementAccrued", IsRequired = true, EmitDefaultValue = true)]
+        public decimal SettlementAccrued { get; set; }
 
         /// <summary>
         /// The net termination amount per unit. A supplied value wins; null is computed as  ((redemptionPrice + redemptionAccrued) - (agreedCleanPrice + settlementAccrued)) / 100 x contractSize,  which is undiscounted - where the confirmation nets on a discounted basis, supply the agreed figure.  Negative is valid and means the holder pays; it must not be floored.
@@ -116,16 +116,16 @@ namespace Lusid.Sdk.Model
         public string SettlementCurrency { get; set; }
 
         /// <summary>
-        /// The date the net termination amount settles.
+        /// The date the net termination amount settles.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The date the net termination amount settles.</value>
+        /// <value>The date the net termination amount settles.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "settlementDate", EmitDefaultValue = false)]
         public DateTimeOffset SettlementDate { get; set; }
 
         /// <summary>
-        /// The date the termination takes effect, being the effective date of the underlying&#39;s redemption.  Required, not defaulted: the forward cannot read the underlying&#39;s redemption.
+        /// The date the termination takes effect, being the effective date of the underlying&#39;s redemption.  Required, not defaulted: the forward cannot read the underlying&#39;s redemption.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
         /// </summary>
-        /// <value>The date the termination takes effect, being the effective date of the underlying&#39;s redemption.  Required, not defaulted: the forward cannot read the underlying&#39;s redemption.</value>
+        /// <value>The date the termination takes effect, being the effective date of the underlying&#39;s redemption.  Required, not defaulted: the forward cannot read the underlying&#39;s redemption.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.</value>
         [DataMember(Name = "terminationDate", EmitDefaultValue = false)]
         public DateTimeOffset TerminationDate { get; set; }
 
@@ -192,18 +192,15 @@ namespace Lusid.Sdk.Model
                 ) && base.Equals(input) && 
                 (
                     this.RedemptionAccrued == input.RedemptionAccrued ||
-                    (this.RedemptionAccrued != null &&
-                    this.RedemptionAccrued.Equals(input.RedemptionAccrued))
+                    this.RedemptionAccrued.Equals(input.RedemptionAccrued)
                 ) && base.Equals(input) && 
                 (
                     this.RedemptionPrice == input.RedemptionPrice ||
-                    (this.RedemptionPrice != null &&
-                    this.RedemptionPrice.Equals(input.RedemptionPrice))
+                    this.RedemptionPrice.Equals(input.RedemptionPrice)
                 ) && base.Equals(input) && 
                 (
                     this.SettlementAccrued == input.SettlementAccrued ||
-                    (this.SettlementAccrued != null &&
-                    this.SettlementAccrued.Equals(input.SettlementAccrued))
+                    this.SettlementAccrued.Equals(input.SettlementAccrued)
                 ) && base.Equals(input) && 
                 (
                     this.SettlementAmountPerUnit == input.SettlementAmountPerUnit ||
@@ -238,18 +235,9 @@ namespace Lusid.Sdk.Model
                 int hashCode = base.GetHashCode();
                 hashCode = (hashCode * 59) + this.AgreedCleanPrice.GetHashCode();
                 hashCode = (hashCode * 59) + this.ContractSize.GetHashCode();
-                if (this.RedemptionAccrued != null)
-                {
-                    hashCode = (hashCode * 59) + this.RedemptionAccrued.GetHashCode();
-                }
-                if (this.RedemptionPrice != null)
-                {
-                    hashCode = (hashCode * 59) + this.RedemptionPrice.GetHashCode();
-                }
-                if (this.SettlementAccrued != null)
-                {
-                    hashCode = (hashCode * 59) + this.SettlementAccrued.GetHashCode();
-                }
+                hashCode = (hashCode * 59) + this.RedemptionAccrued.GetHashCode();
+                hashCode = (hashCode * 59) + this.RedemptionPrice.GetHashCode();
+                hashCode = (hashCode * 59) + this.SettlementAccrued.GetHashCode();
                 if (this.SettlementAmountPerUnit != null)
                 {
                     hashCode = (hashCode * 59) + this.SettlementAmountPerUnit.GetHashCode();

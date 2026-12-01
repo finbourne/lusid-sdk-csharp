@@ -23,6 +23,8 @@ Name | Type | Description | Notes
 **NoticeDate** | **DateTimeOffset?** | The date the notice went to investors. | [optional] 
 **DueDate** | **DateTimeOffset?** | The date the investors&#39; cash is due. | [optional] 
 **SettlementDate** | **DateTimeOffset?** | The date the postings settle. Defaults to the event date. | [optional] 
+**DefaultedEventId** | [**ResourceId**](ResourceId.md) |  | [optional] 
+**Defaulters** | [**List&lt;AllocationEventDefaulterRequest&gt;**](AllocationEventDefaulterRequest.md) | For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -44,6 +46,9 @@ AllocationEventDealFunding? dealFunding = new AllocationEventDealFunding();
 
 ResourceId? replaces = new ResourceId();
 
+ResourceId? defaultedEventId = new ResourceId();
+
+List<AllocationEventDefaulterRequest> defaulters = new List<AllocationEventDefaulterRequest>();
 
 AllocationEventRequest allocationEventRequestInstance = new AllocationEventRequest(
     code: code,
@@ -63,7 +68,9 @@ AllocationEventRequest allocationEventRequestInstance = new AllocationEventReque
     replaces: replaces,
     noticeDate: noticeDate,
     dueDate: dueDate,
-    settlementDate: settlementDate);
+    settlementDate: settlementDate,
+    defaultedEventId: defaultedEventId,
+    defaulters: defaulters);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

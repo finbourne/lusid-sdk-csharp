@@ -249,22 +249,15 @@ namespace Lusid.Sdk.Model
             }
 
             // InstrumentIdentifier (string) maxLength
-            if (this.InstrumentIdentifier != null && this.InstrumentIdentifier.Length > 64)
+            if (this.InstrumentIdentifier != null && this.InstrumentIdentifier.Length > 256)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for InstrumentIdentifier, length must be less than 64.", new [] { "InstrumentIdentifier" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for InstrumentIdentifier, length must be less than 256.", new [] { "InstrumentIdentifier" });
             }
 
             // InstrumentIdentifier (string) minLength
             if (this.InstrumentIdentifier != null && this.InstrumentIdentifier.Length < 1)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for InstrumentIdentifier, length must be greater than 1.", new [] { "InstrumentIdentifier" });
-            }
-
-            // InstrumentIdentifier (string) pattern
-            Regex regexInstrumentIdentifier = new Regex(@"^[a-zA-Z0-9\-_]+$", RegexOptions.CultureInvariant);
-            if (false == regexInstrumentIdentifier.Match(this.InstrumentIdentifier).Success)
-            {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for InstrumentIdentifier, must match a pattern of " + regexInstrumentIdentifier, new [] { "InstrumentIdentifier" });
             }
 
             // InstrumentScope (string) maxLength

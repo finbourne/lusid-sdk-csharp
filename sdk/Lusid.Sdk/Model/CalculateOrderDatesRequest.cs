@@ -298,22 +298,15 @@ namespace Lusid.Sdk.Model
             }
 
             // InstrumentIdentifier (string) maxLength
-            if (this.InstrumentIdentifier != null && this.InstrumentIdentifier.Length > 64)
+            if (this.InstrumentIdentifier != null && this.InstrumentIdentifier.Length > 256)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for InstrumentIdentifier, length must be less than 64.", new [] { "InstrumentIdentifier" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for InstrumentIdentifier, length must be less than 256.", new [] { "InstrumentIdentifier" });
             }
 
             // InstrumentIdentifier (string) minLength
             if (this.InstrumentIdentifier != null && this.InstrumentIdentifier.Length < 1)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for InstrumentIdentifier, length must be greater than 1.", new [] { "InstrumentIdentifier" });
-            }
-
-            // InstrumentIdentifier (string) pattern
-            Regex regexInstrumentIdentifier = new Regex(@"^[a-zA-Z0-9\-_]+$", RegexOptions.CultureInvariant);
-            if (false == regexInstrumentIdentifier.Match(this.InstrumentIdentifier).Success)
-            {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for InstrumentIdentifier, must match a pattern of " + regexInstrumentIdentifier, new [] { "InstrumentIdentifier" });
             }
 
             // InstrumentScope (string) maxLength
@@ -336,22 +329,15 @@ namespace Lusid.Sdk.Model
             }
 
             // LiquidatingShareClassIdentifier (string) maxLength
-            if (this.LiquidatingShareClassIdentifier != null && this.LiquidatingShareClassIdentifier.Length > 64)
+            if (this.LiquidatingShareClassIdentifier != null && this.LiquidatingShareClassIdentifier.Length > 256)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LiquidatingShareClassIdentifier, length must be less than 64.", new [] { "LiquidatingShareClassIdentifier" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LiquidatingShareClassIdentifier, length must be less than 256.", new [] { "LiquidatingShareClassIdentifier" });
             }
 
             // LiquidatingShareClassIdentifier (string) minLength
             if (this.LiquidatingShareClassIdentifier != null && this.LiquidatingShareClassIdentifier.Length < 1)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LiquidatingShareClassIdentifier, length must be greater than 1.", new [] { "LiquidatingShareClassIdentifier" });
-            }
-
-            // LiquidatingShareClassIdentifier (string) pattern
-            Regex regexLiquidatingShareClassIdentifier = new Regex(@"^[a-zA-Z0-9\-_]+$", RegexOptions.CultureInvariant);
-            if (false == regexLiquidatingShareClassIdentifier.Match(this.LiquidatingShareClassIdentifier).Success)
-            {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for LiquidatingShareClassIdentifier, must match a pattern of " + regexLiquidatingShareClassIdentifier, new [] { "LiquidatingShareClassIdentifier" });
             }
 
             // LiquidatingShareClassIdentifierType (string) maxLength

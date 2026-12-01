@@ -36,7 +36,8 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="NavType" /> class.
         /// </summary>
-        /// <param name="status">The Status of the Nav Type. Available values: Active, Inactive. (required).</param>
+        /// <param name="status">The Status of the Nav Type: Active, Inactive or InFlux. A follower added to a leader that already has finalised valuation points is InFlux until those points have been back-filled for it; it cannot be reported on while InFlux. Available values: Active, Inactive, InFlux. (required).</param>
+        /// <param name="reportingFromValuationPointCode">The code of the earliest of the leader&#39;s finalised valuation points a back-filled follower Nav Type can be reported from. That point carries the true-up of every earlier period the back-fill could not value and is reported with the status Initialising. Read-only; not set on a leader, on a follower that needed no back-fill, or while the follower is InFlux..</param>
         /// <param name="code">The Code for the Nav Type. Must be unique within the Fund..</param>
         /// <param name="displayName">The Display Name for the Nav Type. Must be unique within the Fund..</param>
         /// <param name="description">The Description for the Nav Type..</param>
@@ -61,7 +62,7 @@ namespace Lusid.Sdk.Model
         /// <param name="valuationTemplateId">valuationTemplateId.</param>
         /// <param name="chargeableGainsRegime">The chargeable gains regime the Nav Type&#39;s derived portfolio is elected into. This can be: Default or UkChargeableGains. Omit it, or supply Default, to leave the derived portfolio inheriting its parent portfolio&#39;s regime. Under UkChargeableGains, in-scope holdings in the derived portfolio are depleted under the UK chargeable gains rules regardless of the Nav Type&#39;s accounting method; it requires the Fund&#39;s base currency to be GBP. Available values: Default, UkChargeableGains..</param>
         /// <param name="cashCostReliefMethod">How this Nav Type relieves base cost when a cash position&#39;s local balance reduces towards zero. This can be: AverageCost or SettlementAmount. Omit it, or supply AverageCost, and a cash disposal releases the position&#39;s average base cost and posts the difference to the contra leg as realised FX on the settlement date. Under SettlementAmount, a cash disposal releases the base amount at which the contra leg of the same transaction is posted, so the settlement nets to nil in base currency and no realised FX is posted on the cash leg; the cash position then carries the unrecognised FX in its base cost until the deemed exposure event recognises it. It cannot be combined with calculateTradeDateToSettlementFxPnL, whether set on the Nav Type&#39;s settlement configuration or inherited from a portfolio&#39;s; a valuation point on the Nav Type fails while a transaction type in its scope turns calculateTradeDateToSettlementFxPnL on for a movement; and it can be changed on an existing Nav Type only while the Nav Type has no positions. Available values: AverageCost, SettlementAmount..</param>
-        public NavType(string status = default(string), string code = default(string), string displayName = default(string), string description = default(string), ResourceId chartOfAccountsId = default(ResourceId), List<string> postingModuleCodes = default(List<string>), List<string> cleardownModuleCodes = default(List<string>), NavSettlementConfiguration settlementConfiguration = default(NavSettlementConfiguration), ResourceId valuationRecipeId = default(ResourceId), ResourceId holdingRecipeId = default(ResourceId), string accountingMethod = default(string), List<string> subHoldingKeys = default(List<string>), string amortisationMethod = default(string), string transactionTypeScope = default(string), string cashGainLossCalculationDate = default(string), ResourceId amortisationRuleSetId = default(ResourceId), string leaderNavTypeCode = default(string), string transactionTemplateScope = default(string), string transactionExclusionFilter = default(string), string pricingBasis = default(string), SwingPricingRule swingPricing = default(SwingPricingRule), ResourceId notionalDealingCostTableId = default(ResourceId), ResourceId valuationTemplateId = default(ResourceId), string chargeableGainsRegime = default(string), string cashCostReliefMethod = default(string))
+        public NavType(string status = default(string), string reportingFromValuationPointCode = default(string), string code = default(string), string displayName = default(string), string description = default(string), ResourceId chartOfAccountsId = default(ResourceId), List<string> postingModuleCodes = default(List<string>), List<string> cleardownModuleCodes = default(List<string>), NavSettlementConfiguration settlementConfiguration = default(NavSettlementConfiguration), ResourceId valuationRecipeId = default(ResourceId), ResourceId holdingRecipeId = default(ResourceId), string accountingMethod = default(string), List<string> subHoldingKeys = default(List<string>), string amortisationMethod = default(string), string transactionTypeScope = default(string), string cashGainLossCalculationDate = default(string), ResourceId amortisationRuleSetId = default(ResourceId), string leaderNavTypeCode = default(string), string transactionTemplateScope = default(string), string transactionExclusionFilter = default(string), string pricingBasis = default(string), SwingPricingRule swingPricing = default(SwingPricingRule), ResourceId notionalDealingCostTableId = default(ResourceId), ResourceId valuationTemplateId = default(ResourceId), string chargeableGainsRegime = default(string), string cashCostReliefMethod = default(string))
         {
             // to ensure "status" is required (not null)
             if (status == null)
@@ -123,6 +124,7 @@ namespace Lusid.Sdk.Model
                 throw new ArgumentNullException("transactionTemplateScope is a required property for NavType and cannot be null");
             }
             this.TransactionTemplateScope = transactionTemplateScope;
+            this.ReportingFromValuationPointCode = reportingFromValuationPointCode;
             this.Code = code;
             this.DisplayName = displayName;
             this.Description = description;
@@ -141,11 +143,18 @@ namespace Lusid.Sdk.Model
         }
 
         /// <summary>
-        /// The Status of the Nav Type. Available values: Active, Inactive.
+        /// The Status of the Nav Type: Active, Inactive or InFlux. A follower added to a leader that already has finalised valuation points is InFlux until those points have been back-filled for it; it cannot be reported on while InFlux. Available values: Active, Inactive, InFlux.
         /// </summary>
-        /// <value>The Status of the Nav Type. Available values: Active, Inactive.</value>
+        /// <value>The Status of the Nav Type: Active, Inactive or InFlux. A follower added to a leader that already has finalised valuation points is InFlux until those points have been back-filled for it; it cannot be reported on while InFlux. Available values: Active, Inactive, InFlux.</value>
         [DataMember(Name = "status", IsRequired = true, EmitDefaultValue = true)]
         public string Status { get; set; }
+
+        /// <summary>
+        /// The code of the earliest of the leader&#39;s finalised valuation points a back-filled follower Nav Type can be reported from. That point carries the true-up of every earlier period the back-fill could not value and is reported with the status Initialising. Read-only; not set on a leader, on a follower that needed no back-fill, or while the follower is InFlux.
+        /// </summary>
+        /// <value>The code of the earliest of the leader&#39;s finalised valuation points a back-filled follower Nav Type can be reported from. That point carries the true-up of every earlier period the back-fill could not value and is reported with the status Initialising. Read-only; not set on a leader, on a follower that needed no back-fill, or while the follower is InFlux.</value>
+        [DataMember(Name = "reportingFromValuationPointCode", EmitDefaultValue = true)]
+        public string ReportingFromValuationPointCode { get; set; }
 
         /// <summary>
         /// The Code for the Nav Type. Must be unique within the Fund.
@@ -316,6 +325,7 @@ namespace Lusid.Sdk.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class NavType {\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
+            sb.Append("  ReportingFromValuationPointCode: ").Append(ReportingFromValuationPointCode).Append("\n");
             sb.Append("  Code: ").Append(Code).Append("\n");
             sb.Append("  DisplayName: ").Append(DisplayName).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
@@ -379,6 +389,11 @@ namespace Lusid.Sdk.Model
                     this.Status == input.Status ||
                     (this.Status != null &&
                     this.Status.Equals(input.Status))
+                ) && 
+                (
+                    this.ReportingFromValuationPointCode == input.ReportingFromValuationPointCode ||
+                    (this.ReportingFromValuationPointCode != null &&
+                    this.ReportingFromValuationPointCode.Equals(input.ReportingFromValuationPointCode))
                 ) && 
                 (
                     this.Code == input.Code ||
@@ -518,6 +533,10 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.Status.GetHashCode();
                 }
+                if (this.ReportingFromValuationPointCode != null)
+                {
+                    hashCode = (hashCode * 59) + this.ReportingFromValuationPointCode.GetHashCode();
+                }
                 if (this.Code != null)
                 {
                     hashCode = (hashCode * 59) + this.Code.GetHashCode();
@@ -629,6 +648,25 @@ namespace Lusid.Sdk.Model
             if (this.Status != null && this.Status.Length < 1)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Status, length must be greater than 1.", new [] { "Status" });
+            }
+
+            // ReportingFromValuationPointCode (string) maxLength
+            if (this.ReportingFromValuationPointCode != null && this.ReportingFromValuationPointCode.Length > 64)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ReportingFromValuationPointCode, length must be less than 64.", new [] { "ReportingFromValuationPointCode" });
+            }
+
+            // ReportingFromValuationPointCode (string) minLength
+            if (this.ReportingFromValuationPointCode != null && this.ReportingFromValuationPointCode.Length < 1)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ReportingFromValuationPointCode, length must be greater than 1.", new [] { "ReportingFromValuationPointCode" });
+            }
+
+            // ReportingFromValuationPointCode (string) pattern
+            Regex regexReportingFromValuationPointCode = new Regex(@"^[a-zA-Z0-9\-_]+$", RegexOptions.CultureInvariant);
+            if (false == regexReportingFromValuationPointCode.Match(this.ReportingFromValuationPointCode).Success)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ReportingFromValuationPointCode, must match a pattern of " + regexReportingFromValuationPointCode, new [] { "ReportingFromValuationPointCode" });
             }
 
             // Code (string) maxLength

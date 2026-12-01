@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **Offset** | **string** | How the threshold should be applied to the reference side value. Defaults to Either. Available values: Above, Below, Either. | [optional] 
 **ToleranceType** | **string** | Polymorphic discriminator. Supported types: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric, CoreMatchingSet. Available values: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric, CoreMatchingSet. | 
 **RuleName** | **string** | The reference name of the rule that this tolerance relaxes. | 
+**Condition** | **string** | A condition over the core rule values of a pair, e.g. CoreRules[Currency].leftValue eq &#39;JPY&#39;. CoreRules[&lt;rule&gt;] without a side holds if it holds on either side. For each pair, the first numeric tolerance of the rule whose condition holds is the only one that applies. If its threshold rejects the difference, a later tolerance cannot accept it. If no condition holds, the values must agree exactly. Omit the condition to apply the tolerance to every pair. A rule can have at most one tolerance without a condition, and no two tolerances with the same condition. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -21,6 +22,7 @@ string thresholdPriority = "example thresholdPriority";
 string offset = "example offset";
 string toleranceType = "toleranceType";
 string ruleName = "ruleName";
+string condition = "example condition";
 
 AggregateNumericTolerance aggregateNumericToleranceInstance = new AggregateNumericTolerance(
     referenceSide: referenceSide,
@@ -29,7 +31,8 @@ AggregateNumericTolerance aggregateNumericToleranceInstance = new AggregateNumer
     thresholdPriority: thresholdPriority,
     offset: offset,
     toleranceType: toleranceType,
-    ruleName: ruleName);
+    ruleName: ruleName,
+    condition: condition);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

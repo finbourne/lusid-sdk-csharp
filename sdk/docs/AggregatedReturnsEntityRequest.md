@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **ToEffectiveAt** | [**DateTimeOrCutLabel**](DateTimeOrCutLabel.md) |  | [optional] 
 **AsAt** | **DateTimeOffset?** |  | [optional] 
 **Currency** | **string** |  | [optional] 
+**OutputFrequency** | **string** | Available values: Daily, Weekly, Monthly, Quarterly, HalfYearly, Yearly. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -25,6 +26,7 @@ string period = "example period";
 DateTimeOrCutLabel fromEffectiveAt = "example fromEffectiveAt";
 DateTimeOrCutLabel toEffectiveAt = "example toEffectiveAt";
 string currency = "example currency";
+string outputFrequency = "example outputFrequency";
 
 AggregatedReturnsEntityRequest aggregatedReturnsEntityRequestInstance = new AggregatedReturnsEntityRequest(
     entity: entity,
@@ -34,7 +36,8 @@ AggregatedReturnsEntityRequest aggregatedReturnsEntityRequestInstance = new Aggr
     fromEffectiveAt: fromEffectiveAt,
     toEffectiveAt: toEffectiveAt,
     asAt: asAt,
-    currency: currency);
+    currency: currency,
+    outputFrequency: outputFrequency);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

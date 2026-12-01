@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **UserId** | **string** | The user who submitted the review. | 
 **CommentText** | **string** | An optional comment from the submitter. | [optional] 
-**AsAtSubmitted** | **DateTimeOffset** | The asAt datetime at which the submission was made. | 
+**AsAtSubmitted** | **DateTimeOffset** | The asAt the submission used. For a manual submission, this is the latest asAt when it was requested. For an automatic submission, this is the asAt of the review that triggered it. | 
 **AsAtSuperseded** | **DateTimeOffset?** | The asAt datetime at which this entry was superseded. Null when it is the current standing entry. | [optional] 
 
 ```csharp

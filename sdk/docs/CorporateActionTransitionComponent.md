@@ -5,7 +5,7 @@ A single transition component, when grouped with other components a corporate ac
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**InstrumentScope** | **string** | The scope in which the instrument lies. | 
+**InstrumentScope** | **string** | The scope in which the instrument lies. Not set when the instrument identifiers did not resolve to an instrument. | [optional] 
 **InstrumentIdentifiers** | **Dictionary&lt;string, string&gt;** | Unique instrument identifiers | 
 **InstrumentUid** | **string** | LUSID&#39;s internal unique instrument identifier, resolved from the instrument identifiers | 
 **UnitsFactor** | **decimal** | The factor to scale units by | 
@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 using Lusid.Sdk.Model;
 using System;
 
-string instrumentScope = "instrumentScope";
+string instrumentScope = "example instrumentScope";
 Dictionary<string, string> instrumentIdentifiers = new Dictionary<string, string>();
 string instrumentUid = "instrumentUid";decimal unitsFactor = "unitsFactor";
 decimal costFactor = "costFactor";

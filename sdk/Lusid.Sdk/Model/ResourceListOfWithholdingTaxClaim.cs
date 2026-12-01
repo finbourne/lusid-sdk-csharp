@@ -23,72 +23,55 @@ using OpenAPIDateConverter = Lusid.Sdk.Client.OpenAPIDateConverter;
 namespace Lusid.Sdk.Model
 {
     /// <summary>
-    /// FundGroupTrialBalanceResponse
+    /// ResourceListOfWithholdingTaxClaim
     /// </summary>
-    [DataContract(Name = "FundGroupTrialBalanceResponse")]
-    public partial class FundGroupTrialBalanceResponse : IEquatable<FundGroupTrialBalanceResponse>, IValidatableObject
+    [DataContract(Name = "ResourceListOfWithholdingTaxClaim")]
+    public partial class ResourceListOfWithholdingTaxClaim : IEquatable<ResourceListOfWithholdingTaxClaim>, IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="FundGroupTrialBalanceResponse" /> class.
+        /// Initializes a new instance of the <see cref="ResourceListOfWithholdingTaxClaim" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected FundGroupTrialBalanceResponse() { }
+        protected ResourceListOfWithholdingTaxClaim() { }
         /// <summary>
-        /// Initializes a new instance of the <see cref="FundGroupTrialBalanceResponse" /> class.
+        /// Initializes a new instance of the <see cref="ResourceListOfWithholdingTaxClaim" /> class.
         /// </summary>
-        /// <param name="fundResults">One entry per fund and NAV type in the group: the valuation points reported, or the reason nothing was reported for it..</param>
-        /// <param name="varVersion">varVersion (required).</param>
         /// <param name="values">values (required).</param>
-        /// <param name="href">The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime..</param>
+        /// <param name="href">href.</param>
+        /// <param name="links">links.</param>
         /// <param name="nextPage">nextPage.</param>
         /// <param name="previousPage">previousPage.</param>
-        /// <param name="links">links.</param>
-        public FundGroupTrialBalanceResponse(List<FundGroupReportResult> fundResults = default(List<FundGroupReportResult>), ModelVersion varVersion = default(ModelVersion), List<FundGroupTrialBalance> values = default(List<FundGroupTrialBalance>), string href = default(string), string nextPage = default(string), string previousPage = default(string), List<Link> links = default(List<Link>))
+        public ResourceListOfWithholdingTaxClaim(List<WithholdingTaxClaim> values = default(List<WithholdingTaxClaim>), string href = default(string), List<Link> links = default(List<Link>), string nextPage = default(string), string previousPage = default(string))
         {
-            // to ensure "varVersion" is required (not null)
-            if (varVersion == null)
-            {
-                throw new ArgumentNullException("varVersion is a required property for FundGroupTrialBalanceResponse and cannot be null");
-            }
-            this.VarVersion = varVersion;
             // to ensure "values" is required (not null)
             if (values == null)
             {
-                throw new ArgumentNullException("values is a required property for FundGroupTrialBalanceResponse and cannot be null");
+                throw new ArgumentNullException("values is a required property for ResourceListOfWithholdingTaxClaim and cannot be null");
             }
             this.Values = values;
-            this.FundResults = fundResults;
             this.Href = href;
+            this.Links = links;
             this.NextPage = nextPage;
             this.PreviousPage = previousPage;
-            this.Links = links;
         }
-
-        /// <summary>
-        /// One entry per fund and NAV type in the group: the valuation points reported, or the reason nothing was reported for it.
-        /// </summary>
-        /// <value>One entry per fund and NAV type in the group: the valuation points reported, or the reason nothing was reported for it.</value>
-        [DataMember(Name = "fundResults", EmitDefaultValue = true)]
-        public List<FundGroupReportResult> FundResults { get; set; }
-
-        /// <summary>
-        /// Gets or Sets VarVersion
-        /// </summary>
-        [DataMember(Name = "version", IsRequired = true, EmitDefaultValue = true)]
-        public ModelVersion VarVersion { get; set; }
 
         /// <summary>
         /// Gets or Sets Values
         /// </summary>
         [DataMember(Name = "values", IsRequired = true, EmitDefaultValue = true)]
-        public List<FundGroupTrialBalance> Values { get; set; }
+        public List<WithholdingTaxClaim> Values { get; set; }
 
         /// <summary>
-        /// The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.
+        /// Gets or Sets Href
         /// </summary>
-        /// <value>The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.</value>
         [DataMember(Name = "href", EmitDefaultValue = true)]
         public string Href { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Links
+        /// </summary>
+        [DataMember(Name = "links", EmitDefaultValue = true)]
+        public List<Link> Links { get; set; }
 
         /// <summary>
         /// Gets or Sets NextPage
@@ -103,26 +86,18 @@ namespace Lusid.Sdk.Model
         public string PreviousPage { get; set; }
 
         /// <summary>
-        /// Gets or Sets Links
-        /// </summary>
-        [DataMember(Name = "links", EmitDefaultValue = true)]
-        public List<Link> Links { get; set; }
-
-        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class FundGroupTrialBalanceResponse {\n");
-            sb.Append("  FundResults: ").Append(FundResults).Append("\n");
-            sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
+            sb.Append("class ResourceListOfWithholdingTaxClaim {\n");
             sb.Append("  Values: ").Append(Values).Append("\n");
             sb.Append("  Href: ").Append(Href).Append("\n");
+            sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("  NextPage: ").Append(NextPage).Append("\n");
             sb.Append("  PreviousPage: ").Append(PreviousPage).Append("\n");
-            sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -143,32 +118,21 @@ namespace Lusid.Sdk.Model
         /// <returns>Boolean</returns>
         public override bool Equals(object input)
         {
-            return this.Equals(input as FundGroupTrialBalanceResponse);
+            return this.Equals(input as ResourceListOfWithholdingTaxClaim);
         }
 
         /// <summary>
-        /// Returns true if FundGroupTrialBalanceResponse instances are equal
+        /// Returns true if ResourceListOfWithholdingTaxClaim instances are equal
         /// </summary>
-        /// <param name="input">Instance of FundGroupTrialBalanceResponse to be compared</param>
+        /// <param name="input">Instance of ResourceListOfWithholdingTaxClaim to be compared</param>
         /// <returns>Boolean</returns>
-        public bool Equals(FundGroupTrialBalanceResponse input)
+        public bool Equals(ResourceListOfWithholdingTaxClaim input)
         {
             if (input == null)
             {
                 return false;
             }
             return 
-                (
-                    this.FundResults == input.FundResults ||
-                    this.FundResults != null &&
-                    input.FundResults != null &&
-                    this.FundResults.SequenceEqual(input.FundResults)
-                ) && 
-                (
-                    this.VarVersion == input.VarVersion ||
-                    (this.VarVersion != null &&
-                    this.VarVersion.Equals(input.VarVersion))
-                ) && 
                 (
                     this.Values == input.Values ||
                     this.Values != null &&
@@ -181,6 +145,12 @@ namespace Lusid.Sdk.Model
                     this.Href.Equals(input.Href))
                 ) && 
                 (
+                    this.Links == input.Links ||
+                    this.Links != null &&
+                    input.Links != null &&
+                    this.Links.SequenceEqual(input.Links)
+                ) && 
+                (
                     this.NextPage == input.NextPage ||
                     (this.NextPage != null &&
                     this.NextPage.Equals(input.NextPage))
@@ -189,12 +159,6 @@ namespace Lusid.Sdk.Model
                     this.PreviousPage == input.PreviousPage ||
                     (this.PreviousPage != null &&
                     this.PreviousPage.Equals(input.PreviousPage))
-                ) && 
-                (
-                    this.Links == input.Links ||
-                    this.Links != null &&
-                    input.Links != null &&
-                    this.Links.SequenceEqual(input.Links)
                 );
         }
 
@@ -207,14 +171,6 @@ namespace Lusid.Sdk.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-                if (this.FundResults != null)
-                {
-                    hashCode = (hashCode * 59) + this.FundResults.GetHashCode();
-                }
-                if (this.VarVersion != null)
-                {
-                    hashCode = (hashCode * 59) + this.VarVersion.GetHashCode();
-                }
                 if (this.Values != null)
                 {
                     hashCode = (hashCode * 59) + this.Values.GetHashCode();
@@ -223,6 +179,10 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.Href.GetHashCode();
                 }
+                if (this.Links != null)
+                {
+                    hashCode = (hashCode * 59) + this.Links.GetHashCode();
+                }
                 if (this.NextPage != null)
                 {
                     hashCode = (hashCode * 59) + this.NextPage.GetHashCode();
@@ -230,10 +190,6 @@ namespace Lusid.Sdk.Model
                 if (this.PreviousPage != null)
                 {
                     hashCode = (hashCode * 59) + this.PreviousPage.GetHashCode();
-                }
-                if (this.Links != null)
-                {
-                    hashCode = (hashCode * 59) + this.Links.GetHashCode();
                 }
                 return hashCode;
             }

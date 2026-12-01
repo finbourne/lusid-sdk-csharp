@@ -5,7 +5,7 @@ A register line of a partnership fund: one partner's commitment and its capital 
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**InvestorRecordId** | **string** | The identifier of the investor record this register line belongs to. | 
+**InvestorRecordId** | **string** | The identifier of the investor record this register line belongs to: the value of its Instrument/default/FundEntityId property when it has one, otherwise the InvestorEntityId its CapitalInterest declares when that is a single value, otherwise its LUSID instrument id. An InvestorEntityId in the &#39;idTypeScope/idTypeCode/value&#39; form is served as the LUSID instrument id until the partner routes accept that form. | 
 **DisplayName** | **string** | The display name of the partner. | [optional] 
 **CommitmentLineId** | **string** | The identifier of the commitment (register) line. | 
 **LusidInstrumentId** | **string** | The LUSID instrument identifier of the register line&#39;s capital-interest instrument. | 

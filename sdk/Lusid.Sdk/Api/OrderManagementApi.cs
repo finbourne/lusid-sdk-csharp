@@ -61,7 +61,7 @@ namespace Lusid.Sdk.Api
         /// <returns>ApiResponse of BookTransactionsResponse</returns>
         Lusid.Sdk.Client.ApiResponse<BookTransactionsResponse> BookTransactionsWithHttpInfo(BookTransactionsRequest bookTransactionsRequest, bool? applyFeesAndCommission = default(bool?), bool? markOrdersAndAllocationsAsBooked = default(bool?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] CancelOrders: Cancel existing orders
+        /// CancelOrders: Cancel existing orders
         /// </summary>
         /// <remarks>
         /// The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
@@ -74,7 +74,7 @@ namespace Lusid.Sdk.Api
         CancelOrdersResponse CancelOrders(Dictionary<string, ResourceId> requestBody, int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] CancelOrders: Cancel existing orders
+        /// CancelOrders: Cancel existing orders
         /// </summary>
         /// <remarks>
         /// The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
@@ -86,7 +86,7 @@ namespace Lusid.Sdk.Api
         /// <returns>ApiResponse of CancelOrdersResponse</returns>
         Lusid.Sdk.Client.ApiResponse<CancelOrdersResponse> CancelOrdersWithHttpInfo(Dictionary<string, ResourceId> requestBody, int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
+        /// CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
         /// </summary>
         /// <remarks>
         /// Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.
@@ -99,7 +99,7 @@ namespace Lusid.Sdk.Api
         CancelOrdersAndMoveRemainingResponse CancelOrdersAndMoveRemaining(Dictionary<string, CancelOrdersAndMoveRemainingRequest> requestBody, int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
+        /// CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
         /// </summary>
         /// <remarks>
         /// Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.
@@ -111,7 +111,7 @@ namespace Lusid.Sdk.Api
         /// <returns>ApiResponse of CancelOrdersAndMoveRemainingResponse</returns>
         Lusid.Sdk.Client.ApiResponse<CancelOrdersAndMoveRemainingResponse> CancelOrdersAndMoveRemainingWithHttpInfo(Dictionary<string, CancelOrdersAndMoveRemainingRequest> requestBody, int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] CancelPlacements: Cancel existing placements
+        /// CancelPlacements: Cancel existing placements
         /// </summary>
         /// <remarks>
         /// The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
@@ -124,7 +124,7 @@ namespace Lusid.Sdk.Api
         CancelPlacementsResponse CancelPlacements(Dictionary<string, ResourceId> requestBody, int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] CancelPlacements: Cancel existing placements
+        /// CancelPlacements: Cancel existing placements
         /// </summary>
         /// <remarks>
         /// The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
@@ -190,7 +190,7 @@ namespace Lusid.Sdk.Api
         /// <returns>ApiResponse of ResourceListOfChangeIntervalWithOrderManagementDetail</returns>
         Lusid.Sdk.Client.ApiResponse<ResourceListOfChangeIntervalWithOrderManagementDetail> GetOrderHistoryWithHttpInfo(string scope, string code, DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] MoveOrders: Move orders to new or existing block
+        /// MoveOrders: Move orders to new or existing block
         /// </summary>
         /// <remarks>
         /// Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.
@@ -203,7 +203,7 @@ namespace Lusid.Sdk.Api
         ResourceListOfMovedOrderToDifferentBlockResponse MoveOrders(MoveOrdersToDifferentBlocksRequest moveOrdersToDifferentBlocksRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] MoveOrders: Move orders to new or existing block
+        /// MoveOrders: Move orders to new or existing block
         /// </summary>
         /// <remarks>
         /// Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.
@@ -215,7 +215,7 @@ namespace Lusid.Sdk.Api
         /// <returns>ApiResponse of ResourceListOfMovedOrderToDifferentBlockResponse</returns>
         Lusid.Sdk.Client.ApiResponse<ResourceListOfMovedOrderToDifferentBlockResponse> MoveOrdersWithHttpInfo(MoveOrdersToDifferentBlocksRequest moveOrdersToDifferentBlocksRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests.
+        /// PlaceBlocks: Places blocks for a given list of placement requests.
         /// </summary>
         /// <remarks>
         /// The referenced block&#39;s existence will be verified.
@@ -228,7 +228,7 @@ namespace Lusid.Sdk.Api
         ResourceListOfPlacement PlaceBlocks(PlaceBlocksRequest? placeBlocksRequest = default(PlaceBlocksRequest?), int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests.
+        /// PlaceBlocks: Places blocks for a given list of placement requests.
         /// </summary>
         /// <remarks>
         /// The referenced block&#39;s existence will be verified.
@@ -352,7 +352,7 @@ namespace Lusid.Sdk.Api
         /// <returns>ApiResponse of SweepBlocksResponse</returns>
         Lusid.Sdk.Client.ApiResponse<SweepBlocksResponse> SweepBlocksWithHttpInfo(SweepBlocksRequest sweepBlocksRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] UpdateOrders: Update existing orders
+        /// UpdateOrders: Update existing orders
         /// </summary>
         /// <remarks>
         /// The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
@@ -365,7 +365,7 @@ namespace Lusid.Sdk.Api
         UpdateOrdersResponse UpdateOrders(Dictionary<string, OrderUpdateRequest> requestBody, int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] UpdateOrders: Update existing orders
+        /// UpdateOrders: Update existing orders
         /// </summary>
         /// <remarks>
         /// The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
@@ -377,7 +377,7 @@ namespace Lusid.Sdk.Api
         /// <returns>ApiResponse of UpdateOrdersResponse</returns>
         Lusid.Sdk.Client.ApiResponse<UpdateOrdersResponse> UpdateOrdersWithHttpInfo(Dictionary<string, OrderUpdateRequest> requestBody, int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] UpdatePlacements: Update existing placements
+        /// UpdatePlacements: Update existing placements
         /// </summary>
         /// <remarks>
         /// The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
@@ -390,7 +390,7 @@ namespace Lusid.Sdk.Api
         UpdatePlacementsResponse UpdatePlacements(Dictionary<string, PlacementUpdateRequest> requestBody, int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] UpdatePlacements: Update existing placements
+        /// UpdatePlacements: Update existing placements
         /// </summary>
         /// <remarks>
         /// The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
@@ -442,7 +442,7 @@ namespace Lusid.Sdk.Api
         /// <returns>Task of ApiResponse (BookTransactionsResponse)</returns>
         System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<BookTransactionsResponse>> BookTransactionsWithHttpInfoAsync(BookTransactionsRequest bookTransactionsRequest, bool? applyFeesAndCommission = default(bool?), bool? markOrdersAndAllocationsAsBooked = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] CancelOrders: Cancel existing orders
+        /// CancelOrders: Cancel existing orders
         /// </summary>
         /// <remarks>
         /// The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
@@ -456,7 +456,7 @@ namespace Lusid.Sdk.Api
         System.Threading.Tasks.Task<CancelOrdersResponse> CancelOrdersAsync(Dictionary<string, ResourceId> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] CancelOrders: Cancel existing orders
+        /// CancelOrders: Cancel existing orders
         /// </summary>
         /// <remarks>
         /// The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
@@ -469,7 +469,7 @@ namespace Lusid.Sdk.Api
         /// <returns>Task of ApiResponse (CancelOrdersResponse)</returns>
         System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<CancelOrdersResponse>> CancelOrdersWithHttpInfoAsync(Dictionary<string, ResourceId> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
+        /// CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
         /// </summary>
         /// <remarks>
         /// Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.
@@ -483,7 +483,7 @@ namespace Lusid.Sdk.Api
         System.Threading.Tasks.Task<CancelOrdersAndMoveRemainingResponse> CancelOrdersAndMoveRemainingAsync(Dictionary<string, CancelOrdersAndMoveRemainingRequest> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
+        /// CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
         /// </summary>
         /// <remarks>
         /// Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.
@@ -496,7 +496,7 @@ namespace Lusid.Sdk.Api
         /// <returns>Task of ApiResponse (CancelOrdersAndMoveRemainingResponse)</returns>
         System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<CancelOrdersAndMoveRemainingResponse>> CancelOrdersAndMoveRemainingWithHttpInfoAsync(Dictionary<string, CancelOrdersAndMoveRemainingRequest> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] CancelPlacements: Cancel existing placements
+        /// CancelPlacements: Cancel existing placements
         /// </summary>
         /// <remarks>
         /// The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
@@ -510,7 +510,7 @@ namespace Lusid.Sdk.Api
         System.Threading.Tasks.Task<CancelPlacementsResponse> CancelPlacementsAsync(Dictionary<string, ResourceId> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] CancelPlacements: Cancel existing placements
+        /// CancelPlacements: Cancel existing placements
         /// </summary>
         /// <remarks>
         /// The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
@@ -581,7 +581,7 @@ namespace Lusid.Sdk.Api
         /// <returns>Task of ApiResponse (ResourceListOfChangeIntervalWithOrderManagementDetail)</returns>
         System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<ResourceListOfChangeIntervalWithOrderManagementDetail>> GetOrderHistoryWithHttpInfoAsync(string scope, string code, DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] MoveOrders: Move orders to new or existing block
+        /// MoveOrders: Move orders to new or existing block
         /// </summary>
         /// <remarks>
         /// Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.
@@ -595,7 +595,7 @@ namespace Lusid.Sdk.Api
         System.Threading.Tasks.Task<ResourceListOfMovedOrderToDifferentBlockResponse> MoveOrdersAsync(MoveOrdersToDifferentBlocksRequest moveOrdersToDifferentBlocksRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] MoveOrders: Move orders to new or existing block
+        /// MoveOrders: Move orders to new or existing block
         /// </summary>
         /// <remarks>
         /// Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.
@@ -608,7 +608,7 @@ namespace Lusid.Sdk.Api
         /// <returns>Task of ApiResponse (ResourceListOfMovedOrderToDifferentBlockResponse)</returns>
         System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<ResourceListOfMovedOrderToDifferentBlockResponse>> MoveOrdersWithHttpInfoAsync(MoveOrdersToDifferentBlocksRequest moveOrdersToDifferentBlocksRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests.
+        /// PlaceBlocks: Places blocks for a given list of placement requests.
         /// </summary>
         /// <remarks>
         /// The referenced block&#39;s existence will be verified.
@@ -622,7 +622,7 @@ namespace Lusid.Sdk.Api
         System.Threading.Tasks.Task<ResourceListOfPlacement> PlaceBlocksAsync(PlaceBlocksRequest? placeBlocksRequest = default(PlaceBlocksRequest?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests.
+        /// PlaceBlocks: Places blocks for a given list of placement requests.
         /// </summary>
         /// <remarks>
         /// The referenced block&#39;s existence will be verified.
@@ -755,7 +755,7 @@ namespace Lusid.Sdk.Api
         /// <returns>Task of ApiResponse (SweepBlocksResponse)</returns>
         System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<SweepBlocksResponse>> SweepBlocksWithHttpInfoAsync(SweepBlocksRequest sweepBlocksRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] UpdateOrders: Update existing orders
+        /// UpdateOrders: Update existing orders
         /// </summary>
         /// <remarks>
         /// The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
@@ -769,7 +769,7 @@ namespace Lusid.Sdk.Api
         System.Threading.Tasks.Task<UpdateOrdersResponse> UpdateOrdersAsync(Dictionary<string, OrderUpdateRequest> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] UpdateOrders: Update existing orders
+        /// UpdateOrders: Update existing orders
         /// </summary>
         /// <remarks>
         /// The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
@@ -782,7 +782,7 @@ namespace Lusid.Sdk.Api
         /// <returns>Task of ApiResponse (UpdateOrdersResponse)</returns>
         System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<UpdateOrdersResponse>> UpdateOrdersWithHttpInfoAsync(Dictionary<string, OrderUpdateRequest> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EARLY ACCESS] UpdatePlacements: Update existing placements
+        /// UpdatePlacements: Update existing placements
         /// </summary>
         /// <remarks>
         /// The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
@@ -796,7 +796,7 @@ namespace Lusid.Sdk.Api
         System.Threading.Tasks.Task<UpdatePlacementsResponse> UpdatePlacementsAsync(Dictionary<string, PlacementUpdateRequest> requestBody, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EARLY ACCESS] UpdatePlacements: Update existing placements
+        /// UpdatePlacements: Update existing placements
         /// </summary>
         /// <remarks>
         /// The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
@@ -1170,7 +1170,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] CancelOrders: Cancel existing orders The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
+        /// CancelOrders: Cancel existing orders The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestBody">The request containing the ids of the orders to be cancelled.</param>
@@ -1184,7 +1184,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] CancelOrders: Cancel existing orders The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
+        /// CancelOrders: Cancel existing orders The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestBody">The request containing the ids of the orders to be cancelled.</param>
@@ -1274,7 +1274,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] CancelOrders: Cancel existing orders The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
+        /// CancelOrders: Cancel existing orders The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestBody">The request containing the ids of the orders to be cancelled.</param>
@@ -1289,7 +1289,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] CancelOrders: Cancel existing orders The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
+        /// CancelOrders: Cancel existing orders The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestBody">The request containing the ids of the orders to be cancelled.</param>
@@ -1382,7 +1382,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.
+        /// CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestBody">The request containing the orders to be cancelled, and the destinations of remaining quantities.</param>
@@ -1396,7 +1396,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.
+        /// CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestBody">The request containing the orders to be cancelled, and the destinations of remaining quantities.</param>
@@ -1486,7 +1486,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.
+        /// CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestBody">The request containing the orders to be cancelled, and the destinations of remaining quantities.</param>
@@ -1501,7 +1501,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.
+        /// CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestBody">The request containing the orders to be cancelled, and the destinations of remaining quantities.</param>
@@ -1594,7 +1594,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] CancelPlacements: Cancel existing placements The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
+        /// CancelPlacements: Cancel existing placements The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestBody">The request containing the ids of the placements to be cancelled.</param>
@@ -1608,7 +1608,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] CancelPlacements: Cancel existing placements The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
+        /// CancelPlacements: Cancel existing placements The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestBody">The request containing the ids of the placements to be cancelled.</param>
@@ -1698,7 +1698,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] CancelPlacements: Cancel existing placements The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
+        /// CancelPlacements: Cancel existing placements The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestBody">The request containing the ids of the placements to be cancelled.</param>
@@ -1713,7 +1713,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] CancelPlacements: Cancel existing placements The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
+        /// CancelPlacements: Cancel existing placements The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestBody">The request containing the ids of the placements to be cancelled.</param>
@@ -2253,7 +2253,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] MoveOrders: Move orders to new or existing block Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.
+        /// MoveOrders: Move orders to new or existing block Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="moveOrdersToDifferentBlocksRequest">The collection of order and destination block ids.</param>
@@ -2267,7 +2267,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] MoveOrders: Move orders to new or existing block Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.
+        /// MoveOrders: Move orders to new or existing block Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="moveOrdersToDifferentBlocksRequest">The collection of order and destination block ids.</param>
@@ -2357,7 +2357,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] MoveOrders: Move orders to new or existing block Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.
+        /// MoveOrders: Move orders to new or existing block Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="moveOrdersToDifferentBlocksRequest">The collection of order and destination block ids.</param>
@@ -2372,7 +2372,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] MoveOrders: Move orders to new or existing block Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.
+        /// MoveOrders: Move orders to new or existing block Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="moveOrdersToDifferentBlocksRequest">The collection of order and destination block ids.</param>
@@ -2465,7 +2465,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests. The referenced block&#39;s existence will be verified.
+        /// PlaceBlocks: Places blocks for a given list of placement requests. The referenced block&#39;s existence will be verified.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="placeBlocksRequest">The request containing the blocks to the placed. (optional)</param>
@@ -2479,7 +2479,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests. The referenced block&#39;s existence will be verified.
+        /// PlaceBlocks: Places blocks for a given list of placement requests. The referenced block&#39;s existence will be verified.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="placeBlocksRequest">The request containing the blocks to the placed. (optional)</param>
@@ -2563,7 +2563,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests. The referenced block&#39;s existence will be verified.
+        /// PlaceBlocks: Places blocks for a given list of placement requests. The referenced block&#39;s existence will be verified.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="placeBlocksRequest">The request containing the blocks to the placed. (optional)</param>
@@ -2578,7 +2578,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests. The referenced block&#39;s existence will be verified.
+        /// PlaceBlocks: Places blocks for a given list of placement requests. The referenced block&#39;s existence will be verified.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="placeBlocksRequest">The request containing the blocks to the placed. (optional)</param>
@@ -3591,7 +3591,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpdateOrders: Update existing orders The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
+        /// UpdateOrders: Update existing orders The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestBody">The request containing the orders to be updated.</param>
@@ -3605,7 +3605,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpdateOrders: Update existing orders The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
+        /// UpdateOrders: Update existing orders The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestBody">The request containing the orders to be updated.</param>
@@ -3695,7 +3695,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpdateOrders: Update existing orders The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
+        /// UpdateOrders: Update existing orders The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestBody">The request containing the orders to be updated.</param>
@@ -3710,7 +3710,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpdateOrders: Update existing orders The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
+        /// UpdateOrders: Update existing orders The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestBody">The request containing the orders to be updated.</param>
@@ -3803,7 +3803,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpdatePlacements: Update existing placements The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
+        /// UpdatePlacements: Update existing placements The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestBody">The request containing the placements to be updated.</param>
@@ -3817,7 +3817,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpdatePlacements: Update existing placements The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
+        /// UpdatePlacements: Update existing placements The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestBody">The request containing the placements to be updated.</param>
@@ -3907,7 +3907,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpdatePlacements: Update existing placements The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
+        /// UpdatePlacements: Update existing placements The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestBody">The request containing the placements to be updated.</param>
@@ -3922,7 +3922,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpdatePlacements: Update existing placements The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
+        /// UpdatePlacements: Update existing placements The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="requestBody">The request containing the placements to be updated.</param>

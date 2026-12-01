@@ -36,9 +36,10 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="PricingMethodologyOverrideRequest" /> class.
         /// </summary>
-        /// <param name="decision">The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the net cashflow matches in that direction, or that direction&#39;s first tier when the flow is below every tier. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish. Available values: Mid, Bid, Offer. (required).</param>
-        /// <param name="reason">Why the fund manager overrode the methodology&#39;s decision. (required).</param>
-        public PricingMethodologyOverrideRequest(string decision = default(string), string reason = default(string))
+        /// <param name="decision">The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the override chooses or, for an approval, the tier the engine&#39;s proposal to that side matched, whatever the net cashflow is afterwards. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish. Available values: Mid, Bid, Offer. (required).</param>
+        /// <param name="reason">Defaults to null. Why the fund manager overrode the methodology&#39;s decision. Required unless the swing policy approves manually and the decision approves the engine&#39;s proposal, which needs no reason; one given with an approval is kept..</param>
+        /// <param name="tierIndex">Defaults to null. The position, counted from zero, of the stored spread tier to swing by, for a Bid or Offer decision under a Stored spread source: among the methodology&#39;s outflow tiers for Bid and its inflow tiers for Offer, whatever the net cashflow. Null approves the engine&#39;s proposal to that side and records the tier it matched, so it is refused unless the engine proposes a swing to it, including when the proposal was withheld. Must be null for a Mid decision and under a Market spread source..</param>
+        public PricingMethodologyOverrideRequest(string decision = default(string), string reason = default(string), int? tierIndex = default(int?))
         {
             // to ensure "decision" is required (not null)
             if (decision == null)
@@ -46,27 +47,30 @@ namespace Lusid.Sdk.Model
                 throw new ArgumentNullException("decision is a required property for PricingMethodologyOverrideRequest and cannot be null");
             }
             this.Decision = decision;
-            // to ensure "reason" is required (not null)
-            if (reason == null)
-            {
-                throw new ArgumentNullException("reason is a required property for PricingMethodologyOverrideRequest and cannot be null");
-            }
             this.Reason = reason;
+            this.TierIndex = tierIndex;
         }
 
         /// <summary>
-        /// The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the net cashflow matches in that direction, or that direction&#39;s first tier when the flow is below every tier. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish. Available values: Mid, Bid, Offer.
+        /// The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the override chooses or, for an approval, the tier the engine&#39;s proposal to that side matched, whatever the net cashflow is afterwards. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish. Available values: Mid, Bid, Offer.
         /// </summary>
-        /// <value>The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the net cashflow matches in that direction, or that direction&#39;s first tier when the flow is below every tier. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish. Available values: Mid, Bid, Offer.</value>
+        /// <value>The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the override chooses or, for an approval, the tier the engine&#39;s proposal to that side matched, whatever the net cashflow is afterwards. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish. Available values: Mid, Bid, Offer.</value>
         [DataMember(Name = "decision", IsRequired = true, EmitDefaultValue = true)]
         public string Decision { get; set; }
 
         /// <summary>
-        /// Why the fund manager overrode the methodology&#39;s decision.
+        /// Defaults to null. Why the fund manager overrode the methodology&#39;s decision. Required unless the swing policy approves manually and the decision approves the engine&#39;s proposal, which needs no reason; one given with an approval is kept.
         /// </summary>
-        /// <value>Why the fund manager overrode the methodology&#39;s decision.</value>
-        [DataMember(Name = "reason", IsRequired = true, EmitDefaultValue = true)]
+        /// <value>Defaults to null. Why the fund manager overrode the methodology&#39;s decision. Required unless the swing policy approves manually and the decision approves the engine&#39;s proposal, which needs no reason; one given with an approval is kept.</value>
+        [DataMember(Name = "reason", EmitDefaultValue = true)]
         public string Reason { get; set; }
+
+        /// <summary>
+        /// Defaults to null. The position, counted from zero, of the stored spread tier to swing by, for a Bid or Offer decision under a Stored spread source: among the methodology&#39;s outflow tiers for Bid and its inflow tiers for Offer, whatever the net cashflow. Null approves the engine&#39;s proposal to that side and records the tier it matched, so it is refused unless the engine proposes a swing to it, including when the proposal was withheld. Must be null for a Mid decision and under a Market spread source.
+        /// </summary>
+        /// <value>Defaults to null. The position, counted from zero, of the stored spread tier to swing by, for a Bid or Offer decision under a Stored spread source: among the methodology&#39;s outflow tiers for Bid and its inflow tiers for Offer, whatever the net cashflow. Null approves the engine&#39;s proposal to that side and records the tier it matched, so it is refused unless the engine proposes a swing to it, including when the proposal was withheld. Must be null for a Mid decision and under a Market spread source.</value>
+        [DataMember(Name = "tierIndex", EmitDefaultValue = true)]
+        public int? TierIndex { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -78,6 +82,7 @@ namespace Lusid.Sdk.Model
             sb.Append("class PricingMethodologyOverrideRequest {\n");
             sb.Append("  Decision: ").Append(Decision).Append("\n");
             sb.Append("  Reason: ").Append(Reason).Append("\n");
+            sb.Append("  TierIndex: ").Append(TierIndex).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -122,6 +127,11 @@ namespace Lusid.Sdk.Model
                     this.Reason == input.Reason ||
                     (this.Reason != null &&
                     this.Reason.Equals(input.Reason))
+                ) && 
+                (
+                    this.TierIndex == input.TierIndex ||
+                    (this.TierIndex != null &&
+                    this.TierIndex.Equals(input.TierIndex))
                 );
         }
 
@@ -141,6 +151,10 @@ namespace Lusid.Sdk.Model
                 if (this.Reason != null)
                 {
                     hashCode = (hashCode * 59) + this.Reason.GetHashCode();
+                }
+                if (this.TierIndex != null)
+                {
+                    hashCode = (hashCode * 59) + this.TierIndex.GetHashCode();
                 }
                 return hashCode;
             }
@@ -176,6 +190,18 @@ namespace Lusid.Sdk.Model
             if (false == regexReason.Match(this.Reason).Success)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Reason, must match a pattern of " + regexReason, new [] { "Reason" });
+            }
+
+            // TierIndex (int?) maximum
+            if (this.TierIndex > (int?)2147483647)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TierIndex, must be a value less than or equal to 2147483647.", new [] { "TierIndex" });
+            }
+
+            // TierIndex (int?) minimum
+            if (this.TierIndex < (int?)0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TierIndex, must be a value greater than or equal to 0.", new [] { "TierIndex" });
             }
 
             yield break;

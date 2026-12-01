@@ -45,9 +45,10 @@ namespace Lusid.Sdk.Model
         /// <param name="basisByEventType">The basis on which each kind of allocation event is shared between the participants. At most one entry per event type and component; an entry without a component is the default for the event type..</param>
         /// <param name="roundingPartnerLine">The investor record that takes every minor unit left over when the shares of an event are rounded. Absent means the leftover is spread one minor unit at a time over the largest remainders..</param>
         /// <param name="ilpaTransactionTypes">The ILPA transaction types the map reports particular kinds of allocation event under, where they differ from the default for the event type and component. At most one entry per event type and component; an entry without a component is the default for the event type. Every value must be one the system IlpaTransactionType data type lists..</param>
-        /// <param name="excuseCapMultiple">How far above its pro-rata share of a call a line may be taken when other participants are excused, as a multiple of that share: the LPA&#39;s over-call cap. At least 1. Absent means the platform default of 1.25..</param>
+        /// <param name="excuseCapMultiple">How far above its pro-rata share of a call a line may be taken when other participants are excused, as a multiple of that share: the LPA&#39;s over-call cap. At least 1. Absent means the platform default of 1.25. Not applied to Default events, whose overcall is capped by defaultOvercallCapPct..</param>
+        /// <param name="defaultOvercallCapPct">The most a line may be overcalled for a Default, as a percentage of its own share of the defaulted call: 50 means a line called 400,000 on the defaulted call takes at most 200,000 of the shortfall. Above 0 and at most 100. Absent means no cap beyond the line&#39;s uncalled commitment. What no line can take stays with the defaulter as the Default&#39;s uncoveredShortfall..</param>
         /// <param name="effectiveAt">The effective datetime from which the Allocation Map applies. On create, defaults to the beginning of time if not specified, so that the map is visible at every effective datetime. On update of an existing Allocation Map it is required, in the body or as the effectiveAt query parameter, so that a change is never back-dated or forward-dated by accident..</param>
-        public AllocationMapRequest(string code = default(string), string name = default(string), string description = default(string), ResourceId structureMemberId = default(ResourceId), ResourceId inheritsFrom = default(ResourceId), AllocationMapParticipants participants = default(AllocationMapParticipants), List<AllocationMapEventBasis> basisByEventType = default(List<AllocationMapEventBasis>), string roundingPartnerLine = default(string), List<AllocationMapIlpaTransactionType> ilpaTransactionTypes = default(List<AllocationMapIlpaTransactionType>), decimal? excuseCapMultiple = default(decimal?), DateTimeOffset? effectiveAt = default(DateTimeOffset?))
+        public AllocationMapRequest(string code = default(string), string name = default(string), string description = default(string), ResourceId structureMemberId = default(ResourceId), ResourceId inheritsFrom = default(ResourceId), AllocationMapParticipants participants = default(AllocationMapParticipants), List<AllocationMapEventBasis> basisByEventType = default(List<AllocationMapEventBasis>), string roundingPartnerLine = default(string), List<AllocationMapIlpaTransactionType> ilpaTransactionTypes = default(List<AllocationMapIlpaTransactionType>), decimal? excuseCapMultiple = default(decimal?), decimal? defaultOvercallCapPct = default(decimal?), DateTimeOffset? effectiveAt = default(DateTimeOffset?))
         {
             // to ensure "code" is required (not null)
             if (code == null)
@@ -74,6 +75,7 @@ namespace Lusid.Sdk.Model
             this.RoundingPartnerLine = roundingPartnerLine;
             this.IlpaTransactionTypes = ilpaTransactionTypes;
             this.ExcuseCapMultiple = excuseCapMultiple;
+            this.DefaultOvercallCapPct = defaultOvercallCapPct;
             this.EffectiveAt = effectiveAt;
         }
 
@@ -138,11 +140,18 @@ namespace Lusid.Sdk.Model
         public List<AllocationMapIlpaTransactionType> IlpaTransactionTypes { get; set; }
 
         /// <summary>
-        /// How far above its pro-rata share of a call a line may be taken when other participants are excused, as a multiple of that share: the LPA&#39;s over-call cap. At least 1. Absent means the platform default of 1.25.
+        /// How far above its pro-rata share of a call a line may be taken when other participants are excused, as a multiple of that share: the LPA&#39;s over-call cap. At least 1. Absent means the platform default of 1.25. Not applied to Default events, whose overcall is capped by defaultOvercallCapPct.
         /// </summary>
-        /// <value>How far above its pro-rata share of a call a line may be taken when other participants are excused, as a multiple of that share: the LPA&#39;s over-call cap. At least 1. Absent means the platform default of 1.25.</value>
+        /// <value>How far above its pro-rata share of a call a line may be taken when other participants are excused, as a multiple of that share: the LPA&#39;s over-call cap. At least 1. Absent means the platform default of 1.25. Not applied to Default events, whose overcall is capped by defaultOvercallCapPct.</value>
         [DataMember(Name = "excuseCapMultiple", EmitDefaultValue = true)]
         public decimal? ExcuseCapMultiple { get; set; }
+
+        /// <summary>
+        /// The most a line may be overcalled for a Default, as a percentage of its own share of the defaulted call: 50 means a line called 400,000 on the defaulted call takes at most 200,000 of the shortfall. Above 0 and at most 100. Absent means no cap beyond the line&#39;s uncalled commitment. What no line can take stays with the defaulter as the Default&#39;s uncoveredShortfall.
+        /// </summary>
+        /// <value>The most a line may be overcalled for a Default, as a percentage of its own share of the defaulted call: 50 means a line called 400,000 on the defaulted call takes at most 200,000 of the shortfall. Above 0 and at most 100. Absent means no cap beyond the line&#39;s uncalled commitment. What no line can take stays with the defaulter as the Default&#39;s uncoveredShortfall.</value>
+        [DataMember(Name = "defaultOvercallCapPct", EmitDefaultValue = true)]
+        public decimal? DefaultOvercallCapPct { get; set; }
 
         /// <summary>
         /// The effective datetime from which the Allocation Map applies. On create, defaults to the beginning of time if not specified, so that the map is visible at every effective datetime. On update of an existing Allocation Map it is required, in the body or as the effectiveAt query parameter, so that a change is never back-dated or forward-dated by accident.
@@ -169,6 +178,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  RoundingPartnerLine: ").Append(RoundingPartnerLine).Append("\n");
             sb.Append("  IlpaTransactionTypes: ").Append(IlpaTransactionTypes).Append("\n");
             sb.Append("  ExcuseCapMultiple: ").Append(ExcuseCapMultiple).Append("\n");
+            sb.Append("  DefaultOvercallCapPct: ").Append(DefaultOvercallCapPct).Append("\n");
             sb.Append("  EffectiveAt: ").Append(EffectiveAt).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -258,6 +268,11 @@ namespace Lusid.Sdk.Model
                     this.ExcuseCapMultiple.Equals(input.ExcuseCapMultiple))
                 ) && 
                 (
+                    this.DefaultOvercallCapPct == input.DefaultOvercallCapPct ||
+                    (this.DefaultOvercallCapPct != null &&
+                    this.DefaultOvercallCapPct.Equals(input.DefaultOvercallCapPct))
+                ) && 
+                (
                     this.EffectiveAt == input.EffectiveAt ||
                     (this.EffectiveAt != null &&
                     this.EffectiveAt.Equals(input.EffectiveAt))
@@ -312,6 +327,10 @@ namespace Lusid.Sdk.Model
                 if (this.ExcuseCapMultiple != null)
                 {
                     hashCode = (hashCode * 59) + this.ExcuseCapMultiple.GetHashCode();
+                }
+                if (this.DefaultOvercallCapPct != null)
+                {
+                    hashCode = (hashCode * 59) + this.DefaultOvercallCapPct.GetHashCode();
                 }
                 if (this.EffectiveAt != null)
                 {

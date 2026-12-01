@@ -36,7 +36,7 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="FundPartner" /> class.
         /// </summary>
-        /// <param name="investorRecordId">The identifier of the investor record this register line belongs to. (required).</param>
+        /// <param name="investorRecordId">The identifier of the investor record this register line belongs to: the value of its Instrument/default/FundEntityId property when it has one, otherwise the InvestorEntityId its CapitalInterest declares when that is a single value, otherwise its LUSID instrument id. An InvestorEntityId in the &#39;idTypeScope/idTypeCode/value&#39; form is served as the LUSID instrument id until the partner routes accept that form. (required).</param>
         /// <param name="displayName">The display name of the partner..</param>
         /// <param name="commitmentLineId">The identifier of the commitment (register) line. (required).</param>
         /// <param name="lusidInstrumentId">The LUSID instrument identifier of the register line&#39;s capital-interest instrument. (required).</param>
@@ -112,9 +112,9 @@ namespace Lusid.Sdk.Model
         }
 
         /// <summary>
-        /// The identifier of the investor record this register line belongs to.
+        /// The identifier of the investor record this register line belongs to: the value of its Instrument/default/FundEntityId property when it has one, otherwise the InvestorEntityId its CapitalInterest declares when that is a single value, otherwise its LUSID instrument id. An InvestorEntityId in the &#39;idTypeScope/idTypeCode/value&#39; form is served as the LUSID instrument id until the partner routes accept that form.
         /// </summary>
-        /// <value>The identifier of the investor record this register line belongs to.</value>
+        /// <value>The identifier of the investor record this register line belongs to: the value of its Instrument/default/FundEntityId property when it has one, otherwise the InvestorEntityId its CapitalInterest declares when that is a single value, otherwise its LUSID instrument id. An InvestorEntityId in the &#39;idTypeScope/idTypeCode/value&#39; form is served as the LUSID instrument id until the partner routes accept that form.</value>
         [DataMember(Name = "investorRecordId", IsRequired = true, EmitDefaultValue = true)]
         public string InvestorRecordId { get; set; }
 

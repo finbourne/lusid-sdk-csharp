@@ -4,8 +4,8 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**DeleteOrder**](OrdersApi.md#deleteorder) | **DELETE** /api/orders/{scope}/{code} | [EARLY ACCESS] DeleteOrder: Delete order |
-| [**GetOrder**](OrdersApi.md#getorder) | **GET** /api/orders/{scope}/{code} | [EARLY ACCESS] GetOrder: Get Order |
+| [**DeleteOrder**](OrdersApi.md#deleteorder) | **DELETE** /api/orders/{scope}/{code} | DeleteOrder: Delete order |
+| [**GetOrder**](OrdersApi.md#getorder) | **GET** /api/orders/{scope}/{code} | GetOrder: Get Order |
 | [**ListOrders**](OrdersApi.md#listorders) | **GET** /api/orders | ListOrders: List Orders |
 | [**UpsertOrders**](OrdersApi.md#upsertorders) | **POST** /api/orders | UpsertOrders: Upsert Order |
 
@@ -13,7 +13,7 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 # **DeleteOrder**
 > DeletedEntityResponse DeleteOrder (string scope, string code)
 
-[EARLY ACCESS] DeleteOrder: Delete order
+DeleteOrder: Delete order
 
 Delete an order. Deletion will be valid from the order's creation datetime.  This means that the order will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -64,7 +64,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // DeletedEntityResponse result = apiInstance.DeleteOrder(scope, code, opts: opts);
 
-                // [EARLY ACCESS] DeleteOrder: Delete order
+                // DeleteOrder: Delete order
                 DeletedEntityResponse result = apiInstance.DeleteOrder(scope, code);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -84,7 +84,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] DeleteOrder: Delete order
+    // DeleteOrder: Delete order
     ApiResponse<DeletedEntityResponse> response = apiInstance.DeleteOrderWithHttpInfo(scope, code);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
@@ -128,7 +128,7 @@ catch (ApiException e)
 # **GetOrder**
 > Order GetOrder (string scope, string code, DateTimeOffset? asAt = null, List<string>? propertyKeys = null)
 
-[EARLY ACCESS] GetOrder: Get Order
+GetOrder: Get Order
 
 Fetch an Order that matches the specified identifier.
 
@@ -181,7 +181,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // Order result = apiInstance.GetOrder(scope, code, asAt, propertyKeys, opts: opts);
 
-                // [EARLY ACCESS] GetOrder: Get Order
+                // GetOrder: Get Order
                 Order result = apiInstance.GetOrder(scope, code, asAt, propertyKeys);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -201,7 +201,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] GetOrder: Get Order
+    // GetOrder: Get Order
     ApiResponse<Order> response = apiInstance.GetOrderWithHttpInfo(scope, code, asAt, propertyKeys);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
