@@ -40,7 +40,8 @@ namespace Lusid.Sdk.Model
         /// <param name="description">A description of the rule..</param>
         /// <param name="filter">The filter for this rule. (required).</param>
         /// <param name="amortisationMethod">The filter for this rule. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate. (required).</param>
-        public AmortisationRule(string name = default(string), string description = default(string), string filter = default(string), string amortisationMethod = default(string))
+        /// <param name="horizon">horizon.</param>
+        public AmortisationRule(string name = default(string), string description = default(string), string filter = default(string), string amortisationMethod = default(string), AmortisationHorizon horizon = default(AmortisationHorizon))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -61,6 +62,7 @@ namespace Lusid.Sdk.Model
             }
             this.AmortisationMethod = amortisationMethod;
             this.Description = description;
+            this.Horizon = horizon;
         }
 
         /// <summary>
@@ -92,6 +94,12 @@ namespace Lusid.Sdk.Model
         public string AmortisationMethod { get; set; }
 
         /// <summary>
+        /// Gets or Sets Horizon
+        /// </summary>
+        [DataMember(Name = "horizon", EmitDefaultValue = false)]
+        public AmortisationHorizon Horizon { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -103,6 +111,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  Filter: ").Append(Filter).Append("\n");
             sb.Append("  AmortisationMethod: ").Append(AmortisationMethod).Append("\n");
+            sb.Append("  Horizon: ").Append(Horizon).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -157,6 +166,11 @@ namespace Lusid.Sdk.Model
                     this.AmortisationMethod == input.AmortisationMethod ||
                     (this.AmortisationMethod != null &&
                     this.AmortisationMethod.Equals(input.AmortisationMethod))
+                ) && 
+                (
+                    this.Horizon == input.Horizon ||
+                    (this.Horizon != null &&
+                    this.Horizon.Equals(input.Horizon))
                 );
         }
 
@@ -184,6 +198,10 @@ namespace Lusid.Sdk.Model
                 if (this.AmortisationMethod != null)
                 {
                     hashCode = (hashCode * 59) + this.AmortisationMethod.GetHashCode();
+                }
+                if (this.Horizon != null)
+                {
+                    hashCode = (hashCode * 59) + this.Horizon.GetHashCode();
                 }
                 return hashCode;
             }
