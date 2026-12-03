@@ -48,6 +48,7 @@ namespace Lusid.Sdk.Model
         /// <param name="accountingMethod">Determines the accounting treatment given to the simple position portfolio&#39;s tax lots. A non-default value is required. Available values: AverageCost, FirstInFirstOut, LastInFirstOut, HighestCostFirst, LowestCostFirst, ProRateByUnits, ProRateByCost, ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut, LongTermHighestCostFirst, LongTermHighestCostFirstPortfolioCurrency, HighestCostFirstPortfolioCurrency, LowestCostFirstPortfolioCurrency, MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency. (required).</param>
         /// <param name="subHoldingKeys">A set of unique transaction properties to group the derived transaction portfolio&#39;s holdings by, perhaps for strategy tagging. Each property must be from the &#39;Transaction&#39; domain and identified by a key in the format {domain}/{scope}/{code}, for example &#39;Transaction/strategies/quantsignal&#39;. See https://support.lusid.com/docs/how-do-i-register-sub-holding-keys-shks-with-a-portfolio for more information..</param>
         /// <param name="amortisationMethod">The amortisation method used by the portfolio for the calculation. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate. (required).</param>
+        /// <param name="amortisationHorizon">amortisationHorizon.</param>
         /// <param name="transactionTypeScope">The scope of the transaction types. (required).</param>
         /// <param name="cashGainLossCalculationDate">The option when the Cash Gain Loss to be calulated, TransactionDate/SettlementDate. A non-default value is required. Available values: SettlementDate, TransactionDate. (required).</param>
         /// <param name="amortisationRuleSetId">amortisationRuleSetId.</param>
@@ -60,7 +61,7 @@ namespace Lusid.Sdk.Model
         /// <param name="valuationTemplateId">valuationTemplateId.</param>
         /// <param name="chargeableGainsRegime">The chargeable gains regime the Nav Type&#39;s derived portfolio is elected into. This can be: Default or UkChargeableGains. Omit it, or supply Default, to leave the derived portfolio inheriting its parent portfolio&#39;s regime. Under UkChargeableGains, in-scope holdings in the derived portfolio are depleted under the UK chargeable gains rules regardless of the Nav Type&#39;s accounting method; it requires the Fund&#39;s base currency to be GBP. Available values: Default, UkChargeableGains..</param>
         /// <param name="cashCostReliefMethod">How this Nav Type relieves base cost when a cash position&#39;s local balance reduces towards zero. This can be: AverageCost or SettlementAmount. Omit it, or supply AverageCost, and a cash disposal releases the position&#39;s average base cost and posts the difference to the contra leg as realised FX on the settlement date. Under SettlementAmount, a cash disposal releases the base amount at which the contra leg of the same transaction is posted, so the settlement nets to nil in base currency and no realised FX is posted on the cash leg; the cash position then carries the unrecognised FX in its base cost until the deemed exposure event recognises it. It cannot be combined with calculateTradeDateToSettlementFxPnL, whether set on the Nav Type&#39;s settlement configuration or inherited from a portfolio&#39;s; a valuation point on the Nav Type fails while a transaction type in its scope turns calculateTradeDateToSettlementFxPnL on for a movement; and it can be changed on an existing Nav Type only while the Nav Type has no positions. Available values: AverageCost, SettlementAmount..</param>
-        public NavTypeDefinition(string code = default(string), string displayName = default(string), string description = default(string), ResourceId chartOfAccountsId = default(ResourceId), List<string> postingModuleCodes = default(List<string>), List<string> cleardownModuleCodes = default(List<string>), NavSettlementConfiguration settlementConfiguration = default(NavSettlementConfiguration), ResourceId valuationRecipeId = default(ResourceId), ResourceId holdingRecipeId = default(ResourceId), string accountingMethod = default(string), List<string> subHoldingKeys = default(List<string>), string amortisationMethod = default(string), string transactionTypeScope = default(string), string cashGainLossCalculationDate = default(string), ResourceId amortisationRuleSetId = default(ResourceId), string leaderNavTypeCode = default(string), string transactionTemplateScope = default(string), string transactionExclusionFilter = default(string), string pricingBasis = default(string), SwingPricingRule swingPricing = default(SwingPricingRule), ResourceId notionalDealingCostTableId = default(ResourceId), ResourceId valuationTemplateId = default(ResourceId), string chargeableGainsRegime = default(string), string cashCostReliefMethod = default(string))
+        public NavTypeDefinition(string code = default(string), string displayName = default(string), string description = default(string), ResourceId chartOfAccountsId = default(ResourceId), List<string> postingModuleCodes = default(List<string>), List<string> cleardownModuleCodes = default(List<string>), NavSettlementConfiguration settlementConfiguration = default(NavSettlementConfiguration), ResourceId valuationRecipeId = default(ResourceId), ResourceId holdingRecipeId = default(ResourceId), string accountingMethod = default(string), List<string> subHoldingKeys = default(List<string>), string amortisationMethod = default(string), AmortisationHorizon amortisationHorizon = default(AmortisationHorizon), string transactionTypeScope = default(string), string cashGainLossCalculationDate = default(string), ResourceId amortisationRuleSetId = default(ResourceId), string leaderNavTypeCode = default(string), string transactionTemplateScope = default(string), string transactionExclusionFilter = default(string), string pricingBasis = default(string), SwingPricingRule swingPricing = default(SwingPricingRule), ResourceId notionalDealingCostTableId = default(ResourceId), ResourceId valuationTemplateId = default(ResourceId), string chargeableGainsRegime = default(string), string cashCostReliefMethod = default(string))
         {
             // to ensure "chartOfAccountsId" is required (not null)
             if (chartOfAccountsId == null)
@@ -122,6 +123,7 @@ namespace Lusid.Sdk.Model
             this.PostingModuleCodes = postingModuleCodes;
             this.CleardownModuleCodes = cleardownModuleCodes;
             this.SubHoldingKeys = subHoldingKeys;
+            this.AmortisationHorizon = amortisationHorizon;
             this.AmortisationRuleSetId = amortisationRuleSetId;
             this.LeaderNavTypeCode = leaderNavTypeCode;
             this.TransactionExclusionFilter = transactionExclusionFilter;
@@ -212,6 +214,12 @@ namespace Lusid.Sdk.Model
         /// <value>The amortisation method used by the portfolio for the calculation. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate.</value>
         [DataMember(Name = "amortisationMethod", IsRequired = true, EmitDefaultValue = true)]
         public string AmortisationMethod { get; set; }
+
+        /// <summary>
+        /// Gets or Sets AmortisationHorizon
+        /// </summary>
+        [DataMember(Name = "amortisationHorizon", EmitDefaultValue = false)]
+        public AmortisationHorizon AmortisationHorizon { get; set; }
 
         /// <summary>
         /// The scope of the transaction types.
@@ -313,6 +321,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  AccountingMethod: ").Append(AccountingMethod).Append("\n");
             sb.Append("  SubHoldingKeys: ").Append(SubHoldingKeys).Append("\n");
             sb.Append("  AmortisationMethod: ").Append(AmortisationMethod).Append("\n");
+            sb.Append("  AmortisationHorizon: ").Append(AmortisationHorizon).Append("\n");
             sb.Append("  TransactionTypeScope: ").Append(TransactionTypeScope).Append("\n");
             sb.Append("  CashGainLossCalculationDate: ").Append(CashGainLossCalculationDate).Append("\n");
             sb.Append("  AmortisationRuleSetId: ").Append(AmortisationRuleSetId).Append("\n");
@@ -422,6 +431,11 @@ namespace Lusid.Sdk.Model
                     this.AmortisationMethod == input.AmortisationMethod ||
                     (this.AmortisationMethod != null &&
                     this.AmortisationMethod.Equals(input.AmortisationMethod))
+                ) && 
+                (
+                    this.AmortisationHorizon == input.AmortisationHorizon ||
+                    (this.AmortisationHorizon != null &&
+                    this.AmortisationHorizon.Equals(input.AmortisationHorizon))
                 ) && 
                 (
                     this.TransactionTypeScope == input.TransactionTypeScope ||
@@ -541,6 +555,10 @@ namespace Lusid.Sdk.Model
                 if (this.AmortisationMethod != null)
                 {
                     hashCode = (hashCode * 59) + this.AmortisationMethod.GetHashCode();
+                }
+                if (this.AmortisationHorizon != null)
+                {
+                    hashCode = (hashCode * 59) + this.AmortisationHorizon.GetHashCode();
                 }
                 if (this.TransactionTypeScope != null)
                 {

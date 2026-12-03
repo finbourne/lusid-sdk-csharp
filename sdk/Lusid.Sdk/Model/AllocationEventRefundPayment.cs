@@ -33,16 +33,22 @@ namespace Lusid.Sdk.Model
         /// </summary>
         /// <param name="investorRecordId">The investor record the refund is paid to..</param>
         /// <param name="amount">The amount paid, in the event currency. Must be positive, no finer than the currency&#39;s minor unit, and no more than the refund still payable to the investor record on the event..</param>
-        /// <param name="paidDate">The date the cash was paid out. Not before the receipt that created the refund payable..</param>
+        /// <param name="paidDate">The date the cash was paid out. Not before the receipt that created the refund payable, and not in a closed period (a Final or Candidate valuation point ending on or after it)..</param>
         /// <param name="reference">The caller&#39;s reference for the payment, for instance a payment instruction id. Posting the same reference again returns the event unchanged and writes nothing..</param>
         /// <param name="postingId">The identifier of the fund-side posting the payment was written under..</param>
-        public AllocationEventRefundPayment(string investorRecordId = default(string), decimal amount = default(decimal), DateTimeOffset paidDate = default(DateTimeOffset), string reference = default(string), string postingId = default(string))
+        /// <param name="stands">Whether the payment still stands. False once it has been reversed: the refund is then owed again..</param>
+        /// <param name="commitmentLineId">The commitment line whose refund the payment paid..</param>
+        /// <param name="reversedOn">The date the payment&#39;s reversal was posted at, when it has been reversed..</param>
+        public AllocationEventRefundPayment(string investorRecordId = default(string), decimal amount = default(decimal), DateTimeOffset paidDate = default(DateTimeOffset), string reference = default(string), string postingId = default(string), bool stands = default(bool), string commitmentLineId = default(string), DateTimeOffset? reversedOn = default(DateTimeOffset?))
         {
             this.InvestorRecordId = investorRecordId;
             this.Amount = amount;
             this.PaidDate = paidDate;
             this.Reference = reference;
             this.PostingId = postingId;
+            this.Stands = stands;
+            this.CommitmentLineId = commitmentLineId;
+            this.ReversedOn = reversedOn;
         }
 
         /// <summary>
@@ -60,9 +66,9 @@ namespace Lusid.Sdk.Model
         public decimal Amount { get; set; }
 
         /// <summary>
-        /// The date the cash was paid out. Not before the receipt that created the refund payable.
+        /// The date the cash was paid out. Not before the receipt that created the refund payable, and not in a closed period (a Final or Candidate valuation point ending on or after it).
         /// </summary>
-        /// <value>The date the cash was paid out. Not before the receipt that created the refund payable.</value>
+        /// <value>The date the cash was paid out. Not before the receipt that created the refund payable, and not in a closed period (a Final or Candidate valuation point ending on or after it).</value>
         [DataMember(Name = "paidDate", EmitDefaultValue = false)]
         public DateTimeOffset PaidDate { get; set; }
 
@@ -81,6 +87,27 @@ namespace Lusid.Sdk.Model
         public string PostingId { get; set; }
 
         /// <summary>
+        /// Whether the payment still stands. False once it has been reversed: the refund is then owed again.
+        /// </summary>
+        /// <value>Whether the payment still stands. False once it has been reversed: the refund is then owed again.</value>
+        [DataMember(Name = "stands", EmitDefaultValue = true)]
+        public bool Stands { get; set; }
+
+        /// <summary>
+        /// The commitment line whose refund the payment paid.
+        /// </summary>
+        /// <value>The commitment line whose refund the payment paid.</value>
+        [DataMember(Name = "commitmentLineId", EmitDefaultValue = true)]
+        public string CommitmentLineId { get; set; }
+
+        /// <summary>
+        /// The date the payment&#39;s reversal was posted at, when it has been reversed.
+        /// </summary>
+        /// <value>The date the payment&#39;s reversal was posted at, when it has been reversed.</value>
+        [DataMember(Name = "reversedOn", EmitDefaultValue = true)]
+        public DateTimeOffset? ReversedOn { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -93,6 +120,9 @@ namespace Lusid.Sdk.Model
             sb.Append("  PaidDate: ").Append(PaidDate).Append("\n");
             sb.Append("  Reference: ").Append(Reference).Append("\n");
             sb.Append("  PostingId: ").Append(PostingId).Append("\n");
+            sb.Append("  Stands: ").Append(Stands).Append("\n");
+            sb.Append("  CommitmentLineId: ").Append(CommitmentLineId).Append("\n");
+            sb.Append("  ReversedOn: ").Append(ReversedOn).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -151,6 +181,20 @@ namespace Lusid.Sdk.Model
                     this.PostingId == input.PostingId ||
                     (this.PostingId != null &&
                     this.PostingId.Equals(input.PostingId))
+                ) && 
+                (
+                    this.Stands == input.Stands ||
+                    this.Stands.Equals(input.Stands)
+                ) && 
+                (
+                    this.CommitmentLineId == input.CommitmentLineId ||
+                    (this.CommitmentLineId != null &&
+                    this.CommitmentLineId.Equals(input.CommitmentLineId))
+                ) && 
+                (
+                    this.ReversedOn == input.ReversedOn ||
+                    (this.ReversedOn != null &&
+                    this.ReversedOn.Equals(input.ReversedOn))
                 );
         }
 
@@ -179,6 +223,15 @@ namespace Lusid.Sdk.Model
                 if (this.PostingId != null)
                 {
                     hashCode = (hashCode * 59) + this.PostingId.GetHashCode();
+                }
+                hashCode = (hashCode * 59) + this.Stands.GetHashCode();
+                if (this.CommitmentLineId != null)
+                {
+                    hashCode = (hashCode * 59) + this.CommitmentLineId.GetHashCode();
+                }
+                if (this.ReversedOn != null)
+                {
+                    hashCode = (hashCode * 59) + this.ReversedOn.GetHashCode();
                 }
                 return hashCode;
             }

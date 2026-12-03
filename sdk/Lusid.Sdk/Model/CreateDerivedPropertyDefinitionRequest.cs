@@ -645,7 +645,13 @@ namespace Lusid.Sdk.Model
             /// Enum ComplianceRuleV3 for value: ComplianceRuleV3
             /// </summary>
             [EnumMember(Value = "ComplianceRuleV3")]
-            ComplianceRuleV3 = 102
+            ComplianceRuleV3 = 102,
+
+            /// <summary>
+            /// Enum ComplianceBreachV3 for value: ComplianceBreachV3
+            /// </summary>
+            [EnumMember(Value = "ComplianceBreachV3")]
+            ComplianceBreachV3 = 103
         }
 
         /// <summary>

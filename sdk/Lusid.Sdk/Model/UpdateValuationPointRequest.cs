@@ -44,7 +44,8 @@ namespace Lusid.Sdk.Model
         /// <param name="updateInclusionDateNavAdjustments">Defaults to null. Set to true if you have the required licence and want the InclusionDate property values to be used to determine whether items should be automatically included in the post close activities..</param>
         /// <param name="pricingMethodologyOverride">pricingMethodologyOverride.</param>
         /// <param name="bucketSetSeeds">Defaults to null. The closing balances to seed for bucket sets at this estimate valuation point, at most one per bucket set. They replace the seeds this variant of the valuation point had, and none removes them. Null leaves them as they are. While the valuation point is an estimate, each seeded bucket set&#39;s flow bucket values are its seed; finalising the valuation point stores them, and the next valuation point opens from them. A bucket set can only be seeded when the previous final valuation point has no values for it. The seed is trusted input: it is not reconciled to the share class NAVs..</param>
-        public UpdateValuationPointRequest(string valuationPointCode = default(string), string variant = default(string), string name = default(string), Dictionary<string, Property> properties = default(Dictionary<string, Property>), bool? applyClearDown = default(bool?), bool? updateInclusionDateNavAdjustments = default(bool?), PricingMethodologyOverrideRequest pricingMethodologyOverride = default(PricingMethodologyOverrideRequest), List<BucketSetSeedRequest> bucketSetSeeds = default(List<BucketSetSeedRequest>))
+        /// <param name="applyDeemedDisposals">Defaults to null. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. They replace the definitions this variant of the valuation point applied, and none removes them. Null leaves them as they are. Each definition must exist and may be named once. The selection cannot be changed once the valuation point is finalised..</param>
+        public UpdateValuationPointRequest(string valuationPointCode = default(string), string variant = default(string), string name = default(string), Dictionary<string, Property> properties = default(Dictionary<string, Property>), bool? applyClearDown = default(bool?), bool? updateInclusionDateNavAdjustments = default(bool?), PricingMethodologyOverrideRequest pricingMethodologyOverride = default(PricingMethodologyOverrideRequest), List<BucketSetSeedRequest> bucketSetSeeds = default(List<BucketSetSeedRequest>), List<ResourceId> applyDeemedDisposals = default(List<ResourceId>))
         {
             // to ensure "valuationPointCode" is required (not null)
             if (valuationPointCode == null)
@@ -59,6 +60,7 @@ namespace Lusid.Sdk.Model
             this.UpdateInclusionDateNavAdjustments = updateInclusionDateNavAdjustments;
             this.PricingMethodologyOverride = pricingMethodologyOverride;
             this.BucketSetSeeds = bucketSetSeeds;
+            this.ApplyDeemedDisposals = applyDeemedDisposals;
         }
 
         /// <summary>
@@ -117,6 +119,13 @@ namespace Lusid.Sdk.Model
         public List<BucketSetSeedRequest> BucketSetSeeds { get; set; }
 
         /// <summary>
+        /// Defaults to null. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. They replace the definitions this variant of the valuation point applied, and none removes them. Null leaves them as they are. Each definition must exist and may be named once. The selection cannot be changed once the valuation point is finalised.
+        /// </summary>
+        /// <value>Defaults to null. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. They replace the definitions this variant of the valuation point applied, and none removes them. Null leaves them as they are. Each definition must exist and may be named once. The selection cannot be changed once the valuation point is finalised.</value>
+        [DataMember(Name = "applyDeemedDisposals", EmitDefaultValue = true)]
+        public List<ResourceId> ApplyDeemedDisposals { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -132,6 +141,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  UpdateInclusionDateNavAdjustments: ").Append(UpdateInclusionDateNavAdjustments).Append("\n");
             sb.Append("  PricingMethodologyOverride: ").Append(PricingMethodologyOverride).Append("\n");
             sb.Append("  BucketSetSeeds: ").Append(BucketSetSeeds).Append("\n");
+            sb.Append("  ApplyDeemedDisposals: ").Append(ApplyDeemedDisposals).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -208,6 +218,12 @@ namespace Lusid.Sdk.Model
                     this.BucketSetSeeds != null &&
                     input.BucketSetSeeds != null &&
                     this.BucketSetSeeds.SequenceEqual(input.BucketSetSeeds)
+                ) && 
+                (
+                    this.ApplyDeemedDisposals == input.ApplyDeemedDisposals ||
+                    this.ApplyDeemedDisposals != null &&
+                    input.ApplyDeemedDisposals != null &&
+                    this.ApplyDeemedDisposals.SequenceEqual(input.ApplyDeemedDisposals)
                 );
         }
 
@@ -251,6 +267,10 @@ namespace Lusid.Sdk.Model
                 if (this.BucketSetSeeds != null)
                 {
                     hashCode = (hashCode * 59) + this.BucketSetSeeds.GetHashCode();
+                }
+                if (this.ApplyDeemedDisposals != null)
+                {
+                    hashCode = (hashCode * 59) + this.ApplyDeemedDisposals.GetHashCode();
                 }
                 return hashCode;
             }

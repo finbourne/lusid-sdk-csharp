@@ -373,9 +373,9 @@ namespace Lusid.Sdk.Model
             }
 
             // TransactionId (string) maxLength
-            if (this.TransactionId != null && this.TransactionId.Length > 64)
+            if (this.TransactionId != null && this.TransactionId.Length > 1024)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TransactionId, length must be less than 64.", new [] { "TransactionId" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TransactionId, length must be less than 1024.", new [] { "TransactionId" });
             }
 
             // TransactionId (string) minLength

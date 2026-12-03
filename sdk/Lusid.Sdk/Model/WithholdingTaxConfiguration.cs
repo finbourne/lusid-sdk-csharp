@@ -43,8 +43,9 @@ namespace Lusid.Sdk.Model
         /// <param name="sourcePriority">The rule sources in priority order, most preferred first. Optional: a single-source customer configures none and loads its rate rows without a ruleSource, in which case no source filter is applied and specificity alone decides..</param>
         /// <param name="valueSources">One declaration per customer-defined matching dimension across both datasets, naming where the engine reads that dimension&#39;s value from. A dataset column name cannot imply a storage location, so a declaration is required for every customer dimension: an unmapped dimension is never supplied by the matching request, so no row ever matches on it and the customer silently gets a broader rate than they configured. No declaration is required for taxCountry or profileType, which the engine fills from the waterfall, nor for ruleSource, which is compared against SourcePriority..</param>
         /// <param name="varVersion">varVersion.</param>
+        /// <param name="claimDeadlineDataset">claimDeadlineDataset.</param>
         /// <param name="links">links.</param>
-        public WithholdingTaxConfiguration(string href = default(string), ResourceId id = default(ResourceId), ResourceId anomalyDataset = default(ResourceId), ResourceId mainDataset = default(ResourceId), List<string> sourcePriority = default(List<string>), List<WithholdingTaxValueSource> valueSources = default(List<WithholdingTaxValueSource>), ModelVersion varVersion = default(ModelVersion), List<Link> links = default(List<Link>))
+        public WithholdingTaxConfiguration(string href = default(string), ResourceId id = default(ResourceId), ResourceId anomalyDataset = default(ResourceId), ResourceId mainDataset = default(ResourceId), List<string> sourcePriority = default(List<string>), List<WithholdingTaxValueSource> valueSources = default(List<WithholdingTaxValueSource>), ModelVersion varVersion = default(ModelVersion), ResourceId claimDeadlineDataset = default(ResourceId), List<Link> links = default(List<Link>))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -68,6 +69,7 @@ namespace Lusid.Sdk.Model
             this.SourcePriority = sourcePriority;
             this.ValueSources = valueSources;
             this.VarVersion = varVersion;
+            this.ClaimDeadlineDataset = claimDeadlineDataset;
             this.Links = links;
         }
 
@@ -117,6 +119,12 @@ namespace Lusid.Sdk.Model
         public ModelVersion VarVersion { get; set; }
 
         /// <summary>
+        /// Gets or Sets ClaimDeadlineDataset
+        /// </summary>
+        [DataMember(Name = "claimDeadlineDataset", EmitDefaultValue = false)]
+        public ResourceId ClaimDeadlineDataset { get; set; }
+
+        /// <summary>
         /// Gets or Sets Links
         /// </summary>
         [DataMember(Name = "links", EmitDefaultValue = true)]
@@ -137,6 +145,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  SourcePriority: ").Append(SourcePriority).Append("\n");
             sb.Append("  ValueSources: ").Append(ValueSources).Append("\n");
             sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
+            sb.Append("  ClaimDeadlineDataset: ").Append(ClaimDeadlineDataset).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -211,6 +220,11 @@ namespace Lusid.Sdk.Model
                     this.VarVersion.Equals(input.VarVersion))
                 ) && 
                 (
+                    this.ClaimDeadlineDataset == input.ClaimDeadlineDataset ||
+                    (this.ClaimDeadlineDataset != null &&
+                    this.ClaimDeadlineDataset.Equals(input.ClaimDeadlineDataset))
+                ) && 
+                (
                     this.Links == input.Links ||
                     this.Links != null &&
                     input.Links != null &&
@@ -254,6 +268,10 @@ namespace Lusid.Sdk.Model
                 if (this.VarVersion != null)
                 {
                     hashCode = (hashCode * 59) + this.VarVersion.GetHashCode();
+                }
+                if (this.ClaimDeadlineDataset != null)
+                {
+                    hashCode = (hashCode * 59) + this.ClaimDeadlineDataset.GetHashCode();
                 }
                 if (this.Links != null)
                 {

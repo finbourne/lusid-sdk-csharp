@@ -76,12 +76,13 @@ namespace Lusid.Sdk.Model
         /// <param name="applyClearDown">Set to true if that closed period should have the clear down applied. (required).</param>
         /// <param name="holdingsAsAtOverride">The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt..</param>
         /// <param name="valuationsAsAtOverride">The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt..</param>
+        /// <param name="applyDeemedDisposals">The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none..</param>
         /// <param name="properties">The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain..</param>
         /// <param name="varVersion">varVersion (required).</param>
         /// <param name="href">The specific Uniform Resource Identifier (URI) for this resource at the requested asAt datetime..</param>
         /// <param name="leaderNavTypeCode">The code of the Nav Type that this Nav Type will follow when set..</param>
         /// <param name="stagedModifications">stagedModifications.</param>
-        public FundCalendarEntry(string code = default(string), string variant = default(string), string displayName = default(string), string description = default(string), string navTypeCode = default(string), ResourceId timelineId = default(ResourceId), PreviousFundCalendarEntry previousEntry = default(PreviousFundCalendarEntry), DateTimeOffset effectiveAt = default(DateTimeOffset), DateTimeOffset asAt = default(DateTimeOffset), EntryTypeEnum entryType = default(EntryTypeEnum), string status = default(string), bool applyClearDown = default(bool), DateTimeOffset? holdingsAsAtOverride = default(DateTimeOffset?), DateTimeOffset? valuationsAsAtOverride = default(DateTimeOffset?), Dictionary<string, Property> properties = default(Dictionary<string, Property>), ModelVersion varVersion = default(ModelVersion), string href = default(string), string leaderNavTypeCode = default(string), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo))
+        public FundCalendarEntry(string code = default(string), string variant = default(string), string displayName = default(string), string description = default(string), string navTypeCode = default(string), ResourceId timelineId = default(ResourceId), PreviousFundCalendarEntry previousEntry = default(PreviousFundCalendarEntry), DateTimeOffset effectiveAt = default(DateTimeOffset), DateTimeOffset asAt = default(DateTimeOffset), EntryTypeEnum entryType = default(EntryTypeEnum), string status = default(string), bool applyClearDown = default(bool), DateTimeOffset? holdingsAsAtOverride = default(DateTimeOffset?), DateTimeOffset? valuationsAsAtOverride = default(DateTimeOffset?), List<ResourceId> applyDeemedDisposals = default(List<ResourceId>), Dictionary<string, Property> properties = default(Dictionary<string, Property>), ModelVersion varVersion = default(ModelVersion), string href = default(string), string leaderNavTypeCode = default(string), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo))
         {
             // to ensure "code" is required (not null)
             if (code == null)
@@ -118,6 +119,7 @@ namespace Lusid.Sdk.Model
             this.Status = status;
             this.HoldingsAsAtOverride = holdingsAsAtOverride;
             this.ValuationsAsAtOverride = valuationsAsAtOverride;
+            this.ApplyDeemedDisposals = applyDeemedDisposals;
             this.Properties = properties;
             this.Href = href;
             this.LeaderNavTypeCode = leaderNavTypeCode;
@@ -214,6 +216,13 @@ namespace Lusid.Sdk.Model
         public DateTimeOffset? ValuationsAsAtOverride { get; set; }
 
         /// <summary>
+        /// The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none.
+        /// </summary>
+        /// <value>The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none.</value>
+        [DataMember(Name = "applyDeemedDisposals", EmitDefaultValue = true)]
+        public List<ResourceId> ApplyDeemedDisposals { get; set; }
+
+        /// <summary>
         /// The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain.
         /// </summary>
         /// <value>The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain.</value>
@@ -268,6 +277,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  ApplyClearDown: ").Append(ApplyClearDown).Append("\n");
             sb.Append("  HoldingsAsAtOverride: ").Append(HoldingsAsAtOverride).Append("\n");
             sb.Append("  ValuationsAsAtOverride: ").Append(ValuationsAsAtOverride).Append("\n");
+            sb.Append("  ApplyDeemedDisposals: ").Append(ApplyDeemedDisposals).Append("\n");
             sb.Append("  Properties: ").Append(Properties).Append("\n");
             sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
             sb.Append("  Href: ").Append(Href).Append("\n");
@@ -377,6 +387,12 @@ namespace Lusid.Sdk.Model
                     this.ValuationsAsAtOverride.Equals(input.ValuationsAsAtOverride))
                 ) && 
                 (
+                    this.ApplyDeemedDisposals == input.ApplyDeemedDisposals ||
+                    this.ApplyDeemedDisposals != null &&
+                    input.ApplyDeemedDisposals != null &&
+                    this.ApplyDeemedDisposals.SequenceEqual(input.ApplyDeemedDisposals)
+                ) && 
+                (
                     this.Properties == input.Properties ||
                     this.Properties != null &&
                     input.Properties != null &&
@@ -462,6 +478,10 @@ namespace Lusid.Sdk.Model
                 if (this.ValuationsAsAtOverride != null)
                 {
                     hashCode = (hashCode * 59) + this.ValuationsAsAtOverride.GetHashCode();
+                }
+                if (this.ApplyDeemedDisposals != null)
+                {
+                    hashCode = (hashCode * 59) + this.ApplyDeemedDisposals.GetHashCode();
                 }
                 if (this.Properties != null)
                 {

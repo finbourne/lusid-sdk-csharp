@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **UsePriceQuoteForCleanPV** | **bool?** | If set to true the CleanPV calculation will be looking for a price quote (no default price is assumed). CleanPV will be calculated as Holding/Balance * priceQuote / quoteScaleFactor | [optional] 
 **ExcludeIncomeFromPV** | **bool?** | Read by a TotalReturnSwap whose asset leg has a ResetSchedule and whose underlying pays interest or coupons. If set to true the swap&#39;s PV leaves out the underlying&#39;s interest and coupon payments and adds the interest accrued on them to the valuation date instead, so CleanPV is the price return and PV is CleanPV + Accrued. | [optional] 
 **FundingLegAccruedOnly** | **bool?** | Read by a TotalReturnSwap. If set to true the funding leg&#39;s PV is the interest it has accrued to the valuation date, in place of the coupons it has still to earn, so the swap carries no funding interest not yet earned: PV is the asset leg&#39;s PV plus the funding accrued, and CleanPV is PV less Accrued. A coupon already earned but not yet paid and a notional exchange keep the value they have with the option off. Under a funding notional reset the accrued is the re-struck one; an end-of-day valuation on a reset day whose reset is not yet stored re-strikes on the spot in its place, so the figure moves once that reset is stored. Supported by the price-return pricer (asset leg with a ResetSchedule) and by BondLookupPricer and FlexibleLoanPricer; refused for a swap without a ResetSchedule under ConstantTimeValueOfMoney or Discounting. | [optional] 
+**ApplyUnderlyingPriceScaleFactor** | **bool?** | Read by a TotalReturnSwap whose asset leg has a ResetSchedule and whose asset is a FlexibleLoan. If set to true every price the swap reads for the loan (the spot, the stored resets, the cash flows and the events) that has no scale factor of its own on the quote is divided by the loan&#39;s TradingConventions PriceScaleFactor, whatever the UseInstrumentScaleFactorAsDefault pricing option. The swap&#39;s InitialPrice is then in the scaled units. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -19,12 +20,14 @@ bool setCleanPVToZero = //"True";
 bool? usePriceQuoteForCleanPV = //"True";
 bool? excludeIncomeFromPV = //"True";
 bool? fundingLegAccruedOnly = //"True";
+bool? applyUnderlyingPriceScaleFactor = //"True";
 
 FlexibleLoanPricerOptions flexibleLoanPricerOptionsInstance = new FlexibleLoanPricerOptions(
     setCleanPVToZero: setCleanPVToZero,
     usePriceQuoteForCleanPV: usePriceQuoteForCleanPV,
     excludeIncomeFromPV: excludeIncomeFromPV,
-    fundingLegAccruedOnly: fundingLegAccruedOnly);
+    fundingLegAccruedOnly: fundingLegAccruedOnly,
+    applyUnderlyingPriceScaleFactor: applyUnderlyingPriceScaleFactor);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

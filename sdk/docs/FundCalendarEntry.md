@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **ApplyClearDown** | **bool** | Set to true if that closed period should have the clear down applied. | 
 **HoldingsAsAtOverride** | **DateTimeOffset?** | The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt. | [optional] 
 **ValuationsAsAtOverride** | **DateTimeOffset?** | The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt. | [optional] 
+**ApplyDeemedDisposals** | [**List&lt;ResourceId&gt;**](ResourceId.md) | The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none. | [optional] 
 **Properties** | [**Dictionary&lt;string, Property&gt;**](Property.md) | The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain. | [optional] 
 **VarVersion** | [**ModelVersion**](ModelVersion.md) |  | 
 **Href** | **string** | The specific Uniform Resource Identifier (URI) for this resource at the requested asAt datetime. | [optional] 
@@ -40,6 +41,7 @@ PreviousFundCalendarEntry? previousEntry = new PreviousFundCalendarEntry();
 string entryType = "entryType";
 string status = "example status";
 bool applyClearDown = //"True";
+List<ResourceId> applyDeemedDisposals = new List<ResourceId>();
 Dictionary<string, Property> properties = new Dictionary<string, Property>();
 ModelVersion varVersion = new ModelVersion();
 string href = "example href";
@@ -62,6 +64,7 @@ FundCalendarEntry fundCalendarEntryInstance = new FundCalendarEntry(
     applyClearDown: applyClearDown,
     holdingsAsAtOverride: holdingsAsAtOverride,
     valuationsAsAtOverride: valuationsAsAtOverride,
+    applyDeemedDisposals: applyDeemedDisposals,
     properties: properties,
     varVersion: varVersion,
     href: href,

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Complete** | **bool** |  | [optional] 
 **SentAt** | **DateTimeOffset?** |  | [optional] 
 **Lines** | [**Dictionary&lt;string, ExternalDealingEstimateLine&gt;**](ExternalDealingEstimateLine.md) |  | 
+**Mode** | **string** | Available values: Replace, Add. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -18,13 +19,15 @@ using System;
 ExternalDealingEstimateSource source = new ExternalDealingEstimateSource();
 bool complete = //"True";
 Dictionary<string, ExternalDealingEstimateLine> lines = new Dictionary<string, ExternalDealingEstimateLine>();
+string mode = "example mode";
 
 UpsertExternalDealingEstimatesRequest upsertExternalDealingEstimatesRequestInstance = new UpsertExternalDealingEstimatesRequest(
     dealingPoint: dealingPoint,
     source: source,
     complete: complete,
     sentAt: sentAt,
-    lines: lines);
+    lines: lines,
+    mode: mode);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

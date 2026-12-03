@@ -40,7 +40,8 @@ namespace Lusid.Sdk.Model
         /// <param name="mainDataset">mainDataset (required).</param>
         /// <param name="sourcePriority">The rule sources in priority order, most preferred first. Optional: a single-source customer configures none and loads its rate rows without a ruleSource, in which case no source filter is applied and specificity alone decides..</param>
         /// <param name="valueSources">One declaration per customer-defined matching dimension across both datasets, naming where the engine reads that dimension&#39;s value from. A dataset column name cannot imply a storage location, so a declaration is required for every customer dimension: an unmapped dimension is never supplied by the matching request, so no row ever matches on it and the customer silently gets a broader rate than they configured. No declaration is required for taxCountry or profileType, which the engine fills from the waterfall, nor for ruleSource, which is compared against SourcePriority..</param>
-        public UpsertWithholdingTaxConfigurationRequest(ResourceId anomalyDataset = default(ResourceId), ResourceId mainDataset = default(ResourceId), List<string> sourcePriority = default(List<string>), List<WithholdingTaxValueSource> valueSources = default(List<WithholdingTaxValueSource>))
+        /// <param name="claimDeadlineDataset">claimDeadlineDataset.</param>
+        public UpsertWithholdingTaxConfigurationRequest(ResourceId anomalyDataset = default(ResourceId), ResourceId mainDataset = default(ResourceId), List<string> sourcePriority = default(List<string>), List<WithholdingTaxValueSource> valueSources = default(List<WithholdingTaxValueSource>), ResourceId claimDeadlineDataset = default(ResourceId))
         {
             // to ensure "anomalyDataset" is required (not null)
             if (anomalyDataset == null)
@@ -56,6 +57,7 @@ namespace Lusid.Sdk.Model
             this.MainDataset = mainDataset;
             this.SourcePriority = sourcePriority;
             this.ValueSources = valueSources;
+            this.ClaimDeadlineDataset = claimDeadlineDataset;
         }
 
         /// <summary>
@@ -85,6 +87,12 @@ namespace Lusid.Sdk.Model
         public List<WithholdingTaxValueSource> ValueSources { get; set; }
 
         /// <summary>
+        /// Gets or Sets ClaimDeadlineDataset
+        /// </summary>
+        [DataMember(Name = "claimDeadlineDataset", EmitDefaultValue = false)]
+        public ResourceId ClaimDeadlineDataset { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -96,6 +104,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  MainDataset: ").Append(MainDataset).Append("\n");
             sb.Append("  SourcePriority: ").Append(SourcePriority).Append("\n");
             sb.Append("  ValueSources: ").Append(ValueSources).Append("\n");
+            sb.Append("  ClaimDeadlineDataset: ").Append(ClaimDeadlineDataset).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -152,6 +161,11 @@ namespace Lusid.Sdk.Model
                     this.ValueSources != null &&
                     input.ValueSources != null &&
                     this.ValueSources.SequenceEqual(input.ValueSources)
+                ) && 
+                (
+                    this.ClaimDeadlineDataset == input.ClaimDeadlineDataset ||
+                    (this.ClaimDeadlineDataset != null &&
+                    this.ClaimDeadlineDataset.Equals(input.ClaimDeadlineDataset))
                 );
         }
 
@@ -179,6 +193,10 @@ namespace Lusid.Sdk.Model
                 if (this.ValueSources != null)
                 {
                     hashCode = (hashCode * 59) + this.ValueSources.GetHashCode();
+                }
+                if (this.ClaimDeadlineDataset != null)
+                {
+                    hashCode = (hashCode * 59) + this.ClaimDeadlineDataset.GetHashCode();
                 }
                 return hashCode;
             }

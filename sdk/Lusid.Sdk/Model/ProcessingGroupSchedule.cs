@@ -23,7 +23,7 @@ using OpenAPIDateConverter = Lusid.Sdk.Client.OpenAPIDateConverter;
 namespace Lusid.Sdk.Model
 {
     /// <summary>
-    /// Specification of the dates on which a Processing Group is executed: a date range plus  tenor / roll / business-day conventions and holiday calendars that generate the schedule,  or an explicit override set of dates. Modelled on the valuation schedule shape, without the  bitemporal timeline fields.
+    /// A schedule line of a Processing Group: a date range plus tenor / roll / business-day conventions and holiday  calendars that generate the dates, or an explicit override set of dates, run at the line&#39;s times of day.  Modelled on the valuation schedule shape, without the bitemporal timeline fields.
     /// </summary>
     [DataContract(Name = "ProcessingGroupSchedule")]
     public partial class ProcessingGroupSchedule : IEquatable<ProcessingGroupSchedule>, IValidatableObject
@@ -32,16 +32,19 @@ namespace Lusid.Sdk.Model
         /// Initializes a new instance of the <see cref="ProcessingGroupSchedule" /> class.
         /// </summary>
         /// <param name="effectiveFrom">The start of the date range over which the schedule is generated..</param>
-        /// <param name="effectiveAt">The end of the date range over which the schedule is generated..</param>
+        /// <param name="effectiveAt">The end of the date range over which the schedule is generated. Optional: without it the line is open-ended  and runs until it is given an end..</param>
         /// <param name="tenor">Tenor, e.g. \&quot;1D\&quot;, \&quot;1M\&quot;, used to generate the date schedule between EffectiveFrom and EffectiveAt..</param>
         /// <param name="rollConvention">When Tenor is \&quot;1M\&quot; or longer, the rule used to generate the date schedule, e.g. \&quot;EndOfMonth\&quot; or \&quot;1\&quot;..</param>
-        /// <param name="holidayCalendars">The holiday calendar(s), by name, used when determining business days for the schedule..</param>
-        /// <param name="scheduleDates">If given, the exact set of dates on which to execute. Overrides the generated schedule..</param>
+        /// <param name="holidayCalendars">The holiday calendar(s), by name, in the scope of the Processing Group, used when determining business days  for the schedule. Combined with HolidayCalendarIds..</param>
+        /// <param name="scheduleDates">If given, the exact set of dates on which to execute. Overrides the generated schedule. On a line with  TimesOfDay a date-only entry runs at each time of day, and an entry with a time runs at that local time..</param>
         /// <param name="businessDayConvention">When Tenor is not \&quot;1D\&quot;, the convention (e.g. \&quot;MF\&quot;) used to roll dates that land on non-business days..</param>
-        /// <param name="varTimeZone">The IANA approved time zone (tzdb id, e.g. \&quot;Europe/London\&quot;) the schedule is expressed in.  Informational for consumers of the schedule: the generated schedule dates are calendar dates  and are not adjusted by this time zone. Optional..</param>
-        /// <param name="businessDayOffset">If given, the number of good business days (per the holiday calendars) added to each generated  date. Can be negative. For example, the 10th business day of each month is a \&quot;1M\&quot; tenor with an  \&quot;EndOfMonth\&quot; roll convention and a business day offset of 10. Cannot be combined with ScheduleDates..</param>
-        /// <param name="dateExceptions">Dates, in yyyy-MM-dd format, on which the Processing Group does not run. These are removed  from the generated schedule after all other conventions and offsets have been applied..</param>
-        public ProcessingGroupSchedule(DateTimeOrCutLabel effectiveFrom = default(DateTimeOrCutLabel), DateTimeOrCutLabel effectiveAt = default(DateTimeOrCutLabel), string tenor = default(string), string rollConvention = default(string), List<string> holidayCalendars = default(List<string>), List<string> scheduleDates = default(List<string>), string businessDayConvention = default(string), string varTimeZone = default(string), int? businessDayOffset = default(int?), List<string> dateExceptions = default(List<string>))
+        /// <param name="varTimeZone">The IANA approved time zone (tzdb id, e.g. \&quot;Europe/London\&quot;) of the schedule, when given as the Processing  Group&#39;s single schedule: it is then the group&#39;s time zone. On a schedule line leave it empty and give the  time zone on the group. Optional..</param>
+        /// <param name="businessDayOffset">If given, the number of good business days (per the holiday calendars) added to each generated  date. Can be negative. For example, the 10th business day of each month is a \&quot;1M\&quot; tenor with an  \&quot;EndOfMonth\&quot; roll convention and a business day offset of 10. Not applied to explicit ScheduleDates, which run as given..</param>
+        /// <param name="dateExceptions">The date exceptions of the schedule, when given as the Processing Group&#39;s single schedule: they are then the  group&#39;s DateExceptions. On a schedule line leave them empty and give them on the group..</param>
+        /// <param name="timesOfDay">The local times of day, as HH:mm in the TimeZone, at which the line runs on each of its dates, e.g.  [\&quot;13:00\&quot;, \&quot;15:00\&quot;]. Either every schedule line of a group has times of day or none does..</param>
+        /// <param name="navProductionStage">The NAV production stage the line&#39;s NAV points produce: Estimate, Candidate or Final. Defaults to Estimate.  Where two lines give the same NAV point, the more advanced stage applies. Available values: Estimate, Candidate, Final..</param>
+        /// <param name="holidayCalendarIds">The holiday calendar(s), by scope and code, used when determining business days for the schedule. A  calendar from any scope can be given. Combined with HolidayCalendars..</param>
+        public ProcessingGroupSchedule(DateTimeOrCutLabel effectiveFrom = default(DateTimeOrCutLabel), DateTimeOrCutLabel effectiveAt = default(DateTimeOrCutLabel), string tenor = default(string), string rollConvention = default(string), List<string> holidayCalendars = default(List<string>), List<string> scheduleDates = default(List<string>), string businessDayConvention = default(string), string varTimeZone = default(string), int? businessDayOffset = default(int?), List<string> dateExceptions = default(List<string>), List<string> timesOfDay = default(List<string>), string navProductionStage = default(string), List<ResourceId> holidayCalendarIds = default(List<ResourceId>))
         {
             this.EffectiveFrom = effectiveFrom;
             this.EffectiveAt = effectiveAt;
@@ -53,6 +56,9 @@ namespace Lusid.Sdk.Model
             this.VarTimeZone = varTimeZone;
             this.BusinessDayOffset = businessDayOffset;
             this.DateExceptions = dateExceptions;
+            this.TimesOfDay = timesOfDay;
+            this.NavProductionStage = navProductionStage;
+            this.HolidayCalendarIds = holidayCalendarIds;
         }
 
         /// <summary>
@@ -63,9 +69,9 @@ namespace Lusid.Sdk.Model
         public DateTimeOrCutLabel EffectiveFrom { get; set; }
 
         /// <summary>
-        /// The end of the date range over which the schedule is generated.
+        /// The end of the date range over which the schedule is generated. Optional: without it the line is open-ended  and runs until it is given an end.
         /// </summary>
-        /// <value>The end of the date range over which the schedule is generated.</value>
+        /// <value>The end of the date range over which the schedule is generated. Optional: without it the line is open-ended  and runs until it is given an end.</value>
         [DataMember(Name = "effectiveAt", EmitDefaultValue = true)]
         public DateTimeOrCutLabel EffectiveAt { get; set; }
 
@@ -84,16 +90,16 @@ namespace Lusid.Sdk.Model
         public string RollConvention { get; set; }
 
         /// <summary>
-        /// The holiday calendar(s), by name, used when determining business days for the schedule.
+        /// The holiday calendar(s), by name, in the scope of the Processing Group, used when determining business days  for the schedule. Combined with HolidayCalendarIds.
         /// </summary>
-        /// <value>The holiday calendar(s), by name, used when determining business days for the schedule.</value>
+        /// <value>The holiday calendar(s), by name, in the scope of the Processing Group, used when determining business days  for the schedule. Combined with HolidayCalendarIds.</value>
         [DataMember(Name = "holidayCalendars", EmitDefaultValue = true)]
         public List<string> HolidayCalendars { get; set; }
 
         /// <summary>
-        /// If given, the exact set of dates on which to execute. Overrides the generated schedule.
+        /// If given, the exact set of dates on which to execute. Overrides the generated schedule. On a line with  TimesOfDay a date-only entry runs at each time of day, and an entry with a time runs at that local time.
         /// </summary>
-        /// <value>If given, the exact set of dates on which to execute. Overrides the generated schedule.</value>
+        /// <value>If given, the exact set of dates on which to execute. Overrides the generated schedule. On a line with  TimesOfDay a date-only entry runs at each time of day, and an entry with a time runs at that local time.</value>
         [DataMember(Name = "scheduleDates", EmitDefaultValue = true)]
         public List<string> ScheduleDates { get; set; }
 
@@ -105,25 +111,46 @@ namespace Lusid.Sdk.Model
         public string BusinessDayConvention { get; set; }
 
         /// <summary>
-        /// The IANA approved time zone (tzdb id, e.g. \&quot;Europe/London\&quot;) the schedule is expressed in.  Informational for consumers of the schedule: the generated schedule dates are calendar dates  and are not adjusted by this time zone. Optional.
+        /// The IANA approved time zone (tzdb id, e.g. \&quot;Europe/London\&quot;) of the schedule, when given as the Processing  Group&#39;s single schedule: it is then the group&#39;s time zone. On a schedule line leave it empty and give the  time zone on the group. Optional.
         /// </summary>
-        /// <value>The IANA approved time zone (tzdb id, e.g. \&quot;Europe/London\&quot;) the schedule is expressed in.  Informational for consumers of the schedule: the generated schedule dates are calendar dates  and are not adjusted by this time zone. Optional.</value>
+        /// <value>The IANA approved time zone (tzdb id, e.g. \&quot;Europe/London\&quot;) of the schedule, when given as the Processing  Group&#39;s single schedule: it is then the group&#39;s time zone. On a schedule line leave it empty and give the  time zone on the group. Optional.</value>
         [DataMember(Name = "timeZone", EmitDefaultValue = true)]
         public string VarTimeZone { get; set; }
 
         /// <summary>
-        /// If given, the number of good business days (per the holiday calendars) added to each generated  date. Can be negative. For example, the 10th business day of each month is a \&quot;1M\&quot; tenor with an  \&quot;EndOfMonth\&quot; roll convention and a business day offset of 10. Cannot be combined with ScheduleDates.
+        /// If given, the number of good business days (per the holiday calendars) added to each generated  date. Can be negative. For example, the 10th business day of each month is a \&quot;1M\&quot; tenor with an  \&quot;EndOfMonth\&quot; roll convention and a business day offset of 10. Not applied to explicit ScheduleDates, which run as given.
         /// </summary>
-        /// <value>If given, the number of good business days (per the holiday calendars) added to each generated  date. Can be negative. For example, the 10th business day of each month is a \&quot;1M\&quot; tenor with an  \&quot;EndOfMonth\&quot; roll convention and a business day offset of 10. Cannot be combined with ScheduleDates.</value>
+        /// <value>If given, the number of good business days (per the holiday calendars) added to each generated  date. Can be negative. For example, the 10th business day of each month is a \&quot;1M\&quot; tenor with an  \&quot;EndOfMonth\&quot; roll convention and a business day offset of 10. Not applied to explicit ScheduleDates, which run as given.</value>
         [DataMember(Name = "businessDayOffset", EmitDefaultValue = true)]
         public int? BusinessDayOffset { get; set; }
 
         /// <summary>
-        /// Dates, in yyyy-MM-dd format, on which the Processing Group does not run. These are removed  from the generated schedule after all other conventions and offsets have been applied.
+        /// The date exceptions of the schedule, when given as the Processing Group&#39;s single schedule: they are then the  group&#39;s DateExceptions. On a schedule line leave them empty and give them on the group.
         /// </summary>
-        /// <value>Dates, in yyyy-MM-dd format, on which the Processing Group does not run. These are removed  from the generated schedule after all other conventions and offsets have been applied.</value>
+        /// <value>The date exceptions of the schedule, when given as the Processing Group&#39;s single schedule: they are then the  group&#39;s DateExceptions. On a schedule line leave them empty and give them on the group.</value>
         [DataMember(Name = "dateExceptions", EmitDefaultValue = true)]
         public List<string> DateExceptions { get; set; }
+
+        /// <summary>
+        /// The local times of day, as HH:mm in the TimeZone, at which the line runs on each of its dates, e.g.  [\&quot;13:00\&quot;, \&quot;15:00\&quot;]. Either every schedule line of a group has times of day or none does.
+        /// </summary>
+        /// <value>The local times of day, as HH:mm in the TimeZone, at which the line runs on each of its dates, e.g.  [\&quot;13:00\&quot;, \&quot;15:00\&quot;]. Either every schedule line of a group has times of day or none does.</value>
+        [DataMember(Name = "timesOfDay", EmitDefaultValue = true)]
+        public List<string> TimesOfDay { get; set; }
+
+        /// <summary>
+        /// The NAV production stage the line&#39;s NAV points produce: Estimate, Candidate or Final. Defaults to Estimate.  Where two lines give the same NAV point, the more advanced stage applies. Available values: Estimate, Candidate, Final.
+        /// </summary>
+        /// <value>The NAV production stage the line&#39;s NAV points produce: Estimate, Candidate or Final. Defaults to Estimate.  Where two lines give the same NAV point, the more advanced stage applies. Available values: Estimate, Candidate, Final.</value>
+        [DataMember(Name = "navProductionStage", EmitDefaultValue = true)]
+        public string NavProductionStage { get; set; }
+
+        /// <summary>
+        /// The holiday calendar(s), by scope and code, used when determining business days for the schedule. A  calendar from any scope can be given. Combined with HolidayCalendars.
+        /// </summary>
+        /// <value>The holiday calendar(s), by scope and code, used when determining business days for the schedule. A  calendar from any scope can be given. Combined with HolidayCalendars.</value>
+        [DataMember(Name = "holidayCalendarIds", EmitDefaultValue = true)]
+        public List<ResourceId> HolidayCalendarIds { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -143,6 +170,9 @@ namespace Lusid.Sdk.Model
             sb.Append("  VarTimeZone: ").Append(VarTimeZone).Append("\n");
             sb.Append("  BusinessDayOffset: ").Append(BusinessDayOffset).Append("\n");
             sb.Append("  DateExceptions: ").Append(DateExceptions).Append("\n");
+            sb.Append("  TimesOfDay: ").Append(TimesOfDay).Append("\n");
+            sb.Append("  NavProductionStage: ").Append(NavProductionStage).Append("\n");
+            sb.Append("  HolidayCalendarIds: ").Append(HolidayCalendarIds).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -230,6 +260,23 @@ namespace Lusid.Sdk.Model
                     this.DateExceptions != null &&
                     input.DateExceptions != null &&
                     this.DateExceptions.SequenceEqual(input.DateExceptions)
+                ) && 
+                (
+                    this.TimesOfDay == input.TimesOfDay ||
+                    this.TimesOfDay != null &&
+                    input.TimesOfDay != null &&
+                    this.TimesOfDay.SequenceEqual(input.TimesOfDay)
+                ) && 
+                (
+                    this.NavProductionStage == input.NavProductionStage ||
+                    (this.NavProductionStage != null &&
+                    this.NavProductionStage.Equals(input.NavProductionStage))
+                ) && 
+                (
+                    this.HolidayCalendarIds == input.HolidayCalendarIds ||
+                    this.HolidayCalendarIds != null &&
+                    input.HolidayCalendarIds != null &&
+                    this.HolidayCalendarIds.SequenceEqual(input.HolidayCalendarIds)
                 );
         }
 
@@ -281,6 +328,18 @@ namespace Lusid.Sdk.Model
                 if (this.DateExceptions != null)
                 {
                     hashCode = (hashCode * 59) + this.DateExceptions.GetHashCode();
+                }
+                if (this.TimesOfDay != null)
+                {
+                    hashCode = (hashCode * 59) + this.TimesOfDay.GetHashCode();
+                }
+                if (this.NavProductionStage != null)
+                {
+                    hashCode = (hashCode * 59) + this.NavProductionStage.GetHashCode();
+                }
+                if (this.HolidayCalendarIds != null)
+                {
+                    hashCode = (hashCode * 59) + this.HolidayCalendarIds.GetHashCode();
                 }
                 return hashCode;
             }
@@ -351,6 +410,18 @@ namespace Lusid.Sdk.Model
             if (this.BusinessDayOffset < (int?)-366)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for BusinessDayOffset, must be a value greater than or equal to -366.", new [] { "BusinessDayOffset" });
+            }
+
+            // NavProductionStage (string) maxLength
+            if (this.NavProductionStage != null && this.NavProductionStage.Length > 16)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for NavProductionStage, length must be less than 16.", new [] { "NavProductionStage" });
+            }
+
+            // NavProductionStage (string) minLength
+            if (this.NavProductionStage != null && this.NavProductionStage.Length < 0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for NavProductionStage, length must be greater than 0.", new [] { "NavProductionStage" });
             }
 
             yield break;

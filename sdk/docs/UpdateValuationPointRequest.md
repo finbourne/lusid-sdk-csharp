@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **UpdateInclusionDateNavAdjustments** | **bool?** | Defaults to null. Set to true if you have the required licence and want the InclusionDate property values to be used to determine whether items should be automatically included in the post close activities. | [optional] 
 **PricingMethodologyOverride** | [**PricingMethodologyOverrideRequest**](PricingMethodologyOverrideRequest.md) |  | [optional] 
 **BucketSetSeeds** | [**List&lt;BucketSetSeedRequest&gt;**](BucketSetSeedRequest.md) | Defaults to null. The closing balances to seed for bucket sets at this estimate valuation point, at most one per bucket set. They replace the seeds this variant of the valuation point had, and none removes them. Null leaves them as they are. While the valuation point is an estimate, each seeded bucket set&#39;s flow bucket values are its seed; finalising the valuation point stores them, and the next valuation point opens from them. A bucket set can only be seeded when the previous final valuation point has no values for it. The seed is trusted input: it is not reconciled to the share class NAVs. | [optional] 
+**ApplyDeemedDisposals** | [**List&lt;ResourceId&gt;**](ResourceId.md) | Defaults to null. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. They replace the definitions this variant of the valuation point applied, and none removes them. Null leaves them as they are. Each definition must exist and may be named once. The selection cannot be changed once the valuation point is finalised. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -27,6 +28,7 @@ bool? updateInclusionDateNavAdjustments = //"True";
 PricingMethodologyOverrideRequest? pricingMethodologyOverride = new PricingMethodologyOverrideRequest();
 
 List<BucketSetSeedRequest> bucketSetSeeds = new List<BucketSetSeedRequest>();
+List<ResourceId> applyDeemedDisposals = new List<ResourceId>();
 
 UpdateValuationPointRequest updateValuationPointRequestInstance = new UpdateValuationPointRequest(
     valuationPointCode: valuationPointCode,
@@ -36,7 +38,8 @@ UpdateValuationPointRequest updateValuationPointRequestInstance = new UpdateValu
     applyClearDown: applyClearDown,
     updateInclusionDateNavAdjustments: updateInclusionDateNavAdjustments,
     pricingMethodologyOverride: pricingMethodologyOverride,
-    bucketSetSeeds: bucketSetSeeds);
+    bucketSetSeeds: bucketSetSeeds,
+    applyDeemedDisposals: applyDeemedDisposals);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

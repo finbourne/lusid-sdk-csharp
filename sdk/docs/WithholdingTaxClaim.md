@@ -23,6 +23,9 @@ Name | Type | Description | Notes
 **AgeInDays** | **int** | The age of the claim in whole days, from its pay date to the effective datetime of the query. It is negative before the pay date. | 
 **InstructionIds** | **List&lt;string&gt;** | The ids of the settlement instructions that settled or wrote off the claim, in settlement date order. | 
 **CorrectedUpBy** | **decimal?** | The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes. | [optional] 
+**Held** | **decimal** | The cash that the claim holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none. | [optional] 
+**OverreceivedBy** | **decimal?** | The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash. | [optional] 
+**Windfall** | **decimal** | The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -41,7 +44,7 @@ string status = "status";decimal received = "received";
 decimal writtenOff = "writtenOff";
 decimal outstanding = "outstanding";
 
-List<string> instructionIds = new List<string>();
+List<string> instructionIds = new List<string>();decimal? held = "example held";decimal? windfall = "example windfall";
 
 WithholdingTaxClaim withholdingTaxClaimInstance = new WithholdingTaxClaim(
     claimId: claimId,
@@ -62,7 +65,10 @@ WithholdingTaxClaim withholdingTaxClaimInstance = new WithholdingTaxClaim(
     outstanding: outstanding,
     ageInDays: ageInDays,
     instructionIds: instructionIds,
-    correctedUpBy: correctedUpBy);
+    correctedUpBy: correctedUpBy,
+    held: held,
+    overreceivedBy: overreceivedBy,
+    windfall: windfall);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

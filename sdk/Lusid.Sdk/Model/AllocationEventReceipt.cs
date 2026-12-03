@@ -45,7 +45,11 @@ namespace Lusid.Sdk.Model
         /// <param name="postingId">The identifier of the receipt posting on the investor&#39;s line..</param>
         /// <param name="settledLineId">The register line the receipt settled, as the booking posted it. Written by the booking, not by the caller; absent on a receipt recorded before the line was kept..</param>
         /// <param name="reference">The caller&#39;s reference the receipt was recorded under, as sent. Absent on a receipt sent without one..</param>
-        public AllocationEventReceipt(string investorRecordId = default(string), decimal amount = default(decimal), DateTimeOffset receiptDate = default(DateTimeOffset), decimal applied = default(decimal), decimal refund = default(decimal), string paymentCurrency = default(string), decimal? paymentFxRate = default(decimal?), decimal fxDifference = default(decimal), decimal bankCharge = default(decimal), string bankChargeBearer = default(string), decimal shortfallWrittenOff = default(decimal), string postingId = default(string), string settledLineId = default(string), string reference = default(string))
+        /// <param name="stands">Whether the receipt still stands. False once it has been reversed, which only a cure is: it then settles nothing..</param>
+        /// <param name="isCure">Whether the receipt cured a defaulted receivable: part of it settled what a Default moved to the defaulted state..</param>
+        /// <param name="cured">How much of what the receipt applied cured a defaulted receivable; 0 for any other receipt..</param>
+        /// <param name="reversedOn">The date the receipt&#39;s reversal was posted at, when it has been reversed..</param>
+        public AllocationEventReceipt(string investorRecordId = default(string), decimal amount = default(decimal), DateTimeOffset receiptDate = default(DateTimeOffset), decimal applied = default(decimal), decimal refund = default(decimal), string paymentCurrency = default(string), decimal? paymentFxRate = default(decimal?), decimal fxDifference = default(decimal), decimal bankCharge = default(decimal), string bankChargeBearer = default(string), decimal shortfallWrittenOff = default(decimal), string postingId = default(string), string settledLineId = default(string), string reference = default(string), bool stands = default(bool), bool isCure = default(bool), decimal cured = default(decimal), DateTimeOffset? reversedOn = default(DateTimeOffset?))
         {
             this.InvestorRecordId = investorRecordId;
             this.Amount = amount;
@@ -61,6 +65,10 @@ namespace Lusid.Sdk.Model
             this.PostingId = postingId;
             this.SettledLineId = settledLineId;
             this.Reference = reference;
+            this.Stands = stands;
+            this.IsCure = isCure;
+            this.Cured = cured;
+            this.ReversedOn = reversedOn;
         }
 
         /// <summary>
@@ -162,6 +170,34 @@ namespace Lusid.Sdk.Model
         public string Reference { get; set; }
 
         /// <summary>
+        /// Whether the receipt still stands. False once it has been reversed, which only a cure is: it then settles nothing.
+        /// </summary>
+        /// <value>Whether the receipt still stands. False once it has been reversed, which only a cure is: it then settles nothing.</value>
+        [DataMember(Name = "stands", EmitDefaultValue = true)]
+        public bool Stands { get; set; }
+
+        /// <summary>
+        /// Whether the receipt cured a defaulted receivable: part of it settled what a Default moved to the defaulted state.
+        /// </summary>
+        /// <value>Whether the receipt cured a defaulted receivable: part of it settled what a Default moved to the defaulted state.</value>
+        [DataMember(Name = "isCure", EmitDefaultValue = true)]
+        public bool IsCure { get; set; }
+
+        /// <summary>
+        /// How much of what the receipt applied cured a defaulted receivable; 0 for any other receipt.
+        /// </summary>
+        /// <value>How much of what the receipt applied cured a defaulted receivable; 0 for any other receipt.</value>
+        [DataMember(Name = "cured", EmitDefaultValue = true)]
+        public decimal Cured { get; set; }
+
+        /// <summary>
+        /// The date the receipt&#39;s reversal was posted at, when it has been reversed.
+        /// </summary>
+        /// <value>The date the receipt&#39;s reversal was posted at, when it has been reversed.</value>
+        [DataMember(Name = "reversedOn", EmitDefaultValue = true)]
+        public DateTimeOffset? ReversedOn { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -183,6 +219,10 @@ namespace Lusid.Sdk.Model
             sb.Append("  PostingId: ").Append(PostingId).Append("\n");
             sb.Append("  SettledLineId: ").Append(SettledLineId).Append("\n");
             sb.Append("  Reference: ").Append(Reference).Append("\n");
+            sb.Append("  Stands: ").Append(Stands).Append("\n");
+            sb.Append("  IsCure: ").Append(IsCure).Append("\n");
+            sb.Append("  Cured: ").Append(Cured).Append("\n");
+            sb.Append("  ReversedOn: ").Append(ReversedOn).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -281,6 +321,23 @@ namespace Lusid.Sdk.Model
                     this.Reference == input.Reference ||
                     (this.Reference != null &&
                     this.Reference.Equals(input.Reference))
+                ) && 
+                (
+                    this.Stands == input.Stands ||
+                    this.Stands.Equals(input.Stands)
+                ) && 
+                (
+                    this.IsCure == input.IsCure ||
+                    this.IsCure.Equals(input.IsCure)
+                ) && 
+                (
+                    this.Cured == input.Cured ||
+                    this.Cured.Equals(input.Cured)
+                ) && 
+                (
+                    this.ReversedOn == input.ReversedOn ||
+                    (this.ReversedOn != null &&
+                    this.ReversedOn.Equals(input.ReversedOn))
                 );
         }
 
@@ -330,6 +387,13 @@ namespace Lusid.Sdk.Model
                 if (this.Reference != null)
                 {
                     hashCode = (hashCode * 59) + this.Reference.GetHashCode();
+                }
+                hashCode = (hashCode * 59) + this.Stands.GetHashCode();
+                hashCode = (hashCode * 59) + this.IsCure.GetHashCode();
+                hashCode = (hashCode * 59) + this.Cured.GetHashCode();
+                if (this.ReversedOn != null)
+                {
+                    hashCode = (hashCode * 59) + this.ReversedOn.GetHashCode();
                 }
                 return hashCode;
             }

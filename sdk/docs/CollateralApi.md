@@ -12,10 +12,12 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 | [**GetMarginCallExplanation**](CollateralApi.md#getmargincallexplanation) | **GET** /api/collateral/margincalls/{runId}/{agreementScope}/{agreementCode}/{item}/{marginType}/{direction}/$explain | [EXPERIMENTAL] GetMarginCallExplanation: Explain a margin call. |
 | [**GetMarginLineExplanation**](CollateralApi.md#getmarginlineexplanation) | **GET** /api/collateral/runs/{runId}/lines/{lineKey}/$explain | [EXPERIMENTAL] GetMarginLineExplanation: Explain a margin line. |
 | [**GetMarginRun**](CollateralApi.md#getmarginrun) | **GET** /api/collateral/runs/{runId} | [EXPERIMENTAL] GetMarginRun: Get a margin run. |
+| [**ListCollateralSubstitutions**](CollateralApi.md#listcollateralsubstitutions) | **GET** /api/collateral/substitutions | [EXPERIMENTAL] ListCollateralSubstitutions: List the current collateral substitutions. |
 | [**ListMarginCallLines**](CollateralApi.md#listmargincalllines) | **GET** /api/collateral/margincalls/{runId}/{agreementScope}/{agreementCode}/{item}/{marginType}/{direction}/lines | [EXPERIMENTAL] ListMarginCallLines: List the margin lines of a call. |
 | [**ListMarginCalls**](CollateralApi.md#listmargincalls) | **GET** /api/collateral/margincalls | [EXPERIMENTAL] ListMarginCalls: List margin calls. |
 | [**ListMarginLines**](CollateralApi.md#listmarginlines) | **GET** /api/collateral/runs/{runId}/lines | [EXPERIMENTAL] ListMarginLines: List the margin lines of a run. |
 | [**ListMarginRunRecommendations**](CollateralApi.md#listmarginrunrecommendations) | **GET** /api/collateral/runs/{runId}/recommendations | [EXPERIMENTAL] ListMarginRunRecommendations: List a margin run&#39;s netting recommendations. |
+| [**ListMarginRunSubstitutions**](CollateralApi.md#listmarginrunsubstitutions) | **GET** /api/collateral/runs/{runId}/substitutions | [EXPERIMENTAL] ListMarginRunSubstitutions: List a margin run&#39;s collateral substitutions. |
 | [**ListMarginRuns**](CollateralApi.md#listmarginruns) | **GET** /api/collateral/runs | [EXPERIMENTAL] ListMarginRuns: List margin runs. |
 | [**ListNettingRecommendations**](CollateralApi.md#listnettingrecommendations) | **GET** /api/collateral/recommendations | [EXPERIMENTAL] ListNettingRecommendations: List the current netting recommendations. |
 | [**RankMarginCall**](CollateralApi.md#rankmargincall) | **POST** /api/collateral/margincalls/{runId}/{agreementScope}/{agreementCode}/{item}/{marginType}/{direction}/$rank | [EXPERIMENTAL] RankMarginCall: [EXPERIMENTAL] RankMarginCall: Rank the collateral for a margin call again, with the caller&#39;s choices. |
@@ -985,6 +987,125 @@ catch (ApiException e)
 
 [Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
 
+<a id="listcollateralsubstitutions"></a>
+# **ListCollateralSubstitutions**
+> PagedResourceListOfCollateralSubstitution ListCollateralSubstitutions (DateTimeOrCutLabel? effectiveAt = null, string? page = null, int? limit = null, string? filter = null)
+
+[EXPERIMENTAL] ListCollateralSubstitutions: List the current collateral substitutions.
+
+List the substitutions in force for a business date: those of the latest run for the date whose allocation  pass completed over each agreement, with an agreement that run could not value served from the most recent  run that did. Restricted to substitutions under agreements the caller may read.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using Lusid.Sdk.Api;
+using Lusid.Sdk.Client;
+using Lusid.Sdk.Extensions;
+using Lusid.Sdk.Model;
+using Newtonsoft.Json;
+
+namespace Examples
+{
+    public static class Program
+    {
+        public static void Main()
+        {
+            var secretsFilename = "secrets.json";
+            var path = Path.Combine(Directory.GetCurrentDirectory(), secretsFilename);
+            // Replace with the relevant values
+            File.WriteAllText(
+                path, 
+                @"{
+                    ""api"": {
+                        ""tokenUrl"": ""<your-token-url>"",
+                        ""lusidUrl"": ""https://<your-domain>.lusid.com/api"",
+                        ""username"": ""<your-username>"",
+                        ""password"": ""<your-password>"",
+                        ""clientId"": ""<your-client-id>"",
+                        ""clientSecret"": ""<your-client-secret>""
+                    }
+                }");
+
+            // uncomment the below to use configuration overrides
+            // var opts = new ConfigurationOptions();
+            // opts.TimeoutMs = 30_000;
+
+            // uncomment the below to use an api factory with overrides
+            // var apiInstance = ApiFactoryBuilder.Build(secretsFilename, opts: opts).Api<CollateralApi>();
+
+            var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<CollateralApi>();
+            var effectiveAt = "effectiveAt_example";  // DateTimeOrCutLabel? | The business date, datetime or cut label to list the current substitutions for. Defaults to today if not specified. (optional) 
+            var page = "page_example";  // string? | The pagination token to use to continue listing substitutions; this value is returned from the previous call. (optional) 
+            var limit = 56;  // int? | When paginating, limit the results to this number. Defaults to 100 if not specified. (optional) 
+            var filter = "filter_example";  // string? | Expression to filter the results. The filterable fields are RunId, Outcome, AgreementId.Scope, AgreementId.Code, Item, SubstitutedValue, CarryBeforePerDay, CarryAfterPerDay and SavingPerDay. For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional) 
+
+            try
+            {
+                // uncomment the below to set overrides at the request level
+                // PagedResourceListOfCollateralSubstitution result = apiInstance.ListCollateralSubstitutions(effectiveAt, page, limit, filter, opts: opts);
+
+                // [EXPERIMENTAL] ListCollateralSubstitutions: List the current collateral substitutions.
+                PagedResourceListOfCollateralSubstitution result = apiInstance.ListCollateralSubstitutions(effectiveAt, page, limit, filter);
+                Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+            }
+            catch (ApiException e)
+            {
+                Console.WriteLine("Exception when calling CollateralApi.ListCollateralSubstitutions: " + e.Message);
+                Console.WriteLine("Status Code: " + e.ErrorCode);
+                Console.WriteLine(e.StackTrace);
+            }
+        }
+    }
+}
+```
+#### Using the ListCollateralSubstitutionsWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // [EXPERIMENTAL] ListCollateralSubstitutions: List the current collateral substitutions.
+    ApiResponse<PagedResourceListOfCollateralSubstitution> response = apiInstance.ListCollateralSubstitutionsWithHttpInfo(effectiveAt, page, limit, filter);
+    Console.WriteLine("Status Code: " + response.StatusCode);
+    Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+    Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+}
+catch (ApiException e)
+{
+    Console.WriteLine("Exception when calling CollateralApi.ListCollateralSubstitutionsWithHttpInfo: " + e.Message);
+    Console.WriteLine("Status Code: " + e.ErrorCode);
+    Console.WriteLine(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **effectiveAt** | **DateTimeOrCutLabel?** | The business date, datetime or cut label to list the current substitutions for. Defaults to today if not specified. | [optional]  |
+| **page** | **string?** | The pagination token to use to continue listing substitutions; this value is returned from the previous call. | [optional]  |
+| **limit** | **int?** | When paginating, limit the results to this number. Defaults to 100 if not specified. | [optional]  |
+| **filter** | **string?** | Expression to filter the results. The filterable fields are RunId, Outcome, AgreementId.Scope, AgreementId.Code, Item, SubstitutedValue, CarryBeforePerDay, CarryAfterPerDay and SavingPerDay. For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. | [optional]  |
+
+### Return type
+
+[**PagedResourceListOfCollateralSubstitution**](PagedResourceListOfCollateralSubstitution.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The requested substitutions. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
 <a id="listmargincalllines"></a>
 # **ListMarginCallLines**
 > PagedResourceListOfMarginLine ListMarginCallLines (string runId, string agreementScope, string agreementCode, string item, string marginType, string direction, string? page = null, int? limit = null, string? filter = null)
@@ -1474,6 +1595,125 @@ catch (ApiException e)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The requested recommendations. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
+<a id="listmarginrunsubstitutions"></a>
+# **ListMarginRunSubstitutions**
+> PagedResourceListOfCollateralSubstitution ListMarginRunSubstitutions (string runId, string? page = null, int? limit = null, string? filter = null)
+
+[EXPERIMENTAL] ListMarginRunSubstitutions: List a margin run's collateral substitutions.
+
+List, for each margin item of an agreement that opted in, the swap of posted collateral for cheaper free  collateral the run's allocation pass found, or why it found none. Empty until the pass has completed.  Restricted to substitutions under agreements the caller may read.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using Lusid.Sdk.Api;
+using Lusid.Sdk.Client;
+using Lusid.Sdk.Extensions;
+using Lusid.Sdk.Model;
+using Newtonsoft.Json;
+
+namespace Examples
+{
+    public static class Program
+    {
+        public static void Main()
+        {
+            var secretsFilename = "secrets.json";
+            var path = Path.Combine(Directory.GetCurrentDirectory(), secretsFilename);
+            // Replace with the relevant values
+            File.WriteAllText(
+                path, 
+                @"{
+                    ""api"": {
+                        ""tokenUrl"": ""<your-token-url>"",
+                        ""lusidUrl"": ""https://<your-domain>.lusid.com/api"",
+                        ""username"": ""<your-username>"",
+                        ""password"": ""<your-password>"",
+                        ""clientId"": ""<your-client-id>"",
+                        ""clientSecret"": ""<your-client-secret>""
+                    }
+                }");
+
+            // uncomment the below to use configuration overrides
+            // var opts = new ConfigurationOptions();
+            // opts.TimeoutMs = 30_000;
+
+            // uncomment the below to use an api factory with overrides
+            // var apiInstance = ApiFactoryBuilder.Build(secretsFilename, opts: opts).Api<CollateralApi>();
+
+            var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<CollateralApi>();
+            var runId = "runId_example";  // string | The identifier of the margin run.
+            var page = "page_example";  // string? | The pagination token to use to continue listing substitutions; this value is returned from the previous call. (optional) 
+            var limit = 56;  // int? | When paginating, limit the results to this number. Defaults to 100 if not specified. (optional) 
+            var filter = "filter_example";  // string? | Expression to filter the results. The filterable fields are RunId, Outcome, AgreementId.Scope, AgreementId.Code, Item, SubstitutedValue, CarryBeforePerDay, CarryAfterPerDay and SavingPerDay. For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional) 
+
+            try
+            {
+                // uncomment the below to set overrides at the request level
+                // PagedResourceListOfCollateralSubstitution result = apiInstance.ListMarginRunSubstitutions(runId, page, limit, filter, opts: opts);
+
+                // [EXPERIMENTAL] ListMarginRunSubstitutions: List a margin run's collateral substitutions.
+                PagedResourceListOfCollateralSubstitution result = apiInstance.ListMarginRunSubstitutions(runId, page, limit, filter);
+                Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+            }
+            catch (ApiException e)
+            {
+                Console.WriteLine("Exception when calling CollateralApi.ListMarginRunSubstitutions: " + e.Message);
+                Console.WriteLine("Status Code: " + e.ErrorCode);
+                Console.WriteLine(e.StackTrace);
+            }
+        }
+    }
+}
+```
+#### Using the ListMarginRunSubstitutionsWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // [EXPERIMENTAL] ListMarginRunSubstitutions: List a margin run's collateral substitutions.
+    ApiResponse<PagedResourceListOfCollateralSubstitution> response = apiInstance.ListMarginRunSubstitutionsWithHttpInfo(runId, page, limit, filter);
+    Console.WriteLine("Status Code: " + response.StatusCode);
+    Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+    Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+}
+catch (ApiException e)
+{
+    Console.WriteLine("Exception when calling CollateralApi.ListMarginRunSubstitutionsWithHttpInfo: " + e.Message);
+    Console.WriteLine("Status Code: " + e.ErrorCode);
+    Console.WriteLine(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **runId** | **string** | The identifier of the margin run. |  |
+| **page** | **string?** | The pagination token to use to continue listing substitutions; this value is returned from the previous call. | [optional]  |
+| **limit** | **int?** | When paginating, limit the results to this number. Defaults to 100 if not specified. | [optional]  |
+| **filter** | **string?** | Expression to filter the results. The filterable fields are RunId, Outcome, AgreementId.Scope, AgreementId.Code, Item, SubstitutedValue, CarryBeforePerDay, CarryAfterPerDay and SavingPerDay. For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. | [optional]  |
+
+### Return type
+
+[**PagedResourceListOfCollateralSubstitution**](PagedResourceListOfCollateralSubstitution.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The requested substitutions. |  -  |
 | **400** | The details of the input related failure |  -  |
 | **0** | Error response |  -  |
 

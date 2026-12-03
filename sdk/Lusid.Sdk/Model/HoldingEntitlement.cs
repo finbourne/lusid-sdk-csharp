@@ -31,7 +31,7 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="HoldingEntitlement" /> class.
         /// </summary>
-        /// <param name="holdingEntitlementId">The unique identifier of the entitlement within the portfolio.</param>
+        /// <param name="holdingEntitlementId">The unique identifier of the entitlement within the portfolio. It is included in the identifiers of the transactions the entitlement produces and must not contain &#39;-&#39;.</param>
         /// <param name="portfolioId">portfolioId.</param>
         /// <param name="holdingId">The id of the holding the entitlement is for, as the holdings endpoints report it.</param>
         /// <param name="instrumentScope">The scope of the holding&#39;s instrument.</param>
@@ -44,7 +44,7 @@ namespace Lusid.Sdk.Model
         /// <param name="parentUnitsRetained">The units of the parent holding that the holder keeps. The remainder of the holding leaves the parent. Cannot be given with ParentUnitsDelivered.</param>
         /// <param name="parentUnitsDelivered">The units of the parent holding that leave it. The alternative to ParentUnitsRetained. Where neither is given, no units leave the parent.</param>
         /// <param name="parentCostAdjustment">A signed adjustment to the parent holding&#39;s cost, apportioned across its tax lots. Used where cost moves with no child position and no cash.</param>
-        /// <param name="parentLotSelection">How the parent&#39;s units leave its tax lots when they are realised. ProRata takes units from every lot in proportion to its units. PortfolioSalesRule takes them by the portfolio&#39;s accounting method. A departure at book value is always pro rata. The default is ProRata.</param>
+        /// <param name="parentLotSelection">How the parent&#39;s units leave its tax lots when they are realised. ProRata takes units from every lot in proportion to its units. PortfolioSalesRule takes them by the portfolio&#39;s accounting method. A departure at book value is always pro rata. Where PortfolioSalesRule is given with a leg that realises at an amount and a relief of the parent&#39;s cost, through a carried cost fraction or a parent cost adjustment, no transactions are booked for a holding whose lots carry their cost at different rates to the portfolio currency. The default is ProRata.</param>
         /// <param name="childLotTreatment">The tax lots of a position that carries the parent&#39;s cost, from a CarryCost or ReceiveAndSell leg. RetainLots gives one lot for each parent lot, with that lot&#39;s purchase date. NewLot gives one lot with the ex date as its purchase date. The default is RetainLots. A ParentLotSelection of PortfolioSalesRule requires NewLot.</param>
         /// <param name="capitalAdjustmentSpread">How a return of capital and income reclassified as capital are spread across the parent&#39;s tax lots. ByCost spreads by each lot&#39;s cost, and ByUnits by each lot&#39;s units. The default is ByCost.</param>
         /// <param name="transactionProperties">The transaction properties to set on every transaction the entitlement books, at most 100. Each must be in the Transaction domain. A value given here replaces the value the transaction template gives for the same property, and a leg&#39;s value replaces it on the transactions of that leg. A property that is a sub-holding key of the portfolio cannot be given.</param>
@@ -78,9 +78,9 @@ namespace Lusid.Sdk.Model
         }
 
         /// <summary>
-        /// The unique identifier of the entitlement within the portfolio
+        /// The unique identifier of the entitlement within the portfolio. It is included in the identifiers of the transactions the entitlement produces and must not contain &#39;-&#39;
         /// </summary>
-        /// <value>The unique identifier of the entitlement within the portfolio</value>
+        /// <value>The unique identifier of the entitlement within the portfolio. It is included in the identifiers of the transactions the entitlement produces and must not contain &#39;-&#39;</value>
         [DataMember(Name = "holdingEntitlementId", EmitDefaultValue = true)]
         public string HoldingEntitlementId { get; set; }
 
@@ -168,9 +168,9 @@ namespace Lusid.Sdk.Model
         public decimal? ParentCostAdjustment { get; set; }
 
         /// <summary>
-        /// How the parent&#39;s units leave its tax lots when they are realised. ProRata takes units from every lot in proportion to its units. PortfolioSalesRule takes them by the portfolio&#39;s accounting method. A departure at book value is always pro rata. The default is ProRata
+        /// How the parent&#39;s units leave its tax lots when they are realised. ProRata takes units from every lot in proportion to its units. PortfolioSalesRule takes them by the portfolio&#39;s accounting method. A departure at book value is always pro rata. Where PortfolioSalesRule is given with a leg that realises at an amount and a relief of the parent&#39;s cost, through a carried cost fraction or a parent cost adjustment, no transactions are booked for a holding whose lots carry their cost at different rates to the portfolio currency. The default is ProRata
         /// </summary>
-        /// <value>How the parent&#39;s units leave its tax lots when they are realised. ProRata takes units from every lot in proportion to its units. PortfolioSalesRule takes them by the portfolio&#39;s accounting method. A departure at book value is always pro rata. The default is ProRata</value>
+        /// <value>How the parent&#39;s units leave its tax lots when they are realised. ProRata takes units from every lot in proportion to its units. PortfolioSalesRule takes them by the portfolio&#39;s accounting method. A departure at book value is always pro rata. Where PortfolioSalesRule is given with a leg that realises at an amount and a relief of the parent&#39;s cost, through a carried cost fraction or a parent cost adjustment, no transactions are booked for a holding whose lots carry their cost at different rates to the portfolio currency. The default is ProRata</value>
         [DataMember(Name = "parentLotSelection", EmitDefaultValue = true)]
         public string ParentLotSelection { get; set; }
 

@@ -50,8 +50,9 @@ namespace Lusid.Sdk.Model
         /// <param name="valuationsAsAtOverride">The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt..</param>
         /// <param name="properties">The Fee properties. These will be from the &#39;Fee&#39; domain..</param>
         /// <param name="bucketSetSeeds">The bucket set seeds set on this variant of the Valuation Point. Null when it has none..</param>
+        /// <param name="applyDeemedDisposals">The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none..</param>
         /// <param name="links">links.</param>
-        public ValuationPointOverview(string href = default(string), string diaryEntryCode = default(string), string diaryEntryVariant = default(string), DateTimeOffset effectiveFrom = default(DateTimeOffset), DateTimeOffset effectiveTo = default(DateTimeOffset), DateTimeOffset queryAsAt = default(DateTimeOffset), string type = default(string), string status = default(string), decimal gav = default(decimal), decimal nav = default(decimal), DateTimeOffset? holdingsAsAtOverride = default(DateTimeOffset?), DateTimeOffset? valuationsAsAtOverride = default(DateTimeOffset?), Dictionary<string, Property> properties = default(Dictionary<string, Property>), List<BucketSetSeed> bucketSetSeeds = default(List<BucketSetSeed>), List<Link> links = default(List<Link>))
+        public ValuationPointOverview(string href = default(string), string diaryEntryCode = default(string), string diaryEntryVariant = default(string), DateTimeOffset effectiveFrom = default(DateTimeOffset), DateTimeOffset effectiveTo = default(DateTimeOffset), DateTimeOffset queryAsAt = default(DateTimeOffset), string type = default(string), string status = default(string), decimal gav = default(decimal), decimal nav = default(decimal), DateTimeOffset? holdingsAsAtOverride = default(DateTimeOffset?), DateTimeOffset? valuationsAsAtOverride = default(DateTimeOffset?), Dictionary<string, Property> properties = default(Dictionary<string, Property>), List<BucketSetSeed> bucketSetSeeds = default(List<BucketSetSeed>), List<ResourceId> applyDeemedDisposals = default(List<ResourceId>), List<Link> links = default(List<Link>))
         {
             // to ensure "diaryEntryCode" is required (not null)
             if (diaryEntryCode == null)
@@ -82,6 +83,7 @@ namespace Lusid.Sdk.Model
             this.ValuationsAsAtOverride = valuationsAsAtOverride;
             this.Properties = properties;
             this.BucketSetSeeds = bucketSetSeeds;
+            this.ApplyDeemedDisposals = applyDeemedDisposals;
             this.Links = links;
         }
 
@@ -184,6 +186,13 @@ namespace Lusid.Sdk.Model
         public List<BucketSetSeed> BucketSetSeeds { get; set; }
 
         /// <summary>
+        /// The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.
+        /// </summary>
+        /// <value>The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.</value>
+        [DataMember(Name = "applyDeemedDisposals", EmitDefaultValue = true)]
+        public List<ResourceId> ApplyDeemedDisposals { get; set; }
+
+        /// <summary>
         /// Gets or Sets Links
         /// </summary>
         [DataMember(Name = "links", EmitDefaultValue = true)]
@@ -211,6 +220,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  ValuationsAsAtOverride: ").Append(ValuationsAsAtOverride).Append("\n");
             sb.Append("  Properties: ").Append(Properties).Append("\n");
             sb.Append("  BucketSetSeeds: ").Append(BucketSetSeeds).Append("\n");
+            sb.Append("  ApplyDeemedDisposals: ").Append(ApplyDeemedDisposals).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -318,6 +328,12 @@ namespace Lusid.Sdk.Model
                     this.BucketSetSeeds.SequenceEqual(input.BucketSetSeeds)
                 ) && 
                 (
+                    this.ApplyDeemedDisposals == input.ApplyDeemedDisposals ||
+                    this.ApplyDeemedDisposals != null &&
+                    input.ApplyDeemedDisposals != null &&
+                    this.ApplyDeemedDisposals.SequenceEqual(input.ApplyDeemedDisposals)
+                ) && 
+                (
                     this.Links == input.Links ||
                     this.Links != null &&
                     input.Links != null &&
@@ -383,6 +399,10 @@ namespace Lusid.Sdk.Model
                 if (this.BucketSetSeeds != null)
                 {
                     hashCode = (hashCode * 59) + this.BucketSetSeeds.GetHashCode();
+                }
+                if (this.ApplyDeemedDisposals != null)
+                {
+                    hashCode = (hashCode * 59) + this.ApplyDeemedDisposals.GetHashCode();
                 }
                 if (this.Links != null)
                 {

@@ -117,10 +117,43 @@ namespace Lusid.Sdk.Api
         /// <returns>ApiResponse of ProcessingGroup</returns>
         Lusid.Sdk.Client.ApiResponse<ProcessingGroup> GetProcessingGroupWithHttpInfo(string scope, string code, DateTimeOrCutLabel? effectiveAt = default(DateTimeOrCutLabel?), DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
+        /// [EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each.
+        /// </summary>
+        /// <remarks>
+        /// Resolve the Processing Group&#39;s NAV points in the given range, as GetResolvedProcessingGroupSchedule does, and the  members due at each: the fund list resolved at the NAV point, less the list exception filter, less funds whose  inception date is after the point, less member Removes, plus member Adds. A member Add at an instant with no other  NAV point is a point at which only the members added there are due. Each point also gives its NAV production  stage, its valuation date and the business day before it. Only funds the caller can read are returned. The  Processing Group&#39;s internal identifier is returned too, which runs and history are keyed on.  Fails if the reference list does not hold funds.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="fromEffectiveAt">The inclusive start of the date range of the NAV points.</param>
+        /// <param name="toEffectiveAt">The inclusive end of the date range of the NAV points. A date-only end on a group with times of day covers that whole day.</param>
+        /// <param name="asAt">The asAt datetime at which to read the Processing Group, its holiday calendars, its reference list and the funds. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ProcessingGroupNavPoints</returns>
+        ProcessingGroupNavPoints GetProcessingGroupNavPoints(string scope, string code, DateTimeOrCutLabel fromEffectiveAt, DateTimeOrCutLabel toEffectiveAt, DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each.
+        /// </summary>
+        /// <remarks>
+        /// Resolve the Processing Group&#39;s NAV points in the given range, as GetResolvedProcessingGroupSchedule does, and the  members due at each: the fund list resolved at the NAV point, less the list exception filter, less funds whose  inception date is after the point, less member Removes, plus member Adds. A member Add at an instant with no other  NAV point is a point at which only the members added there are due. Each point also gives its NAV production  stage, its valuation date and the business day before it. Only funds the caller can read are returned. The  Processing Group&#39;s internal identifier is returned too, which runs and history are keyed on.  Fails if the reference list does not hold funds.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="fromEffectiveAt">The inclusive start of the date range of the NAV points.</param>
+        /// <param name="toEffectiveAt">The inclusive end of the date range of the NAV points. A date-only end on a group with times of day covers that whole day.</param>
+        /// <param name="asAt">The asAt datetime at which to read the Processing Group, its holiday calendars, its reference list and the funds. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of ProcessingGroupNavPoints</returns>
+        Lusid.Sdk.Client.ApiResponse<ProcessingGroupNavPoints> GetProcessingGroupNavPointsWithHttpInfo(string scope, string code, DateTimeOrCutLabel fromEffectiveAt, DateTimeOrCutLabel toEffectiveAt, DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, ConfigurationOptions? opts = null);
+        /// <summary>
         /// [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group.
         /// </summary>
         /// <remarks>
-        /// Return the first execution date strictly after the given date, bounded by the schedule&#39;s end,  together with the reference list resolved at that date.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
+        /// Return the first NAV point strictly after the given date, bounded by the ends of the schedule lines,  together with the reference list resolved at that point.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
         /// </remarks>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -136,7 +169,7 @@ namespace Lusid.Sdk.Api
         /// [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group.
         /// </summary>
         /// <remarks>
-        /// Return the first execution date strictly after the given date, bounded by the schedule&#39;s end,  together with the reference list resolved at that date.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
+        /// Return the first NAV point strictly after the given date, bounded by the ends of the schedule lines,  together with the reference list resolved at that point.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
         /// </remarks>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -151,7 +184,7 @@ namespace Lusid.Sdk.Api
         /// [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group.
         /// </summary>
         /// <remarks>
-        /// Resolve the Processing Group&#39;s schedule into the concrete set of execution dates that fall within the  given range, applying its tenor, roll convention, business-day convention and holiday calendars.
+        /// Resolve the Processing Group&#39;s schedule lines into the NAV points that fall within the given range, applying  each line&#39;s tenor, roll convention, business-day convention, holiday calendars and times of day in the group&#39;s  time zone, then its date exceptions and extra NAV points. A group without times of day runs at UTC midnight on  each date; with times of day each point is its UTC instant, and a date-only end of the range covers that whole day.
         /// </remarks>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -168,7 +201,7 @@ namespace Lusid.Sdk.Api
         /// [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group.
         /// </summary>
         /// <remarks>
-        /// Resolve the Processing Group&#39;s schedule into the concrete set of execution dates that fall within the  given range, applying its tenor, roll convention, business-day convention and holiday calendars.
+        /// Resolve the Processing Group&#39;s schedule lines into the NAV points that fall within the given range, applying  each line&#39;s tenor, roll convention, business-day convention, holiday calendars and times of day in the group&#39;s  time zone, then its date exceptions and extra NAV points. A group without times of day runs at UTC midnight on  each date; with times of day each point is its UTC instant, and a date-only end of the range covers that whole day.
         /// </remarks>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -219,7 +252,7 @@ namespace Lusid.Sdk.Api
         /// [EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group.
         /// </summary>
         /// <remarks>
-        /// Create or update certain fields (display name, description, schedule) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, WorkflowId, ListExceptionFilter.
+        /// Create or update certain fields (display name, description, schedule or schedule lines, time zone, date exceptions,  extra NAV points, member overrides, workflow, run-as user, list exception filter) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, ScheduleLines, TimeZone, DateExceptions, ExtraNavPoints, MemberOverrides, WorkflowId, RunAsUserId, ListExceptionFilter.
         /// </remarks>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -234,7 +267,7 @@ namespace Lusid.Sdk.Api
         /// [EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group.
         /// </summary>
         /// <remarks>
-        /// Create or update certain fields (display name, description, schedule) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, WorkflowId, ListExceptionFilter.
+        /// Create or update certain fields (display name, description, schedule or schedule lines, time zone, date exceptions,  extra NAV points, member overrides, workflow, run-as user, list exception filter) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, ScheduleLines, TimeZone, DateExceptions, ExtraNavPoints, MemberOverrides, WorkflowId, RunAsUserId, ListExceptionFilter.
         /// </remarks>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -345,10 +378,45 @@ namespace Lusid.Sdk.Api
         /// <returns>Task of ApiResponse (ProcessingGroup)</returns>
         System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<ProcessingGroup>> GetProcessingGroupWithHttpInfoAsync(string scope, string code, DateTimeOrCutLabel? effectiveAt = default(DateTimeOrCutLabel?), DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
+        /// [EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each.
+        /// </summary>
+        /// <remarks>
+        /// Resolve the Processing Group&#39;s NAV points in the given range, as GetResolvedProcessingGroupSchedule does, and the  members due at each: the fund list resolved at the NAV point, less the list exception filter, less funds whose  inception date is after the point, less member Removes, plus member Adds. A member Add at an instant with no other  NAV point is a point at which only the members added there are due. Each point also gives its NAV production  stage, its valuation date and the business day before it. Only funds the caller can read are returned. The  Processing Group&#39;s internal identifier is returned too, which runs and history are keyed on.  Fails if the reference list does not hold funds.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="fromEffectiveAt">The inclusive start of the date range of the NAV points.</param>
+        /// <param name="toEffectiveAt">The inclusive end of the date range of the NAV points. A date-only end on a group with times of day covers that whole day.</param>
+        /// <param name="asAt">The asAt datetime at which to read the Processing Group, its holiday calendars, its reference list and the funds. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ProcessingGroupNavPoints</returns>
+        System.Threading.Tasks.Task<ProcessingGroupNavPoints> GetProcessingGroupNavPointsAsync(string scope, string code, DateTimeOrCutLabel fromEffectiveAt, DateTimeOrCutLabel toEffectiveAt, DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each.
+        /// </summary>
+        /// <remarks>
+        /// Resolve the Processing Group&#39;s NAV points in the given range, as GetResolvedProcessingGroupSchedule does, and the  members due at each: the fund list resolved at the NAV point, less the list exception filter, less funds whose  inception date is after the point, less member Removes, plus member Adds. A member Add at an instant with no other  NAV point is a point at which only the members added there are due. Each point also gives its NAV production  stage, its valuation date and the business day before it. Only funds the caller can read are returned. The  Processing Group&#39;s internal identifier is returned too, which runs and history are keyed on.  Fails if the reference list does not hold funds.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="fromEffectiveAt">The inclusive start of the date range of the NAV points.</param>
+        /// <param name="toEffectiveAt">The inclusive end of the date range of the NAV points. A date-only end on a group with times of day covers that whole day.</param>
+        /// <param name="asAt">The asAt datetime at which to read the Processing Group, its holiday calendars, its reference list and the funds. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (ProcessingGroupNavPoints)</returns>
+        System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<ProcessingGroupNavPoints>> GetProcessingGroupNavPointsWithHttpInfoAsync(string scope, string code, DateTimeOrCutLabel fromEffectiveAt, DateTimeOrCutLabel toEffectiveAt, DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+        /// <summary>
         /// [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group.
         /// </summary>
         /// <remarks>
-        /// Return the first execution date strictly after the given date, bounded by the schedule&#39;s end,  together with the reference list resolved at that date.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
+        /// Return the first NAV point strictly after the given date, bounded by the ends of the schedule lines,  together with the reference list resolved at that point.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
         /// </remarks>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -365,7 +433,7 @@ namespace Lusid.Sdk.Api
         /// [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group.
         /// </summary>
         /// <remarks>
-        /// Return the first execution date strictly after the given date, bounded by the schedule&#39;s end,  together with the reference list resolved at that date.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
+        /// Return the first NAV point strictly after the given date, bounded by the ends of the schedule lines,  together with the reference list resolved at that point.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
         /// </remarks>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -381,7 +449,7 @@ namespace Lusid.Sdk.Api
         /// [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group.
         /// </summary>
         /// <remarks>
-        /// Resolve the Processing Group&#39;s schedule into the concrete set of execution dates that fall within the  given range, applying its tenor, roll convention, business-day convention and holiday calendars.
+        /// Resolve the Processing Group&#39;s schedule lines into the NAV points that fall within the given range, applying  each line&#39;s tenor, roll convention, business-day convention, holiday calendars and times of day in the group&#39;s  time zone, then its date exceptions and extra NAV points. A group without times of day runs at UTC midnight on  each date; with times of day each point is its UTC instant, and a date-only end of the range covers that whole day.
         /// </remarks>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -399,7 +467,7 @@ namespace Lusid.Sdk.Api
         /// [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group.
         /// </summary>
         /// <remarks>
-        /// Resolve the Processing Group&#39;s schedule into the concrete set of execution dates that fall within the  given range, applying its tenor, roll convention, business-day convention and holiday calendars.
+        /// Resolve the Processing Group&#39;s schedule lines into the NAV points that fall within the given range, applying  each line&#39;s tenor, roll convention, business-day convention, holiday calendars and times of day in the group&#39;s  time zone, then its date exceptions and extra NAV points. A group without times of day runs at UTC midnight on  each date; with times of day each point is its UTC instant, and a date-only end of the range covers that whole day.
         /// </remarks>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -453,7 +521,7 @@ namespace Lusid.Sdk.Api
         /// [EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group.
         /// </summary>
         /// <remarks>
-        /// Create or update certain fields (display name, description, schedule) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, WorkflowId, ListExceptionFilter.
+        /// Create or update certain fields (display name, description, schedule or schedule lines, time zone, date exceptions,  extra NAV points, member overrides, workflow, run-as user, list exception filter) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, ScheduleLines, TimeZone, DateExceptions, ExtraNavPoints, MemberOverrides, WorkflowId, RunAsUserId, ListExceptionFilter.
         /// </remarks>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -469,7 +537,7 @@ namespace Lusid.Sdk.Api
         /// [EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group.
         /// </summary>
         /// <remarks>
-        /// Create or update certain fields (display name, description, schedule) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, WorkflowId, ListExceptionFilter.
+        /// Create or update certain fields (display name, description, schedule or schedule lines, time zone, date exceptions,  extra NAV points, member overrides, workflow, run-as user, list exception filter) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, ScheduleLines, TimeZone, DateExceptions, ExtraNavPoints, MemberOverrides, WorkflowId, RunAsUserId, ListExceptionFilter.
         /// </remarks>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -1304,7 +1372,278 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group. Return the first execution date strictly after the given date, bounded by the schedule&#39;s end,  together with the reference list resolved at that date.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
+        /// [EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each. Resolve the Processing Group&#39;s NAV points in the given range, as GetResolvedProcessingGroupSchedule does, and the  members due at each: the fund list resolved at the NAV point, less the list exception filter, less funds whose  inception date is after the point, less member Removes, plus member Adds. A member Add at an instant with no other  NAV point is a point at which only the members added there are due. Each point also gives its NAV production  stage, its valuation date and the business day before it. Only funds the caller can read are returned. The  Processing Group&#39;s internal identifier is returned too, which runs and history are keyed on.  Fails if the reference list does not hold funds.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="fromEffectiveAt">The inclusive start of the date range of the NAV points.</param>
+        /// <param name="toEffectiveAt">The inclusive end of the date range of the NAV points. A date-only end on a group with times of day covers that whole day.</param>
+        /// <param name="asAt">The asAt datetime at which to read the Processing Group, its holiday calendars, its reference list and the funds. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ProcessingGroupNavPoints</returns>
+        public ProcessingGroupNavPoints GetProcessingGroupNavPoints(string scope, string code, DateTimeOrCutLabel fromEffectiveAt, DateTimeOrCutLabel toEffectiveAt, DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            Lusid.Sdk.Client.ApiResponse<ProcessingGroupNavPoints> localVarResponse = GetProcessingGroupNavPointsWithHttpInfo(scope, code, fromEffectiveAt, toEffectiveAt, asAt, opts: opts);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each. Resolve the Processing Group&#39;s NAV points in the given range, as GetResolvedProcessingGroupSchedule does, and the  members due at each: the fund list resolved at the NAV point, less the list exception filter, less funds whose  inception date is after the point, less member Removes, plus member Adds. A member Add at an instant with no other  NAV point is a point at which only the members added there are due. Each point also gives its NAV production  stage, its valuation date and the business day before it. Only funds the caller can read are returned. The  Processing Group&#39;s internal identifier is returned too, which runs and history are keyed on.  Fails if the reference list does not hold funds.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="fromEffectiveAt">The inclusive start of the date range of the NAV points.</param>
+        /// <param name="toEffectiveAt">The inclusive end of the date range of the NAV points. A date-only end on a group with times of day covers that whole day.</param>
+        /// <param name="asAt">The asAt datetime at which to read the Processing Group, its holiday calendars, its reference list and the funds. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of ProcessingGroupNavPoints</returns>
+        public Lusid.Sdk.Client.ApiResponse<ProcessingGroupNavPoints> GetProcessingGroupNavPointsWithHttpInfo(string scope, string code, DateTimeOrCutLabel fromEffectiveAt, DateTimeOrCutLabel toEffectiveAt, DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'scope' is set
+            if (scope == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'scope' when calling ProcessingGroupApi->GetProcessingGroupNavPoints");
+            }
+
+            // verify the required parameter 'code' is set
+            if (code == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'code' when calling ProcessingGroupApi->GetProcessingGroupNavPoints");
+            }
+
+            // verify the required parameter 'fromEffectiveAt' is set
+            if (fromEffectiveAt == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'fromEffectiveAt' when calling ProcessingGroupApi->GetProcessingGroupNavPoints");
+            }
+
+            // verify the required parameter 'toEffectiveAt' is set
+            if (toEffectiveAt == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'toEffectiveAt' when calling ProcessingGroupApi->GetProcessingGroupNavPoints");
+            }
+
+            Lusid.Sdk.Client.RequestOptions localVarRequestOptions = new Lusid.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Lusid.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Lusid.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("scope", Lusid.Sdk.Client.ClientUtils.ParameterToString(scope)); // path parameter
+            localVarRequestOptions.PathParameters.Add("code", Lusid.Sdk.Client.ClientUtils.ParameterToString(code)); // path parameter
+            localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "fromEffectiveAt", fromEffectiveAt));
+            localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "toEffectiveAt", toEffectiveAt));
+            if (asAt != null)
+            {
+
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "asAt", asAt));
+            }
+
+            localVarRequestOptions.Operation = "ProcessingGroupApi.GetProcessingGroupNavPoints";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<ProcessingGroupNavPoints>("/api/processinggroups/{scope}/{code}/$navpoints", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetProcessingGroupNavPoints", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each. Resolve the Processing Group&#39;s NAV points in the given range, as GetResolvedProcessingGroupSchedule does, and the  members due at each: the fund list resolved at the NAV point, less the list exception filter, less funds whose  inception date is after the point, less member Removes, plus member Adds. A member Add at an instant with no other  NAV point is a point at which only the members added there are due. Each point also gives its NAV production  stage, its valuation date and the business day before it. Only funds the caller can read are returned. The  Processing Group&#39;s internal identifier is returned too, which runs and history are keyed on.  Fails if the reference list does not hold funds.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="fromEffectiveAt">The inclusive start of the date range of the NAV points.</param>
+        /// <param name="toEffectiveAt">The inclusive end of the date range of the NAV points. A date-only end on a group with times of day covers that whole day.</param>
+        /// <param name="asAt">The asAt datetime at which to read the Processing Group, its holiday calendars, its reference list and the funds. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ProcessingGroupNavPoints</returns>
+        public async System.Threading.Tasks.Task<ProcessingGroupNavPoints> GetProcessingGroupNavPointsAsync(string scope, string code, DateTimeOrCutLabel fromEffectiveAt, DateTimeOrCutLabel toEffectiveAt, DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            Lusid.Sdk.Client.ApiResponse<ProcessingGroupNavPoints> localVarResponse = await GetProcessingGroupNavPointsWithHttpInfoAsync(scope, code, fromEffectiveAt, toEffectiveAt, asAt, operationIndex, cancellationToken, opts).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each. Resolve the Processing Group&#39;s NAV points in the given range, as GetResolvedProcessingGroupSchedule does, and the  members due at each: the fund list resolved at the NAV point, less the list exception filter, less funds whose  inception date is after the point, less member Removes, plus member Adds. A member Add at an instant with no other  NAV point is a point at which only the members added there are due. Each point also gives its NAV production  stage, its valuation date and the business day before it. Only funds the caller can read are returned. The  Processing Group&#39;s internal identifier is returned too, which runs and history are keyed on.  Fails if the reference list does not hold funds.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The scope of the Processing Group.</param>
+        /// <param name="code">The code of the Processing Group.</param>
+        /// <param name="fromEffectiveAt">The inclusive start of the date range of the NAV points.</param>
+        /// <param name="toEffectiveAt">The inclusive end of the date range of the NAV points. A date-only end on a group with times of day covers that whole day.</param>
+        /// <param name="asAt">The asAt datetime at which to read the Processing Group, its holiday calendars, its reference list and the funds. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (ProcessingGroupNavPoints)</returns>
+        public async System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<ProcessingGroupNavPoints>> GetProcessingGroupNavPointsWithHttpInfoAsync(string scope, string code, DateTimeOrCutLabel fromEffectiveAt, DateTimeOrCutLabel toEffectiveAt, DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'scope' is set
+            if (scope == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'scope' when calling ProcessingGroupApi->GetProcessingGroupNavPoints");
+            }
+
+            // verify the required parameter 'code' is set
+            if (code == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'code' when calling ProcessingGroupApi->GetProcessingGroupNavPoints");
+            }
+
+            // verify the required parameter 'fromEffectiveAt' is set
+            if (fromEffectiveAt == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'fromEffectiveAt' when calling ProcessingGroupApi->GetProcessingGroupNavPoints");
+            }
+
+            // verify the required parameter 'toEffectiveAt' is set
+            if (toEffectiveAt == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'toEffectiveAt' when calling ProcessingGroupApi->GetProcessingGroupNavPoints");
+            }
+
+
+            Lusid.Sdk.Client.RequestOptions localVarRequestOptions = new Lusid.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Lusid.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Lusid.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("scope", Lusid.Sdk.Client.ClientUtils.ParameterToString(scope)); // path parameter
+            localVarRequestOptions.PathParameters.Add("code", Lusid.Sdk.Client.ClientUtils.ParameterToString(code)); // path parameter
+            localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "fromEffectiveAt", fromEffectiveAt));
+            localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "toEffectiveAt", toEffectiveAt));
+            if (asAt != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "asAt", asAt));
+            }
+
+            localVarRequestOptions.Operation = "ProcessingGroupApi.GetProcessingGroupNavPoints";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ProcessingGroupNavPoints>("/api/processinggroups/{scope}/{code}/$navpoints", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetProcessingGroupNavPoints", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group. Return the first NAV point strictly after the given date, bounded by the ends of the schedule lines,  together with the reference list resolved at that point.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -1321,7 +1660,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group. Return the first execution date strictly after the given date, bounded by the schedule&#39;s end,  together with the reference list resolved at that date.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
+        /// [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group. Return the first NAV point strictly after the given date, bounded by the ends of the schedule lines,  together with the reference list resolved at that point.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -1429,7 +1768,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group. Return the first execution date strictly after the given date, bounded by the schedule&#39;s end,  together with the reference list resolved at that date.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
+        /// [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group. Return the first NAV point strictly after the given date, bounded by the ends of the schedule lines,  together with the reference list resolved at that point.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -1447,7 +1786,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group. Return the first execution date strictly after the given date, bounded by the schedule&#39;s end,  together with the reference list resolved at that date.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
+        /// [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group. Return the first NAV point strictly after the given date, bounded by the ends of the schedule lines,  together with the reference list resolved at that point.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -1557,7 +1896,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group. Resolve the Processing Group&#39;s schedule into the concrete set of execution dates that fall within the  given range, applying its tenor, roll convention, business-day convention and holiday calendars.
+        /// [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group. Resolve the Processing Group&#39;s schedule lines into the NAV points that fall within the given range, applying  each line&#39;s tenor, roll convention, business-day convention, holiday calendars and times of day in the group&#39;s  time zone, then its date exceptions and extra NAV points. A group without times of day runs at UTC midnight on  each date; with times of day each point is its UTC instant, and a date-only end of the range covers that whole day.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -1575,7 +1914,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group. Resolve the Processing Group&#39;s schedule into the concrete set of execution dates that fall within the  given range, applying its tenor, roll convention, business-day convention and holiday calendars.
+        /// [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group. Resolve the Processing Group&#39;s schedule lines into the NAV points that fall within the given range, applying  each line&#39;s tenor, roll convention, business-day convention, holiday calendars and times of day in the group&#39;s  time zone, then its date exceptions and extra NAV points. A group without times of day runs at UTC midnight on  each date; with times of day each point is its UTC instant, and a date-only end of the range covers that whole day.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -1691,7 +2030,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group. Resolve the Processing Group&#39;s schedule into the concrete set of execution dates that fall within the  given range, applying its tenor, roll convention, business-day convention and holiday calendars.
+        /// [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group. Resolve the Processing Group&#39;s schedule lines into the NAV points that fall within the given range, applying  each line&#39;s tenor, roll convention, business-day convention, holiday calendars and times of day in the group&#39;s  time zone, then its date exceptions and extra NAV points. A group without times of day runs at UTC midnight on  each date; with times of day each point is its UTC instant, and a date-only end of the range covers that whole day.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -1710,7 +2049,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group. Resolve the Processing Group&#39;s schedule into the concrete set of execution dates that fall within the  given range, applying its tenor, roll convention, business-day convention and holiday calendars.
+        /// [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group. Resolve the Processing Group&#39;s schedule lines into the NAV points that fall within the given range, applying  each line&#39;s tenor, roll convention, business-day convention, holiday calendars and times of day in the group&#39;s  time zone, then its date exceptions and extra NAV points. A group without times of day runs at UTC midnight on  each date; with times of day each point is its UTC instant, and a date-only end of the range covers that whole day.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -2092,7 +2431,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group. Create or update certain fields (display name, description, schedule) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, WorkflowId, ListExceptionFilter.
+        /// [EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group. Create or update certain fields (display name, description, schedule or schedule lines, time zone, date exceptions,  extra NAV points, member overrides, workflow, run-as user, list exception filter) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, ScheduleLines, TimeZone, DateExceptions, ExtraNavPoints, MemberOverrides, WorkflowId, RunAsUserId, ListExceptionFilter.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -2108,7 +2447,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group. Create or update certain fields (display name, description, schedule) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, WorkflowId, ListExceptionFilter.
+        /// [EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group. Create or update certain fields (display name, description, schedule or schedule lines, time zone, date exceptions,  extra NAV points, member overrides, workflow, run-as user, list exception filter) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, ScheduleLines, TimeZone, DateExceptions, ExtraNavPoints, MemberOverrides, WorkflowId, RunAsUserId, ListExceptionFilter.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -2214,7 +2553,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group. Create or update certain fields (display name, description, schedule) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, WorkflowId, ListExceptionFilter.
+        /// [EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group. Create or update certain fields (display name, description, schedule or schedule lines, time zone, date exceptions,  extra NAV points, member overrides, workflow, run-as user, list exception filter) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, ScheduleLines, TimeZone, DateExceptions, ExtraNavPoints, MemberOverrides, WorkflowId, RunAsUserId, ListExceptionFilter.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>
@@ -2231,7 +2570,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group. Create or update certain fields (display name, description, schedule) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, WorkflowId, ListExceptionFilter.
+        /// [EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group. Create or update certain fields (display name, description, schedule or schedule lines, time zone, date exceptions,  extra NAV points, member overrides, workflow, run-as user, list exception filter) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, ScheduleLines, TimeZone, DateExceptions, ExtraNavPoints, MemberOverrides, WorkflowId, RunAsUserId, ListExceptionFilter.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the Processing Group.</param>

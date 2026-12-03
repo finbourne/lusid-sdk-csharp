@@ -41,13 +41,19 @@ namespace Lusid.Sdk.Model
         /// <param name="displayName">The name of the Processing Group..</param>
         /// <param name="description">A description for the Processing Group..</param>
         /// <param name="schedule">schedule.</param>
+        /// <param name="scheduleLines">The schedule lines of the Processing Group, each with its own effectiveFrom / effectiveAt, dates rule, times of day and NAV production stage. Their NAV points are unioned, and the same instant from two lines counts once, at the more advanced NAV production stage. Give either this or schedule, not both..</param>
+        /// <param name="varTimeZone">The IANA time zone (tzdb id, e.g. Europe/London) the times of day of every schedule line are local to. Required when the schedule lines have times of day; without them each date runs at UTC midnight. Defaults to the time zone of schedule when that is given..</param>
+        /// <param name="dateExceptions">Local dates (yyyy-MM-dd) in the time zone on which the Processing Group does not run, and, on a group with times of day, local date-times (yyyy-MM-ddTHH:mm) of single NAV points it skips. A date-time must match a scheduled NAV point. Defaults to the date exceptions of schedule when that is given..</param>
+        /// <param name="extraNavPoints">One-off NAV points the Processing Group runs at in addition to its schedule lines, e.g. 24 December also at 16:00. Each must not already be scheduled..</param>
+        /// <param name="memberOverrides">Member-level changes to the NAV points, each for one fund and NAV type at a local date and optional time in the time zone. An Add gives the member an extra NAV point, at which only the members added there are due, and still adds it where a date exception removes the point for everyone. A Remove leaves the member out at that point, or at every point on the local date when no time is given. The fund and NAV type must be a member of the group on the date, a Remove must remove a scheduled NAV point, and one member and point can have only one override..</param>
         /// <param name="referenceListId">referenceListId.</param>
         /// <param name="workflowId">workflowId.</param>
         /// <param name="resolvedReferenceList">resolvedReferenceList.</param>
+        /// <param name="runAsUserId">The id of the user every run the Processing Group starts executes as, typically a service user. Required while a workflow is linked, and cannot be removed while one is..</param>
         /// <param name="listExceptionFilter">A filter selecting reference list items to exclude whenever this Processing Group resolves its reference list. Optional..</param>
         /// <param name="varVersion">varVersion.</param>
         /// <param name="links">links.</param>
-        public ProcessingGroup(string href = default(string), ResourceId id = default(ResourceId), string displayName = default(string), string description = default(string), ProcessingGroupSchedule schedule = default(ProcessingGroupSchedule), ResourceId referenceListId = default(ResourceId), ResourceId workflowId = default(ResourceId), ReferenceList resolvedReferenceList = default(ReferenceList), string listExceptionFilter = default(string), ModelVersion varVersion = default(ModelVersion), List<Link> links = default(List<Link>))
+        public ProcessingGroup(string href = default(string), ResourceId id = default(ResourceId), string displayName = default(string), string description = default(string), ProcessingGroupSchedule schedule = default(ProcessingGroupSchedule), List<ProcessingGroupSchedule> scheduleLines = default(List<ProcessingGroupSchedule>), string varTimeZone = default(string), List<string> dateExceptions = default(List<string>), List<ProcessingGroupExtraNavPoint> extraNavPoints = default(List<ProcessingGroupExtraNavPoint>), List<ProcessingGroupMemberOverride> memberOverrides = default(List<ProcessingGroupMemberOverride>), ResourceId referenceListId = default(ResourceId), ResourceId workflowId = default(ResourceId), ReferenceList resolvedReferenceList = default(ReferenceList), string runAsUserId = default(string), string listExceptionFilter = default(string), ModelVersion varVersion = default(ModelVersion), List<Link> links = default(List<Link>))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -59,9 +65,15 @@ namespace Lusid.Sdk.Model
             this.DisplayName = displayName;
             this.Description = description;
             this.Schedule = schedule;
+            this.ScheduleLines = scheduleLines;
+            this.VarTimeZone = varTimeZone;
+            this.DateExceptions = dateExceptions;
+            this.ExtraNavPoints = extraNavPoints;
+            this.MemberOverrides = memberOverrides;
             this.ReferenceListId = referenceListId;
             this.WorkflowId = workflowId;
             this.ResolvedReferenceList = resolvedReferenceList;
+            this.RunAsUserId = runAsUserId;
             this.ListExceptionFilter = listExceptionFilter;
             this.VarVersion = varVersion;
             this.Links = links;
@@ -101,6 +113,41 @@ namespace Lusid.Sdk.Model
         public ProcessingGroupSchedule Schedule { get; set; }
 
         /// <summary>
+        /// The schedule lines of the Processing Group, each with its own effectiveFrom / effectiveAt, dates rule, times of day and NAV production stage. Their NAV points are unioned, and the same instant from two lines counts once, at the more advanced NAV production stage. Give either this or schedule, not both.
+        /// </summary>
+        /// <value>The schedule lines of the Processing Group, each with its own effectiveFrom / effectiveAt, dates rule, times of day and NAV production stage. Their NAV points are unioned, and the same instant from two lines counts once, at the more advanced NAV production stage. Give either this or schedule, not both.</value>
+        [DataMember(Name = "scheduleLines", EmitDefaultValue = true)]
+        public List<ProcessingGroupSchedule> ScheduleLines { get; set; }
+
+        /// <summary>
+        /// The IANA time zone (tzdb id, e.g. Europe/London) the times of day of every schedule line are local to. Required when the schedule lines have times of day; without them each date runs at UTC midnight. Defaults to the time zone of schedule when that is given.
+        /// </summary>
+        /// <value>The IANA time zone (tzdb id, e.g. Europe/London) the times of day of every schedule line are local to. Required when the schedule lines have times of day; without them each date runs at UTC midnight. Defaults to the time zone of schedule when that is given.</value>
+        [DataMember(Name = "timeZone", EmitDefaultValue = true)]
+        public string VarTimeZone { get; set; }
+
+        /// <summary>
+        /// Local dates (yyyy-MM-dd) in the time zone on which the Processing Group does not run, and, on a group with times of day, local date-times (yyyy-MM-ddTHH:mm) of single NAV points it skips. A date-time must match a scheduled NAV point. Defaults to the date exceptions of schedule when that is given.
+        /// </summary>
+        /// <value>Local dates (yyyy-MM-dd) in the time zone on which the Processing Group does not run, and, on a group with times of day, local date-times (yyyy-MM-ddTHH:mm) of single NAV points it skips. A date-time must match a scheduled NAV point. Defaults to the date exceptions of schedule when that is given.</value>
+        [DataMember(Name = "dateExceptions", EmitDefaultValue = true)]
+        public List<string> DateExceptions { get; set; }
+
+        /// <summary>
+        /// One-off NAV points the Processing Group runs at in addition to its schedule lines, e.g. 24 December also at 16:00. Each must not already be scheduled.
+        /// </summary>
+        /// <value>One-off NAV points the Processing Group runs at in addition to its schedule lines, e.g. 24 December also at 16:00. Each must not already be scheduled.</value>
+        [DataMember(Name = "extraNavPoints", EmitDefaultValue = true)]
+        public List<ProcessingGroupExtraNavPoint> ExtraNavPoints { get; set; }
+
+        /// <summary>
+        /// Member-level changes to the NAV points, each for one fund and NAV type at a local date and optional time in the time zone. An Add gives the member an extra NAV point, at which only the members added there are due, and still adds it where a date exception removes the point for everyone. A Remove leaves the member out at that point, or at every point on the local date when no time is given. The fund and NAV type must be a member of the group on the date, a Remove must remove a scheduled NAV point, and one member and point can have only one override.
+        /// </summary>
+        /// <value>Member-level changes to the NAV points, each for one fund and NAV type at a local date and optional time in the time zone. An Add gives the member an extra NAV point, at which only the members added there are due, and still adds it where a date exception removes the point for everyone. A Remove leaves the member out at that point, or at every point on the local date when no time is given. The fund and NAV type must be a member of the group on the date, a Remove must remove a scheduled NAV point, and one member and point can have only one override.</value>
+        [DataMember(Name = "memberOverrides", EmitDefaultValue = true)]
+        public List<ProcessingGroupMemberOverride> MemberOverrides { get; set; }
+
+        /// <summary>
         /// Gets or Sets ReferenceListId
         /// </summary>
         [DataMember(Name = "referenceListId", EmitDefaultValue = false)]
@@ -117,6 +164,13 @@ namespace Lusid.Sdk.Model
         /// </summary>
         [DataMember(Name = "resolvedReferenceList", EmitDefaultValue = false)]
         public ReferenceList ResolvedReferenceList { get; set; }
+
+        /// <summary>
+        /// The id of the user every run the Processing Group starts executes as, typically a service user. Required while a workflow is linked, and cannot be removed while one is.
+        /// </summary>
+        /// <value>The id of the user every run the Processing Group starts executes as, typically a service user. Required while a workflow is linked, and cannot be removed while one is.</value>
+        [DataMember(Name = "runAsUserId", EmitDefaultValue = true)]
+        public string RunAsUserId { get; set; }
 
         /// <summary>
         /// A filter selecting reference list items to exclude whenever this Processing Group resolves its reference list. Optional.
@@ -150,9 +204,15 @@ namespace Lusid.Sdk.Model
             sb.Append("  DisplayName: ").Append(DisplayName).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  Schedule: ").Append(Schedule).Append("\n");
+            sb.Append("  ScheduleLines: ").Append(ScheduleLines).Append("\n");
+            sb.Append("  VarTimeZone: ").Append(VarTimeZone).Append("\n");
+            sb.Append("  DateExceptions: ").Append(DateExceptions).Append("\n");
+            sb.Append("  ExtraNavPoints: ").Append(ExtraNavPoints).Append("\n");
+            sb.Append("  MemberOverrides: ").Append(MemberOverrides).Append("\n");
             sb.Append("  ReferenceListId: ").Append(ReferenceListId).Append("\n");
             sb.Append("  WorkflowId: ").Append(WorkflowId).Append("\n");
             sb.Append("  ResolvedReferenceList: ").Append(ResolvedReferenceList).Append("\n");
+            sb.Append("  RunAsUserId: ").Append(RunAsUserId).Append("\n");
             sb.Append("  ListExceptionFilter: ").Append(ListExceptionFilter).Append("\n");
             sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
@@ -217,6 +277,35 @@ namespace Lusid.Sdk.Model
                     this.Schedule.Equals(input.Schedule))
                 ) && 
                 (
+                    this.ScheduleLines == input.ScheduleLines ||
+                    this.ScheduleLines != null &&
+                    input.ScheduleLines != null &&
+                    this.ScheduleLines.SequenceEqual(input.ScheduleLines)
+                ) && 
+                (
+                    this.VarTimeZone == input.VarTimeZone ||
+                    (this.VarTimeZone != null &&
+                    this.VarTimeZone.Equals(input.VarTimeZone))
+                ) && 
+                (
+                    this.DateExceptions == input.DateExceptions ||
+                    this.DateExceptions != null &&
+                    input.DateExceptions != null &&
+                    this.DateExceptions.SequenceEqual(input.DateExceptions)
+                ) && 
+                (
+                    this.ExtraNavPoints == input.ExtraNavPoints ||
+                    this.ExtraNavPoints != null &&
+                    input.ExtraNavPoints != null &&
+                    this.ExtraNavPoints.SequenceEqual(input.ExtraNavPoints)
+                ) && 
+                (
+                    this.MemberOverrides == input.MemberOverrides ||
+                    this.MemberOverrides != null &&
+                    input.MemberOverrides != null &&
+                    this.MemberOverrides.SequenceEqual(input.MemberOverrides)
+                ) && 
+                (
                     this.ReferenceListId == input.ReferenceListId ||
                     (this.ReferenceListId != null &&
                     this.ReferenceListId.Equals(input.ReferenceListId))
@@ -230,6 +319,11 @@ namespace Lusid.Sdk.Model
                     this.ResolvedReferenceList == input.ResolvedReferenceList ||
                     (this.ResolvedReferenceList != null &&
                     this.ResolvedReferenceList.Equals(input.ResolvedReferenceList))
+                ) && 
+                (
+                    this.RunAsUserId == input.RunAsUserId ||
+                    (this.RunAsUserId != null &&
+                    this.RunAsUserId.Equals(input.RunAsUserId))
                 ) && 
                 (
                     this.ListExceptionFilter == input.ListExceptionFilter ||
@@ -278,6 +372,26 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.Schedule.GetHashCode();
                 }
+                if (this.ScheduleLines != null)
+                {
+                    hashCode = (hashCode * 59) + this.ScheduleLines.GetHashCode();
+                }
+                if (this.VarTimeZone != null)
+                {
+                    hashCode = (hashCode * 59) + this.VarTimeZone.GetHashCode();
+                }
+                if (this.DateExceptions != null)
+                {
+                    hashCode = (hashCode * 59) + this.DateExceptions.GetHashCode();
+                }
+                if (this.ExtraNavPoints != null)
+                {
+                    hashCode = (hashCode * 59) + this.ExtraNavPoints.GetHashCode();
+                }
+                if (this.MemberOverrides != null)
+                {
+                    hashCode = (hashCode * 59) + this.MemberOverrides.GetHashCode();
+                }
                 if (this.ReferenceListId != null)
                 {
                     hashCode = (hashCode * 59) + this.ReferenceListId.GetHashCode();
@@ -289,6 +403,10 @@ namespace Lusid.Sdk.Model
                 if (this.ResolvedReferenceList != null)
                 {
                     hashCode = (hashCode * 59) + this.ResolvedReferenceList.GetHashCode();
+                }
+                if (this.RunAsUserId != null)
+                {
+                    hashCode = (hashCode * 59) + this.RunAsUserId.GetHashCode();
                 }
                 if (this.ListExceptionFilter != null)
                 {
@@ -342,6 +460,30 @@ namespace Lusid.Sdk.Model
             if (false == regexDescription.Match(this.Description).Success)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Description, must match a pattern of " + regexDescription, new [] { "Description" });
+            }
+
+            // VarTimeZone (string) maxLength
+            if (this.VarTimeZone != null && this.VarTimeZone.Length > 64)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VarTimeZone, length must be less than 64.", new [] { "VarTimeZone" });
+            }
+
+            // VarTimeZone (string) minLength
+            if (this.VarTimeZone != null && this.VarTimeZone.Length < 0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for VarTimeZone, length must be greater than 0.", new [] { "VarTimeZone" });
+            }
+
+            // RunAsUserId (string) maxLength
+            if (this.RunAsUserId != null && this.RunAsUserId.Length > 256)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for RunAsUserId, length must be less than 256.", new [] { "RunAsUserId" });
+            }
+
+            // RunAsUserId (string) minLength
+            if (this.RunAsUserId != null && this.RunAsUserId.Length < 0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for RunAsUserId, length must be greater than 0.", new [] { "RunAsUserId" });
             }
 
             // ListExceptionFilter (string) maxLength

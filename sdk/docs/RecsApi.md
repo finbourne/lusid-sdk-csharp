@@ -997,7 +997,7 @@ namespace Examples
             var scope = "scope_example";  // string | The scope of the rec definition.
             var code = "code_example";  // string | The code of the rec definition. Together with the scope this uniquely identifies the rec definition.
             var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? | The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. (optional) 
-            var propertyKeys = new List<string>?(); // List<string>? | A list of property keys from the 'RecDefinition' domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              'RecDefinition/Workflow/WorkflowId'. (optional) 
+            var propertyKeys = new List<string>?(); // List<string>? | A list of property keys from the 'RecDefinition' domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              'RecDefinition/Workflow/WorkflowId'. If not supplied, all of the rec definition's properties are returned. (optional) 
 
             try
             {
@@ -1045,7 +1045,7 @@ catch (ApiException e)
 | **scope** | **string** | The scope of the rec definition. |  |
 | **code** | **string** | The code of the rec definition. Together with the scope this uniquely identifies the rec definition. |  |
 | **asAt** | **DateTimeOffset?** | The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. | [optional]  |
-| **propertyKeys** | [**List&lt;string&gt;?**](string.md) | A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. | [optional]  |
+| **propertyKeys** | [**List&lt;string&gt;?**](string.md) | A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. | [optional]  |
 
 ### Return type
 

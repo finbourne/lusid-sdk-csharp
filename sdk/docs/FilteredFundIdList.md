@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **Values** | [**List&lt;ResourceId&gt;**](ResourceId.md) |  | [optional] [readonly] 
 **NavTypeCodesHint** | **List&lt;string&gt;** |  | [optional] 
 **NavTypeSelection** | **string** | Available values: First, All. | [optional] 
+**NavTypeFallback** | **string** | Available values: Primary, Exclude. | [optional] 
 **ResolvedFundNavTypeCodes** | [**List&lt;FundNavTypeCodes&gt;**](FundNavTypeCodes.md) |  | [optional] [readonly] 
 
 ```csharp
@@ -19,6 +20,7 @@ string filter = "filter";
 List<ResourceId> values = new List<ResourceId>();
 List<string> navTypeCodesHint = new List<string>();
 string navTypeSelection = "example navTypeSelection";
+string navTypeFallback = "example navTypeFallback";
 List<FundNavTypeCodes> resolvedFundNavTypeCodes = new List<FundNavTypeCodes>();
 
 FilteredFundIdList filteredFundIdListInstance = new FilteredFundIdList(
@@ -26,6 +28,7 @@ FilteredFundIdList filteredFundIdListInstance = new FilteredFundIdList(
     values: values,
     navTypeCodesHint: navTypeCodesHint,
     navTypeSelection: navTypeSelection,
+    navTypeFallback: navTypeFallback,
     resolvedFundNavTypeCodes: resolvedFundNavTypeCodes);
 ```
 

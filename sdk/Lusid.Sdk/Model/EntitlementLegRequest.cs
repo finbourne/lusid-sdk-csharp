@@ -36,7 +36,7 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="EntitlementLegRequest" /> class.
         /// </summary>
-        /// <param name="legId">The identifier of this leg, unique within the entitlement and included in the identifiers of the transactions it produces (required).</param>
+        /// <param name="legId">The identifier of this leg, unique within the entitlement and included in the identifiers of the transactions it produces. It must not contain &#39;-&#39; (required).</param>
         /// <param name="instrumentScope">The scope of the instrument this leg receives. Given together with the instrument identifier.</param>
         /// <param name="instrumentId">The LUSID instrument identifier of the instrument this leg receives. Required for CarryCost, ReceiveAndSell, ReceiveInterestInKind and ReceiveDividendInKind, optional for RealiseAtAmount where its absence settles the proceeds to cash, and absent for every treatment that produces no position.</param>
         /// <param name="units">The units this leg receives. Required where the leg names an instrument and absent where it does not.</param>
@@ -73,9 +73,9 @@ namespace Lusid.Sdk.Model
         }
 
         /// <summary>
-        /// The identifier of this leg, unique within the entitlement and included in the identifiers of the transactions it produces
+        /// The identifier of this leg, unique within the entitlement and included in the identifiers of the transactions it produces. It must not contain &#39;-&#39;
         /// </summary>
-        /// <value>The identifier of this leg, unique within the entitlement and included in the identifiers of the transactions it produces</value>
+        /// <value>The identifier of this leg, unique within the entitlement and included in the identifiers of the transactions it produces. It must not contain &#39;-&#39;</value>
         [DataMember(Name = "legId", IsRequired = true, EmitDefaultValue = true)]
         public string LegId { get; set; }
 

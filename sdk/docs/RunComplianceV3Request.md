@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 **RuleIds** | [**List&lt;ResourceId&gt;**](ResourceId.md) |  | 
 **PortfolioIds** | [**List&lt;ResourceId&gt;**](ResourceId.md) |  | 
 **RecipeId** | [**ResourceId**](ResourceId.md) |  | 
-**EffectiveAt** | **DateTimeOffset?** |  | [optional] 
-**AsAt** | **DateTimeOffset?** |  | [optional] 
+**EvaluationEffectiveAt** | **DateTimeOffset?** |  | [optional] 
+**EvaluationAsAt** | **DateTimeOffset?** |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -23,8 +23,8 @@ RunComplianceV3Request runComplianceV3RequestInstance = new RunComplianceV3Reque
     ruleIds: ruleIds,
     portfolioIds: portfolioIds,
     recipeId: recipeId,
-    effectiveAt: effectiveAt,
-    asAt: asAt);
+    evaluationEffectiveAt: evaluationEffectiveAt,
+    evaluationAsAt: evaluationAsAt);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

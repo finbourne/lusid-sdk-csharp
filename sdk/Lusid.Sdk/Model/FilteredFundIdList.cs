@@ -57,6 +57,32 @@ namespace Lusid.Sdk.Model
         [DataMember(Name = "navTypeSelection", EmitDefaultValue = false)]
         public NavTypeSelectionEnum? NavTypeSelection { get; set; }
         /// <summary>
+        /// Available values: Primary, Exclude.
+        /// </summary>
+        /// <value>Available values: Primary, Exclude.</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum NavTypeFallbackEnum
+        {
+            /// <summary>
+            /// Enum Primary for value: Primary
+            /// </summary>
+            [EnumMember(Value = "Primary")]
+            Primary = 1,
+
+            /// <summary>
+            /// Enum Exclude for value: Exclude
+            /// </summary>
+            [EnumMember(Value = "Exclude")]
+            Exclude = 2
+        }
+
+        /// <summary>
+        /// Available values: Primary, Exclude.
+        /// </summary>
+        /// <value>Available values: Primary, Exclude.</value>
+        [DataMember(Name = "navTypeFallback", EmitDefaultValue = false)]
+        public NavTypeFallbackEnum? NavTypeFallback { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="FilteredFundIdList" /> class.
         /// </summary>
         [JsonConstructorAttribute]
@@ -67,8 +93,9 @@ namespace Lusid.Sdk.Model
         /// <param name="filter">filter (required).</param>
         /// <param name="navTypeCodesHint">navTypeCodesHint.</param>
         /// <param name="navTypeSelection">Available values: First, All..</param>
+        /// <param name="navTypeFallback">Available values: Primary, Exclude..</param>
         /// <param name="referenceListType">The reference list values. Available values: PortfolioGroupIdList, PortfolioIdList, AddressKeyList, StringList, InstrumentList, DecimalList, PropertyList, FundIdList, FilteredFundIdList, FilteredPortfolioIdList, StringMapList. (required) (default to ReferenceListTypeEnum.FilteredFundIdList).</param>
-        public FilteredFundIdList(string filter = default(string), List<string> navTypeCodesHint = default(List<string>), NavTypeSelectionEnum ?navTypeSelection = default(NavTypeSelectionEnum?), ReferenceListTypeEnum referenceListType = default(ReferenceListTypeEnum)) : base(referenceListType)
+        public FilteredFundIdList(string filter = default(string), List<string> navTypeCodesHint = default(List<string>), NavTypeSelectionEnum ?navTypeSelection = default(NavTypeSelectionEnum?), NavTypeFallbackEnum ?navTypeFallback = default(NavTypeFallbackEnum?), ReferenceListTypeEnum referenceListType = default(ReferenceListTypeEnum)) : base(referenceListType)
         {
             // to ensure "filter" is required (not null)
             if (filter == null)
@@ -78,6 +105,7 @@ namespace Lusid.Sdk.Model
             this.Filter = filter;
             this.NavTypeCodesHint = navTypeCodesHint;
             this.NavTypeSelection = navTypeSelection;
+            this.NavTypeFallback = navTypeFallback;
         }
 
         /// <summary>
@@ -133,6 +161,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Values: ").Append(Values).Append("\n");
             sb.Append("  NavTypeCodesHint: ").Append(NavTypeCodesHint).Append("\n");
             sb.Append("  NavTypeSelection: ").Append(NavTypeSelection).Append("\n");
+            sb.Append("  NavTypeFallback: ").Append(NavTypeFallback).Append("\n");
             sb.Append("  ResolvedFundNavTypeCodes: ").Append(ResolvedFundNavTypeCodes).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -191,6 +220,10 @@ namespace Lusid.Sdk.Model
                     this.NavTypeSelection.Equals(input.NavTypeSelection)
                 ) && base.Equals(input) && 
                 (
+                    this.NavTypeFallback == input.NavTypeFallback ||
+                    this.NavTypeFallback.Equals(input.NavTypeFallback)
+                ) && base.Equals(input) && 
+                (
                     this.ResolvedFundNavTypeCodes == input.ResolvedFundNavTypeCodes ||
                     this.ResolvedFundNavTypeCodes != null &&
                     input.ResolvedFundNavTypeCodes != null &&
@@ -220,6 +253,7 @@ namespace Lusid.Sdk.Model
                     hashCode = (hashCode * 59) + this.NavTypeCodesHint.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.NavTypeSelection.GetHashCode();
+                hashCode = (hashCode * 59) + this.NavTypeFallback.GetHashCode();
                 if (this.ResolvedFundNavTypeCodes != null)
                 {
                     hashCode = (hashCode * 59) + this.ResolvedFundNavTypeCodes.GetHashCode();

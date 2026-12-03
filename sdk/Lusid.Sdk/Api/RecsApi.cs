@@ -255,7 +255,7 @@ namespace Lusid.Sdk.Api
         /// <param name="scope">The scope of the rec definition.</param>
         /// <param name="code">The code of the rec definition. Together with the scope this uniquely identifies the rec definition.</param>
         /// <param name="asAt">The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. (optional)</param>
-        /// <param name="propertyKeys">A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. (optional)</param>
+        /// <param name="propertyKeys">A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>RecDefinition</returns>
@@ -271,7 +271,7 @@ namespace Lusid.Sdk.Api
         /// <param name="scope">The scope of the rec definition.</param>
         /// <param name="code">The code of the rec definition. Together with the scope this uniquely identifies the rec definition.</param>
         /// <param name="asAt">The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. (optional)</param>
-        /// <param name="propertyKeys">A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. (optional)</param>
+        /// <param name="propertyKeys">A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>ApiResponse of RecDefinition</returns>
@@ -996,7 +996,7 @@ namespace Lusid.Sdk.Api
         /// <param name="scope">The scope of the rec definition.</param>
         /// <param name="code">The code of the rec definition. Together with the scope this uniquely identifies the rec definition.</param>
         /// <param name="asAt">The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. (optional)</param>
-        /// <param name="propertyKeys">A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. (optional)</param>
+        /// <param name="propertyKeys">A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
@@ -1013,7 +1013,7 @@ namespace Lusid.Sdk.Api
         /// <param name="scope">The scope of the rec definition.</param>
         /// <param name="code">The code of the rec definition. Together with the scope this uniquely identifies the rec definition.</param>
         /// <param name="asAt">The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. (optional)</param>
-        /// <param name="propertyKeys">A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. (optional)</param>
+        /// <param name="propertyKeys">A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
@@ -3433,7 +3433,7 @@ namespace Lusid.Sdk.Api
         /// <param name="scope">The scope of the rec definition.</param>
         /// <param name="code">The code of the rec definition. Together with the scope this uniquely identifies the rec definition.</param>
         /// <param name="asAt">The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. (optional)</param>
-        /// <param name="propertyKeys">A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. (optional)</param>
+        /// <param name="propertyKeys">A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>RecDefinition</returns>
@@ -3450,7 +3450,7 @@ namespace Lusid.Sdk.Api
         /// <param name="scope">The scope of the rec definition.</param>
         /// <param name="code">The code of the rec definition. Together with the scope this uniquely identifies the rec definition.</param>
         /// <param name="asAt">The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. (optional)</param>
-        /// <param name="propertyKeys">A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. (optional)</param>
+        /// <param name="propertyKeys">A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>ApiResponse of RecDefinition</returns>
@@ -3556,7 +3556,7 @@ namespace Lusid.Sdk.Api
         /// <param name="scope">The scope of the rec definition.</param>
         /// <param name="code">The code of the rec definition. Together with the scope this uniquely identifies the rec definition.</param>
         /// <param name="asAt">The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. (optional)</param>
-        /// <param name="propertyKeys">A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. (optional)</param>
+        /// <param name="propertyKeys">A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
@@ -3574,7 +3574,7 @@ namespace Lusid.Sdk.Api
         /// <param name="scope">The scope of the rec definition.</param>
         /// <param name="code">The code of the rec definition. Together with the scope this uniquely identifies the rec definition.</param>
         /// <param name="asAt">The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. (optional)</param>
-        /// <param name="propertyKeys">A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. (optional)</param>
+        /// <param name="propertyKeys">A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec              definition. These must have the format {domain}/{scope}/{code}, for example              &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>

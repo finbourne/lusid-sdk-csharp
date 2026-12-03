@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **NavTypeCode** | **string** | The navTypeCode of the Fund Calendar Entry. This is the code of the NAV type that this Calendar Entry is associated with. | [optional] 
 **Status** | **string** | The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Initialising, Unofficial. | 
 **ApplyClearDown** | **bool** | Indicates whether a clear down was applied when the Valuation Point was created. | [optional] 
+**ApplyDeemedDisposals** | [**List&lt;ResourceId&gt;**](ResourceId.md) | The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none. | [optional] 
 **EffectiveAt** | **DateTimeOffset** | The effective time of the Valuation Point. | 
 **Previous** | [**PreviousValuationPoint**](PreviousValuationPoint.md) |  | [optional] 
 **Variants** | [**List&lt;EstimateVariant&gt;**](EstimateVariant.md) | The variants of the Estimate Valuation Point.  | [optional] 
@@ -25,6 +26,7 @@ string valuationPointCode = "example valuationPointCode";
 string navTypeCode = "example navTypeCode";
 string status = "status";
 bool applyClearDown = //"True";
+List<ResourceId> applyDeemedDisposals = new List<ResourceId>();
 PreviousValuationPoint? previous = new PreviousValuationPoint();
 
 List<EstimateVariant> variants = new List<EstimateVariant>();
@@ -38,6 +40,7 @@ RevertValuationPointResponse revertValuationPointResponseInstance = new RevertVa
     navTypeCode: navTypeCode,
     status: status,
     applyClearDown: applyClearDown,
+    applyDeemedDisposals: applyDeemedDisposals,
     effectiveAt: effectiveAt,
     previous: previous,
     variants: variants,

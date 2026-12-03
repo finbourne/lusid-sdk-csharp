@@ -19,6 +19,10 @@ Name | Type | Description | Notes
 **PostingId** | **string** | The identifier of the receipt posting on the investor&#39;s line. | [optional] 
 **SettledLineId** | **string** | The register line the receipt settled, as the booking posted it. Written by the booking, not by the caller; absent on a receipt recorded before the line was kept. | [optional] 
 **Reference** | **string** | The caller&#39;s reference the receipt was recorded under, as sent. Absent on a receipt sent without one. | [optional] 
+**Stands** | **bool** | Whether the receipt still stands. False once it has been reversed, which only a cure is: it then settles nothing. | [optional] 
+**IsCure** | **bool** | Whether the receipt cured a defaulted receivable: part of it settled what a Default moved to the defaulted state. | [optional] 
+**Cured** | **decimal** | How much of what the receipt applied cured a defaulted receivable; 0 for any other receipt. | [optional] 
+**ReversedOn** | **DateTimeOffset?** | The date the receipt&#39;s reversal was posted at, when it has been reversed. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -30,6 +34,8 @@ string bankChargeBearer = "example bankChargeBearer";decimal? shortfallWrittenOf
 string postingId = "example postingId";
 string settledLineId = "example settledLineId";
 string reference = "example reference";
+bool stands = //"True";
+bool isCure = //"True";decimal? cured = "example cured";
 
 AllocationEventReceipt allocationEventReceiptInstance = new AllocationEventReceipt(
     investorRecordId: investorRecordId,
@@ -45,7 +51,11 @@ AllocationEventReceipt allocationEventReceiptInstance = new AllocationEventRecei
     shortfallWrittenOff: shortfallWrittenOff,
     postingId: postingId,
     settledLineId: settledLineId,
-    reference: reference);
+    reference: reference,
+    stands: stands,
+    isCure: isCure,
+    cured: cured,
+    reversedOn: reversedOn);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

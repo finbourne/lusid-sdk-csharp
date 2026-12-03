@@ -831,7 +831,25 @@ namespace Lusid.Sdk.Model
         /// Enum OddLotSalePurchaseEvent for value: OddLotSalePurchaseEvent
         /// </summary>
         [EnumMember(Value = "OddLotSalePurchaseEvent")]
-        OddLotSalePurchaseEvent = 134
+        OddLotSalePurchaseEvent = 134,
+
+        /// <summary>
+        /// Enum FullCallEvent for value: FullCallEvent
+        /// </summary>
+        [EnumMember(Value = "FullCallEvent")]
+        FullCallEvent = 135,
+
+        /// <summary>
+        /// Enum PartialCallEvent for value: PartialCallEvent
+        /// </summary>
+        [EnumMember(Value = "PartialCallEvent")]
+        PartialCallEvent = 136,
+
+        /// <summary>
+        /// Enum CashOnAccountEvent for value: CashOnAccountEvent
+        /// </summary>
+        [EnumMember(Value = "CashOnAccountEvent")]
+        CashOnAccountEvent = 137
     }
 
 }

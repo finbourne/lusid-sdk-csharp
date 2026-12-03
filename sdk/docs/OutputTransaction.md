@@ -28,8 +28,9 @@ Name | Type | Description | Notes
 **CancelDateTime** | **DateTimeOffset?** | If the transaction has been cancelled, the asAt datetime that the transaction was cancelled. | [optional] 
 **RealisedGainLoss** | [**List&lt;RealisedGainLoss&gt;**](RealisedGainLoss.md) | The collection of realised gains or losses resulting from relevant transactions e.g. a sale transaction. The cost used in calculating the realised gain or loss is determined by the accounting method defined when the transaction portfolio is created. | [optional] 
 **HoldingIds** | **List&lt;long&gt;** | The collection of single identifiers for the holding within the portfolio. The holdingId is constructed from the LusidInstrumentId, sub-holding keys and currrency and is unique within the portfolio. | [optional] 
-**SourceType** | **string** | The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal. | [optional] 
+**SourceType** | **string** | The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal, HoldingEntitlement. | [optional] 
 **SourceInstrumentEventId** | **string** | The unique ID of the instrument event that the transaction is related to. | [optional] 
+**SourceHoldingEntitlementId** | **string** | The unique ID of the holding entitlement that the transaction is from. | [optional] 
 **CustodianAccount** | [**CustodianAccount**](CustodianAccount.md) |  | [optional] 
 **TransactionGroupId** | **string** | The identifier for grouping economic events across multiple transactions | [optional] 
 **ResolvedTransactionTypeDetails** | [**TransactionTypeDetails**](TransactionTypeDetails.md) |  | [optional] 
@@ -76,6 +77,7 @@ List<RealisedGainLoss> realisedGainLoss = new List<RealisedGainLoss>();
 List<long> holdingIds = new List<long>();
 string sourceType = "example sourceType";
 string sourceInstrumentEventId = "example sourceInstrumentEventId";
+string sourceHoldingEntitlementId = "example sourceHoldingEntitlementId";
 CustodianAccount? custodianAccount = new CustodianAccount();
 
 string transactionGroupId = "example transactionGroupId";
@@ -130,6 +132,7 @@ OutputTransaction outputTransactionInstance = new OutputTransaction(
     holdingIds: holdingIds,
     sourceType: sourceType,
     sourceInstrumentEventId: sourceInstrumentEventId,
+    sourceHoldingEntitlementId: sourceHoldingEntitlementId,
     custodianAccount: custodianAccount,
     transactionGroupId: transactionGroupId,
     resolvedTransactionTypeDetails: resolvedTransactionTypeDetails,

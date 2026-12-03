@@ -41,12 +41,13 @@ namespace Lusid.Sdk.Model
         /// <param name="navTypeCode">The navTypeCode of the Fund Calendar Entry. This is the code of the NAV type that this Calendar Entry is associated with..</param>
         /// <param name="status">The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Initialising, Unofficial. (required).</param>
         /// <param name="applyClearDown">Indicates whether a clear down was applied when the Valuation Point was created..</param>
+        /// <param name="applyDeemedDisposals">The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none..</param>
         /// <param name="effectiveAt">The effective time of the Valuation Point. (required).</param>
         /// <param name="previous">previous.</param>
         /// <param name="variants">The variants of the Estimate Valuation Point. .</param>
         /// <param name="stagedModifications">stagedModifications.</param>
         /// <param name="links">links.</param>
-        public RevertValuationPointResponse(string href = default(string), string valuationPointCode = default(string), string navTypeCode = default(string), string status = default(string), bool applyClearDown = default(bool), DateTimeOffset effectiveAt = default(DateTimeOffset), PreviousValuationPoint previous = default(PreviousValuationPoint), List<EstimateVariant> variants = default(List<EstimateVariant>), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo), List<Link> links = default(List<Link>))
+        public RevertValuationPointResponse(string href = default(string), string valuationPointCode = default(string), string navTypeCode = default(string), string status = default(string), bool applyClearDown = default(bool), List<ResourceId> applyDeemedDisposals = default(List<ResourceId>), DateTimeOffset effectiveAt = default(DateTimeOffset), PreviousValuationPoint previous = default(PreviousValuationPoint), List<EstimateVariant> variants = default(List<EstimateVariant>), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo), List<Link> links = default(List<Link>))
         {
             // to ensure "status" is required (not null)
             if (status == null)
@@ -59,6 +60,7 @@ namespace Lusid.Sdk.Model
             this.ValuationPointCode = valuationPointCode;
             this.NavTypeCode = navTypeCode;
             this.ApplyClearDown = applyClearDown;
+            this.ApplyDeemedDisposals = applyDeemedDisposals;
             this.Previous = previous;
             this.Variants = variants;
             this.StagedModifications = stagedModifications;
@@ -99,6 +101,13 @@ namespace Lusid.Sdk.Model
         /// <value>Indicates whether a clear down was applied when the Valuation Point was created.</value>
         [DataMember(Name = "applyClearDown", EmitDefaultValue = true)]
         public bool ApplyClearDown { get; set; }
+
+        /// <summary>
+        /// The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.
+        /// </summary>
+        /// <value>The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.</value>
+        [DataMember(Name = "applyDeemedDisposals", EmitDefaultValue = true)]
+        public List<ResourceId> ApplyDeemedDisposals { get; set; }
 
         /// <summary>
         /// The effective time of the Valuation Point.
@@ -145,6 +154,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  NavTypeCode: ").Append(NavTypeCode).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  ApplyClearDown: ").Append(ApplyClearDown).Append("\n");
+            sb.Append("  ApplyDeemedDisposals: ").Append(ApplyDeemedDisposals).Append("\n");
             sb.Append("  EffectiveAt: ").Append(EffectiveAt).Append("\n");
             sb.Append("  Previous: ").Append(Previous).Append("\n");
             sb.Append("  Variants: ").Append(Variants).Append("\n");
@@ -210,6 +220,12 @@ namespace Lusid.Sdk.Model
                     this.ApplyClearDown.Equals(input.ApplyClearDown)
                 ) && 
                 (
+                    this.ApplyDeemedDisposals == input.ApplyDeemedDisposals ||
+                    this.ApplyDeemedDisposals != null &&
+                    input.ApplyDeemedDisposals != null &&
+                    this.ApplyDeemedDisposals.SequenceEqual(input.ApplyDeemedDisposals)
+                ) && 
+                (
                     this.EffectiveAt == input.EffectiveAt ||
                     (this.EffectiveAt != null &&
                     this.EffectiveAt.Equals(input.EffectiveAt))
@@ -264,6 +280,10 @@ namespace Lusid.Sdk.Model
                     hashCode = (hashCode * 59) + this.Status.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.ApplyClearDown.GetHashCode();
+                if (this.ApplyDeemedDisposals != null)
+                {
+                    hashCode = (hashCode * 59) + this.ApplyDeemedDisposals.GetHashCode();
+                }
                 if (this.EffectiveAt != null)
                 {
                     hashCode = (hashCode * 59) + this.EffectiveAt.GetHashCode();

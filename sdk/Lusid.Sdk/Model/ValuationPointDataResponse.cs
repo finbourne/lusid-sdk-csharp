@@ -52,8 +52,9 @@ namespace Lusid.Sdk.Model
         /// <param name="diagnostics">Findings made while striking the valuation point that did not stop it but should be looked at, such as a fund structure holder whose declared sharing percentage in a member has drifted from the share its contributions make of that member&#39;s capital, or fees that failed to strike. Absent when there are none..</param>
         /// <param name="bucketSetSeeds">The bucket set seeds set on the Valuation Point, when the request resolved to the Valuation Point itself. Null when it has none..</param>
         /// <param name="partnerInterestShares">How each partner interest (LP, GP or carry) this fund holds in a partnership-enabled fund structure member flowed when the valuation point was struck: from the member&#39;s booked partner allocation to the holder&#39;s line, from a dry run of it while the member has not booked, at a provisional share of committed capital while the member cannot be allocated, or at the sharing percentage the fund structure edge declares. Absent when the fund holds none..</param>
+        /// <param name="applyDeemedDisposals">The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself. Empty when it applies none..</param>
         /// <param name="links">links.</param>
-        public ValuationPointDataResponse(string href = default(string), string type = default(string), string status = default(string), FundDetails fundDetails = default(FundDetails), FundValuationPointData fundValuationPointData = default(FundValuationPointData), List<ShareClassData> shareClassData = default(List<ShareClassData>), string valuationPointCode = default(string), string previousValuationPointCode = default(string), List<ApportionmentBreakdown> apportionmentResults = default(List<ApportionmentBreakdown>), List<BucketSetResult> bucketSetResults = default(List<BucketSetResult>), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo), bool isBackfilled = default(bool), bool applyClearDown = default(bool), List<ValuationPointDiagnostic> diagnostics = default(List<ValuationPointDiagnostic>), List<BucketSetSeed> bucketSetSeeds = default(List<BucketSetSeed>), List<PartnerInterestShare> partnerInterestShares = default(List<PartnerInterestShare>), List<Link> links = default(List<Link>))
+        public ValuationPointDataResponse(string href = default(string), string type = default(string), string status = default(string), FundDetails fundDetails = default(FundDetails), FundValuationPointData fundValuationPointData = default(FundValuationPointData), List<ShareClassData> shareClassData = default(List<ShareClassData>), string valuationPointCode = default(string), string previousValuationPointCode = default(string), List<ApportionmentBreakdown> apportionmentResults = default(List<ApportionmentBreakdown>), List<BucketSetResult> bucketSetResults = default(List<BucketSetResult>), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo), bool isBackfilled = default(bool), bool applyClearDown = default(bool), List<ValuationPointDiagnostic> diagnostics = default(List<ValuationPointDiagnostic>), List<BucketSetSeed> bucketSetSeeds = default(List<BucketSetSeed>), List<PartnerInterestShare> partnerInterestShares = default(List<PartnerInterestShare>), List<ResourceId> applyDeemedDisposals = default(List<ResourceId>), List<Link> links = default(List<Link>))
         {
             // to ensure "type" is required (not null)
             if (type == null)
@@ -96,6 +97,7 @@ namespace Lusid.Sdk.Model
             this.Diagnostics = diagnostics;
             this.BucketSetSeeds = bucketSetSeeds;
             this.PartnerInterestShares = partnerInterestShares;
+            this.ApplyDeemedDisposals = applyDeemedDisposals;
             this.Links = links;
         }
 
@@ -209,6 +211,13 @@ namespace Lusid.Sdk.Model
         public List<PartnerInterestShare> PartnerInterestShares { get; set; }
 
         /// <summary>
+        /// The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself. Empty when it applies none.
+        /// </summary>
+        /// <value>The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself. Empty when it applies none.</value>
+        [DataMember(Name = "applyDeemedDisposals", EmitDefaultValue = true)]
+        public List<ResourceId> ApplyDeemedDisposals { get; set; }
+
+        /// <summary>
         /// Gets or Sets Links
         /// </summary>
         [DataMember(Name = "links", EmitDefaultValue = true)]
@@ -238,6 +247,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Diagnostics: ").Append(Diagnostics).Append("\n");
             sb.Append("  BucketSetSeeds: ").Append(BucketSetSeeds).Append("\n");
             sb.Append("  PartnerInterestShares: ").Append(PartnerInterestShares).Append("\n");
+            sb.Append("  ApplyDeemedDisposals: ").Append(ApplyDeemedDisposals).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -359,6 +369,12 @@ namespace Lusid.Sdk.Model
                     this.PartnerInterestShares.SequenceEqual(input.PartnerInterestShares)
                 ) && 
                 (
+                    this.ApplyDeemedDisposals == input.ApplyDeemedDisposals ||
+                    this.ApplyDeemedDisposals != null &&
+                    input.ApplyDeemedDisposals != null &&
+                    this.ApplyDeemedDisposals.SequenceEqual(input.ApplyDeemedDisposals)
+                ) && 
+                (
                     this.Links == input.Links ||
                     this.Links != null &&
                     input.Links != null &&
@@ -432,6 +448,10 @@ namespace Lusid.Sdk.Model
                 if (this.PartnerInterestShares != null)
                 {
                     hashCode = (hashCode * 59) + this.PartnerInterestShares.GetHashCode();
+                }
+                if (this.ApplyDeemedDisposals != null)
+                {
+                    hashCode = (hashCode * 59) + this.ApplyDeemedDisposals.GetHashCode();
                 }
                 if (this.Links != null)
                 {

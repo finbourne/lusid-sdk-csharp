@@ -31,6 +31,32 @@ namespace Lusid.Sdk.Model
     public partial class FundIdList : ReferenceList, IEquatable<FundIdList>, IValidatableObject
     {
         /// <summary>
+        /// Available values: Primary, Exclude.
+        /// </summary>
+        /// <value>Available values: Primary, Exclude.</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum NavTypeFallbackEnum
+        {
+            /// <summary>
+            /// Enum Primary for value: Primary
+            /// </summary>
+            [EnumMember(Value = "Primary")]
+            Primary = 1,
+
+            /// <summary>
+            /// Enum Exclude for value: Exclude
+            /// </summary>
+            [EnumMember(Value = "Exclude")]
+            Exclude = 2
+        }
+
+        /// <summary>
+        /// Available values: Primary, Exclude.
+        /// </summary>
+        /// <value>Available values: Primary, Exclude.</value>
+        [DataMember(Name = "navTypeFallback", EmitDefaultValue = false)]
+        public NavTypeFallbackEnum? NavTypeFallback { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="FundIdList" /> class.
         /// </summary>
         [JsonConstructorAttribute]
@@ -39,9 +65,11 @@ namespace Lusid.Sdk.Model
         /// Initializes a new instance of the <see cref="FundIdList" /> class.
         /// </summary>
         /// <param name="values">values (required).</param>
-        /// <param name="navTypeCodesHint">The NAV type codes this list nominates, in priority order; entries may contain &#39;*&#39; wildcards.  For each fund the first matching code the fund defines is picked, falling back to the fund&#39;s  primary (official) NAV type when the list is empty or nothing matches. Optional..</param>
+        /// <param name="navTypeCodesHint">The NAV type codes this list nominates, in priority order; entries may contain &#39;*&#39; wildcards.  For each entry that names no NAV type of its own, the first matching code the fund defines is  picked. An empty hint picks the fund&#39;s primary (official) NAV type; when nothing matches,  NavTypeFallback decides. Optional..</param>
+        /// <param name="entryNavTypeCodes">The NAV type code each entry of Values runs on, by position, so the same fund can appear more than  once with different NAV types. An empty string leaves that entry to NavTypeCodesHint. Each other  code must be one the fund defines. Optional; when given it must have one element per entry of Values..</param>
+        /// <param name="navTypeFallback">Available values: Primary, Exclude..</param>
         /// <param name="referenceListType">The reference list values. Available values: PortfolioGroupIdList, PortfolioIdList, AddressKeyList, StringList, InstrumentList, DecimalList, PropertyList, FundIdList, FilteredFundIdList, FilteredPortfolioIdList, StringMapList. (required) (default to ReferenceListTypeEnum.FundIdList).</param>
-        public FundIdList(List<ResourceId> values = default(List<ResourceId>), List<string> navTypeCodesHint = default(List<string>), ReferenceListTypeEnum referenceListType = default(ReferenceListTypeEnum)) : base(referenceListType)
+        public FundIdList(List<ResourceId> values = default(List<ResourceId>), List<string> navTypeCodesHint = default(List<string>), List<string> entryNavTypeCodes = default(List<string>), NavTypeFallbackEnum ?navTypeFallback = default(NavTypeFallbackEnum?), ReferenceListTypeEnum referenceListType = default(ReferenceListTypeEnum)) : base(referenceListType)
         {
             // to ensure "values" is required (not null)
             if (values == null)
@@ -50,6 +78,8 @@ namespace Lusid.Sdk.Model
             }
             this.Values = values;
             this.NavTypeCodesHint = navTypeCodesHint;
+            this.EntryNavTypeCodes = entryNavTypeCodes;
+            this.NavTypeFallback = navTypeFallback;
         }
 
         /// <summary>
@@ -59,11 +89,18 @@ namespace Lusid.Sdk.Model
         public List<ResourceId> Values { get; set; }
 
         /// <summary>
-        /// The NAV type codes this list nominates, in priority order; entries may contain &#39;*&#39; wildcards.  For each fund the first matching code the fund defines is picked, falling back to the fund&#39;s  primary (official) NAV type when the list is empty or nothing matches. Optional.
+        /// The NAV type codes this list nominates, in priority order; entries may contain &#39;*&#39; wildcards.  For each entry that names no NAV type of its own, the first matching code the fund defines is  picked. An empty hint picks the fund&#39;s primary (official) NAV type; when nothing matches,  NavTypeFallback decides. Optional.
         /// </summary>
-        /// <value>The NAV type codes this list nominates, in priority order; entries may contain &#39;*&#39; wildcards.  For each fund the first matching code the fund defines is picked, falling back to the fund&#39;s  primary (official) NAV type when the list is empty or nothing matches. Optional.</value>
+        /// <value>The NAV type codes this list nominates, in priority order; entries may contain &#39;*&#39; wildcards.  For each entry that names no NAV type of its own, the first matching code the fund defines is  picked. An empty hint picks the fund&#39;s primary (official) NAV type; when nothing matches,  NavTypeFallback decides. Optional.</value>
         [DataMember(Name = "navTypeCodesHint", EmitDefaultValue = true)]
         public List<string> NavTypeCodesHint { get; set; }
+
+        /// <summary>
+        /// The NAV type code each entry of Values runs on, by position, so the same fund can appear more than  once with different NAV types. An empty string leaves that entry to NavTypeCodesHint. Each other  code must be one the fund defines. Optional; when given it must have one element per entry of Values.
+        /// </summary>
+        /// <value>The NAV type code each entry of Values runs on, by position, so the same fund can appear more than  once with different NAV types. An empty string leaves that entry to NavTypeCodesHint. Each other  code must be one the fund defines. Optional; when given it must have one element per entry of Values.</value>
+        [DataMember(Name = "entryNavTypeCodes", EmitDefaultValue = true)]
+        public List<string> EntryNavTypeCodes { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -76,6 +113,8 @@ namespace Lusid.Sdk.Model
             sb.Append("  ").Append(base.ToString().Replace("\n", "\n  ")).Append("\n");
             sb.Append("  Values: ").Append(Values).Append("\n");
             sb.Append("  NavTypeCodesHint: ").Append(NavTypeCodesHint).Append("\n");
+            sb.Append("  EntryNavTypeCodes: ").Append(EntryNavTypeCodes).Append("\n");
+            sb.Append("  NavTypeFallback: ").Append(NavTypeFallback).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -122,6 +161,16 @@ namespace Lusid.Sdk.Model
                     this.NavTypeCodesHint != null &&
                     input.NavTypeCodesHint != null &&
                     this.NavTypeCodesHint.SequenceEqual(input.NavTypeCodesHint)
+                ) && base.Equals(input) && 
+                (
+                    this.EntryNavTypeCodes == input.EntryNavTypeCodes ||
+                    this.EntryNavTypeCodes != null &&
+                    input.EntryNavTypeCodes != null &&
+                    this.EntryNavTypeCodes.SequenceEqual(input.EntryNavTypeCodes)
+                ) && base.Equals(input) && 
+                (
+                    this.NavTypeFallback == input.NavTypeFallback ||
+                    this.NavTypeFallback.Equals(input.NavTypeFallback)
                 );
         }
 
@@ -142,6 +191,11 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.NavTypeCodesHint.GetHashCode();
                 }
+                if (this.EntryNavTypeCodes != null)
+                {
+                    hashCode = (hashCode * 59) + this.EntryNavTypeCodes.GetHashCode();
+                }
+                hashCode = (hashCode * 59) + this.NavTypeFallback.GetHashCode();
                 return hashCode;
             }
         }

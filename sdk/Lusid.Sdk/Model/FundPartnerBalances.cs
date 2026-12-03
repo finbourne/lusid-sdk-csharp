@@ -23,7 +23,7 @@ using OpenAPIDateConverter = Lusid.Sdk.Client.OpenAPIDateConverter;
 namespace Lusid.Sdk.Model
 {
     /// <summary>
-    /// The capital balances of one register line, in the commitment currency, with what it paid outside the commitment in both currencies.
+    /// The capital balances of one register line, in the commitment currency, with what it paid outside the commitment in both currencies  and the cash it holds on account.
     /// </summary>
     [DataContract(Name = "FundPartnerBalances")]
     public partial class FundPartnerBalances : IEquatable<FundPartnerBalances>, IValidatableObject
@@ -47,7 +47,8 @@ namespace Lusid.Sdk.Model
         /// <param name="callCredit">The credit an equalisation kept against the line&#39;s future calls, less what later calls have drawn on it: a liability to the partner, not capital, until a call applies it. Zero when the line holds none..</param>
         /// <param name="callsOutsideCommitment">The cumulative capital the partner has paid outside the commitment, in the commitment currency: the call components named outside it (by default equalisation interest and late-payment interest), counted when they are received. One total across every such component. It is neither paid-in capital nor a draw on the uncalled commitment, so it moves no other balance. Zero when the line has paid none..</param>
         /// <param name="callsOutsideCommitmentPortfolioCcy">The capital the partner has paid outside the commitment, in the base currency of the portfolio that holds the register line: each receipt at the rate it was booked at, never re-translated at a later rate. Zero when the line has paid none..</param>
-        public FundPartnerBalances(decimal committed = default(decimal), decimal uncalledCommitment = default(decimal), decimal paidIn = default(decimal), decimal returned = default(decimal), decimal recallable = default(decimal), decimal unfunded = default(decimal), decimal funded = default(decimal), decimal? outstandingCalls = default(decimal?), decimal callCredit = default(decimal), decimal callsOutsideCommitment = default(decimal), decimal callsOutsideCommitmentPortfolioCcy = default(decimal))
+        /// <param name="cashOnAccount">Cash a pre-funded partner has paid on account and not yet had drawn against a call or a Default, in the commitment currency: a liability to the partner, never capital, and not part of any balance above. Stays with the line when its interest is transferred, until it is withdrawn. Zero when the line holds none..</param>
+        public FundPartnerBalances(decimal committed = default(decimal), decimal uncalledCommitment = default(decimal), decimal paidIn = default(decimal), decimal returned = default(decimal), decimal recallable = default(decimal), decimal unfunded = default(decimal), decimal funded = default(decimal), decimal? outstandingCalls = default(decimal?), decimal callCredit = default(decimal), decimal callsOutsideCommitment = default(decimal), decimal callsOutsideCommitmentPortfolioCcy = default(decimal), decimal cashOnAccount = default(decimal))
         {
             this.Committed = committed;
             this.UncalledCommitment = uncalledCommitment;
@@ -60,6 +61,7 @@ namespace Lusid.Sdk.Model
             this.CallCredit = callCredit;
             this.CallsOutsideCommitment = callsOutsideCommitment;
             this.CallsOutsideCommitmentPortfolioCcy = callsOutsideCommitmentPortfolioCcy;
+            this.CashOnAccount = cashOnAccount;
         }
 
         /// <summary>
@@ -140,6 +142,13 @@ namespace Lusid.Sdk.Model
         public decimal CallsOutsideCommitmentPortfolioCcy { get; set; }
 
         /// <summary>
+        /// Cash a pre-funded partner has paid on account and not yet had drawn against a call or a Default, in the commitment currency: a liability to the partner, never capital, and not part of any balance above. Stays with the line when its interest is transferred, until it is withdrawn. Zero when the line holds none.
+        /// </summary>
+        /// <value>Cash a pre-funded partner has paid on account and not yet had drawn against a call or a Default, in the commitment currency: a liability to the partner, never capital, and not part of any balance above. Stays with the line when its interest is transferred, until it is withdrawn. Zero when the line holds none.</value>
+        [DataMember(Name = "cashOnAccount", EmitDefaultValue = true)]
+        public decimal CashOnAccount { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -158,6 +167,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  CallCredit: ").Append(CallCredit).Append("\n");
             sb.Append("  CallsOutsideCommitment: ").Append(CallsOutsideCommitment).Append("\n");
             sb.Append("  CallsOutsideCommitmentPortfolioCcy: ").Append(CallsOutsideCommitmentPortfolioCcy).Append("\n");
+            sb.Append("  CashOnAccount: ").Append(CashOnAccount).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -237,6 +247,10 @@ namespace Lusid.Sdk.Model
                 (
                     this.CallsOutsideCommitmentPortfolioCcy == input.CallsOutsideCommitmentPortfolioCcy ||
                     this.CallsOutsideCommitmentPortfolioCcy.Equals(input.CallsOutsideCommitmentPortfolioCcy)
+                ) && 
+                (
+                    this.CashOnAccount == input.CashOnAccount ||
+                    this.CashOnAccount.Equals(input.CashOnAccount)
                 );
         }
 
@@ -263,6 +277,7 @@ namespace Lusid.Sdk.Model
                 hashCode = (hashCode * 59) + this.CallCredit.GetHashCode();
                 hashCode = (hashCode * 59) + this.CallsOutsideCommitment.GetHashCode();
                 hashCode = (hashCode * 59) + this.CallsOutsideCommitmentPortfolioCcy.GetHashCode();
+                hashCode = (hashCode * 59) + this.CashOnAccount.GetHashCode();
                 return hashCode;
             }
         }

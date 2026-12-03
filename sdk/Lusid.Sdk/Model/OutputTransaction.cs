@@ -121,8 +121,9 @@ namespace Lusid.Sdk.Model
         /// <param name="cancelDateTime">If the transaction has been cancelled, the asAt datetime that the transaction was cancelled..</param>
         /// <param name="realisedGainLoss">The collection of realised gains or losses resulting from relevant transactions e.g. a sale transaction. The cost used in calculating the realised gain or loss is determined by the accounting method defined when the transaction portfolio is created..</param>
         /// <param name="holdingIds">The collection of single identifiers for the holding within the portfolio. The holdingId is constructed from the LusidInstrumentId, sub-holding keys and currrency and is unique within the portfolio..</param>
-        /// <param name="sourceType">The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal..</param>
+        /// <param name="sourceType">The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal, HoldingEntitlement..</param>
         /// <param name="sourceInstrumentEventId">The unique ID of the instrument event that the transaction is related to..</param>
+        /// <param name="sourceHoldingEntitlementId">The unique ID of the holding entitlement that the transaction is from..</param>
         /// <param name="custodianAccount">custodianAccount.</param>
         /// <param name="transactionGroupId">The identifier for grouping economic events across multiple transactions.</param>
         /// <param name="resolvedTransactionTypeDetails">resolvedTransactionTypeDetails.</param>
@@ -144,7 +145,7 @@ namespace Lusid.Sdk.Model
         /// <param name="isExcluded">Whether the transaction was excluded from the portfolio&#39;s holdings by the portfolio&#39;s transaction exclusion filter..</param>
         /// <param name="entityLinks">Links to the entities that manage this transaction..</param>
         /// <param name="sourcePortfolioId">sourcePortfolioId.</param>
-        public OutputTransaction(string transactionId = default(string), string type = default(string), string description = default(string), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), string instrumentScope = default(string), string instrumentUid = default(string), DateTimeOffset transactionDate = default(DateTimeOffset), DateTimeOffset settlementDate = default(DateTimeOffset), decimal units = default(decimal), decimal transactionAmount = default(decimal), TransactionPrice transactionPrice = default(TransactionPrice), CurrencyAndAmount totalConsideration = default(CurrencyAndAmount), decimal exchangeRate = default(decimal), decimal? transactionToPortfolioRate = default(decimal?), string transactionCurrency = default(string), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), string counterpartyId = default(string), string source = default(string), TransactionStatusEnum ?transactionStatus = default(TransactionStatusEnum?), DateTimeOffset entryDateTime = default(DateTimeOffset), DateTimeOffset? cancelDateTime = default(DateTimeOffset?), List<RealisedGainLoss> realisedGainLoss = default(List<RealisedGainLoss>), List<long> holdingIds = default(List<long>), string sourceType = default(string), string sourceInstrumentEventId = default(string), CustodianAccount custodianAccount = default(CustodianAccount), string transactionGroupId = default(string), TransactionTypeDetails resolvedTransactionTypeDetails = default(TransactionTypeDetails), decimal grossTransactionAmount = default(decimal), OtcConfirmation otcConfirmation = default(OtcConfirmation), ResourceId orderId = default(ResourceId), ResourceId allocationId = default(ResourceId), DateTimeOffset? accountingDate = default(DateTimeOffset?), List<Economics> economics = default(List<Economics>), DataModelMembership dataModelMembership = default(DataModelMembership), int? sequence = default(int?), int? sequencePriority = default(int?), TransactionSettlementSummary settlementSummary = default(TransactionSettlementSummary), ModelVersion varVersion = default(ModelVersion), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo), List<CustodianEntry> custodianEntries = default(List<CustodianEntry>), List<ResolvedCustodianAccount> resolvedCustodianAccounts = default(List<ResolvedCustodianAccount>), List<CustodianEntry> unresolvedCustodianAccounts = default(List<CustodianEntry>), bool isExcluded = default(bool), List<TransactionEntityLink> entityLinks = default(List<TransactionEntityLink>), ResourceId sourcePortfolioId = default(ResourceId))
+        public OutputTransaction(string transactionId = default(string), string type = default(string), string description = default(string), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), string instrumentScope = default(string), string instrumentUid = default(string), DateTimeOffset transactionDate = default(DateTimeOffset), DateTimeOffset settlementDate = default(DateTimeOffset), decimal units = default(decimal), decimal transactionAmount = default(decimal), TransactionPrice transactionPrice = default(TransactionPrice), CurrencyAndAmount totalConsideration = default(CurrencyAndAmount), decimal exchangeRate = default(decimal), decimal? transactionToPortfolioRate = default(decimal?), string transactionCurrency = default(string), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), string counterpartyId = default(string), string source = default(string), TransactionStatusEnum ?transactionStatus = default(TransactionStatusEnum?), DateTimeOffset entryDateTime = default(DateTimeOffset), DateTimeOffset? cancelDateTime = default(DateTimeOffset?), List<RealisedGainLoss> realisedGainLoss = default(List<RealisedGainLoss>), List<long> holdingIds = default(List<long>), string sourceType = default(string), string sourceInstrumentEventId = default(string), string sourceHoldingEntitlementId = default(string), CustodianAccount custodianAccount = default(CustodianAccount), string transactionGroupId = default(string), TransactionTypeDetails resolvedTransactionTypeDetails = default(TransactionTypeDetails), decimal grossTransactionAmount = default(decimal), OtcConfirmation otcConfirmation = default(OtcConfirmation), ResourceId orderId = default(ResourceId), ResourceId allocationId = default(ResourceId), DateTimeOffset? accountingDate = default(DateTimeOffset?), List<Economics> economics = default(List<Economics>), DataModelMembership dataModelMembership = default(DataModelMembership), int? sequence = default(int?), int? sequencePriority = default(int?), TransactionSettlementSummary settlementSummary = default(TransactionSettlementSummary), ModelVersion varVersion = default(ModelVersion), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo), List<CustodianEntry> custodianEntries = default(List<CustodianEntry>), List<ResolvedCustodianAccount> resolvedCustodianAccounts = default(List<ResolvedCustodianAccount>), List<CustodianEntry> unresolvedCustodianAccounts = default(List<CustodianEntry>), bool isExcluded = default(bool), List<TransactionEntityLink> entityLinks = default(List<TransactionEntityLink>), ResourceId sourcePortfolioId = default(ResourceId))
         {
             // to ensure "transactionId" is required (not null)
             if (transactionId == null)
@@ -186,6 +187,7 @@ namespace Lusid.Sdk.Model
             this.HoldingIds = holdingIds;
             this.SourceType = sourceType;
             this.SourceInstrumentEventId = sourceInstrumentEventId;
+            this.SourceHoldingEntitlementId = sourceHoldingEntitlementId;
             this.CustodianAccount = custodianAccount;
             this.TransactionGroupId = transactionGroupId;
             this.ResolvedTransactionTypeDetails = resolvedTransactionTypeDetails;
@@ -362,9 +364,9 @@ namespace Lusid.Sdk.Model
         public List<long> HoldingIds { get; set; }
 
         /// <summary>
-        /// The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal.
+        /// The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal, HoldingEntitlement.
         /// </summary>
-        /// <value>The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal.</value>
+        /// <value>The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal, HoldingEntitlement.</value>
         [DataMember(Name = "sourceType", EmitDefaultValue = true)]
         public string SourceType { get; set; }
 
@@ -374,6 +376,13 @@ namespace Lusid.Sdk.Model
         /// <value>The unique ID of the instrument event that the transaction is related to.</value>
         [DataMember(Name = "sourceInstrumentEventId", EmitDefaultValue = true)]
         public string SourceInstrumentEventId { get; set; }
+
+        /// <summary>
+        /// The unique ID of the holding entitlement that the transaction is from.
+        /// </summary>
+        /// <value>The unique ID of the holding entitlement that the transaction is from.</value>
+        [DataMember(Name = "sourceHoldingEntitlementId", EmitDefaultValue = true)]
+        public string SourceHoldingEntitlementId { get; set; }
 
         /// <summary>
         /// Gets or Sets CustodianAccount
@@ -545,6 +554,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  HoldingIds: ").Append(HoldingIds).Append("\n");
             sb.Append("  SourceType: ").Append(SourceType).Append("\n");
             sb.Append("  SourceInstrumentEventId: ").Append(SourceInstrumentEventId).Append("\n");
+            sb.Append("  SourceHoldingEntitlementId: ").Append(SourceHoldingEntitlementId).Append("\n");
             sb.Append("  CustodianAccount: ").Append(CustodianAccount).Append("\n");
             sb.Append("  TransactionGroupId: ").Append(TransactionGroupId).Append("\n");
             sb.Append("  ResolvedTransactionTypeDetails: ").Append(ResolvedTransactionTypeDetails).Append("\n");
@@ -725,6 +735,11 @@ namespace Lusid.Sdk.Model
                     this.SourceInstrumentEventId == input.SourceInstrumentEventId ||
                     (this.SourceInstrumentEventId != null &&
                     this.SourceInstrumentEventId.Equals(input.SourceInstrumentEventId))
+                ) && 
+                (
+                    this.SourceHoldingEntitlementId == input.SourceHoldingEntitlementId ||
+                    (this.SourceHoldingEntitlementId != null &&
+                    this.SourceHoldingEntitlementId.Equals(input.SourceHoldingEntitlementId))
                 ) && 
                 (
                     this.CustodianAccount == input.CustodianAccount ||
@@ -932,6 +947,10 @@ namespace Lusid.Sdk.Model
                 if (this.SourceInstrumentEventId != null)
                 {
                     hashCode = (hashCode * 59) + this.SourceInstrumentEventId.GetHashCode();
+                }
+                if (this.SourceHoldingEntitlementId != null)
+                {
+                    hashCode = (hashCode * 59) + this.SourceHoldingEntitlementId.GetHashCode();
                 }
                 if (this.CustodianAccount != null)
                 {
