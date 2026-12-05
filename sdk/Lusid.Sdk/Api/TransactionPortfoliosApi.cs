@@ -848,6 +848,37 @@ namespace Lusid.Sdk.Api
         /// <returns>ApiResponse of CustodianAccount</returns>
         Lusid.Sdk.Client.ApiResponse<CustodianAccount> GetCustodianAccountWithHttpInfo(string scope, string code, string custodianAccountScope, string custodianAccountCode, DateTimeOrCutLabel? effectiveAt = default(DateTimeOrCutLabel?), DateTimeOffset? asAt = default(DateTimeOffset?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
+        /// [EXPERIMENTAL] GetCustodianAccountsByPortfolioIds: Get Custodian Accounts by Portfolio Ids
+        /// </summary>
+        /// <remarks>
+        /// Get the custodian accounts of up to 1,000 Transaction Portfolios. The response contains the custodian  accounts of each portfolio that has at least one, keyed by the portfolio&#39;s {scope}/{code}, along with the  nature of the failure for every other requested portfolio. Each requested portfolio appears in exactly  one of Values or Failed. Custodian accounts with a status of &#39;Inactive&#39; are returned with that status;  deleted custodian accounts are not returned.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="resourceId">The scope and code of each Transaction Portfolio to get custodian accounts for.              Duplicate ids are ignored.</param>
+        /// <param name="propertyKeys">A list of property keys from the &#39;CustodianAccount&#39; domain to decorate onto each Custodian Account.              These must have the format {domain}/{scope}/{code}, for example &#39;CustodianAccount/system/Name&#39;.              If no property keys are specified, it will return &#39;IsDefault&#39; and &#39;RelatedAccounts&#39; properties, if they exist. (optional)</param>
+        /// <param name="effectiveAt">The effective datetime or cut label at which to list the TimeVariant properties decorated on Custodian Accounts. Defaults to the current LUSID              system datetime if not specified. (optional)</param>
+        /// <param name="asAt">The asAt datetime at which to retrieve the custodian accounts. Defaults to              returning the latest version if not specified. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>GetCustodianAccountsByPortfolioIdsResponse</returns>
+        GetCustodianAccountsByPortfolioIdsResponse GetCustodianAccountsByPortfolioIds(List<ResourceId> resourceId, List<string>? propertyKeys = default(List<string>?), DateTimeOrCutLabel? effectiveAt = default(DateTimeOrCutLabel?), DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetCustodianAccountsByPortfolioIds: Get Custodian Accounts by Portfolio Ids
+        /// </summary>
+        /// <remarks>
+        /// Get the custodian accounts of up to 1,000 Transaction Portfolios. The response contains the custodian  accounts of each portfolio that has at least one, keyed by the portfolio&#39;s {scope}/{code}, along with the  nature of the failure for every other requested portfolio. Each requested portfolio appears in exactly  one of Values or Failed. Custodian accounts with a status of &#39;Inactive&#39; are returned with that status;  deleted custodian accounts are not returned.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="resourceId">The scope and code of each Transaction Portfolio to get custodian accounts for.              Duplicate ids are ignored.</param>
+        /// <param name="propertyKeys">A list of property keys from the &#39;CustodianAccount&#39; domain to decorate onto each Custodian Account.              These must have the format {domain}/{scope}/{code}, for example &#39;CustodianAccount/system/Name&#39;.              If no property keys are specified, it will return &#39;IsDefault&#39; and &#39;RelatedAccounts&#39; properties, if they exist. (optional)</param>
+        /// <param name="effectiveAt">The effective datetime or cut label at which to list the TimeVariant properties decorated on Custodian Accounts. Defaults to the current LUSID              system datetime if not specified. (optional)</param>
+        /// <param name="asAt">The asAt datetime at which to retrieve the custodian accounts. Defaults to              returning the latest version if not specified. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of GetCustodianAccountsByPortfolioIdsResponse</returns>
+        Lusid.Sdk.Client.ApiResponse<GetCustodianAccountsByPortfolioIdsResponse> GetCustodianAccountsByPortfolioIdsWithHttpInfo(List<ResourceId> resourceId, List<string>? propertyKeys = default(List<string>?), DateTimeOrCutLabel? effectiveAt = default(DateTimeOrCutLabel?), DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, ConfigurationOptions? opts = null);
+        /// <summary>
         /// GetDetails: Get details
         /// </summary>
         /// <remarks>
@@ -2874,6 +2905,39 @@ namespace Lusid.Sdk.Api
         /// <param name="opts">Options for this request.</param>
         /// <returns>Task of ApiResponse (CustodianAccount)</returns>
         System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<CustodianAccount>> GetCustodianAccountWithHttpInfoAsync(string scope, string code, string custodianAccountScope, string custodianAccountCode, DateTimeOrCutLabel? effectiveAt = default(DateTimeOrCutLabel?), DateTimeOffset? asAt = default(DateTimeOffset?), List<string>? propertyKeys = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+        /// <summary>
+        /// [EXPERIMENTAL] GetCustodianAccountsByPortfolioIds: Get Custodian Accounts by Portfolio Ids
+        /// </summary>
+        /// <remarks>
+        /// Get the custodian accounts of up to 1,000 Transaction Portfolios. The response contains the custodian  accounts of each portfolio that has at least one, keyed by the portfolio&#39;s {scope}/{code}, along with the  nature of the failure for every other requested portfolio. Each requested portfolio appears in exactly  one of Values or Failed. Custodian accounts with a status of &#39;Inactive&#39; are returned with that status;  deleted custodian accounts are not returned.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="resourceId">The scope and code of each Transaction Portfolio to get custodian accounts for.              Duplicate ids are ignored.</param>
+        /// <param name="propertyKeys">A list of property keys from the &#39;CustodianAccount&#39; domain to decorate onto each Custodian Account.              These must have the format {domain}/{scope}/{code}, for example &#39;CustodianAccount/system/Name&#39;.              If no property keys are specified, it will return &#39;IsDefault&#39; and &#39;RelatedAccounts&#39; properties, if they exist. (optional)</param>
+        /// <param name="effectiveAt">The effective datetime or cut label at which to list the TimeVariant properties decorated on Custodian Accounts. Defaults to the current LUSID              system datetime if not specified. (optional)</param>
+        /// <param name="asAt">The asAt datetime at which to retrieve the custodian accounts. Defaults to              returning the latest version if not specified. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of GetCustodianAccountsByPortfolioIdsResponse</returns>
+        System.Threading.Tasks.Task<GetCustodianAccountsByPortfolioIdsResponse> GetCustodianAccountsByPortfolioIdsAsync(List<ResourceId> resourceId, List<string>? propertyKeys = default(List<string>?), DateTimeOrCutLabel? effectiveAt = default(DateTimeOrCutLabel?), DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetCustodianAccountsByPortfolioIds: Get Custodian Accounts by Portfolio Ids
+        /// </summary>
+        /// <remarks>
+        /// Get the custodian accounts of up to 1,000 Transaction Portfolios. The response contains the custodian  accounts of each portfolio that has at least one, keyed by the portfolio&#39;s {scope}/{code}, along with the  nature of the failure for every other requested portfolio. Each requested portfolio appears in exactly  one of Values or Failed. Custodian accounts with a status of &#39;Inactive&#39; are returned with that status;  deleted custodian accounts are not returned.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="resourceId">The scope and code of each Transaction Portfolio to get custodian accounts for.              Duplicate ids are ignored.</param>
+        /// <param name="propertyKeys">A list of property keys from the &#39;CustodianAccount&#39; domain to decorate onto each Custodian Account.              These must have the format {domain}/{scope}/{code}, for example &#39;CustodianAccount/system/Name&#39;.              If no property keys are specified, it will return &#39;IsDefault&#39; and &#39;RelatedAccounts&#39; properties, if they exist. (optional)</param>
+        /// <param name="effectiveAt">The effective datetime or cut label at which to list the TimeVariant properties decorated on Custodian Accounts. Defaults to the current LUSID              system datetime if not specified. (optional)</param>
+        /// <param name="asAt">The asAt datetime at which to retrieve the custodian accounts. Defaults to              returning the latest version if not specified. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (GetCustodianAccountsByPortfolioIdsResponse)</returns>
+        System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<GetCustodianAccountsByPortfolioIdsResponse>> GetCustodianAccountsByPortfolioIdsWithHttpInfoAsync(List<ResourceId> resourceId, List<string>? propertyKeys = default(List<string>?), DateTimeOrCutLabel? effectiveAt = default(DateTimeOrCutLabel?), DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
         /// GetDetails: Get details
         /// </summary>
@@ -10873,6 +10937,257 @@ namespace Lusid.Sdk.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetCustodianAccount", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetCustodianAccountsByPortfolioIds: Get Custodian Accounts by Portfolio Ids Get the custodian accounts of up to 1,000 Transaction Portfolios. The response contains the custodian  accounts of each portfolio that has at least one, keyed by the portfolio&#39;s {scope}/{code}, along with the  nature of the failure for every other requested portfolio. Each requested portfolio appears in exactly  one of Values or Failed. Custodian accounts with a status of &#39;Inactive&#39; are returned with that status;  deleted custodian accounts are not returned.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="resourceId">The scope and code of each Transaction Portfolio to get custodian accounts for.              Duplicate ids are ignored.</param>
+        /// <param name="propertyKeys">A list of property keys from the &#39;CustodianAccount&#39; domain to decorate onto each Custodian Account.              These must have the format {domain}/{scope}/{code}, for example &#39;CustodianAccount/system/Name&#39;.              If no property keys are specified, it will return &#39;IsDefault&#39; and &#39;RelatedAccounts&#39; properties, if they exist. (optional)</param>
+        /// <param name="effectiveAt">The effective datetime or cut label at which to list the TimeVariant properties decorated on Custodian Accounts. Defaults to the current LUSID              system datetime if not specified. (optional)</param>
+        /// <param name="asAt">The asAt datetime at which to retrieve the custodian accounts. Defaults to              returning the latest version if not specified. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>GetCustodianAccountsByPortfolioIdsResponse</returns>
+        public GetCustodianAccountsByPortfolioIdsResponse GetCustodianAccountsByPortfolioIds(List<ResourceId> resourceId, List<string>? propertyKeys = default(List<string>?), DateTimeOrCutLabel? effectiveAt = default(DateTimeOrCutLabel?), DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            Lusid.Sdk.Client.ApiResponse<GetCustodianAccountsByPortfolioIdsResponse> localVarResponse = GetCustodianAccountsByPortfolioIdsWithHttpInfo(resourceId, propertyKeys, effectiveAt, asAt, opts: opts);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetCustodianAccountsByPortfolioIds: Get Custodian Accounts by Portfolio Ids Get the custodian accounts of up to 1,000 Transaction Portfolios. The response contains the custodian  accounts of each portfolio that has at least one, keyed by the portfolio&#39;s {scope}/{code}, along with the  nature of the failure for every other requested portfolio. Each requested portfolio appears in exactly  one of Values or Failed. Custodian accounts with a status of &#39;Inactive&#39; are returned with that status;  deleted custodian accounts are not returned.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="resourceId">The scope and code of each Transaction Portfolio to get custodian accounts for.              Duplicate ids are ignored.</param>
+        /// <param name="propertyKeys">A list of property keys from the &#39;CustodianAccount&#39; domain to decorate onto each Custodian Account.              These must have the format {domain}/{scope}/{code}, for example &#39;CustodianAccount/system/Name&#39;.              If no property keys are specified, it will return &#39;IsDefault&#39; and &#39;RelatedAccounts&#39; properties, if they exist. (optional)</param>
+        /// <param name="effectiveAt">The effective datetime or cut label at which to list the TimeVariant properties decorated on Custodian Accounts. Defaults to the current LUSID              system datetime if not specified. (optional)</param>
+        /// <param name="asAt">The asAt datetime at which to retrieve the custodian accounts. Defaults to              returning the latest version if not specified. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of GetCustodianAccountsByPortfolioIdsResponse</returns>
+        public Lusid.Sdk.Client.ApiResponse<GetCustodianAccountsByPortfolioIdsResponse> GetCustodianAccountsByPortfolioIdsWithHttpInfo(List<ResourceId> resourceId, List<string>? propertyKeys = default(List<string>?), DateTimeOrCutLabel? effectiveAt = default(DateTimeOrCutLabel?), DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'resourceId' is set
+            if (resourceId == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'resourceId' when calling TransactionPortfoliosApi->GetCustodianAccountsByPortfolioIds");
+            }
+
+            Lusid.Sdk.Client.RequestOptions localVarRequestOptions = new Lusid.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+                "application/json-patch+json",
+                "application/json",
+                "text/json",
+                "application/*+json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Lusid.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Lusid.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            if (propertyKeys != null)
+            {
+
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("multi", "propertyKeys", propertyKeys));
+            }
+            if (effectiveAt != null)
+            {
+
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "effectiveAt", effectiveAt));
+            }
+            if (asAt != null)
+            {
+
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "asAt", asAt));
+            }
+            localVarRequestOptions.Data = resourceId;
+
+            localVarRequestOptions.Operation = "TransactionPortfoliosApi.GetCustodianAccountsByPortfolioIds";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<GetCustodianAccountsByPortfolioIdsResponse>("/api/transactionportfolios/$getCustodianAccountsByPortfolioIds", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetCustodianAccountsByPortfolioIds", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetCustodianAccountsByPortfolioIds: Get Custodian Accounts by Portfolio Ids Get the custodian accounts of up to 1,000 Transaction Portfolios. The response contains the custodian  accounts of each portfolio that has at least one, keyed by the portfolio&#39;s {scope}/{code}, along with the  nature of the failure for every other requested portfolio. Each requested portfolio appears in exactly  one of Values or Failed. Custodian accounts with a status of &#39;Inactive&#39; are returned with that status;  deleted custodian accounts are not returned.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="resourceId">The scope and code of each Transaction Portfolio to get custodian accounts for.              Duplicate ids are ignored.</param>
+        /// <param name="propertyKeys">A list of property keys from the &#39;CustodianAccount&#39; domain to decorate onto each Custodian Account.              These must have the format {domain}/{scope}/{code}, for example &#39;CustodianAccount/system/Name&#39;.              If no property keys are specified, it will return &#39;IsDefault&#39; and &#39;RelatedAccounts&#39; properties, if they exist. (optional)</param>
+        /// <param name="effectiveAt">The effective datetime or cut label at which to list the TimeVariant properties decorated on Custodian Accounts. Defaults to the current LUSID              system datetime if not specified. (optional)</param>
+        /// <param name="asAt">The asAt datetime at which to retrieve the custodian accounts. Defaults to              returning the latest version if not specified. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of GetCustodianAccountsByPortfolioIdsResponse</returns>
+        public async System.Threading.Tasks.Task<GetCustodianAccountsByPortfolioIdsResponse> GetCustodianAccountsByPortfolioIdsAsync(List<ResourceId> resourceId, List<string>? propertyKeys = default(List<string>?), DateTimeOrCutLabel? effectiveAt = default(DateTimeOrCutLabel?), DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            Lusid.Sdk.Client.ApiResponse<GetCustodianAccountsByPortfolioIdsResponse> localVarResponse = await GetCustodianAccountsByPortfolioIdsWithHttpInfoAsync(resourceId, propertyKeys, effectiveAt, asAt, operationIndex, cancellationToken, opts).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetCustodianAccountsByPortfolioIds: Get Custodian Accounts by Portfolio Ids Get the custodian accounts of up to 1,000 Transaction Portfolios. The response contains the custodian  accounts of each portfolio that has at least one, keyed by the portfolio&#39;s {scope}/{code}, along with the  nature of the failure for every other requested portfolio. Each requested portfolio appears in exactly  one of Values or Failed. Custodian accounts with a status of &#39;Inactive&#39; are returned with that status;  deleted custodian accounts are not returned.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="resourceId">The scope and code of each Transaction Portfolio to get custodian accounts for.              Duplicate ids are ignored.</param>
+        /// <param name="propertyKeys">A list of property keys from the &#39;CustodianAccount&#39; domain to decorate onto each Custodian Account.              These must have the format {domain}/{scope}/{code}, for example &#39;CustodianAccount/system/Name&#39;.              If no property keys are specified, it will return &#39;IsDefault&#39; and &#39;RelatedAccounts&#39; properties, if they exist. (optional)</param>
+        /// <param name="effectiveAt">The effective datetime or cut label at which to list the TimeVariant properties decorated on Custodian Accounts. Defaults to the current LUSID              system datetime if not specified. (optional)</param>
+        /// <param name="asAt">The asAt datetime at which to retrieve the custodian accounts. Defaults to              returning the latest version if not specified. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (GetCustodianAccountsByPortfolioIdsResponse)</returns>
+        public async System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<GetCustodianAccountsByPortfolioIdsResponse>> GetCustodianAccountsByPortfolioIdsWithHttpInfoAsync(List<ResourceId> resourceId, List<string>? propertyKeys = default(List<string>?), DateTimeOrCutLabel? effectiveAt = default(DateTimeOrCutLabel?), DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'resourceId' is set
+            if (resourceId == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'resourceId' when calling TransactionPortfoliosApi->GetCustodianAccountsByPortfolioIds");
+            }
+
+
+            Lusid.Sdk.Client.RequestOptions localVarRequestOptions = new Lusid.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+                "application/json-patch+json", 
+                "application/json", 
+                "text/json", 
+                "application/*+json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Lusid.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Lusid.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            if (propertyKeys != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("multi", "propertyKeys", propertyKeys));
+            }
+            if (effectiveAt != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "effectiveAt", effectiveAt));
+            }
+            if (asAt != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "asAt", asAt));
+            }
+            localVarRequestOptions.Data = resourceId;
+
+            localVarRequestOptions.Operation = "TransactionPortfoliosApi.GetCustodianAccountsByPortfolioIds";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.PostAsync<GetCustodianAccountsByPortfolioIdsResponse>("/api/transactionportfolios/$getCustodianAccountsByPortfolioIds", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetCustodianAccountsByPortfolioIds", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;

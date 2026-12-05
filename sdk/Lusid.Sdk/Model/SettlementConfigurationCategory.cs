@@ -36,13 +36,17 @@ namespace Lusid.Sdk.Model
         /// <param name="calculateInLieuSettlementAmount">An optional flag that allows for the calculation of the in lieu amount for instructions with settlement category CashSettlement or DeferredCashReceipt, if it is not provided on the settlement instruction. Defaults to false if not specified..</param>
         /// <param name="methodOverride">methodOverride.</param>
         /// <param name="calculateTradeDateToSettlementFxPnL">An optional flag that allows for the calculation of the in lieu amount for instructions with settlement category CashSettlement or DeferredCashReceipt, if it is not provided on the settlement instruction. Defaults to false if not specified..</param>
-        public SettlementConfigurationCategory(string method = default(string), bool calculateInstructionToPortfolioRate = default(bool), bool calculateInLieuSettlementAmount = default(bool), SettlementConfigurationMethodOverride methodOverride = default(SettlementConfigurationMethodOverride), bool calculateTradeDateToSettlementFxPnL = default(bool))
+        /// <param name="tolerance">tolerance.</param>
+        /// <param name="differencesHandledBy">What handles a difference between the amount due and the amount settled. Can be set on DeferredCashReceipt only. Defaults to SettlementTolerance if not specified. A tolerance cannot be set with a value of WhtReclaimLifecycle. A value given when the portfolio is created is recorded as chosen. On an update, a value is recorded as chosen only if it differs from the one in force. Available values: SettlementTolerance, WhtReclaimLifecycle..</param>
+        public SettlementConfigurationCategory(string method = default(string), bool calculateInstructionToPortfolioRate = default(bool), bool calculateInLieuSettlementAmount = default(bool), SettlementConfigurationMethodOverride methodOverride = default(SettlementConfigurationMethodOverride), bool calculateTradeDateToSettlementFxPnL = default(bool), SettlementConfigurationTolerance tolerance = default(SettlementConfigurationTolerance), string differencesHandledBy = default(string))
         {
             this.Method = method;
             this.CalculateInstructionToPortfolioRate = calculateInstructionToPortfolioRate;
             this.CalculateInLieuSettlementAmount = calculateInLieuSettlementAmount;
             this.MethodOverride = methodOverride;
             this.CalculateTradeDateToSettlementFxPnL = calculateTradeDateToSettlementFxPnL;
+            this.Tolerance = tolerance;
+            this.DifferencesHandledBy = differencesHandledBy;
         }
 
         /// <summary>
@@ -80,6 +84,19 @@ namespace Lusid.Sdk.Model
         public bool CalculateTradeDateToSettlementFxPnL { get; set; }
 
         /// <summary>
+        /// Gets or Sets Tolerance
+        /// </summary>
+        [DataMember(Name = "tolerance", EmitDefaultValue = false)]
+        public SettlementConfigurationTolerance Tolerance { get; set; }
+
+        /// <summary>
+        /// What handles a difference between the amount due and the amount settled. Can be set on DeferredCashReceipt only. Defaults to SettlementTolerance if not specified. A tolerance cannot be set with a value of WhtReclaimLifecycle. A value given when the portfolio is created is recorded as chosen. On an update, a value is recorded as chosen only if it differs from the one in force. Available values: SettlementTolerance, WhtReclaimLifecycle.
+        /// </summary>
+        /// <value>What handles a difference between the amount due and the amount settled. Can be set on DeferredCashReceipt only. Defaults to SettlementTolerance if not specified. A tolerance cannot be set with a value of WhtReclaimLifecycle. A value given when the portfolio is created is recorded as chosen. On an update, a value is recorded as chosen only if it differs from the one in force. Available values: SettlementTolerance, WhtReclaimLifecycle.</value>
+        [DataMember(Name = "differencesHandledBy", EmitDefaultValue = true)]
+        public string DifferencesHandledBy { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -92,6 +109,8 @@ namespace Lusid.Sdk.Model
             sb.Append("  CalculateInLieuSettlementAmount: ").Append(CalculateInLieuSettlementAmount).Append("\n");
             sb.Append("  MethodOverride: ").Append(MethodOverride).Append("\n");
             sb.Append("  CalculateTradeDateToSettlementFxPnL: ").Append(CalculateTradeDateToSettlementFxPnL).Append("\n");
+            sb.Append("  Tolerance: ").Append(Tolerance).Append("\n");
+            sb.Append("  DifferencesHandledBy: ").Append(DifferencesHandledBy).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -148,6 +167,16 @@ namespace Lusid.Sdk.Model
                 (
                     this.CalculateTradeDateToSettlementFxPnL == input.CalculateTradeDateToSettlementFxPnL ||
                     this.CalculateTradeDateToSettlementFxPnL.Equals(input.CalculateTradeDateToSettlementFxPnL)
+                ) && 
+                (
+                    this.Tolerance == input.Tolerance ||
+                    (this.Tolerance != null &&
+                    this.Tolerance.Equals(input.Tolerance))
+                ) && 
+                (
+                    this.DifferencesHandledBy == input.DifferencesHandledBy ||
+                    (this.DifferencesHandledBy != null &&
+                    this.DifferencesHandledBy.Equals(input.DifferencesHandledBy))
                 );
         }
 
@@ -171,6 +200,14 @@ namespace Lusid.Sdk.Model
                     hashCode = (hashCode * 59) + this.MethodOverride.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.CalculateTradeDateToSettlementFxPnL.GetHashCode();
+                if (this.Tolerance != null)
+                {
+                    hashCode = (hashCode * 59) + this.Tolerance.GetHashCode();
+                }
+                if (this.DifferencesHandledBy != null)
+                {
+                    hashCode = (hashCode * 59) + this.DifferencesHandledBy.GetHashCode();
+                }
                 return hashCode;
             }
         }

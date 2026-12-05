@@ -822,6 +822,35 @@ namespace Lusid.Sdk.Api
         /// <returns>ApiResponse of PagedResourceListOfOrderBreachHistory</returns>
         Lusid.Sdk.Client.ApiResponse<PagedResourceListOfOrderBreachHistory> ListOrderBreachHistoryWithHttpInfo(DateTimeOffset? asAt = default(DateTimeOffset?), string? page = default(string?), int? limit = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
+        /// [EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete.
+        /// </summary>
+        /// <remarks>
+        /// Use this endpoint to end a Pending or Running run that is no longer being evaluated, recording why. The results  saved for it are kept, and its portfolio outcomes show which portfolios finished. A run that has already ended  is refused.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The run&#39;s scope.</param>
+        /// <param name="code">The run&#39;s code.</param>
+        /// <param name="markComplianceRunV3IncompleteRequest">Why the run is marked Incomplete.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ComplianceRunV3Info</returns>
+        ComplianceRunV3Info MarkComplianceRunV3Incomplete(string scope, string code, MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete.
+        /// </summary>
+        /// <remarks>
+        /// Use this endpoint to end a Pending or Running run that is no longer being evaluated, recording why. The results  saved for it are kept, and its portfolio outcomes show which portfolios finished. A run that has already ended  is refused.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The run&#39;s scope.</param>
+        /// <param name="code">The run&#39;s code.</param>
+        /// <param name="markComplianceRunV3IncompleteRequest">Why the run is marked Incomplete.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of ComplianceRunV3Info</returns>
+        Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Info> MarkComplianceRunV3IncompleteWithHttpInfo(string scope, string code, MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest, int operationIndex = 0, ConfigurationOptions? opts = null);
+        /// <summary>
         /// [EARLY ACCESS] RunCompliance: Run a compliance check.
         /// </summary>
         /// <remarks>
@@ -888,55 +917,30 @@ namespace Lusid.Sdk.Api
         /// <returns>ApiResponse of ComplianceRunInfoV2</returns>
         Lusid.Sdk.Client.ApiResponse<ComplianceRunInfoV2> RunCompliancePreviewWithHttpInfo(string runScope, string ruleScope, string recipeIdScope, string recipeIdCode, ComplianceRunConfiguration? complianceRunConfiguration = default(ComplianceRunConfiguration?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios.
+        /// [EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios.
         /// </summary>
         /// <remarks>
-        /// Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, valuing holdings with the supplied recipe, and return each rule&#39;s result.
+        /// Use this endpoint to evaluate one or more V3 compliance rules against one or more individual portfolios, each  evaluated on its own, valuing holdings with the supplied recipe. The Schedule picks a pre-trade run, which  includes each portfolio&#39;s live order flow, or a post-trade run, and only the rules whose schedule includes it are  evaluated. The run is saved Pending and evaluated in the background: poll GetComplianceRunV3 for its progress,  and list each portfolio&#39;s result with ListComplianceRunV3PortfolioResults as it is saved. A Test run never reads  the portfolios&#39; attached rules, raises no breach and affects no order.
         /// </remarks>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="runComplianceV3Request"> (optional)</param>
+        /// <param name="runComplianceV3Request">The rules and portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope              and the datetimes to evaluate at.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
-        /// <returns>ComplianceRunV3Response</returns>
-        ComplianceRunV3Response RunComplianceV3(RunComplianceV3Request? runComplianceV3Request = default(RunComplianceV3Request?), int operationIndex = 0, ConfigurationOptions? opts = null);
+        /// <returns>ComplianceRunV3Info</returns>
+        ComplianceRunV3Info RunComplianceV3Test(RunComplianceV3Request runComplianceV3Request, int operationIndex = 0, ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios.
+        /// [EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios.
         /// </summary>
         /// <remarks>
-        /// Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, valuing holdings with the supplied recipe, and return each rule&#39;s result.
+        /// Use this endpoint to evaluate one or more V3 compliance rules against one or more individual portfolios, each  evaluated on its own, valuing holdings with the supplied recipe. The Schedule picks a pre-trade run, which  includes each portfolio&#39;s live order flow, or a post-trade run, and only the rules whose schedule includes it are  evaluated. The run is saved Pending and evaluated in the background: poll GetComplianceRunV3 for its progress,  and list each portfolio&#39;s result with ListComplianceRunV3PortfolioResults as it is saved. A Test run never reads  the portfolios&#39; attached rules, raises no breach and affects no order.
         /// </remarks>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="runComplianceV3Request"> (optional)</param>
+        /// <param name="runComplianceV3Request">The rules and portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope              and the datetimes to evaluate at.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
-        /// <returns>ApiResponse of ComplianceRunV3Response</returns>
-        Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Response> RunComplianceV3WithHttpInfo(RunComplianceV3Request? runComplianceV3Request = default(RunComplianceV3Request?), int operationIndex = 0, ConfigurationOptions? opts = null);
-        /// <summary>
-        /// [EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios.
-        /// </summary>
-        /// <remarks>
-        /// Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, including each portfolio&#39;s live order flow (pre-trade), valuing holdings  with the supplied recipe, and return each rule&#39;s result.
-        /// </remarks>
-        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="runComplianceV3Request"> (optional)</param>
-        /// <param name="operationIndex">Index associated with the operation.</param>
-        /// <param name="opts">Options for this request.</param>
-        /// <returns>ComplianceRunV3Response</returns>
-        ComplianceRunV3Response RunComplianceV3PreTrade(RunComplianceV3Request? runComplianceV3Request = default(RunComplianceV3Request?), int operationIndex = 0, ConfigurationOptions? opts = null);
-
-        /// <summary>
-        /// [EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios.
-        /// </summary>
-        /// <remarks>
-        /// Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, including each portfolio&#39;s live order flow (pre-trade), valuing holdings  with the supplied recipe, and return each rule&#39;s result.
-        /// </remarks>
-        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="runComplianceV3Request"> (optional)</param>
-        /// <param name="operationIndex">Index associated with the operation.</param>
-        /// <param name="opts">Options for this request.</param>
-        /// <returns>ApiResponse of ComplianceRunV3Response</returns>
-        Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Response> RunComplianceV3PreTradeWithHttpInfo(RunComplianceV3Request? runComplianceV3Request = default(RunComplianceV3Request?), int operationIndex = 0, ConfigurationOptions? opts = null);
+        /// <returns>ApiResponse of ComplianceRunV3Info</returns>
+        Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Info> RunComplianceV3TestWithHttpInfo(RunComplianceV3Request runComplianceV3Request, int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
         /// [EARLY ACCESS] UpdateComplianceTemplate: Update a ComplianceRuleTemplate
         /// </summary>
@@ -1943,6 +1947,37 @@ namespace Lusid.Sdk.Api
         /// <returns>Task of ApiResponse (PagedResourceListOfOrderBreachHistory)</returns>
         System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<PagedResourceListOfOrderBreachHistory>> ListOrderBreachHistoryWithHttpInfoAsync(DateTimeOffset? asAt = default(DateTimeOffset?), string? page = default(string?), int? limit = default(int?), string? filter = default(string?), List<string>? sortBy = default(List<string>?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
+        /// [EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete.
+        /// </summary>
+        /// <remarks>
+        /// Use this endpoint to end a Pending or Running run that is no longer being evaluated, recording why. The results  saved for it are kept, and its portfolio outcomes show which portfolios finished. A run that has already ended  is refused.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The run&#39;s scope.</param>
+        /// <param name="code">The run&#39;s code.</param>
+        /// <param name="markComplianceRunV3IncompleteRequest">Why the run is marked Incomplete.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ComplianceRunV3Info</returns>
+        System.Threading.Tasks.Task<ComplianceRunV3Info> MarkComplianceRunV3IncompleteAsync(string scope, string code, MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete.
+        /// </summary>
+        /// <remarks>
+        /// Use this endpoint to end a Pending or Running run that is no longer being evaluated, recording why. The results  saved for it are kept, and its portfolio outcomes show which portfolios finished. A run that has already ended  is refused.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The run&#39;s scope.</param>
+        /// <param name="code">The run&#39;s code.</param>
+        /// <param name="markComplianceRunV3IncompleteRequest">Why the run is marked Incomplete.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (ComplianceRunV3Info)</returns>
+        System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Info>> MarkComplianceRunV3IncompleteWithHttpInfoAsync(string scope, string code, MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+        /// <summary>
         /// [EARLY ACCESS] RunCompliance: Run a compliance check.
         /// </summary>
         /// <remarks>
@@ -2013,59 +2048,32 @@ namespace Lusid.Sdk.Api
         /// <returns>Task of ApiResponse (ComplianceRunInfoV2)</returns>
         System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<ComplianceRunInfoV2>> RunCompliancePreviewWithHttpInfoAsync(string runScope, string ruleScope, string recipeIdScope, string recipeIdCode, ComplianceRunConfiguration? complianceRunConfiguration = default(ComplianceRunConfiguration?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
-        /// [EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios.
+        /// [EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios.
         /// </summary>
         /// <remarks>
-        /// Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, valuing holdings with the supplied recipe, and return each rule&#39;s result.
+        /// Use this endpoint to evaluate one or more V3 compliance rules against one or more individual portfolios, each  evaluated on its own, valuing holdings with the supplied recipe. The Schedule picks a pre-trade run, which  includes each portfolio&#39;s live order flow, or a post-trade run, and only the rules whose schedule includes it are  evaluated. The run is saved Pending and evaluated in the background: poll GetComplianceRunV3 for its progress,  and list each portfolio&#39;s result with ListComplianceRunV3PortfolioResults as it is saved. A Test run never reads  the portfolios&#39; attached rules, raises no breach and affects no order.
         /// </remarks>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="runComplianceV3Request"> (optional)</param>
+        /// <param name="runComplianceV3Request">The rules and portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope              and the datetimes to evaluate at.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
-        /// <returns>Task of ComplianceRunV3Response</returns>
-        System.Threading.Tasks.Task<ComplianceRunV3Response> RunComplianceV3Async(RunComplianceV3Request? runComplianceV3Request = default(RunComplianceV3Request?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+        /// <returns>Task of ComplianceRunV3Info</returns>
+        System.Threading.Tasks.Task<ComplianceRunV3Info> RunComplianceV3TestAsync(RunComplianceV3Request runComplianceV3Request, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
 
         /// <summary>
-        /// [EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios.
+        /// [EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios.
         /// </summary>
         /// <remarks>
-        /// Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, valuing holdings with the supplied recipe, and return each rule&#39;s result.
+        /// Use this endpoint to evaluate one or more V3 compliance rules against one or more individual portfolios, each  evaluated on its own, valuing holdings with the supplied recipe. The Schedule picks a pre-trade run, which  includes each portfolio&#39;s live order flow, or a post-trade run, and only the rules whose schedule includes it are  evaluated. The run is saved Pending and evaluated in the background: poll GetComplianceRunV3 for its progress,  and list each portfolio&#39;s result with ListComplianceRunV3PortfolioResults as it is saved. A Test run never reads  the portfolios&#39; attached rules, raises no breach and affects no order.
         /// </remarks>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="runComplianceV3Request"> (optional)</param>
+        /// <param name="runComplianceV3Request">The rules and portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope              and the datetimes to evaluate at.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
-        /// <returns>Task of ApiResponse (ComplianceRunV3Response)</returns>
-        System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Response>> RunComplianceV3WithHttpInfoAsync(RunComplianceV3Request? runComplianceV3Request = default(RunComplianceV3Request?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
-        /// <summary>
-        /// [EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios.
-        /// </summary>
-        /// <remarks>
-        /// Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, including each portfolio&#39;s live order flow (pre-trade), valuing holdings  with the supplied recipe, and return each rule&#39;s result.
-        /// </remarks>
-        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="runComplianceV3Request"> (optional)</param>
-        /// <param name="operationIndex">Index associated with the operation.</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <param name="opts">Options for this request.</param>
-        /// <returns>Task of ComplianceRunV3Response</returns>
-        System.Threading.Tasks.Task<ComplianceRunV3Response> RunComplianceV3PreTradeAsync(RunComplianceV3Request? runComplianceV3Request = default(RunComplianceV3Request?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
-
-        /// <summary>
-        /// [EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios.
-        /// </summary>
-        /// <remarks>
-        /// Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, including each portfolio&#39;s live order flow (pre-trade), valuing holdings  with the supplied recipe, and return each rule&#39;s result.
-        /// </remarks>
-        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="runComplianceV3Request"> (optional)</param>
-        /// <param name="operationIndex">Index associated with the operation.</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <param name="opts">Options for this request.</param>
-        /// <returns>Task of ApiResponse (ComplianceRunV3Response)</returns>
-        System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Response>> RunComplianceV3PreTradeWithHttpInfoAsync(RunComplianceV3Request? runComplianceV3Request = default(RunComplianceV3Request?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+        /// <returns>Task of ApiResponse (ComplianceRunV3Info)</returns>
+        System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Info>> RunComplianceV3TestWithHttpInfoAsync(RunComplianceV3Request runComplianceV3Request, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
         /// [EARLY ACCESS] UpdateComplianceTemplate: Update a ComplianceRuleTemplate
         /// </summary>
@@ -8642,6 +8650,254 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
+        /// [EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete. Use this endpoint to end a Pending or Running run that is no longer being evaluated, recording why. The results  saved for it are kept, and its portfolio outcomes show which portfolios finished. A run that has already ended  is refused.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The run&#39;s scope.</param>
+        /// <param name="code">The run&#39;s code.</param>
+        /// <param name="markComplianceRunV3IncompleteRequest">Why the run is marked Incomplete.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ComplianceRunV3Info</returns>
+        public ComplianceRunV3Info MarkComplianceRunV3Incomplete(string scope, string code, MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest, int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Info> localVarResponse = MarkComplianceRunV3IncompleteWithHttpInfo(scope, code, markComplianceRunV3IncompleteRequest, opts: opts);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete. Use this endpoint to end a Pending or Running run that is no longer being evaluated, recording why. The results  saved for it are kept, and its portfolio outcomes show which portfolios finished. A run that has already ended  is refused.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The run&#39;s scope.</param>
+        /// <param name="code">The run&#39;s code.</param>
+        /// <param name="markComplianceRunV3IncompleteRequest">Why the run is marked Incomplete.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of ComplianceRunV3Info</returns>
+        public Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Info> MarkComplianceRunV3IncompleteWithHttpInfo(string scope, string code, MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest, int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'scope' is set
+            if (scope == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'scope' when calling ComplianceApi->MarkComplianceRunV3Incomplete");
+            }
+
+            // verify the required parameter 'code' is set
+            if (code == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'code' when calling ComplianceApi->MarkComplianceRunV3Incomplete");
+            }
+
+            // verify the required parameter 'markComplianceRunV3IncompleteRequest' is set
+            if (markComplianceRunV3IncompleteRequest == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'markComplianceRunV3IncompleteRequest' when calling ComplianceApi->MarkComplianceRunV3Incomplete");
+            }
+
+            Lusid.Sdk.Client.RequestOptions localVarRequestOptions = new Lusid.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+                "application/json-patch+json",
+                "application/json",
+                "text/json",
+                "application/*+json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Lusid.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Lusid.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("scope", Lusid.Sdk.Client.ClientUtils.ParameterToString(scope)); // path parameter
+            localVarRequestOptions.PathParameters.Add("code", Lusid.Sdk.Client.ClientUtils.ParameterToString(code)); // path parameter
+            localVarRequestOptions.Data = markComplianceRunV3IncompleteRequest;
+
+            localVarRequestOptions.Operation = "ComplianceApi.MarkComplianceRunV3Incomplete";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ComplianceRunV3Info>("/api/compliance/v3/runs/{scope}/{code}/$markincomplete", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MarkComplianceRunV3Incomplete", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete. Use this endpoint to end a Pending or Running run that is no longer being evaluated, recording why. The results  saved for it are kept, and its portfolio outcomes show which portfolios finished. A run that has already ended  is refused.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The run&#39;s scope.</param>
+        /// <param name="code">The run&#39;s code.</param>
+        /// <param name="markComplianceRunV3IncompleteRequest">Why the run is marked Incomplete.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ComplianceRunV3Info</returns>
+        public async System.Threading.Tasks.Task<ComplianceRunV3Info> MarkComplianceRunV3IncompleteAsync(string scope, string code, MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Info> localVarResponse = await MarkComplianceRunV3IncompleteWithHttpInfoAsync(scope, code, markComplianceRunV3IncompleteRequest, operationIndex, cancellationToken, opts).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete. Use this endpoint to end a Pending or Running run that is no longer being evaluated, recording why. The results  saved for it are kept, and its portfolio outcomes show which portfolios finished. A run that has already ended  is refused.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scope">The run&#39;s scope.</param>
+        /// <param name="code">The run&#39;s code.</param>
+        /// <param name="markComplianceRunV3IncompleteRequest">Why the run is marked Incomplete.</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (ComplianceRunV3Info)</returns>
+        public async System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Info>> MarkComplianceRunV3IncompleteWithHttpInfoAsync(string scope, string code, MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'scope' is set
+            if (scope == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'scope' when calling ComplianceApi->MarkComplianceRunV3Incomplete");
+            }
+
+            // verify the required parameter 'code' is set
+            if (code == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'code' when calling ComplianceApi->MarkComplianceRunV3Incomplete");
+            }
+
+            // verify the required parameter 'markComplianceRunV3IncompleteRequest' is set
+            if (markComplianceRunV3IncompleteRequest == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'markComplianceRunV3IncompleteRequest' when calling ComplianceApi->MarkComplianceRunV3Incomplete");
+            }
+
+
+            Lusid.Sdk.Client.RequestOptions localVarRequestOptions = new Lusid.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+                "application/json-patch+json", 
+                "application/json", 
+                "text/json", 
+                "application/*+json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Lusid.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Lusid.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("scope", Lusid.Sdk.Client.ClientUtils.ParameterToString(scope)); // path parameter
+            localVarRequestOptions.PathParameters.Add("code", Lusid.Sdk.Client.ClientUtils.ParameterToString(code)); // path parameter
+            localVarRequestOptions.Data = markComplianceRunV3IncompleteRequest;
+
+            localVarRequestOptions.Operation = "ComplianceApi.MarkComplianceRunV3Incomplete";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ComplianceRunV3Info>("/api/compliance/v3/runs/{scope}/{code}/$markincomplete", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("MarkComplianceRunV3Incomplete", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// [EARLY ACCESS] RunCompliance: Run a compliance check. Use this endpoint to run a compliance check using rules from a specific scope.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
@@ -9178,29 +9434,35 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios. Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, valuing holdings with the supplied recipe, and return each rule&#39;s result.
+        /// [EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios. Use this endpoint to evaluate one or more V3 compliance rules against one or more individual portfolios, each  evaluated on its own, valuing holdings with the supplied recipe. The Schedule picks a pre-trade run, which  includes each portfolio&#39;s live order flow, or a post-trade run, and only the rules whose schedule includes it are  evaluated. The run is saved Pending and evaluated in the background: poll GetComplianceRunV3 for its progress,  and list each portfolio&#39;s result with ListComplianceRunV3PortfolioResults as it is saved. A Test run never reads  the portfolios&#39; attached rules, raises no breach and affects no order.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="runComplianceV3Request"> (optional)</param>
+        /// <param name="runComplianceV3Request">The rules and portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope              and the datetimes to evaluate at.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
-        /// <returns>ComplianceRunV3Response</returns>
-        public ComplianceRunV3Response RunComplianceV3(RunComplianceV3Request? runComplianceV3Request = default(RunComplianceV3Request?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        /// <returns>ComplianceRunV3Info</returns>
+        public ComplianceRunV3Info RunComplianceV3Test(RunComplianceV3Request runComplianceV3Request, int operationIndex = 0, ConfigurationOptions? opts = null)
         {
-            Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Response> localVarResponse = RunComplianceV3WithHttpInfo(runComplianceV3Request, opts: opts);
+            Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Info> localVarResponse = RunComplianceV3TestWithHttpInfo(runComplianceV3Request, opts: opts);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios. Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, valuing holdings with the supplied recipe, and return each rule&#39;s result.
+        /// [EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios. Use this endpoint to evaluate one or more V3 compliance rules against one or more individual portfolios, each  evaluated on its own, valuing holdings with the supplied recipe. The Schedule picks a pre-trade run, which  includes each portfolio&#39;s live order flow, or a post-trade run, and only the rules whose schedule includes it are  evaluated. The run is saved Pending and evaluated in the background: poll GetComplianceRunV3 for its progress,  and list each portfolio&#39;s result with ListComplianceRunV3PortfolioResults as it is saved. A Test run never reads  the portfolios&#39; attached rules, raises no breach and affects no order.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="runComplianceV3Request"> (optional)</param>
+        /// <param name="runComplianceV3Request">The rules and portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope              and the datetimes to evaluate at.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
-        /// <returns>ApiResponse of ComplianceRunV3Response</returns>
-        public Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Response> RunComplianceV3WithHttpInfo(RunComplianceV3Request? runComplianceV3Request = default(RunComplianceV3Request?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        /// <returns>ApiResponse of ComplianceRunV3Info</returns>
+        public Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Info> RunComplianceV3TestWithHttpInfo(RunComplianceV3Request runComplianceV3Request, int operationIndex = 0, ConfigurationOptions? opts = null)
         {
+            // verify the required parameter 'runComplianceV3Request' is set
+            if (runComplianceV3Request == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'runComplianceV3Request' when calling ComplianceApi->RunComplianceV3Test");
+            }
+
             Lusid.Sdk.Client.RequestOptions localVarRequestOptions = new Lusid.Sdk.Client.RequestOptions();
 
             if (opts is { TimeoutMs: not null })
@@ -9241,7 +9503,7 @@ namespace Lusid.Sdk.Api
 
             localVarRequestOptions.Data = runComplianceV3Request;
 
-            localVarRequestOptions.Operation = "ComplianceApi.RunComplianceV3";
+            localVarRequestOptions.Operation = "ComplianceApi.RunComplianceV3Test";
             localVarRequestOptions.OperationIndex = operationIndex;
 
             // authentication (oauth2) required
@@ -9262,10 +9524,10 @@ namespace Lusid.Sdk.Api
             }
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<ComplianceRunV3Response>("/api/compliance/v3/runs", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ComplianceRunV3Info>("/api/compliance/v3/runs/$test", localVarRequestOptions, this.Configuration);
             if (this.ExceptionFactory != null)
             {
-                Exception _exception = this.ExceptionFactory("RunComplianceV3", localVarResponse);
+                Exception _exception = this.ExceptionFactory("RunComplianceV3Test", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;
@@ -9276,31 +9538,37 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios. Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, valuing holdings with the supplied recipe, and return each rule&#39;s result.
+        /// [EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios. Use this endpoint to evaluate one or more V3 compliance rules against one or more individual portfolios, each  evaluated on its own, valuing holdings with the supplied recipe. The Schedule picks a pre-trade run, which  includes each portfolio&#39;s live order flow, or a post-trade run, and only the rules whose schedule includes it are  evaluated. The run is saved Pending and evaluated in the background: poll GetComplianceRunV3 for its progress,  and list each portfolio&#39;s result with ListComplianceRunV3PortfolioResults as it is saved. A Test run never reads  the portfolios&#39; attached rules, raises no breach and affects no order.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="runComplianceV3Request"> (optional)</param>
+        /// <param name="runComplianceV3Request">The rules and portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope              and the datetimes to evaluate at.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
-        /// <returns>Task of ComplianceRunV3Response</returns>
-        public async System.Threading.Tasks.Task<ComplianceRunV3Response> RunComplianceV3Async(RunComplianceV3Request? runComplianceV3Request = default(RunComplianceV3Request?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        /// <returns>Task of ComplianceRunV3Info</returns>
+        public async System.Threading.Tasks.Task<ComplianceRunV3Info> RunComplianceV3TestAsync(RunComplianceV3Request runComplianceV3Request, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
         {
-            Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Response> localVarResponse = await RunComplianceV3WithHttpInfoAsync(runComplianceV3Request, operationIndex, cancellationToken, opts).ConfigureAwait(false);
+            Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Info> localVarResponse = await RunComplianceV3TestWithHttpInfoAsync(runComplianceV3Request, operationIndex, cancellationToken, opts).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// [EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios. Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, valuing holdings with the supplied recipe, and return each rule&#39;s result.
+        /// [EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios. Use this endpoint to evaluate one or more V3 compliance rules against one or more individual portfolios, each  evaluated on its own, valuing holdings with the supplied recipe. The Schedule picks a pre-trade run, which  includes each portfolio&#39;s live order flow, or a post-trade run, and only the rules whose schedule includes it are  evaluated. The run is saved Pending and evaluated in the background: poll GetComplianceRunV3 for its progress,  and list each portfolio&#39;s result with ListComplianceRunV3PortfolioResults as it is saved. A Test run never reads  the portfolios&#39; attached rules, raises no breach and affects no order.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="runComplianceV3Request"> (optional)</param>
+        /// <param name="runComplianceV3Request">The rules and portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope              and the datetimes to evaluate at.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
-        /// <returns>Task of ApiResponse (ComplianceRunV3Response)</returns>
-        public async System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Response>> RunComplianceV3WithHttpInfoAsync(RunComplianceV3Request? runComplianceV3Request = default(RunComplianceV3Request?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        /// <returns>Task of ApiResponse (ComplianceRunV3Info)</returns>
+        public async System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Info>> RunComplianceV3TestWithHttpInfoAsync(RunComplianceV3Request runComplianceV3Request, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
         {
+            // verify the required parameter 'runComplianceV3Request' is set
+            if (runComplianceV3Request == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'runComplianceV3Request' when calling ComplianceApi->RunComplianceV3Test");
+            }
+
 
             Lusid.Sdk.Client.RequestOptions localVarRequestOptions = new Lusid.Sdk.Client.RequestOptions();
 
@@ -9342,7 +9610,7 @@ namespace Lusid.Sdk.Api
 
             localVarRequestOptions.Data = runComplianceV3Request;
 
-            localVarRequestOptions.Operation = "ComplianceApi.RunComplianceV3";
+            localVarRequestOptions.Operation = "ComplianceApi.RunComplianceV3Test";
             localVarRequestOptions.OperationIndex = operationIndex;
 
             // authentication (oauth2) required
@@ -9363,211 +9631,11 @@ namespace Lusid.Sdk.Api
             }
 
             // make the HTTP request
-            var localVarResponse = await this.AsynchronousClient.PostAsync<ComplianceRunV3Response>("/api/compliance/v3/runs", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ComplianceRunV3Info>("/api/compliance/v3/runs/$test", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
-                Exception _exception = this.ExceptionFactory("RunComplianceV3", localVarResponse);
-                if (_exception != null)
-                {
-                    throw _exception;
-                }
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// [EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios. Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, including each portfolio&#39;s live order flow (pre-trade), valuing holdings  with the supplied recipe, and return each rule&#39;s result.
-        /// </summary>
-        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="runComplianceV3Request"> (optional)</param>
-        /// <param name="operationIndex">Index associated with the operation.</param>
-        /// <param name="opts">Options for this request.</param>
-        /// <returns>ComplianceRunV3Response</returns>
-        public ComplianceRunV3Response RunComplianceV3PreTrade(RunComplianceV3Request? runComplianceV3Request = default(RunComplianceV3Request?), int operationIndex = 0, ConfigurationOptions? opts = null)
-        {
-            Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Response> localVarResponse = RunComplianceV3PreTradeWithHttpInfo(runComplianceV3Request, opts: opts);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// [EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios. Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, including each portfolio&#39;s live order flow (pre-trade), valuing holdings  with the supplied recipe, and return each rule&#39;s result.
-        /// </summary>
-        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="runComplianceV3Request"> (optional)</param>
-        /// <param name="operationIndex">Index associated with the operation.</param>
-        /// <param name="opts">Options for this request.</param>
-        /// <returns>ApiResponse of ComplianceRunV3Response</returns>
-        public Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Response> RunComplianceV3PreTradeWithHttpInfo(RunComplianceV3Request? runComplianceV3Request = default(RunComplianceV3Request?), int operationIndex = 0, ConfigurationOptions? opts = null)
-        {
-            Lusid.Sdk.Client.RequestOptions localVarRequestOptions = new Lusid.Sdk.Client.RequestOptions();
-
-            if (opts is { TimeoutMs: not null })
-            {
-                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
-            }
-            
-            if (opts is { RateLimitRetries: not null })
-            {
-                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
-            }
-
-            string[] _contentTypes = new string[] {
-                "application/json-patch+json",
-                "application/json",
-                "text/json",
-                "application/*+json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "text/plain",
-                "application/json",
-                "text/json"
-            };
-
-            var localVarContentType = Lusid.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null)
-            {
-                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-            }
-
-            var localVarAccept = Lusid.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null)
-            {
-                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-            }
-
-            localVarRequestOptions.Data = runComplianceV3Request;
-
-            localVarRequestOptions.Operation = "ComplianceApi.RunComplianceV3PreTrade";
-            localVarRequestOptions.OperationIndex = operationIndex;
-
-            // authentication (oauth2) required
-            // oauth required
-            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
-            {
-                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
-                {
-                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
-                }
-                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
-                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
-                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
-                         this.Configuration.OAuthFlow != null)
-                {
-                    localVarRequestOptions.OAuth = true;
-                }
-            }
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<ComplianceRunV3Response>("/api/compliance/v3/runs/$pretrade", localVarRequestOptions, this.Configuration);
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("RunComplianceV3PreTrade", localVarResponse);
-                if (_exception != null)
-                {
-                    throw _exception;
-                }
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// [EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios. Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, including each portfolio&#39;s live order flow (pre-trade), valuing holdings  with the supplied recipe, and return each rule&#39;s result.
-        /// </summary>
-        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="runComplianceV3Request"> (optional)</param>
-        /// <param name="operationIndex">Index associated with the operation.</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <param name="opts">Options for this request.</param>
-        /// <returns>Task of ComplianceRunV3Response</returns>
-        public async System.Threading.Tasks.Task<ComplianceRunV3Response> RunComplianceV3PreTradeAsync(RunComplianceV3Request? runComplianceV3Request = default(RunComplianceV3Request?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
-        {
-            Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Response> localVarResponse = await RunComplianceV3PreTradeWithHttpInfoAsync(runComplianceV3Request, operationIndex, cancellationToken, opts).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// [EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios. Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, including each portfolio&#39;s live order flow (pre-trade), valuing holdings  with the supplied recipe, and return each rule&#39;s result.
-        /// </summary>
-        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="runComplianceV3Request"> (optional)</param>
-        /// <param name="operationIndex">Index associated with the operation.</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <param name="opts">Options for this request.</param>
-        /// <returns>Task of ApiResponse (ComplianceRunV3Response)</returns>
-        public async System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Response>> RunComplianceV3PreTradeWithHttpInfoAsync(RunComplianceV3Request? runComplianceV3Request = default(RunComplianceV3Request?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
-        {
-
-            Lusid.Sdk.Client.RequestOptions localVarRequestOptions = new Lusid.Sdk.Client.RequestOptions();
-
-            if (opts is { TimeoutMs: not null })
-            {
-                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
-            }
-            
-            if (opts is { RateLimitRetries: not null })
-            {
-                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
-            }
-
-            string[] _contentTypes = new string[] {
-                "application/json-patch+json", 
-                "application/json", 
-                "text/json", 
-                "application/*+json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "text/plain",
-                "application/json",
-                "text/json"
-            };
-
-            var localVarContentType = Lusid.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null)
-            {
-                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-            }
-
-            var localVarAccept = Lusid.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null)
-            {
-                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-            }
-
-            localVarRequestOptions.Data = runComplianceV3Request;
-
-            localVarRequestOptions.Operation = "ComplianceApi.RunComplianceV3PreTrade";
-            localVarRequestOptions.OperationIndex = operationIndex;
-
-            // authentication (oauth2) required
-            // oauth required
-            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
-            {
-                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
-                {
-                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
-                }
-                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
-                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
-                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
-                         this.Configuration.OAuthFlow != null)
-                {
-                    localVarRequestOptions.OAuth = true;
-                }
-            }
-
-            // make the HTTP request
-            var localVarResponse = await this.AsynchronousClient.PostAsync<ComplianceRunV3Response>("/api/compliance/v3/runs/$pretrade", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("RunComplianceV3PreTrade", localVarResponse);
+                Exception _exception = this.ExceptionFactory("RunComplianceV3Test", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;

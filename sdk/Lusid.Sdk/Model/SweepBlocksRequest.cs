@@ -23,7 +23,7 @@ using OpenAPIDateConverter = Lusid.Sdk.Client.OpenAPIDateConverter;
 namespace Lusid.Sdk.Model
 {
     /// <summary>
-    /// A request to sweep specified blocks.
+    /// A request to sweep blocks, either those specified or all unswept blocks.
     /// </summary>
     [DataContract(Name = "SweepBlocksRequest")]
     public partial class SweepBlocksRequest : IEquatable<SweepBlocksRequest>, IValidatableObject
@@ -36,37 +36,41 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="SweepBlocksRequest" /> class.
         /// </summary>
-        /// <param name="blockIds">The identifiers of the blocks to sweep. (required).</param>
-        /// <param name="latestAllowableModificationTime">Timestamp, cut label or tenor. A block can only be swept if none of its executions or allocations were modified after this time. A tenor is relative to the current time, for example &#39;1D&#39; means one day ago. A business day tenor, for example &#39;1BD&#39;, requires calendarId. A tenor cannot go back further than 1 January 1900. For more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid) (required).</param>
+        /// <param name="blockIds">The identifiers of the blocks to sweep. Required unless sweepAll is true, and must not be provided when it is..</param>
+        /// <param name="sweepAll">When true, sweep all unswept blocks. It cannot be set to true when blockIds are set..</param>
+        /// <param name="latestAllowableModificationTime">Timestamp, cut label or tenor. A block can only be swept if it was created, and none of its executions or allocations were modified, at or before this time. A tenor is relative to the current time, for example &#39;1D&#39; means one day ago. A business day tenor, for example &#39;1BD&#39;, requires calendarId. A tenor cannot go back further than 1 January 1900. For more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid) (required).</param>
         /// <param name="calendarId">calendarId.</param>
-        public SweepBlocksRequest(List<ResourceId> blockIds = default(List<ResourceId>), string latestAllowableModificationTime = default(string), ResourceId calendarId = default(ResourceId))
+        public SweepBlocksRequest(List<ResourceId> blockIds = default(List<ResourceId>), bool? sweepAll = default(bool?), string latestAllowableModificationTime = default(string), ResourceId calendarId = default(ResourceId))
         {
-            // to ensure "blockIds" is required (not null)
-            if (blockIds == null)
-            {
-                throw new ArgumentNullException("blockIds is a required property for SweepBlocksRequest and cannot be null");
-            }
-            this.BlockIds = blockIds;
             // to ensure "latestAllowableModificationTime" is required (not null)
             if (latestAllowableModificationTime == null)
             {
                 throw new ArgumentNullException("latestAllowableModificationTime is a required property for SweepBlocksRequest and cannot be null");
             }
             this.LatestAllowableModificationTime = latestAllowableModificationTime;
+            this.BlockIds = blockIds;
+            this.SweepAll = sweepAll;
             this.CalendarId = calendarId;
         }
 
         /// <summary>
-        /// The identifiers of the blocks to sweep.
+        /// The identifiers of the blocks to sweep. Required unless sweepAll is true, and must not be provided when it is.
         /// </summary>
-        /// <value>The identifiers of the blocks to sweep.</value>
-        [DataMember(Name = "blockIds", IsRequired = true, EmitDefaultValue = true)]
+        /// <value>The identifiers of the blocks to sweep. Required unless sweepAll is true, and must not be provided when it is.</value>
+        [DataMember(Name = "blockIds", EmitDefaultValue = true)]
         public List<ResourceId> BlockIds { get; set; }
 
         /// <summary>
-        /// Timestamp, cut label or tenor. A block can only be swept if none of its executions or allocations were modified after this time. A tenor is relative to the current time, for example &#39;1D&#39; means one day ago. A business day tenor, for example &#39;1BD&#39;, requires calendarId. A tenor cannot go back further than 1 January 1900. For more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid)
+        /// When true, sweep all unswept blocks. It cannot be set to true when blockIds are set.
         /// </summary>
-        /// <value>Timestamp, cut label or tenor. A block can only be swept if none of its executions or allocations were modified after this time. A tenor is relative to the current time, for example &#39;1D&#39; means one day ago. A business day tenor, for example &#39;1BD&#39;, requires calendarId. A tenor cannot go back further than 1 January 1900. For more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid)</value>
+        /// <value>When true, sweep all unswept blocks. It cannot be set to true when blockIds are set.</value>
+        [DataMember(Name = "sweepAll", EmitDefaultValue = true)]
+        public bool? SweepAll { get; set; }
+
+        /// <summary>
+        /// Timestamp, cut label or tenor. A block can only be swept if it was created, and none of its executions or allocations were modified, at or before this time. A tenor is relative to the current time, for example &#39;1D&#39; means one day ago. A business day tenor, for example &#39;1BD&#39;, requires calendarId. A tenor cannot go back further than 1 January 1900. For more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid)
+        /// </summary>
+        /// <value>Timestamp, cut label or tenor. A block can only be swept if it was created, and none of its executions or allocations were modified, at or before this time. A tenor is relative to the current time, for example &#39;1D&#39; means one day ago. A business day tenor, for example &#39;1BD&#39;, requires calendarId. A tenor cannot go back further than 1 January 1900. For more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid)</value>
         [DataMember(Name = "latestAllowableModificationTime", IsRequired = true, EmitDefaultValue = true)]
         public string LatestAllowableModificationTime { get; set; }
 
@@ -85,6 +89,7 @@ namespace Lusid.Sdk.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class SweepBlocksRequest {\n");
             sb.Append("  BlockIds: ").Append(BlockIds).Append("\n");
+            sb.Append("  SweepAll: ").Append(SweepAll).Append("\n");
             sb.Append("  LatestAllowableModificationTime: ").Append(LatestAllowableModificationTime).Append("\n");
             sb.Append("  CalendarId: ").Append(CalendarId).Append("\n");
             sb.Append("}\n");
@@ -129,6 +134,11 @@ namespace Lusid.Sdk.Model
                     this.BlockIds.SequenceEqual(input.BlockIds)
                 ) && 
                 (
+                    this.SweepAll == input.SweepAll ||
+                    (this.SweepAll != null &&
+                    this.SweepAll.Equals(input.SweepAll))
+                ) && 
+                (
                     this.LatestAllowableModificationTime == input.LatestAllowableModificationTime ||
                     (this.LatestAllowableModificationTime != null &&
                     this.LatestAllowableModificationTime.Equals(input.LatestAllowableModificationTime))
@@ -152,6 +162,10 @@ namespace Lusid.Sdk.Model
                 if (this.BlockIds != null)
                 {
                     hashCode = (hashCode * 59) + this.BlockIds.GetHashCode();
+                }
+                if (this.SweepAll != null)
+                {
+                    hashCode = (hashCode * 59) + this.SweepAll.GetHashCode();
                 }
                 if (this.LatestAllowableModificationTime != null)
                 {

@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **InstrumentEventConfiguration** | [**InstrumentEventConfiguration**](InstrumentEventConfiguration.md) |  | [optional] 
 **AmortisationRuleSetId** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **TaxLotSelectionCostBasis** | **string** | The cost figure that cost-referencing accounting methods evaluate when selecting tax lots for a disposal. This can be: Cost or AmortisedCost. Defaults to Cost if not specified. Supply Default to explicitly reset it; a reset or never-configured basis reads back as absent. Available values: Default, Cost, AmortisedCost. | [optional] 
+**TimeZoneConventions** | [**PortfolioTimeZoneConventions**](PortfolioTimeZoneConventions.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -44,6 +45,8 @@ InstrumentEventConfiguration? instrumentEventConfiguration = new InstrumentEvent
 ResourceId? amortisationRuleSetId = new ResourceId();
 
 string taxLotSelectionCostBasis = "example taxLotSelectionCostBasis";
+PortfolioTimeZoneConventions? timeZoneConventions = new PortfolioTimeZoneConventions();
+
 
 CreateSimplePositionPortfolioRequest createSimplePositionPortfolioRequestInstance = new CreateSimplePositionPortfolioRequest(
     displayName: displayName,
@@ -62,7 +65,8 @@ CreateSimplePositionPortfolioRequest createSimplePositionPortfolioRequestInstanc
     cashGainLossCalculationDate: cashGainLossCalculationDate,
     instrumentEventConfiguration: instrumentEventConfiguration,
     amortisationRuleSetId: amortisationRuleSetId,
-    taxLotSelectionCostBasis: taxLotSelectionCostBasis);
+    taxLotSelectionCostBasis: taxLotSelectionCostBasis,
+    timeZoneConventions: timeZoneConventions);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

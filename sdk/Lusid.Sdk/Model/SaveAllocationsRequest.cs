@@ -23,33 +23,36 @@ using OpenAPIDateConverter = Lusid.Sdk.Client.OpenAPIDateConverter;
 namespace Lusid.Sdk.Model
 {
     /// <summary>
-    /// The outcome of a V3 compliance run: the result of each rule that was run.
+    /// The request body for the SaveAllocations endpoint.
     /// </summary>
-    [DataContract(Name = "ComplianceRunV3Response")]
-    public partial class ComplianceRunV3Response : IEquatable<ComplianceRunV3Response>, IValidatableObject
+    [DataContract(Name = "SaveAllocationsRequest")]
+    public partial class SaveAllocationsRequest : IEquatable<SaveAllocationsRequest>, IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComplianceRunV3Response" /> class.
+        /// Initializes a new instance of the <see cref="SaveAllocationsRequest" /> class.
         /// </summary>
-        /// <param name="ruleResults">ruleResults.</param>
-        /// <param name="links">links.</param>
-        public ComplianceRunV3Response(List<ComplianceRuleV3RuleResult> ruleResults = default(List<ComplianceRuleV3RuleResult>), List<Link> links = default(List<Link>))
+        [JsonConstructorAttribute]
+        protected SaveAllocationsRequest() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SaveAllocationsRequest" /> class.
+        /// </summary>
+        /// <param name="placements">The placements to save allocations for, each with the full set of allocations it is to hold. (required).</param>
+        public SaveAllocationsRequest(List<PlacementAllocationsToSave> placements = default(List<PlacementAllocationsToSave>))
         {
-            this.RuleResults = ruleResults;
-            this.Links = links;
+            // to ensure "placements" is required (not null)
+            if (placements == null)
+            {
+                throw new ArgumentNullException("placements is a required property for SaveAllocationsRequest and cannot be null");
+            }
+            this.Placements = placements;
         }
 
         /// <summary>
-        /// Gets or Sets RuleResults
+        /// The placements to save allocations for, each with the full set of allocations it is to hold.
         /// </summary>
-        [DataMember(Name = "ruleResults", EmitDefaultValue = true)]
-        public List<ComplianceRuleV3RuleResult> RuleResults { get; set; }
-
-        /// <summary>
-        /// Gets or Sets Links
-        /// </summary>
-        [DataMember(Name = "links", EmitDefaultValue = true)]
-        public List<Link> Links { get; set; }
+        /// <value>The placements to save allocations for, each with the full set of allocations it is to hold.</value>
+        [DataMember(Name = "placements", IsRequired = true, EmitDefaultValue = true)]
+        public List<PlacementAllocationsToSave> Placements { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -58,9 +61,8 @@ namespace Lusid.Sdk.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class ComplianceRunV3Response {\n");
-            sb.Append("  RuleResults: ").Append(RuleResults).Append("\n");
-            sb.Append("  Links: ").Append(Links).Append("\n");
+            sb.Append("class SaveAllocationsRequest {\n");
+            sb.Append("  Placements: ").Append(Placements).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -81,15 +83,15 @@ namespace Lusid.Sdk.Model
         /// <returns>Boolean</returns>
         public override bool Equals(object input)
         {
-            return this.Equals(input as ComplianceRunV3Response);
+            return this.Equals(input as SaveAllocationsRequest);
         }
 
         /// <summary>
-        /// Returns true if ComplianceRunV3Response instances are equal
+        /// Returns true if SaveAllocationsRequest instances are equal
         /// </summary>
-        /// <param name="input">Instance of ComplianceRunV3Response to be compared</param>
+        /// <param name="input">Instance of SaveAllocationsRequest to be compared</param>
         /// <returns>Boolean</returns>
-        public bool Equals(ComplianceRunV3Response input)
+        public bool Equals(SaveAllocationsRequest input)
         {
             if (input == null)
             {
@@ -97,16 +99,10 @@ namespace Lusid.Sdk.Model
             }
             return 
                 (
-                    this.RuleResults == input.RuleResults ||
-                    this.RuleResults != null &&
-                    input.RuleResults != null &&
-                    this.RuleResults.SequenceEqual(input.RuleResults)
-                ) && 
-                (
-                    this.Links == input.Links ||
-                    this.Links != null &&
-                    input.Links != null &&
-                    this.Links.SequenceEqual(input.Links)
+                    this.Placements == input.Placements ||
+                    this.Placements != null &&
+                    input.Placements != null &&
+                    this.Placements.SequenceEqual(input.Placements)
                 );
         }
 
@@ -119,13 +115,9 @@ namespace Lusid.Sdk.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-                if (this.RuleResults != null)
+                if (this.Placements != null)
                 {
-                    hashCode = (hashCode * 59) + this.RuleResults.GetHashCode();
-                }
-                if (this.Links != null)
-                {
-                    hashCode = (hashCode * 59) + this.Links.GetHashCode();
+                    hashCode = (hashCode * 59) + this.Placements.GetHashCode();
                 }
                 return hashCode;
             }

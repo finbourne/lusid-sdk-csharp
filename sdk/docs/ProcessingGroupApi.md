@@ -9,9 +9,11 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 | [**GetProcessingGroup**](ProcessingGroupApi.md#getprocessinggroup) | **GET** /api/processinggroups/{scope}/{code} | [EXPERIMENTAL] GetProcessingGroup: Get a Processing Group. |
 | [**GetProcessingGroupNavPoints**](ProcessingGroupApi.md#getprocessinggroupnavpoints) | **GET** /api/processinggroups/{scope}/{code}/$navpoints | [EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each. |
 | [**GetProcessingGroupNextScheduledDetails**](ProcessingGroupApi.md#getprocessinggroupnextscheduleddetails) | **GET** /api/processinggroups/{scope}/{code}/schedule/$next | [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group. |
+| [**GetProcessingGroupWorkflowLink**](ProcessingGroupApi.md#getprocessinggroupworkflowlink) | **GET** /api/processinggroups/{scope}/{code}/$workflowlink | [EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group&#39;s workflow. |
 | [**GetResolvedProcessingGroupSchedule**](ProcessingGroupApi.md#getresolvedprocessinggroupschedule) | **GET** /api/processinggroups/{scope}/{code}/schedule/$dates | [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group. |
 | [**ListProcessingGroups**](ProcessingGroupApi.md#listprocessinggroups) | **GET** /api/processinggroups | [EXPERIMENTAL] ListProcessingGroups: List Processing Groups. |
 | [**PatchProcessingGroup**](ProcessingGroupApi.md#patchprocessinggroup) | **PATCH** /api/processinggroups/{scope}/{code} | [EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group. |
+| [**RepairProcessingGroupWorkflowLink**](ProcessingGroupApi.md#repairprocessinggroupworkflowlink) | **POST** /api/processinggroups/{scope}/{code}/$workflowlink/$repair | [EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group&#39;s workflow back in step with the group. |
 
 <a id="createprocessinggroup"></a>
 # **CreateProcessingGroup**
@@ -603,6 +605,121 @@ catch (ApiException e)
 
 [Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
 
+<a id="getprocessinggroupworkflowlink"></a>
+# **GetProcessingGroupWorkflowLink**
+> ProcessingGroupWorkflowLinkStatus GetProcessingGroupWorkflowLink (string scope, string code)
+
+[EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group's workflow.
+
+Compare the launcher on the Processing Group's workflow with the Processing Group, without changing anything.  A Processing Group that names a workflow has one launcher on it, which starts the workflow at the group's times  of day. The state is NotLinked when the group names no workflow, WorkflowMissing when the workflow cannot be  found, LauncherMissing when the workflow has no launcher for the group, LauncherOutOfStep when the launcher  differs from the group, and InStep otherwise.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using Lusid.Sdk.Api;
+using Lusid.Sdk.Client;
+using Lusid.Sdk.Extensions;
+using Lusid.Sdk.Model;
+using Newtonsoft.Json;
+
+namespace Examples
+{
+    public static class Program
+    {
+        public static void Main()
+        {
+            var secretsFilename = "secrets.json";
+            var path = Path.Combine(Directory.GetCurrentDirectory(), secretsFilename);
+            // Replace with the relevant values
+            File.WriteAllText(
+                path, 
+                @"{
+                    ""api"": {
+                        ""tokenUrl"": ""<your-token-url>"",
+                        ""lusidUrl"": ""https://<your-domain>.lusid.com/api"",
+                        ""username"": ""<your-username>"",
+                        ""password"": ""<your-password>"",
+                        ""clientId"": ""<your-client-id>"",
+                        ""clientSecret"": ""<your-client-secret>""
+                    }
+                }");
+
+            // uncomment the below to use configuration overrides
+            // var opts = new ConfigurationOptions();
+            // opts.TimeoutMs = 30_000;
+
+            // uncomment the below to use an api factory with overrides
+            // var apiInstance = ApiFactoryBuilder.Build(secretsFilename, opts: opts).Api<ProcessingGroupApi>();
+
+            var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ProcessingGroupApi>();
+            var scope = "scope_example";  // string | The scope of the Processing Group.
+            var code = "code_example";  // string | The code of the Processing Group.
+
+            try
+            {
+                // uncomment the below to set overrides at the request level
+                // ProcessingGroupWorkflowLinkStatus result = apiInstance.GetProcessingGroupWorkflowLink(scope, code, opts: opts);
+
+                // [EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group's workflow.
+                ProcessingGroupWorkflowLinkStatus result = apiInstance.GetProcessingGroupWorkflowLink(scope, code);
+                Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+            }
+            catch (ApiException e)
+            {
+                Console.WriteLine("Exception when calling ProcessingGroupApi.GetProcessingGroupWorkflowLink: " + e.Message);
+                Console.WriteLine("Status Code: " + e.ErrorCode);
+                Console.WriteLine(e.StackTrace);
+            }
+        }
+    }
+}
+```
+#### Using the GetProcessingGroupWorkflowLinkWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // [EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group's workflow.
+    ApiResponse<ProcessingGroupWorkflowLinkStatus> response = apiInstance.GetProcessingGroupWorkflowLinkWithHttpInfo(scope, code);
+    Console.WriteLine("Status Code: " + response.StatusCode);
+    Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+    Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+}
+catch (ApiException e)
+{
+    Console.WriteLine("Exception when calling ProcessingGroupApi.GetProcessingGroupWorkflowLinkWithHttpInfo: " + e.Message);
+    Console.WriteLine("Status Code: " + e.ErrorCode);
+    Console.WriteLine(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **scope** | **string** | The scope of the Processing Group. |  |
+| **code** | **string** | The code of the Processing Group. |  |
+
+### Return type
+
+[**ProcessingGroupWorkflowLinkStatus**](ProcessingGroupWorkflowLinkStatus.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The state of the launcher on the Processing Group&#39;s workflow. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
 <a id="getresolvedprocessinggroupschedule"></a>
 # **GetResolvedProcessingGroupSchedule**
 > List&lt;DateTimeOffset&gt; GetResolvedProcessingGroupSchedule (string scope, string code, DateTimeOrCutLabel fromEffectiveAt, DateTimeOrCutLabel toEffectiveAt, DateTimeOffset? asAt = null)
@@ -959,6 +1076,121 @@ catch (ApiException e)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The newly patched Processing Group |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
+<a id="repairprocessinggroupworkflowlink"></a>
+# **RepairProcessingGroupWorkflowLink**
+> ProcessingGroupWorkflowLinkStatus RepairProcessingGroupWorkflowLink (string scope, string code)
+
+[EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group's workflow back in step with the group.
+
+Create the launcher on the Processing Group's workflow when it is missing, or update it when it differs from  the Processing Group, and return its state afterwards. Nothing is written when the launcher already matches or  the group names no workflow. The Processing Group itself is not changed.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using Lusid.Sdk.Api;
+using Lusid.Sdk.Client;
+using Lusid.Sdk.Extensions;
+using Lusid.Sdk.Model;
+using Newtonsoft.Json;
+
+namespace Examples
+{
+    public static class Program
+    {
+        public static void Main()
+        {
+            var secretsFilename = "secrets.json";
+            var path = Path.Combine(Directory.GetCurrentDirectory(), secretsFilename);
+            // Replace with the relevant values
+            File.WriteAllText(
+                path, 
+                @"{
+                    ""api"": {
+                        ""tokenUrl"": ""<your-token-url>"",
+                        ""lusidUrl"": ""https://<your-domain>.lusid.com/api"",
+                        ""username"": ""<your-username>"",
+                        ""password"": ""<your-password>"",
+                        ""clientId"": ""<your-client-id>"",
+                        ""clientSecret"": ""<your-client-secret>""
+                    }
+                }");
+
+            // uncomment the below to use configuration overrides
+            // var opts = new ConfigurationOptions();
+            // opts.TimeoutMs = 30_000;
+
+            // uncomment the below to use an api factory with overrides
+            // var apiInstance = ApiFactoryBuilder.Build(secretsFilename, opts: opts).Api<ProcessingGroupApi>();
+
+            var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ProcessingGroupApi>();
+            var scope = "scope_example";  // string | The scope of the Processing Group.
+            var code = "code_example";  // string | The code of the Processing Group.
+
+            try
+            {
+                // uncomment the below to set overrides at the request level
+                // ProcessingGroupWorkflowLinkStatus result = apiInstance.RepairProcessingGroupWorkflowLink(scope, code, opts: opts);
+
+                // [EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group's workflow back in step with the group.
+                ProcessingGroupWorkflowLinkStatus result = apiInstance.RepairProcessingGroupWorkflowLink(scope, code);
+                Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+            }
+            catch (ApiException e)
+            {
+                Console.WriteLine("Exception when calling ProcessingGroupApi.RepairProcessingGroupWorkflowLink: " + e.Message);
+                Console.WriteLine("Status Code: " + e.ErrorCode);
+                Console.WriteLine(e.StackTrace);
+            }
+        }
+    }
+}
+```
+#### Using the RepairProcessingGroupWorkflowLinkWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // [EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group's workflow back in step with the group.
+    ApiResponse<ProcessingGroupWorkflowLinkStatus> response = apiInstance.RepairProcessingGroupWorkflowLinkWithHttpInfo(scope, code);
+    Console.WriteLine("Status Code: " + response.StatusCode);
+    Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+    Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+}
+catch (ApiException e)
+{
+    Console.WriteLine("Exception when calling ProcessingGroupApi.RepairProcessingGroupWorkflowLinkWithHttpInfo: " + e.Message);
+    Console.WriteLine("Status Code: " + e.ErrorCode);
+    Console.WriteLine(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **scope** | **string** | The scope of the Processing Group. |  |
+| **code** | **string** | The code of the Processing Group. |  |
+
+### Return type
+
+[**ProcessingGroupWorkflowLinkStatus**](ProcessingGroupWorkflowLinkStatus.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The state of the launcher on the Processing Group&#39;s workflow after the repair. |  -  |
 | **400** | The details of the input related failure |  -  |
 | **0** | Error response |  -  |
 

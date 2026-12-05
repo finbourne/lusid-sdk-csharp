@@ -9,10 +9,9 @@ Name | Type | Description | Notes
 **Luid** | **string** | The LUSID instrument identifier of the classified instrument. | 
 **InstrumentName** | **string** | The name of the classified instrument. | [optional] 
 **InstrumentType** | **string** | The LUSID instrument type of the classified instrument, where known. | [optional] 
-**WithinBlagab** | **bool?** | Whether the instrument is held within the basic life assurance and general annuity business of the fund. Absent when the input has not been set. | [optional] 
 **Inputs** | [**TaxClassificationInputs**](TaxClassificationInputs.md) |  | 
-**TreatmentOverride** | **string** | The user-supplied treatment leaf that replaces the system-derived one, if any. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt. | [optional] 
-**Leaf** | **string** | The treatment leaf the decision tree arrived at. Absent when the instrument could not be classified. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt. | [optional] 
+**TreatmentOverride** | **string** | The user-supplied treatment leaf that replaces the system-derived one, if any. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt. | [optional] 
+**Leaf** | **string** | The treatment leaf the decision tree arrived at. Absent when the instrument could not be classified. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt. | [optional] 
 **Treatment** | **string** | The tax treatment class implied by the leaf: ChargeableGains, LoanRelationship, Excluded or Unclassified. Available values: ChargeableGains, LoanRelationship, Excluded, Unclassified. | 
 **Status** | **string** | Classified, Overridden, Rejected or Unclassified. Available values: Classified, Overridden, Rejected, Unclassified. | 
 **Source** | **string** | Whether the leaf came from the System decision tree or a User override. Available values: System, User. | 
@@ -31,7 +30,6 @@ string href = "example href";
 string luid = "luid";
 string instrumentName = "example instrumentName";
 string instrumentType = "example instrumentType";
-bool? withinBlagab = //"True";
 TaxClassificationInputs inputs = new TaxClassificationInputs();
 string treatmentOverride = "example treatmentOverride";
 string leaf = "example leaf";
@@ -49,7 +47,6 @@ TaxClassification taxClassificationInstance = new TaxClassification(
     luid: luid,
     instrumentName: instrumentName,
     instrumentType: instrumentType,
-    withinBlagab: withinBlagab,
     inputs: inputs,
     treatmentOverride: treatmentOverride,
     leaf: leaf,

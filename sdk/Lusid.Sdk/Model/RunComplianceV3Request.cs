@@ -23,7 +23,7 @@ using OpenAPIDateConverter = Lusid.Sdk.Client.OpenAPIDateConverter;
 namespace Lusid.Sdk.Model
 {
     /// <summary>
-    /// A request to run one or more V3 compliance rules against one or more individual portfolios, valuing  holdings with the supplied recipe. Each portfolio is evaluated on its own. The pre-trade variant  additionally includes each portfolio&#39;s live order flow.
+    /// A request for a Test run: the given V3 compliance rules evaluated against each of the given portfolios on its own,  valuing holdings with the supplied recipe, and each portfolio&#39;s result saved. A PreTrade run also includes each  portfolio&#39;s live order flow.
     /// </summary>
     [DataContract(Name = "RunComplianceV3Request")]
     public partial class RunComplianceV3Request : IEquatable<RunComplianceV3Request>, IValidatableObject
@@ -41,7 +41,9 @@ namespace Lusid.Sdk.Model
         /// <param name="recipeId">recipeId (required).</param>
         /// <param name="evaluationEffectiveAt">evaluationEffectiveAt.</param>
         /// <param name="evaluationAsAt">evaluationAsAt.</param>
-        public RunComplianceV3Request(List<ResourceId> ruleIds = default(List<ResourceId>), List<ResourceId> portfolioIds = default(List<ResourceId>), ResourceId recipeId = default(ResourceId), DateTimeOffset? evaluationEffectiveAt = default(DateTimeOffset?), DateTimeOffset? evaluationAsAt = default(DateTimeOffset?))
+        /// <param name="schedule">Available values: PreTrade, PostTrade. (required).</param>
+        /// <param name="runScope">runScope.</param>
+        public RunComplianceV3Request(List<ResourceId> ruleIds = default(List<ResourceId>), List<ResourceId> portfolioIds = default(List<ResourceId>), ResourceId recipeId = default(ResourceId), DateTimeOffset? evaluationEffectiveAt = default(DateTimeOffset?), DateTimeOffset? evaluationAsAt = default(DateTimeOffset?), string schedule = default(string), string runScope = default(string))
         {
             // to ensure "ruleIds" is required (not null)
             if (ruleIds == null)
@@ -61,8 +63,15 @@ namespace Lusid.Sdk.Model
                 throw new ArgumentNullException("recipeId is a required property for RunComplianceV3Request and cannot be null");
             }
             this.RecipeId = recipeId;
+            // to ensure "schedule" is required (not null)
+            if (schedule == null)
+            {
+                throw new ArgumentNullException("schedule is a required property for RunComplianceV3Request and cannot be null");
+            }
+            this.Schedule = schedule;
             this.EvaluationEffectiveAt = evaluationEffectiveAt;
             this.EvaluationAsAt = evaluationAsAt;
+            this.RunScope = runScope;
         }
 
         /// <summary>
@@ -96,6 +105,19 @@ namespace Lusid.Sdk.Model
         public DateTimeOffset? EvaluationAsAt { get; set; }
 
         /// <summary>
+        /// Available values: PreTrade, PostTrade.
+        /// </summary>
+        /// <value>Available values: PreTrade, PostTrade.</value>
+        [DataMember(Name = "schedule", IsRequired = true, EmitDefaultValue = true)]
+        public string Schedule { get; set; }
+
+        /// <summary>
+        /// Gets or Sets RunScope
+        /// </summary>
+        [DataMember(Name = "runScope", EmitDefaultValue = true)]
+        public string RunScope { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -108,6 +130,8 @@ namespace Lusid.Sdk.Model
             sb.Append("  RecipeId: ").Append(RecipeId).Append("\n");
             sb.Append("  EvaluationEffectiveAt: ").Append(EvaluationEffectiveAt).Append("\n");
             sb.Append("  EvaluationAsAt: ").Append(EvaluationAsAt).Append("\n");
+            sb.Append("  Schedule: ").Append(Schedule).Append("\n");
+            sb.Append("  RunScope: ").Append(RunScope).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -169,6 +193,16 @@ namespace Lusid.Sdk.Model
                     this.EvaluationAsAt == input.EvaluationAsAt ||
                     (this.EvaluationAsAt != null &&
                     this.EvaluationAsAt.Equals(input.EvaluationAsAt))
+                ) && 
+                (
+                    this.Schedule == input.Schedule ||
+                    (this.Schedule != null &&
+                    this.Schedule.Equals(input.Schedule))
+                ) && 
+                (
+                    this.RunScope == input.RunScope ||
+                    (this.RunScope != null &&
+                    this.RunScope.Equals(input.RunScope))
                 );
         }
 
@@ -201,6 +235,14 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.EvaluationAsAt.GetHashCode();
                 }
+                if (this.Schedule != null)
+                {
+                    hashCode = (hashCode * 59) + this.Schedule.GetHashCode();
+                }
+                if (this.RunScope != null)
+                {
+                    hashCode = (hashCode * 59) + this.RunScope.GetHashCode();
+                }
                 return hashCode;
             }
         }
@@ -212,6 +254,31 @@ namespace Lusid.Sdk.Model
         /// <returns>Validation Result</returns>
         IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Schedule (string) minLength
+            if (this.Schedule != null && this.Schedule.Length < 1)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Schedule, length must be greater than 1.", new [] { "Schedule" });
+            }
+
+            // RunScope (string) maxLength
+            if (this.RunScope != null && this.RunScope.Length > 64)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for RunScope, length must be less than 64.", new [] { "RunScope" });
+            }
+
+            // RunScope (string) minLength
+            if (this.RunScope != null && this.RunScope.Length < 1)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for RunScope, length must be greater than 1.", new [] { "RunScope" });
+            }
+
+            // RunScope (string) pattern
+            Regex regexRunScope = new Regex(@"^[a-zA-Z0-9\-_]+$", RegexOptions.CultureInvariant);
+            if (false == regexRunScope.Match(this.RunScope).Success)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for RunScope, must match a pattern of " + regexRunScope, new [] { "RunScope" });
+            }
+
             yield break;
         }
     }

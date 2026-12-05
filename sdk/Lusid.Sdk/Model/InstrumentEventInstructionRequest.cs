@@ -305,9 +305,9 @@ namespace Lusid.Sdk.Model
             }
 
             // TaxLotId (string) maxLength
-            if (this.TaxLotId != null && this.TaxLotId.Length > 50)
+            if (this.TaxLotId != null && this.TaxLotId.Length > 1024)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TaxLotId, length must be less than 50.", new [] { "TaxLotId" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TaxLotId, length must be less than 1024.", new [] { "TaxLotId" });
             }
 
             // TaxLotId (string) minLength

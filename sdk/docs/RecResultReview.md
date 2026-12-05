@@ -8,9 +8,9 @@ Name | Type | Description | Notes
 **Status** | **string** | The review workflow state: NotRequired, Required or Reviewed. The review configuration sets it. A run sets it to Required when a Force Match no longer holds. Available values: NotRequired, Required, Reviewed. | 
 **Decision** | **string** | The recorded review decision. Null until a decision is made. Available values: Acknowledge, FixAtSource, FixAsGroup, Accept, ForceMatch, Tolerate. | [optional] 
 **DecisionGroup** | [**RecResultDecisionGroup**](RecResultDecisionGroup.md) |  | [optional] 
-**AsAtDecided** | **DateTimeOffset?** | When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. | [optional] 
-**PropagateUntil** | **DateTimeOffset?** | The propagation date given with the decision, or null if none was given. | [optional] 
-**Propagated** | **bool** | Whether the decision was propagated from the previous instance rather than recorded by a person. | 
+**AsAtDecided** | **DateTimeOffset?** | When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. Filterable and sortable. A null sorts last in either direction. | [optional] 
+**PropagateUntil** | **DateTimeOffset?** | The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction. | [optional] 
+**Propagated** | **bool** | Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable. | 
 
 ```csharp
 using Lusid.Sdk.Model;

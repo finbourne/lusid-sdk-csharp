@@ -36,12 +36,13 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="UpsertWithholdingTaxDeMinimisCutOffRequest" /> class.
         /// </summary>
-        /// <param name="fund">fund.</param>
+        /// <param name="portfolio">portfolio.</param>
         /// <param name="taxMarket">The tax market the cut-off applies to: the country of the instrument that paid the income, not the tax country of the holder. It is compared exactly and case-sensitively, and it is not trimmed. Omitted for a cut-off that applies to every tax market..</param>
-        /// <param name="instrumentType">The instrument type the cut-off applies to: the LUSID instrument type of the instrument that paid the income. It is compared exactly and case-sensitively. Omitted for a cut-off that applies to every instrument type. Available values: Bond, CashPerpetual, CapFloor, CashSettled, CreditDefaultSwap, ForwardRateAgreement, Future, FxForward, FxOption, Index, InterestRateSwap, QuotedSecurity, Repo, ExoticInstrument, Equity, InterestRateSwaption, EquityOption, FixedLeg, FloatingLeg, BespokeCashFlowsLeg, StructuredInstrument, TermDeposit, ContractForDifference, EquitySwap, CdsIndex, Basket, FundingLeg, FxSwap, SimpleInstrument, ExchangeTradedOption, ReferenceInstrument, ComplexBond, InflationLinkedBond, InflationSwap, SimpleCashFlowLoan, TotalReturnSwap, InflationLeg, FundShareClass, FlexibleLoan, Cash, UnsettledCash, MasteredInstrument, LoanFacility, FlexibleDeposit, FlexibleRepo, ToBeAnnounced, VolatilitySwap, ToBeAnnouncedOption, CommodityForward, BondOption, CdsOption, CommodityCalendarSwap, CapitalInterest, BondForward, PreferredShare, WholeLoanFacility, StripBond, Unknown..</param>
-        /// <param name="effectiveAt">The effective datetime or cut label from which the cut-off applies. With the fund, the tax market and the instrument type it identifies the cut-off: a later effectiveAt for the same fund, tax market and instrument type supersedes it from then on. (required).</param>
-        /// <param name="cutOffAmount">The cut-off amount, in the base currency of the claim&#39;s fund. A withholding tax reclaim claim is de minimis when its outstanding amount, in base currency at the trade-date rate, is at or below this amount. It must not be negative. At zero, no claim with an amount outstanding is de minimis. (required).</param>
-        public UpsertWithholdingTaxDeMinimisCutOffRequest(ResourceId fund = default(ResourceId), string taxMarket = default(string), string instrumentType = default(string), string effectiveAt = default(string), decimal cutOffAmount = default(decimal))
+        /// <param name="instrumentType">The instrument type the cut-off applies to: your own class of the instrument that paid the income, the same value as in your withholding tax rate datasets. It is compared exactly and case-sensitively, and it is not trimmed. Omitted for a cut-off that applies to every instrument type..</param>
+        /// <param name="effectiveAt">The effective datetime or cut label from which the cut-off applies. With the portfolio, the tax market, the instrument type and the base currency it identifies the cut-off: a later effectiveAt for the same portfolio, tax market, instrument type and base currency supersedes it from then on. (required).</param>
+        /// <param name="cutOffAmount">The cut-off amount, in the cut-off&#39;s base currency. A withholding tax reclaim claim is de minimis when its outstanding amount, in the base currency of its portfolio at the trade-date rate, is at or below this amount. It must not be negative. At zero, no claim with an amount outstanding is de minimis. (required).</param>
+        /// <param name="baseCurrency">The base currency of the portfolios the cut-off applies to, which is the currency of the cut-off amount. The cut-off applies only to a portfolio with this base currency, and its amount is never converted. It is compared exactly and case-sensitively. (required).</param>
+        public UpsertWithholdingTaxDeMinimisCutOffRequest(ResourceId portfolio = default(ResourceId), string taxMarket = default(string), string instrumentType = default(string), string effectiveAt = default(string), decimal cutOffAmount = default(decimal), string baseCurrency = default(string))
         {
             // to ensure "effectiveAt" is required (not null)
             if (effectiveAt == null)
@@ -50,16 +51,22 @@ namespace Lusid.Sdk.Model
             }
             this.EffectiveAt = effectiveAt;
             this.CutOffAmount = cutOffAmount;
-            this.Fund = fund;
+            // to ensure "baseCurrency" is required (not null)
+            if (baseCurrency == null)
+            {
+                throw new ArgumentNullException("baseCurrency is a required property for UpsertWithholdingTaxDeMinimisCutOffRequest and cannot be null");
+            }
+            this.BaseCurrency = baseCurrency;
+            this.Portfolio = portfolio;
             this.TaxMarket = taxMarket;
             this.InstrumentType = instrumentType;
         }
 
         /// <summary>
-        /// Gets or Sets Fund
+        /// Gets or Sets Portfolio
         /// </summary>
-        [DataMember(Name = "fund", EmitDefaultValue = false)]
-        public ResourceId Fund { get; set; }
+        [DataMember(Name = "portfolio", EmitDefaultValue = false)]
+        public ResourceId Portfolio { get; set; }
 
         /// <summary>
         /// The tax market the cut-off applies to: the country of the instrument that paid the income, not the tax country of the holder. It is compared exactly and case-sensitively, and it is not trimmed. Omitted for a cut-off that applies to every tax market.
@@ -69,25 +76,32 @@ namespace Lusid.Sdk.Model
         public string TaxMarket { get; set; }
 
         /// <summary>
-        /// The instrument type the cut-off applies to: the LUSID instrument type of the instrument that paid the income. It is compared exactly and case-sensitively. Omitted for a cut-off that applies to every instrument type. Available values: Bond, CashPerpetual, CapFloor, CashSettled, CreditDefaultSwap, ForwardRateAgreement, Future, FxForward, FxOption, Index, InterestRateSwap, QuotedSecurity, Repo, ExoticInstrument, Equity, InterestRateSwaption, EquityOption, FixedLeg, FloatingLeg, BespokeCashFlowsLeg, StructuredInstrument, TermDeposit, ContractForDifference, EquitySwap, CdsIndex, Basket, FundingLeg, FxSwap, SimpleInstrument, ExchangeTradedOption, ReferenceInstrument, ComplexBond, InflationLinkedBond, InflationSwap, SimpleCashFlowLoan, TotalReturnSwap, InflationLeg, FundShareClass, FlexibleLoan, Cash, UnsettledCash, MasteredInstrument, LoanFacility, FlexibleDeposit, FlexibleRepo, ToBeAnnounced, VolatilitySwap, ToBeAnnouncedOption, CommodityForward, BondOption, CdsOption, CommodityCalendarSwap, CapitalInterest, BondForward, PreferredShare, WholeLoanFacility, StripBond, Unknown.
+        /// The instrument type the cut-off applies to: your own class of the instrument that paid the income, the same value as in your withholding tax rate datasets. It is compared exactly and case-sensitively, and it is not trimmed. Omitted for a cut-off that applies to every instrument type.
         /// </summary>
-        /// <value>The instrument type the cut-off applies to: the LUSID instrument type of the instrument that paid the income. It is compared exactly and case-sensitively. Omitted for a cut-off that applies to every instrument type. Available values: Bond, CashPerpetual, CapFloor, CashSettled, CreditDefaultSwap, ForwardRateAgreement, Future, FxForward, FxOption, Index, InterestRateSwap, QuotedSecurity, Repo, ExoticInstrument, Equity, InterestRateSwaption, EquityOption, FixedLeg, FloatingLeg, BespokeCashFlowsLeg, StructuredInstrument, TermDeposit, ContractForDifference, EquitySwap, CdsIndex, Basket, FundingLeg, FxSwap, SimpleInstrument, ExchangeTradedOption, ReferenceInstrument, ComplexBond, InflationLinkedBond, InflationSwap, SimpleCashFlowLoan, TotalReturnSwap, InflationLeg, FundShareClass, FlexibleLoan, Cash, UnsettledCash, MasteredInstrument, LoanFacility, FlexibleDeposit, FlexibleRepo, ToBeAnnounced, VolatilitySwap, ToBeAnnouncedOption, CommodityForward, BondOption, CdsOption, CommodityCalendarSwap, CapitalInterest, BondForward, PreferredShare, WholeLoanFacility, StripBond, Unknown.</value>
+        /// <value>The instrument type the cut-off applies to: your own class of the instrument that paid the income, the same value as in your withholding tax rate datasets. It is compared exactly and case-sensitively, and it is not trimmed. Omitted for a cut-off that applies to every instrument type.</value>
         [DataMember(Name = "instrumentType", EmitDefaultValue = true)]
         public string InstrumentType { get; set; }
 
         /// <summary>
-        /// The effective datetime or cut label from which the cut-off applies. With the fund, the tax market and the instrument type it identifies the cut-off: a later effectiveAt for the same fund, tax market and instrument type supersedes it from then on.
+        /// The effective datetime or cut label from which the cut-off applies. With the portfolio, the tax market, the instrument type and the base currency it identifies the cut-off: a later effectiveAt for the same portfolio, tax market, instrument type and base currency supersedes it from then on.
         /// </summary>
-        /// <value>The effective datetime or cut label from which the cut-off applies. With the fund, the tax market and the instrument type it identifies the cut-off: a later effectiveAt for the same fund, tax market and instrument type supersedes it from then on.</value>
+        /// <value>The effective datetime or cut label from which the cut-off applies. With the portfolio, the tax market, the instrument type and the base currency it identifies the cut-off: a later effectiveAt for the same portfolio, tax market, instrument type and base currency supersedes it from then on.</value>
         [DataMember(Name = "effectiveAt", IsRequired = true, EmitDefaultValue = true)]
         public string EffectiveAt { get; set; }
 
         /// <summary>
-        /// The cut-off amount, in the base currency of the claim&#39;s fund. A withholding tax reclaim claim is de minimis when its outstanding amount, in base currency at the trade-date rate, is at or below this amount. It must not be negative. At zero, no claim with an amount outstanding is de minimis.
+        /// The cut-off amount, in the cut-off&#39;s base currency. A withholding tax reclaim claim is de minimis when its outstanding amount, in the base currency of its portfolio at the trade-date rate, is at or below this amount. It must not be negative. At zero, no claim with an amount outstanding is de minimis.
         /// </summary>
-        /// <value>The cut-off amount, in the base currency of the claim&#39;s fund. A withholding tax reclaim claim is de minimis when its outstanding amount, in base currency at the trade-date rate, is at or below this amount. It must not be negative. At zero, no claim with an amount outstanding is de minimis.</value>
+        /// <value>The cut-off amount, in the cut-off&#39;s base currency. A withholding tax reclaim claim is de minimis when its outstanding amount, in the base currency of its portfolio at the trade-date rate, is at or below this amount. It must not be negative. At zero, no claim with an amount outstanding is de minimis.</value>
         [DataMember(Name = "cutOffAmount", IsRequired = true, EmitDefaultValue = true)]
         public decimal CutOffAmount { get; set; }
+
+        /// <summary>
+        /// The base currency of the portfolios the cut-off applies to, which is the currency of the cut-off amount. The cut-off applies only to a portfolio with this base currency, and its amount is never converted. It is compared exactly and case-sensitively.
+        /// </summary>
+        /// <value>The base currency of the portfolios the cut-off applies to, which is the currency of the cut-off amount. The cut-off applies only to a portfolio with this base currency, and its amount is never converted. It is compared exactly and case-sensitively.</value>
+        [DataMember(Name = "baseCurrency", IsRequired = true, EmitDefaultValue = true)]
+        public string BaseCurrency { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -97,11 +111,12 @@ namespace Lusid.Sdk.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class UpsertWithholdingTaxDeMinimisCutOffRequest {\n");
-            sb.Append("  Fund: ").Append(Fund).Append("\n");
+            sb.Append("  Portfolio: ").Append(Portfolio).Append("\n");
             sb.Append("  TaxMarket: ").Append(TaxMarket).Append("\n");
             sb.Append("  InstrumentType: ").Append(InstrumentType).Append("\n");
             sb.Append("  EffectiveAt: ").Append(EffectiveAt).Append("\n");
             sb.Append("  CutOffAmount: ").Append(CutOffAmount).Append("\n");
+            sb.Append("  BaseCurrency: ").Append(BaseCurrency).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -138,9 +153,9 @@ namespace Lusid.Sdk.Model
             }
             return 
                 (
-                    this.Fund == input.Fund ||
-                    (this.Fund != null &&
-                    this.Fund.Equals(input.Fund))
+                    this.Portfolio == input.Portfolio ||
+                    (this.Portfolio != null &&
+                    this.Portfolio.Equals(input.Portfolio))
                 ) && 
                 (
                     this.TaxMarket == input.TaxMarket ||
@@ -160,6 +175,11 @@ namespace Lusid.Sdk.Model
                 (
                     this.CutOffAmount == input.CutOffAmount ||
                     this.CutOffAmount.Equals(input.CutOffAmount)
+                ) && 
+                (
+                    this.BaseCurrency == input.BaseCurrency ||
+                    (this.BaseCurrency != null &&
+                    this.BaseCurrency.Equals(input.BaseCurrency))
                 );
         }
 
@@ -172,9 +192,9 @@ namespace Lusid.Sdk.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-                if (this.Fund != null)
+                if (this.Portfolio != null)
                 {
-                    hashCode = (hashCode * 59) + this.Fund.GetHashCode();
+                    hashCode = (hashCode * 59) + this.Portfolio.GetHashCode();
                 }
                 if (this.TaxMarket != null)
                 {
@@ -189,6 +209,10 @@ namespace Lusid.Sdk.Model
                     hashCode = (hashCode * 59) + this.EffectiveAt.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.CutOffAmount.GetHashCode();
+                if (this.BaseCurrency != null)
+                {
+                    hashCode = (hashCode * 59) + this.BaseCurrency.GetHashCode();
+                }
                 return hashCode;
             }
         }
@@ -213,9 +237,9 @@ namespace Lusid.Sdk.Model
             }
 
             // InstrumentType (string) maxLength
-            if (this.InstrumentType != null && this.InstrumentType.Length > 64)
+            if (this.InstrumentType != null && this.InstrumentType.Length > 256)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for InstrumentType, length must be less than 64.", new [] { "InstrumentType" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for InstrumentType, length must be less than 256.", new [] { "InstrumentType" });
             }
 
             // InstrumentType (string) minLength

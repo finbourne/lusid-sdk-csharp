@@ -42,8 +42,12 @@ namespace Lusid.Sdk.Model
         /// <param name="domCcy">Domestic currency of the originating instrument (required).</param>
         /// <param name="payReceive">Is this event in relation to the Pay or Receive leg (required).</param>
         /// <param name="paymentDate">The date the principal payment is to be made. (required).</param>
-        /// <param name="instrumentEventType">The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent, FullCallEvent, PartialCallEvent, CashOnAccountEvent. (required) (default to InstrumentEventTypeEnum.AmortisationEvent).</param>
-        public AmortisationEvent(decimal amountReduced = default(decimal), string domCcy = default(string), string payReceive = default(string), DateTimeOffset paymentDate = default(DateTimeOffset), InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
+        /// <param name="settlementDate">The date the notional step settles: the payment date rolled by the leg&#39;s payment calendar. (required).</param>
+        /// <param name="notionalBeforePerUnit">The leg&#39;s notional per unit before this step. (required).</param>
+        /// <param name="notionalAfterPerUnit">The leg&#39;s notional per unit after this step. (required).</param>
+        /// <param name="notionalExchangeType">The leg&#39;s notional exchange type: None, Initial, Final or Both. Only legs with None book a  SwapNotionalStep memo, since on the others the step is already a principal cash flow. (required).</param>
+        /// <param name="instrumentEventType">The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent, FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent. (required) (default to InstrumentEventTypeEnum.AmortisationEvent).</param>
+        public AmortisationEvent(decimal amountReduced = default(decimal), string domCcy = default(string), string payReceive = default(string), DateTimeOffset paymentDate = default(DateTimeOffset), DateTimeOffset settlementDate = default(DateTimeOffset), decimal notionalBeforePerUnit = default(decimal), decimal notionalAfterPerUnit = default(decimal), string notionalExchangeType = default(string), InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
         {
             this.AmountReduced = amountReduced;
             // to ensure "domCcy" is required (not null)
@@ -59,6 +63,15 @@ namespace Lusid.Sdk.Model
             }
             this.PayReceive = payReceive;
             this.PaymentDate = paymentDate;
+            this.SettlementDate = settlementDate;
+            this.NotionalBeforePerUnit = notionalBeforePerUnit;
+            this.NotionalAfterPerUnit = notionalAfterPerUnit;
+            // to ensure "notionalExchangeType" is required (not null)
+            if (notionalExchangeType == null)
+            {
+                throw new ArgumentNullException("notionalExchangeType is a required property for AmortisationEvent and cannot be null");
+            }
+            this.NotionalExchangeType = notionalExchangeType;
         }
 
         /// <summary>
@@ -90,6 +103,49 @@ namespace Lusid.Sdk.Model
         public DateTimeOffset PaymentDate { get; set; }
 
         /// <summary>
+        /// The date the notional step settles: the payment date rolled by the leg&#39;s payment calendar.
+        /// </summary>
+        /// <value>The date the notional step settles: the payment date rolled by the leg&#39;s payment calendar.</value>
+        [DataMember(Name = "settlementDate", IsRequired = true, EmitDefaultValue = true)]
+        public DateTimeOffset SettlementDate { get; set; }
+
+        /// <summary>
+        /// The leg&#39;s notional per unit before this step.
+        /// </summary>
+        /// <value>The leg&#39;s notional per unit before this step.</value>
+        [DataMember(Name = "notionalBeforePerUnit", IsRequired = true, EmitDefaultValue = true)]
+        public decimal NotionalBeforePerUnit { get; set; }
+
+        /// <summary>
+        /// The leg&#39;s notional per unit after this step.
+        /// </summary>
+        /// <value>The leg&#39;s notional per unit after this step.</value>
+        [DataMember(Name = "notionalAfterPerUnit", IsRequired = true, EmitDefaultValue = true)]
+        public decimal NotionalAfterPerUnit { get; set; }
+
+        /// <summary>
+        /// The signed change in notional per unit at this step: notional after minus notional before, so a  reduction is negative. AmountReduced carries the same change as a positive magnitude.
+        /// </summary>
+        /// <value>The signed change in notional per unit at this step: notional after minus notional before, so a  reduction is negative. AmountReduced carries the same change as a positive magnitude.</value>
+        [DataMember(Name = "notionalChangePerUnit", IsRequired = true, EmitDefaultValue = true)]
+        public decimal NotionalChangePerUnit { get; private set; }
+
+        /// <summary>
+        /// Returns false as NotionalChangePerUnit should not be serialized given that it's read-only.
+        /// </summary>
+        /// <returns>false (boolean)</returns>
+        public bool ShouldSerializeNotionalChangePerUnit()
+        {
+            return false;
+        }
+        /// <summary>
+        /// The leg&#39;s notional exchange type: None, Initial, Final or Both. Only legs with None book a  SwapNotionalStep memo, since on the others the step is already a principal cash flow.
+        /// </summary>
+        /// <value>The leg&#39;s notional exchange type: None, Initial, Final or Both. Only legs with None book a  SwapNotionalStep memo, since on the others the step is already a principal cash flow.</value>
+        [DataMember(Name = "notionalExchangeType", IsRequired = true, EmitDefaultValue = true)]
+        public string NotionalExchangeType { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -102,6 +158,11 @@ namespace Lusid.Sdk.Model
             sb.Append("  DomCcy: ").Append(DomCcy).Append("\n");
             sb.Append("  PayReceive: ").Append(PayReceive).Append("\n");
             sb.Append("  PaymentDate: ").Append(PaymentDate).Append("\n");
+            sb.Append("  SettlementDate: ").Append(SettlementDate).Append("\n");
+            sb.Append("  NotionalBeforePerUnit: ").Append(NotionalBeforePerUnit).Append("\n");
+            sb.Append("  NotionalAfterPerUnit: ").Append(NotionalAfterPerUnit).Append("\n");
+            sb.Append("  NotionalChangePerUnit: ").Append(NotionalChangePerUnit).Append("\n");
+            sb.Append("  NotionalExchangeType: ").Append(NotionalExchangeType).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -155,6 +216,28 @@ namespace Lusid.Sdk.Model
                     this.PaymentDate == input.PaymentDate ||
                     (this.PaymentDate != null &&
                     this.PaymentDate.Equals(input.PaymentDate))
+                ) && base.Equals(input) && 
+                (
+                    this.SettlementDate == input.SettlementDate ||
+                    (this.SettlementDate != null &&
+                    this.SettlementDate.Equals(input.SettlementDate))
+                ) && base.Equals(input) && 
+                (
+                    this.NotionalBeforePerUnit == input.NotionalBeforePerUnit ||
+                    this.NotionalBeforePerUnit.Equals(input.NotionalBeforePerUnit)
+                ) && base.Equals(input) && 
+                (
+                    this.NotionalAfterPerUnit == input.NotionalAfterPerUnit ||
+                    this.NotionalAfterPerUnit.Equals(input.NotionalAfterPerUnit)
+                ) && base.Equals(input) && 
+                (
+                    this.NotionalChangePerUnit == input.NotionalChangePerUnit ||
+                    this.NotionalChangePerUnit.Equals(input.NotionalChangePerUnit)
+                ) && base.Equals(input) && 
+                (
+                    this.NotionalExchangeType == input.NotionalExchangeType ||
+                    (this.NotionalExchangeType != null &&
+                    this.NotionalExchangeType.Equals(input.NotionalExchangeType))
                 );
         }
 
@@ -179,6 +262,17 @@ namespace Lusid.Sdk.Model
                 if (this.PaymentDate != null)
                 {
                     hashCode = (hashCode * 59) + this.PaymentDate.GetHashCode();
+                }
+                if (this.SettlementDate != null)
+                {
+                    hashCode = (hashCode * 59) + this.SettlementDate.GetHashCode();
+                }
+                hashCode = (hashCode * 59) + this.NotionalBeforePerUnit.GetHashCode();
+                hashCode = (hashCode * 59) + this.NotionalAfterPerUnit.GetHashCode();
+                hashCode = (hashCode * 59) + this.NotionalChangePerUnit.GetHashCode();
+                if (this.NotionalExchangeType != null)
+                {
+                    hashCode = (hashCode * 59) + this.NotionalExchangeType.GetHashCode();
                 }
                 return hashCode;
             }
@@ -209,6 +303,12 @@ namespace Lusid.Sdk.Model
             if (this.PayReceive != null && this.PayReceive.Length < 1)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PayReceive, length must be greater than 1.", new [] { "PayReceive" });
+            }
+
+            // NotionalExchangeType (string) minLength
+            if (this.NotionalExchangeType != null && this.NotionalExchangeType.Length < 1)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for NotionalExchangeType, length must be greater than 1.", new [] { "NotionalExchangeType" });
             }
 
             yield break;

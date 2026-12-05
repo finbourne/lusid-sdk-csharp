@@ -209,10 +209,10 @@ Class | Method | HTTP request | Description
 *ComplianceApi* | [**ListComplianceRunsV3**](docs/ComplianceApi.md#listcompliancerunsv3) | **GET** /api/compliance/v3/runs | [EXPERIMENTAL] ListComplianceRunsV3: [EXPERIMENTAL] List saved V3 compliance runs.
 *ComplianceApi* | [**ListComplianceTemplates**](docs/ComplianceApi.md#listcompliancetemplates) | **GET** /api/compliance/templates | [EARLY ACCESS] ListComplianceTemplates: List compliance templates.
 *ComplianceApi* | [**ListOrderBreachHistory**](docs/ComplianceApi.md#listorderbreachhistory) | **GET** /api/compliance/runs/breaches | [EARLY ACCESS] ListOrderBreachHistory: List Historical Order Breaches.
+*ComplianceApi* | [**MarkComplianceRunV3Incomplete**](docs/ComplianceApi.md#markcompliancerunv3incomplete) | **POST** /api/compliance/v3/runs/{scope}/{code}/$markincomplete | [EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete.
 *ComplianceApi* | [**RunCompliance**](docs/ComplianceApi.md#runcompliance) | **POST** /api/compliance/runs | [EARLY ACCESS] RunCompliance: Run a compliance check.
 *ComplianceApi* | [**RunCompliancePreview**](docs/ComplianceApi.md#runcompliancepreview) | **POST** /api/compliance/preview/runs | [EARLY ACCESS] RunCompliancePreview: Run a compliance check.
-*ComplianceApi* | [**RunComplianceV3**](docs/ComplianceApi.md#runcompliancev3) | **POST** /api/compliance/v3/runs | [EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios.
-*ComplianceApi* | [**RunComplianceV3PreTrade**](docs/ComplianceApi.md#runcompliancev3pretrade) | **POST** /api/compliance/v3/runs/$pretrade | [EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios.
+*ComplianceApi* | [**RunComplianceV3Test**](docs/ComplianceApi.md#runcompliancev3test) | **POST** /api/compliance/v3/runs/$test | [EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios.
 *ComplianceApi* | [**UpdateComplianceTemplate**](docs/ComplianceApi.md#updatecompliancetemplate) | **PUT** /api/compliance/templates/{scope}/{code} | [EARLY ACCESS] UpdateComplianceTemplate: Update a ComplianceRuleTemplate
 *ComplianceApi* | [**UpsertComplianceRule**](docs/ComplianceApi.md#upsertcompliancerule) | **POST** /api/compliance/rules | [EARLY ACCESS] UpsertComplianceRule: Upsert a compliance rule.
 *ComplianceApi* | [**UpsertComplianceRuleGroupV3**](docs/ComplianceApi.md#upsertcompliancerulegroupv3) | **POST** /api/compliance/v3/rulegroups | [EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group.
@@ -344,6 +344,7 @@ Class | Method | HTTP request | Description
 *ExecutionsApi* | [**GetExecution**](docs/ExecutionsApi.md#getexecution) | **GET** /api/executions/{scope}/{code} | GetExecution: Get Execution
 *ExecutionsApi* | [**ListExecutions**](docs/ExecutionsApi.md#listexecutions) | **GET** /api/executions | ListExecutions: List Executions
 *ExecutionsApi* | [**UpsertExecutions**](docs/ExecutionsApi.md#upsertexecutions) | **POST** /api/executions | UpsertExecutions: Upsert Execution
+*ExpressionsApi* | [**ValidateExpression**](docs/ExpressionsApi.md#validateexpression) | **POST** /api/expressions/$validate | [EXPERIMENTAL] ValidateExpression: ValidateExpression
 *FeeTypesApi* | [**CreateFeeType**](docs/FeeTypesApi.md#createfeetype) | **POST** /api/feetypes/{scope} | [EARLY ACCESS] CreateFeeType: Create a FeeType.
 *FeeTypesApi* | [**DeleteFeeType**](docs/FeeTypesApi.md#deletefeetype) | **DELETE** /api/feetypes/{scope}/{code} | [EARLY ACCESS] DeleteFeeType: Delete a FeeType.
 *FeeTypesApi* | [**GetFeeTemplateSpecifications**](docs/FeeTypesApi.md#getfeetemplatespecifications) | **GET** /api/feetypes/feetransactiontemplatespecification | [EARLY ACCESS] GetFeeTemplateSpecifications: Get FeeTemplateSpecifications used in the FeeType.
@@ -583,10 +584,12 @@ Class | Method | HTTP request | Description
 *OrderManagementApi* | [**GetOrderHistory**](docs/OrderManagementApi.md#getorderhistory) | **GET** /api/ordermanagement/order/{scope}/{code}/$history | GetOrderHistory: Get the history of an order and related entity changes
 *OrderManagementApi* | [**MoveOrders**](docs/OrderManagementApi.md#moveorders) | **POST** /api/ordermanagement/moveorders | MoveOrders: Move orders to new or existing block
 *OrderManagementApi* | [**PlaceBlocks**](docs/OrderManagementApi.md#placeblocks) | **POST** /api/ordermanagement/placeblocks | PlaceBlocks: Places blocks for a given list of placement requests.
+*OrderManagementApi* | [**PreviewAllocations**](docs/OrderManagementApi.md#previewallocations) | **POST** /api/ordermanagement/allocate/$preview | [EARLY ACCESS] PreviewAllocations: Previews how a quantity that has not been placed yet would be allocated
 *OrderManagementApi* | [**PreviewBlocks**](docs/OrderManagementApi.md#previewblocks) | **POST** /api/ordermanagement/$previewblocks | PreviewBlocks: Preview the blocks a set of orders would form
 *OrderManagementApi* | [**RunAllocationService**](docs/OrderManagementApi.md#runallocationservice) | **POST** /api/ordermanagement/allocate | RunAllocationService: Runs the Allocation Service
 *OrderManagementApi* | [**RunAllocationServiceWithWeights**](docs/OrderManagementApi.md#runallocationservicewithweights) | **POST** /api/ordermanagement/allocate/weighted | RunAllocationServiceWithWeights: Runs the Allocation Service with portfolio weights
-*OrderManagementApi* | [**SweepBlocks**](docs/OrderManagementApi.md#sweepblocks) | **POST** /api/ordermanagement/sweepblocks | [EXPERIMENTAL] SweepBlocks: Sweeps specified blocks, for each block that meets the requirements. The request may be partially successful.
+*OrderManagementApi* | [**SaveAllocations**](docs/OrderManagementApi.md#saveallocations) | **POST** /api/ordermanagement/allocate/$save | SaveAllocations: Saves allocations as given, without running the allocation algorithm
+*OrderManagementApi* | [**SweepBlocks**](docs/OrderManagementApi.md#sweepblocks) | **POST** /api/ordermanagement/sweepblocks | [EXPERIMENTAL] SweepBlocks: Sweeps the specified blocks, or all unswept blocks when sweepAll is true. The request may be partially successful.
 *OrderManagementApi* | [**UpdateOrders**](docs/OrderManagementApi.md#updateorders) | **POST** /api/ordermanagement/updateorders | UpdateOrders: Update existing orders
 *OrderManagementApi* | [**UpdatePlacements**](docs/OrderManagementApi.md#updateplacements) | **POST** /api/ordermanagement/$updateplacements | UpdatePlacements: Update existing placements
 *OrdersApi* | [**DeleteOrder**](docs/OrdersApi.md#deleteorder) | **DELETE** /api/orders/{scope}/{code} | DeleteOrder: Delete order
@@ -686,6 +689,7 @@ Class | Method | HTTP request | Description
 *PortfoliosApi* | [**ListPortfoliosForScope**](docs/PortfoliosApi.md#listportfoliosforscope) | **GET** /api/portfolios/{scope} | ListPortfoliosForScope: List portfolios for scope
 *PortfoliosApi* | [**PatchPortfolio**](docs/PortfoliosApi.md#patchportfolio) | **PATCH** /api/portfolios/{scope}/{code} | PatchPortfolio: Patch portfolio.
 *PortfoliosApi* | [**PatchPortfolioAccessMetadata**](docs/PortfoliosApi.md#patchportfolioaccessmetadata) | **PATCH** /api/portfolios/{scope}/{code}/metadata | [EARLY ACCESS] PatchPortfolioAccessMetadata: Patch Access Metadata rules for a Portfolio.
+*PortfoliosApi* | [**QueryApplicableHoldingEntitlements**](docs/PortfoliosApi.md#queryapplicableholdingentitlements) | **POST** /api/portfolios/{scope}/{code}/holdingentitlements/$queryApplicable | [EARLY ACCESS] QueryApplicableHoldingEntitlements: [EARLY ACCESS] Query Applicable Holding Entitlements
 *PortfoliosApi* | [**UpdatePortfolio**](docs/PortfoliosApi.md#updateportfolio) | **PUT** /api/portfolios/{scope}/{code} | UpdatePortfolio: Update portfolio
 *PortfoliosApi* | [**UpsertHoldingEntitlements**](docs/PortfoliosApi.md#upsertholdingentitlements) | **POST** /api/portfolios/{scope}/{code}/holdingentitlements | [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements
 *PortfoliosApi* | [**UpsertInstrumentEventInstructions**](docs/PortfoliosApi.md#upsertinstrumenteventinstructions) | **POST** /api/portfolios/{scope}/{code}/instrumenteventinstructions | [EARLY ACCESS] UpsertInstrumentEventInstructions: Upsert Instrument Event Instructions
@@ -697,9 +701,11 @@ Class | Method | HTTP request | Description
 *ProcessingGroupApi* | [**GetProcessingGroup**](docs/ProcessingGroupApi.md#getprocessinggroup) | **GET** /api/processinggroups/{scope}/{code} | [EXPERIMENTAL] GetProcessingGroup: Get a Processing Group.
 *ProcessingGroupApi* | [**GetProcessingGroupNavPoints**](docs/ProcessingGroupApi.md#getprocessinggroupnavpoints) | **GET** /api/processinggroups/{scope}/{code}/$navpoints | [EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each.
 *ProcessingGroupApi* | [**GetProcessingGroupNextScheduledDetails**](docs/ProcessingGroupApi.md#getprocessinggroupnextscheduleddetails) | **GET** /api/processinggroups/{scope}/{code}/schedule/$next | [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group.
+*ProcessingGroupApi* | [**GetProcessingGroupWorkflowLink**](docs/ProcessingGroupApi.md#getprocessinggroupworkflowlink) | **GET** /api/processinggroups/{scope}/{code}/$workflowlink | [EXPERIMENTAL] GetProcessingGroupWorkflowLink: Get the state of the launcher that starts a Processing Group's workflow.
 *ProcessingGroupApi* | [**GetResolvedProcessingGroupSchedule**](docs/ProcessingGroupApi.md#getresolvedprocessinggroupschedule) | **GET** /api/processinggroups/{scope}/{code}/schedule/$dates | [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group.
 *ProcessingGroupApi* | [**ListProcessingGroups**](docs/ProcessingGroupApi.md#listprocessinggroups) | **GET** /api/processinggroups | [EXPERIMENTAL] ListProcessingGroups: List Processing Groups.
 *ProcessingGroupApi* | [**PatchProcessingGroup**](docs/ProcessingGroupApi.md#patchprocessinggroup) | **PATCH** /api/processinggroups/{scope}/{code} | [EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group.
+*ProcessingGroupApi* | [**RepairProcessingGroupWorkflowLink**](docs/ProcessingGroupApi.md#repairprocessinggroupworkflowlink) | **POST** /api/processinggroups/{scope}/{code}/$workflowlink/$repair | [EXPERIMENTAL] RepairProcessingGroupWorkflowLink: Bring the launcher that starts a Processing Group's workflow back in step with the group.
 *PropertyDefinitionsApi* | [**CreateDerivedPropertyDefinition**](docs/PropertyDefinitionsApi.md#createderivedpropertydefinition) | **POST** /api/propertydefinitions/derived | [EARLY ACCESS] CreateDerivedPropertyDefinition: Create derived property definition
 *PropertyDefinitionsApi* | [**CreatePropertyDefinition**](docs/PropertyDefinitionsApi.md#createpropertydefinition) | **POST** /api/propertydefinitions | CreatePropertyDefinition: Create property definition
 *PropertyDefinitionsApi* | [**DeletePropertyDefinition**](docs/PropertyDefinitionsApi.md#deletepropertydefinition) | **DELETE** /api/propertydefinitions/{domain}/{scope}/{code} | DeletePropertyDefinition: Delete property definition
@@ -882,9 +888,11 @@ Class | Method | HTTP request | Description
 *TimelinesApi* | [**CreateTimeline**](docs/TimelinesApi.md#createtimeline) | **POST** /api/timelines | [EXPERIMENTAL] CreateTimeline: Create a Timeline
 *TimelinesApi* | [**DeleteTimeline**](docs/TimelinesApi.md#deletetimeline) | **DELETE** /api/timelines/{scope}/{code} | [EXPERIMENTAL] DeleteTimeline: Deletes a particular Timeline
 *TimelinesApi* | [**GetClosedPeriod**](docs/TimelinesApi.md#getclosedperiod) | **GET** /api/timelines/{scope}/{code}/closedperiods/{closedPeriodId} | [EXPERIMENTAL] GetClosedPeriod: Gets a Closed Period entity.
+*TimelinesApi* | [**GetClosedPeriodHistory**](docs/TimelinesApi.md#getclosedperiodhistory) | **GET** /api/timelines/{scope}/{code}/closedperiods/{closedPeriodId}/$history | [EXPERIMENTAL] GetClosedPeriodHistory: [EXPERIMENTAL] List the versions of a Closed Period
 *TimelinesApi* | [**GetTimeline**](docs/TimelinesApi.md#gettimeline) | **GET** /api/timelines/{scope}/{code} | [EXPERIMENTAL] GetTimeline: Get a single Timeline by scope and code.
 *TimelinesApi* | [**ListClosedPeriods**](docs/TimelinesApi.md#listclosedperiods) | **GET** /api/timelines/{scope}/{code}/closedperiods | [EXPERIMENTAL] ListClosedPeriods: List ClosedPeriods for a specified Timeline.
 *TimelinesApi* | [**ListTimelines**](docs/TimelinesApi.md#listtimelines) | **GET** /api/timelines | [EXPERIMENTAL] ListTimelines: List Timelines
+*TimelinesApi* | [**RecloseClosedPeriod**](docs/TimelinesApi.md#recloseclosedperiod) | **POST** /api/timelines/{scope}/{code}/closedperiods/{closedPeriodId}/$reclose | [EXPERIMENTAL] RecloseClosedPeriod: [EXPERIMENTAL] Re-close a Closed Period at later cut-offs
 *TimelinesApi* | [**SetPostCloseActivity**](docs/TimelinesApi.md#setpostcloseactivity) | **POST** /api/timelines/{scope}/{code}/closedperiods/{closedPeriodId}/postcloseactivity | [EXPERIMENTAL] SetPostCloseActivity: Sets post-close activities to a Closed Period.
 *TimelinesApi* | [**UnconfirmClosedPeriod**](docs/TimelinesApi.md#unconfirmclosedperiod) | **POST** /api/timelines/{scope}/{code}/closedperiods/{closedPeriodId}/$unconfirm | [EXPERIMENTAL] UnconfirmClosedPeriod: Unconfirm a confirmed Closed Period against a Timeline Entity
 *TimelinesApi* | [**UpdateTimeline**](docs/TimelinesApi.md#updatetimeline) | **PUT** /api/timelines/{scope}/{code} | [EXPERIMENTAL] UpdateTimeline: Update Timeline defined by scope and code
@@ -933,6 +941,7 @@ Class | Method | HTTP request | Description
 *TransactionPortfoliosApi* | [**GetA2BMovementsTradingVsHolding**](docs/TransactionPortfoliosApi.md#geta2bmovementstradingvsholding) | **GET** /api/transactionportfolios/{scope}/{code}/a2bmovements/tradingvsholding | [EXPERIMENTAL] GetA2BMovementsTradingVsHolding: Get an A2B report at the movement level for the given portfolio, with P&L split between holding and trading returns.
 *TransactionPortfoliosApi* | [**GetBucketedCashFlows**](docs/TransactionPortfoliosApi.md#getbucketedcashflows) | **POST** /api/transactionportfolios/{scope}/{code}/bucketedCashFlows | GetBucketedCashFlows: Get bucketed cash flows from a list of portfolios
 *TransactionPortfoliosApi* | [**GetCustodianAccount**](docs/TransactionPortfoliosApi.md#getcustodianaccount) | **GET** /api/transactionportfolios/{scope}/{code}/custodianaccounts/{custodianAccountScope}/{custodianAccountCode} | GetCustodianAccount: Get Custodian Account
+*TransactionPortfoliosApi* | [**GetCustodianAccountsByPortfolioIds**](docs/TransactionPortfoliosApi.md#getcustodianaccountsbyportfolioids) | **POST** /api/transactionportfolios/$getCustodianAccountsByPortfolioIds | [EXPERIMENTAL] GetCustodianAccountsByPortfolioIds: Get Custodian Accounts by Portfolio Ids
 *TransactionPortfoliosApi* | [**GetDetails**](docs/TransactionPortfoliosApi.md#getdetails) | **GET** /api/transactionportfolios/{scope}/{code}/details | GetDetails: Get details
 *TransactionPortfoliosApi* | [**GetHoldingContributors**](docs/TransactionPortfoliosApi.md#getholdingcontributors) | **GET** /api/transactionportfolios/{scope}/{code}/holdings/{holdingId}/contributors | GetHoldingContributors: Get Holdings Contributors
 *TransactionPortfoliosApi* | [**GetHoldings**](docs/TransactionPortfoliosApi.md#getholdings) | **GET** /api/transactionportfolios/{scope}/{code}/holdings | GetHoldings: Get holdings
@@ -1169,6 +1178,7 @@ Class | Method | HTTP request | Description
  - [AppendMarketDataType](docs/AppendMarketDataType.md)
  - [ApplicableEntity](docs/ApplicableEntity.md)
  - [ApplicableEntityTypes](docs/ApplicableEntityTypes.md)
+ - [ApplicableHoldingEntitlement](docs/ApplicableHoldingEntitlement.md)
  - [ApplicableInstrumentEvent](docs/ApplicableInstrumentEvent.md)
  - [AppliedScenarioShift](docs/AppliedScenarioShift.md)
  - [ApportionmentBreakdown](docs/ApportionmentBreakdown.md)
@@ -1353,6 +1363,8 @@ Class | Method | HTTP request | Description
  - [CloseEvent](docs/CloseEvent.md)
  - [ClosePeriodDiaryEntryRequest](docs/ClosePeriodDiaryEntryRequest.md)
  - [ClosedPeriod](docs/ClosedPeriod.md)
+ - [ClosedPeriodCutOffs](docs/ClosedPeriodCutOffs.md)
+ - [ClosedPeriodVersion](docs/ClosedPeriodVersion.md)
  - [Collateral](docs/Collateral.md)
  - [CollateralAgreement](docs/CollateralAgreement.md)
  - [CollateralAgreementApplicability](docs/CollateralAgreementApplicability.md)
@@ -1415,10 +1427,8 @@ Class | Method | HTTP request | Description
  - [ComplianceRuleV3DecimalBound](docs/ComplianceRuleV3DecimalBound.md)
  - [ComplianceRuleV3DescribeResponse](docs/ComplianceRuleV3DescribeResponse.md)
  - [ComplianceRuleV3FilterNode](docs/ComplianceRuleV3FilterNode.md)
- - [ComplianceRuleV3GroupResult](docs/ComplianceRuleV3GroupResult.md)
  - [ComplianceRuleV3Measure](docs/ComplianceRuleV3Measure.md)
  - [ComplianceRuleV3Response](docs/ComplianceRuleV3Response.md)
- - [ComplianceRuleV3RuleResult](docs/ComplianceRuleV3RuleResult.md)
  - [ComplianceRunConfiguration](docs/ComplianceRunConfiguration.md)
  - [ComplianceRunInfo](docs/ComplianceRunInfo.md)
  - [ComplianceRunInfoV2](docs/ComplianceRunInfoV2.md)
@@ -1428,7 +1438,6 @@ Class | Method | HTTP request | Description
  - [ComplianceRunV3PortfolioOutcome](docs/ComplianceRunV3PortfolioOutcome.md)
  - [ComplianceRunV3PortfolioResultInfo](docs/ComplianceRunV3PortfolioResultInfo.md)
  - [ComplianceRunV3PortfolioRuleResult](docs/ComplianceRunV3PortfolioRuleResult.md)
- - [ComplianceRunV3Response](docs/ComplianceRunV3Response.md)
  - [ComplianceStep](docs/ComplianceStep.md)
  - [ComplianceStepRequest](docs/ComplianceStepRequest.md)
  - [ComplianceStepType](docs/ComplianceStepType.md)
@@ -1706,6 +1715,7 @@ Class | Method | HTTP request | Description
  - [ExoticInstrument](docs/ExoticInstrument.md)
  - [ExpandedGroup](docs/ExpandedGroup.md)
  - [ExpiryEvent](docs/ExpiryEvent.md)
+ - [ExpressionError](docs/ExpressionError.md)
  - [ExternalDealingEstimateAmount](docs/ExternalDealingEstimateAmount.md)
  - [ExternalDealingEstimateLine](docs/ExternalDealingEstimateLine.md)
  - [ExternalDealingEstimateSource](docs/ExternalDealingEstimateSource.md)
@@ -1862,6 +1872,7 @@ Class | Method | HTTP request | Description
  - [GetComplexMarketDataResponse](docs/GetComplexMarketDataResponse.md)
  - [GetCounterpartyAgreementResponse](docs/GetCounterpartyAgreementResponse.md)
  - [GetCreditSupportAnnexResponse](docs/GetCreditSupportAnnexResponse.md)
+ - [GetCustodianAccountsByPortfolioIdsResponse](docs/GetCustodianAccountsByPortfolioIdsResponse.md)
  - [GetDataMapResponse](docs/GetDataMapResponse.md)
  - [GetFlowConventionsResponse](docs/GetFlowConventionsResponse.md)
  - [GetIndexConventionResponse](docs/GetIndexConventionResponse.md)
@@ -1954,6 +1965,7 @@ Class | Method | HTTP request | Description
  - [InflationLeg](docs/InflationLeg.md)
  - [InflationLinkedBond](docs/InflationLinkedBond.md)
  - [InflationSwap](docs/InflationSwap.md)
+ - [InformationNoticeEvent](docs/InformationNoticeEvent.md)
  - [InformationalErrorEvent](docs/InformationalErrorEvent.md)
  - [InformationalEvent](docs/InformationalEvent.md)
  - [InitialMarginChange](docs/InitialMarginChange.md)
@@ -2080,6 +2092,7 @@ Class | Method | HTTP request | Description
  - [MarginRunRequest](docs/MarginRunRequest.md)
  - [MarginRunShard](docs/MarginRunShard.md)
  - [MarginSettlementLag](docs/MarginSettlementLag.md)
+ - [MarkComplianceRunV3IncompleteRequest](docs/MarkComplianceRunV3IncompleteRequest.md)
  - [MarkToMarketConventions](docs/MarkToMarketConventions.md)
  - [MarketContext](docs/MarketContext.md)
  - [MarketContextSuppliers](docs/MarketContextSuppliers.md)
@@ -2383,6 +2396,7 @@ Class | Method | HTTP request | Description
  - [PikSchedule](docs/PikSchedule.md)
  - [PlaceBlocksRequest](docs/PlaceBlocksRequest.md)
  - [Placement](docs/Placement.md)
+ - [PlacementAllocationsToSave](docs/PlacementAllocationsToSave.md)
  - [PlacementRequest](docs/PlacementRequest.md)
  - [PlacementSetRequest](docs/PlacementSetRequest.md)
  - [PlacementUpdateRequest](docs/PlacementUpdateRequest.md)
@@ -2441,6 +2455,7 @@ Class | Method | HTTP request | Description
  - [PreferredShareAllOfIdentifiers](docs/PreferredShareAllOfIdentifiers.md)
  - [Premium](docs/Premium.md)
  - [PresentationConfiguration](docs/PresentationConfiguration.md)
+ - [PreviewAllocationsRequest](docs/PreviewAllocationsRequest.md)
  - [PreviewBlocksRequest](docs/PreviewBlocksRequest.md)
  - [PreviousFundCalendarEntry](docs/PreviousFundCalendarEntry.md)
  - [PreviousFundValuationPointData](docs/PreviousFundValuationPointData.md)
@@ -2471,6 +2486,7 @@ Class | Method | HTTP request | Description
  - [ProcessingGroupNextScheduledDetails](docs/ProcessingGroupNextScheduledDetails.md)
  - [ProcessingGroupRequest](docs/ProcessingGroupRequest.md)
  - [ProcessingGroupSchedule](docs/ProcessingGroupSchedule.md)
+ - [ProcessingGroupWorkflowLinkStatus](docs/ProcessingGroupWorkflowLinkStatus.md)
  - [Property](docs/Property.md)
  - [PropertyDefinition](docs/PropertyDefinition.md)
  - [PropertyDefinitionEntity](docs/PropertyDefinitionEntity.md)
@@ -2500,6 +2516,7 @@ Class | Method | HTTP request | Description
  - [QualifyingInvestmentsHistory](docs/QualifyingInvestmentsHistory.md)
  - [QualifyingInvestmentsObservation](docs/QualifyingInvestmentsObservation.md)
  - [QuantityInstructed](docs/QuantityInstructed.md)
+ - [QueryApplicableHoldingEntitlementsRequest](docs/QueryApplicableHoldingEntitlementsRequest.md)
  - [QueryApplicableInstrumentEventsRequest](docs/QueryApplicableInstrumentEventsRequest.md)
  - [QueryBucketCashFlowDrillDownRequest](docs/QueryBucketCashFlowDrillDownRequest.md)
  - [QueryBucketedCashFlowsRequest](docs/QueryBucketedCashFlowsRequest.md)
@@ -2539,6 +2556,7 @@ Class | Method | HTTP request | Description
  - [RecApprovalDecision](docs/RecApprovalDecision.md)
  - [RecAsAtPolicy](docs/RecAsAtPolicy.md)
  - [RecBusinessDayLookbackSide](docs/RecBusinessDayLookbackSide.md)
+ - [RecCapability](docs/RecCapability.md)
  - [RecClosedExceptionCounts](docs/RecClosedExceptionCounts.md)
  - [RecClosedPeriodReference](docs/RecClosedPeriodReference.md)
  - [RecClosedPeriods](docs/RecClosedPeriods.md)
@@ -2608,6 +2626,9 @@ Class | Method | HTTP request | Description
  - [RecipeComposer](docs/RecipeComposer.md)
  - [RecipeProvenance](docs/RecipeProvenance.md)
  - [RecipeValue](docs/RecipeValue.md)
+ - [RecloseClosedPeriodRequest](docs/RecloseClosedPeriodRequest.md)
+ - [RecloseClosedPeriodResponse](docs/RecloseClosedPeriodResponse.md)
+ - [ReclosedClosedPeriod](docs/ReclosedClosedPeriod.md)
  - [RecombineStep](docs/RecombineStep.md)
  - [RecommendedSortBy](docs/RecommendedSortBy.md)
  - [ReconcileDateTimeRule](docs/ReconcileDateTimeRule.md)
@@ -2674,6 +2695,7 @@ Class | Method | HTTP request | Description
  - [ResourceListOfAllocation](docs/ResourceListOfAllocation.md)
  - [ResourceListOfAllocationEventNotice](docs/ResourceListOfAllocationEventNotice.md)
  - [ResourceListOfAllocationPaymentHold](docs/ResourceListOfAllocationPaymentHold.md)
+ - [ResourceListOfApplicableHoldingEntitlement](docs/ResourceListOfApplicableHoldingEntitlement.md)
  - [ResourceListOfApplicableInstrumentEvent](docs/ResourceListOfApplicableInstrumentEvent.md)
  - [ResourceListOfBlock](docs/ResourceListOfBlock.md)
  - [ResourceListOfBlockAndOrders](docs/ResourceListOfBlockAndOrders.md)
@@ -2683,6 +2705,7 @@ Class | Method | HTTP request | Description
  - [ResourceListOfChangeInterval](docs/ResourceListOfChangeInterval.md)
  - [ResourceListOfChangeIntervalWithOrderManagementDetail](docs/ResourceListOfChangeIntervalWithOrderManagementDetail.md)
  - [ResourceListOfClosedPeriod](docs/ResourceListOfClosedPeriod.md)
+ - [ResourceListOfClosedPeriodVersion](docs/ResourceListOfClosedPeriodVersion.md)
  - [ResourceListOfComplianceBreachedOrderInfo](docs/ResourceListOfComplianceBreachedOrderInfo.md)
  - [ResourceListOfComplianceRule](docs/ResourceListOfComplianceRule.md)
  - [ResourceListOfComplianceRuleResult](docs/ResourceListOfComplianceRuleResult.md)
@@ -2803,6 +2826,7 @@ Class | Method | HTTP request | Description
  - [RunCheckRequest](docs/RunCheckRequest.md)
  - [RunCheckResponse](docs/RunCheckResponse.md)
  - [RunComplianceV3Request](docs/RunComplianceV3Request.md)
+ - [SaveAllocationsRequest](docs/SaveAllocationsRequest.md)
  - [ScalingMethodology](docs/ScalingMethodology.md)
  - [ScenarioDefinition](docs/ScenarioDefinition.md)
  - [ScenarioDiagnostics](docs/ScenarioDiagnostics.md)
@@ -2852,6 +2876,7 @@ Class | Method | HTTP request | Description
  - [SettlementActivityQuery](docs/SettlementActivityQuery.md)
  - [SettlementConfigurationCategory](docs/SettlementConfigurationCategory.md)
  - [SettlementConfigurationMethodOverride](docs/SettlementConfigurationMethodOverride.md)
+ - [SettlementConfigurationTolerance](docs/SettlementConfigurationTolerance.md)
  - [SettlementCycle](docs/SettlementCycle.md)
  - [SettlementFx](docs/SettlementFx.md)
  - [SettlementInLieu](docs/SettlementInLieu.md)
@@ -3203,6 +3228,8 @@ Class | Method | HTTP request | Description
  - [UpsertWithholdingTaxDeMinimisCutOffRequest](docs/UpsertWithholdingTaxDeMinimisCutOffRequest.md)
  - [UpsertWithholdingTaxRateRequest](docs/UpsertWithholdingTaxRateRequest.md)
  - [User](docs/User.md)
+ - [ValidateExpressionRequest](docs/ValidateExpressionRequest.md)
+ - [ValidateExpressionResponse](docs/ValidateExpressionResponse.md)
  - [ValuationAddressKeyTemplate](docs/ValuationAddressKeyTemplate.md)
  - [ValuationPoint](docs/ValuationPoint.md)
  - [ValuationPointDataQueryParameters](docs/ValuationPointDataQueryParameters.md)

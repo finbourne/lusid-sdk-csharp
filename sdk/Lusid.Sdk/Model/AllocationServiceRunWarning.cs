@@ -32,7 +32,7 @@ namespace Lusid.Sdk.Model
         /// Initializes a new instance of the <see cref="AllocationServiceRunWarning" /> class.
         /// </summary>
         /// <param name="placementId">placementId.</param>
-        /// <param name="code">The kind of warning. One of: OffMinimumIncrement (an allocation&#39;s quantity is not a multiple of the  instrument&#39;s minimum increment), SkippedBooked (an allocation was not changed because transactions are  already booked against it), ExecutionNotAllocated (an execution was excluded from the run)..</param>
+        /// <param name="code">The kind of warning. One of: OffMinimumIncrement (an allocation&#39;s quantity is not a multiple of the  instrument&#39;s minimum increment), SkippedBooked (an allocation was not changed because transactions are  already booked against it), ExecutionNotAllocated (an execution was excluded from the run),  ExecutionUnderAllocated (the allocations given to SaveAllocations take less than was executed)..</param>
         /// <param name="message">A description of the warning and, where known, why it arose..</param>
         /// <param name="allocationId">allocationId.</param>
         /// <param name="portfolioId">portfolioId.</param>
@@ -54,9 +54,9 @@ namespace Lusid.Sdk.Model
         public ResourceId PlacementId { get; set; }
 
         /// <summary>
-        /// The kind of warning. One of: OffMinimumIncrement (an allocation&#39;s quantity is not a multiple of the  instrument&#39;s minimum increment), SkippedBooked (an allocation was not changed because transactions are  already booked against it), ExecutionNotAllocated (an execution was excluded from the run).
+        /// The kind of warning. One of: OffMinimumIncrement (an allocation&#39;s quantity is not a multiple of the  instrument&#39;s minimum increment), SkippedBooked (an allocation was not changed because transactions are  already booked against it), ExecutionNotAllocated (an execution was excluded from the run),  ExecutionUnderAllocated (the allocations given to SaveAllocations take less than was executed).
         /// </summary>
-        /// <value>The kind of warning. One of: OffMinimumIncrement (an allocation&#39;s quantity is not a multiple of the  instrument&#39;s minimum increment), SkippedBooked (an allocation was not changed because transactions are  already booked against it), ExecutionNotAllocated (an execution was excluded from the run).</value>
+        /// <value>The kind of warning. One of: OffMinimumIncrement (an allocation&#39;s quantity is not a multiple of the  instrument&#39;s minimum increment), SkippedBooked (an allocation was not changed because transactions are  already booked against it), ExecutionNotAllocated (an execution was excluded from the run),  ExecutionUnderAllocated (the allocations given to SaveAllocations take less than was executed).</value>
         [DataMember(Name = "code", EmitDefaultValue = true)]
         public string Code { get; set; }
 

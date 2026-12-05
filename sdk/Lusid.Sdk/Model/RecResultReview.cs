@@ -39,9 +39,9 @@ namespace Lusid.Sdk.Model
         /// <param name="status">The review workflow state: NotRequired, Required or Reviewed. The review configuration sets it. A run sets it to Required when a Force Match no longer holds. Available values: NotRequired, Required, Reviewed. (required).</param>
         /// <param name="decision">The recorded review decision. Null until a decision is made. Available values: Acknowledge, FixAtSource, FixAsGroup, Accept, ForceMatch, Tolerate..</param>
         /// <param name="decisionGroup">decisionGroup.</param>
-        /// <param name="asAtDecided">When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed..</param>
-        /// <param name="propagateUntil">The propagation date given with the decision, or null if none was given..</param>
-        /// <param name="propagated">Whether the decision was propagated from the previous instance rather than recorded by a person. (required).</param>
+        /// <param name="asAtDecided">When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. Filterable and sortable. A null sorts last in either direction..</param>
+        /// <param name="propagateUntil">The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction..</param>
+        /// <param name="propagated">Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable. (required).</param>
         public RecResultReview(string status = default(string), string decision = default(string), RecResultDecisionGroup decisionGroup = default(RecResultDecisionGroup), DateTimeOffset? asAtDecided = default(DateTimeOffset?), DateTimeOffset? propagateUntil = default(DateTimeOffset?), bool propagated = default(bool))
         {
             // to ensure "status" is required (not null)
@@ -78,23 +78,23 @@ namespace Lusid.Sdk.Model
         public RecResultDecisionGroup DecisionGroup { get; set; }
 
         /// <summary>
-        /// When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed.
+        /// When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. Filterable and sortable. A null sorts last in either direction.
         /// </summary>
-        /// <value>When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed.</value>
+        /// <value>When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. Filterable and sortable. A null sorts last in either direction.</value>
         [DataMember(Name = "asAtDecided", EmitDefaultValue = true)]
         public DateTimeOffset? AsAtDecided { get; set; }
 
         /// <summary>
-        /// The propagation date given with the decision, or null if none was given.
+        /// The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction.
         /// </summary>
-        /// <value>The propagation date given with the decision, or null if none was given.</value>
+        /// <value>The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction.</value>
         [DataMember(Name = "propagateUntil", EmitDefaultValue = true)]
         public DateTimeOffset? PropagateUntil { get; set; }
 
         /// <summary>
-        /// Whether the decision was propagated from the previous instance rather than recorded by a person.
+        /// Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable.
         /// </summary>
-        /// <value>Whether the decision was propagated from the previous instance rather than recorded by a person.</value>
+        /// <value>Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable.</value>
         [DataMember(Name = "propagated", IsRequired = true, EmitDefaultValue = true)]
         public bool Propagated { get; set; }
 

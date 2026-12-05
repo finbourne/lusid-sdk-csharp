@@ -145,7 +145,8 @@ namespace Lusid.Sdk.Model
         /// <param name="isExcluded">Whether the transaction was excluded from the portfolio&#39;s holdings by the portfolio&#39;s transaction exclusion filter..</param>
         /// <param name="entityLinks">Links to the entities that manage this transaction..</param>
         /// <param name="sourcePortfolioId">sourcePortfolioId.</param>
-        public OutputTransaction(string transactionId = default(string), string type = default(string), string description = default(string), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), string instrumentScope = default(string), string instrumentUid = default(string), DateTimeOffset transactionDate = default(DateTimeOffset), DateTimeOffset settlementDate = default(DateTimeOffset), decimal units = default(decimal), decimal transactionAmount = default(decimal), TransactionPrice transactionPrice = default(TransactionPrice), CurrencyAndAmount totalConsideration = default(CurrencyAndAmount), decimal exchangeRate = default(decimal), decimal? transactionToPortfolioRate = default(decimal?), string transactionCurrency = default(string), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), string counterpartyId = default(string), string source = default(string), TransactionStatusEnum ?transactionStatus = default(TransactionStatusEnum?), DateTimeOffset entryDateTime = default(DateTimeOffset), DateTimeOffset? cancelDateTime = default(DateTimeOffset?), List<RealisedGainLoss> realisedGainLoss = default(List<RealisedGainLoss>), List<long> holdingIds = default(List<long>), string sourceType = default(string), string sourceInstrumentEventId = default(string), string sourceHoldingEntitlementId = default(string), CustodianAccount custodianAccount = default(CustodianAccount), string transactionGroupId = default(string), TransactionTypeDetails resolvedTransactionTypeDetails = default(TransactionTypeDetails), decimal grossTransactionAmount = default(decimal), OtcConfirmation otcConfirmation = default(OtcConfirmation), ResourceId orderId = default(ResourceId), ResourceId allocationId = default(ResourceId), DateTimeOffset? accountingDate = default(DateTimeOffset?), List<Economics> economics = default(List<Economics>), DataModelMembership dataModelMembership = default(DataModelMembership), int? sequence = default(int?), int? sequencePriority = default(int?), TransactionSettlementSummary settlementSummary = default(TransactionSettlementSummary), ModelVersion varVersion = default(ModelVersion), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo), List<CustodianEntry> custodianEntries = default(List<CustodianEntry>), List<ResolvedCustodianAccount> resolvedCustodianAccounts = default(List<ResolvedCustodianAccount>), List<CustodianEntry> unresolvedCustodianAccounts = default(List<CustodianEntry>), bool isExcluded = default(bool), List<TransactionEntityLink> entityLinks = default(List<TransactionEntityLink>), ResourceId sourcePortfolioId = default(ResourceId))
+        /// <param name="settledToPortfolioRate">The exchange rate between the settlement and portfolio currency, on the trade date and unrounded. It is the rate LUSID applies to a transaction type side whose rate is SettledToPortfolioRate, and so can convert any settlement currency amount to the portfolio currency. It is the effective transaction to portfolio rate divided by the exchange rate, and is null when either is zero. Read only..</param>
+        public OutputTransaction(string transactionId = default(string), string type = default(string), string description = default(string), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), string instrumentScope = default(string), string instrumentUid = default(string), DateTimeOffset transactionDate = default(DateTimeOffset), DateTimeOffset settlementDate = default(DateTimeOffset), decimal units = default(decimal), decimal transactionAmount = default(decimal), TransactionPrice transactionPrice = default(TransactionPrice), CurrencyAndAmount totalConsideration = default(CurrencyAndAmount), decimal exchangeRate = default(decimal), decimal? transactionToPortfolioRate = default(decimal?), string transactionCurrency = default(string), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), string counterpartyId = default(string), string source = default(string), TransactionStatusEnum ?transactionStatus = default(TransactionStatusEnum?), DateTimeOffset entryDateTime = default(DateTimeOffset), DateTimeOffset? cancelDateTime = default(DateTimeOffset?), List<RealisedGainLoss> realisedGainLoss = default(List<RealisedGainLoss>), List<long> holdingIds = default(List<long>), string sourceType = default(string), string sourceInstrumentEventId = default(string), string sourceHoldingEntitlementId = default(string), CustodianAccount custodianAccount = default(CustodianAccount), string transactionGroupId = default(string), TransactionTypeDetails resolvedTransactionTypeDetails = default(TransactionTypeDetails), decimal grossTransactionAmount = default(decimal), OtcConfirmation otcConfirmation = default(OtcConfirmation), ResourceId orderId = default(ResourceId), ResourceId allocationId = default(ResourceId), DateTimeOffset? accountingDate = default(DateTimeOffset?), List<Economics> economics = default(List<Economics>), DataModelMembership dataModelMembership = default(DataModelMembership), int? sequence = default(int?), int? sequencePriority = default(int?), TransactionSettlementSummary settlementSummary = default(TransactionSettlementSummary), ModelVersion varVersion = default(ModelVersion), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo), List<CustodianEntry> custodianEntries = default(List<CustodianEntry>), List<ResolvedCustodianAccount> resolvedCustodianAccounts = default(List<ResolvedCustodianAccount>), List<CustodianEntry> unresolvedCustodianAccounts = default(List<CustodianEntry>), bool isExcluded = default(bool), List<TransactionEntityLink> entityLinks = default(List<TransactionEntityLink>), ResourceId sourcePortfolioId = default(ResourceId), decimal? settledToPortfolioRate = default(decimal?))
         {
             // to ensure "transactionId" is required (not null)
             if (transactionId == null)
@@ -209,6 +210,7 @@ namespace Lusid.Sdk.Model
             this.IsExcluded = isExcluded;
             this.EntityLinks = entityLinks;
             this.SourcePortfolioId = sourcePortfolioId;
+            this.SettledToPortfolioRate = settledToPortfolioRate;
         }
 
         /// <summary>
@@ -522,6 +524,13 @@ namespace Lusid.Sdk.Model
         public ResourceId SourcePortfolioId { get; set; }
 
         /// <summary>
+        /// The exchange rate between the settlement and portfolio currency, on the trade date and unrounded. It is the rate LUSID applies to a transaction type side whose rate is SettledToPortfolioRate, and so can convert any settlement currency amount to the portfolio currency. It is the effective transaction to portfolio rate divided by the exchange rate, and is null when either is zero. Read only.
+        /// </summary>
+        /// <value>The exchange rate between the settlement and portfolio currency, on the trade date and unrounded. It is the rate LUSID applies to a transaction type side whose rate is SettledToPortfolioRate, and so can convert any settlement currency amount to the portfolio currency. It is the effective transaction to portfolio rate divided by the exchange rate, and is null when either is zero. Read only.</value>
+        [DataMember(Name = "settledToPortfolioRate", EmitDefaultValue = true)]
+        public decimal? SettledToPortfolioRate { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -576,6 +585,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  IsExcluded: ").Append(IsExcluded).Append("\n");
             sb.Append("  EntityLinks: ").Append(EntityLinks).Append("\n");
             sb.Append("  SourcePortfolioId: ").Append(SourcePortfolioId).Append("\n");
+            sb.Append("  SettledToPortfolioRate: ").Append(SettledToPortfolioRate).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -848,6 +858,11 @@ namespace Lusid.Sdk.Model
                     this.SourcePortfolioId == input.SourcePortfolioId ||
                     (this.SourcePortfolioId != null &&
                     this.SourcePortfolioId.Equals(input.SourcePortfolioId))
+                ) && 
+                (
+                    this.SettledToPortfolioRate == input.SettledToPortfolioRate ||
+                    (this.SettledToPortfolioRate != null &&
+                    this.SettledToPortfolioRate.Equals(input.SettledToPortfolioRate))
                 );
         }
 
@@ -1029,6 +1044,10 @@ namespace Lusid.Sdk.Model
                 if (this.SourcePortfolioId != null)
                 {
                     hashCode = (hashCode * 59) + this.SourcePortfolioId.GetHashCode();
+                }
+                if (this.SettledToPortfolioRate != null)
+                {
+                    hashCode = (hashCode * 59) + this.SettledToPortfolioRate.GetHashCode();
                 }
                 return hashCode;
             }

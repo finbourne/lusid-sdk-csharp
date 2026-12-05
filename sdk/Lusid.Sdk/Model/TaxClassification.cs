@@ -40,10 +40,9 @@ namespace Lusid.Sdk.Model
         /// <param name="luid">The LUSID instrument identifier of the classified instrument. (required).</param>
         /// <param name="instrumentName">The name of the classified instrument..</param>
         /// <param name="instrumentType">The LUSID instrument type of the classified instrument, where known..</param>
-        /// <param name="withinBlagab">Whether the instrument is held within the basic life assurance and general annuity business of the fund. Absent when the input has not been set..</param>
         /// <param name="inputs">inputs (required).</param>
-        /// <param name="treatmentOverride">The user-supplied treatment leaf that replaces the system-derived one, if any. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt..</param>
-        /// <param name="leaf">The treatment leaf the decision tree arrived at. Absent when the instrument could not be classified. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt..</param>
+        /// <param name="treatmentOverride">The user-supplied treatment leaf that replaces the system-derived one, if any. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt..</param>
+        /// <param name="leaf">The treatment leaf the decision tree arrived at. Absent when the instrument could not be classified. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt..</param>
         /// <param name="treatment">The tax treatment class implied by the leaf: ChargeableGains, LoanRelationship, Excluded or Unclassified. Available values: ChargeableGains, LoanRelationship, Excluded, Unclassified. (required).</param>
         /// <param name="status">Classified, Overridden, Rejected or Unclassified. Available values: Classified, Overridden, Rejected, Unclassified. (required).</param>
         /// <param name="source">Whether the leaf came from the System decision tree or a User override. Available values: System, User. (required).</param>
@@ -53,7 +52,7 @@ namespace Lusid.Sdk.Model
         /// <param name="effectiveAt">The effective date the classification was evaluated at. (required).</param>
         /// <param name="asAt">The asAt time the classification was evaluated at. (required).</param>
         /// <param name="links">links.</param>
-        public TaxClassification(string href = default(string), string luid = default(string), string instrumentName = default(string), string instrumentType = default(string), bool? withinBlagab = default(bool?), TaxClassificationInputs inputs = default(TaxClassificationInputs), string treatmentOverride = default(string), string leaf = default(string), string treatment = default(string), string status = default(string), string source = default(string), string ruleFired = default(string), List<TaxClassificationDecisionStep> trace = default(List<TaxClassificationDecisionStep>), TaxClassificationException exception = default(TaxClassificationException), DateTimeOffset effectiveAt = default(DateTimeOffset), DateTimeOffset asAt = default(DateTimeOffset), List<Link> links = default(List<Link>))
+        public TaxClassification(string href = default(string), string luid = default(string), string instrumentName = default(string), string instrumentType = default(string), TaxClassificationInputs inputs = default(TaxClassificationInputs), string treatmentOverride = default(string), string leaf = default(string), string treatment = default(string), string status = default(string), string source = default(string), string ruleFired = default(string), List<TaxClassificationDecisionStep> trace = default(List<TaxClassificationDecisionStep>), TaxClassificationException exception = default(TaxClassificationException), DateTimeOffset effectiveAt = default(DateTimeOffset), DateTimeOffset asAt = default(DateTimeOffset), List<Link> links = default(List<Link>))
         {
             // to ensure "luid" is required (not null)
             if (luid == null)
@@ -96,7 +95,6 @@ namespace Lusid.Sdk.Model
             this.Href = href;
             this.InstrumentName = instrumentName;
             this.InstrumentType = instrumentType;
-            this.WithinBlagab = withinBlagab;
             this.TreatmentOverride = treatmentOverride;
             this.Leaf = leaf;
             this.Trace = trace;
@@ -133,29 +131,22 @@ namespace Lusid.Sdk.Model
         public string InstrumentType { get; set; }
 
         /// <summary>
-        /// Whether the instrument is held within the basic life assurance and general annuity business of the fund. Absent when the input has not been set.
-        /// </summary>
-        /// <value>Whether the instrument is held within the basic life assurance and general annuity business of the fund. Absent when the input has not been set.</value>
-        [DataMember(Name = "withinBlagab", EmitDefaultValue = true)]
-        public bool? WithinBlagab { get; set; }
-
-        /// <summary>
         /// Gets or Sets Inputs
         /// </summary>
         [DataMember(Name = "inputs", IsRequired = true, EmitDefaultValue = true)]
         public TaxClassificationInputs Inputs { get; set; }
 
         /// <summary>
-        /// The user-supplied treatment leaf that replaces the system-derived one, if any. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.
+        /// The user-supplied treatment leaf that replaces the system-derived one, if any. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.
         /// </summary>
-        /// <value>The user-supplied treatment leaf that replaces the system-derived one, if any. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.</value>
+        /// <value>The user-supplied treatment leaf that replaces the system-derived one, if any. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.</value>
         [DataMember(Name = "treatmentOverride", EmitDefaultValue = true)]
         public string TreatmentOverride { get; set; }
 
         /// <summary>
-        /// The treatment leaf the decision tree arrived at. Absent when the instrument could not be classified. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.
+        /// The treatment leaf the decision tree arrived at. Absent when the instrument could not be classified. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.
         /// </summary>
-        /// <value>The treatment leaf the decision tree arrived at. Absent when the instrument could not be classified. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.</value>
+        /// <value>The treatment leaf the decision tree arrived at. Absent when the instrument could not be classified. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.</value>
         [DataMember(Name = "leaf", EmitDefaultValue = true)]
         public string Leaf { get; set; }
 
@@ -232,7 +223,6 @@ namespace Lusid.Sdk.Model
             sb.Append("  Luid: ").Append(Luid).Append("\n");
             sb.Append("  InstrumentName: ").Append(InstrumentName).Append("\n");
             sb.Append("  InstrumentType: ").Append(InstrumentType).Append("\n");
-            sb.Append("  WithinBlagab: ").Append(WithinBlagab).Append("\n");
             sb.Append("  Inputs: ").Append(Inputs).Append("\n");
             sb.Append("  TreatmentOverride: ").Append(TreatmentOverride).Append("\n");
             sb.Append("  Leaf: ").Append(Leaf).Append("\n");
@@ -299,11 +289,6 @@ namespace Lusid.Sdk.Model
                     this.InstrumentType == input.InstrumentType ||
                     (this.InstrumentType != null &&
                     this.InstrumentType.Equals(input.InstrumentType))
-                ) && 
-                (
-                    this.WithinBlagab == input.WithinBlagab ||
-                    (this.WithinBlagab != null &&
-                    this.WithinBlagab.Equals(input.WithinBlagab))
                 ) && 
                 (
                     this.Inputs == input.Inputs ||
@@ -393,10 +378,6 @@ namespace Lusid.Sdk.Model
                 if (this.InstrumentType != null)
                 {
                     hashCode = (hashCode * 59) + this.InstrumentType.GetHashCode();
-                }
-                if (this.WithinBlagab != null)
-                {
-                    hashCode = (hashCode * 59) + this.WithinBlagab.GetHashCode();
                 }
                 if (this.Inputs != null)
                 {

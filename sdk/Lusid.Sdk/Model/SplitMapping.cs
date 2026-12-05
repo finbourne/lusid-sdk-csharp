@@ -40,7 +40,8 @@ namespace Lusid.Sdk.Model
         /// <param name="bucketSet">bucketSet (required).</param>
         /// <param name="components">components (required).</param>
         /// <param name="totalRateRounding">totalRateRounding.</param>
-        public SplitMapping(List<string> transactionClasses = default(List<string>), string bucketSet = default(string), Dictionary<string, string> components = default(Dictionary<string, string>), SplitRateRounding totalRateRounding = default(SplitRateRounding))
+        /// <param name="postDilutionToFund">postDilutionToFund.</param>
+        public SplitMapping(List<string> transactionClasses = default(List<string>), string bucketSet = default(string), Dictionary<string, string> components = default(Dictionary<string, string>), SplitRateRounding totalRateRounding = default(SplitRateRounding), bool? postDilutionToFund = default(bool?))
         {
             // to ensure "transactionClasses" is required (not null)
             if (transactionClasses == null)
@@ -61,6 +62,7 @@ namespace Lusid.Sdk.Model
             }
             this.Components = components;
             this.TotalRateRounding = totalRateRounding;
+            this.PostDilutionToFund = postDilutionToFund;
         }
 
         /// <summary>
@@ -88,6 +90,12 @@ namespace Lusid.Sdk.Model
         public SplitRateRounding TotalRateRounding { get; set; }
 
         /// <summary>
+        /// Gets or Sets PostDilutionToFund
+        /// </summary>
+        [DataMember(Name = "postDilutionToFund", EmitDefaultValue = true)]
+        public bool? PostDilutionToFund { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -99,6 +107,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  BucketSet: ").Append(BucketSet).Append("\n");
             sb.Append("  Components: ").Append(Components).Append("\n");
             sb.Append("  TotalRateRounding: ").Append(TotalRateRounding).Append("\n");
+            sb.Append("  PostDilutionToFund: ").Append(PostDilutionToFund).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -155,6 +164,11 @@ namespace Lusid.Sdk.Model
                     this.TotalRateRounding == input.TotalRateRounding ||
                     (this.TotalRateRounding != null &&
                     this.TotalRateRounding.Equals(input.TotalRateRounding))
+                ) && 
+                (
+                    this.PostDilutionToFund == input.PostDilutionToFund ||
+                    (this.PostDilutionToFund != null &&
+                    this.PostDilutionToFund.Equals(input.PostDilutionToFund))
                 );
         }
 
@@ -182,6 +196,10 @@ namespace Lusid.Sdk.Model
                 if (this.TotalRateRounding != null)
                 {
                     hashCode = (hashCode * 59) + this.TotalRateRounding.GetHashCode();
+                }
+                if (this.PostDilutionToFund != null)
+                {
+                    hashCode = (hashCode * 59) + this.PostDilutionToFund.GetHashCode();
                 }
                 return hashCode;
             }

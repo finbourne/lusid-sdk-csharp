@@ -65,10 +65,11 @@ namespace Lusid.Sdk.Model
         /// <param name="properties">Properties in the RecResult domain. Filterable and sortable. Always includes the properties the matching ruleset populates, with a null value where the result holds none yet..</param>
         /// <param name="assignedUser">The LUSID user id assigned to the result..</param>
         /// <param name="assignedRole">The LUSID IAM role id assigned to the result..</param>
+        /// <param name="currentUserCapabilities">The review operations that the calling user can try on the result, keyed by name: provideReviewDecision, assign and annotate. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A batch response uses the latest asAt. The endpoint for each operation checks its gates again. (required).</param>
         /// <param name="href">The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime..</param>
         /// <param name="varVersion">varVersion.</param>
         /// <param name="links">links.</param>
-        public RecResult(string id = default(string), int resultNumber = default(int), int firstRunSeen = default(int), DateTimeOffset asAtFirstSeen = default(DateTimeOffset), string recType = default(string), string externalRecTypeName = default(string), string customEntityType = default(string), RecInstanceId instanceId = default(RecInstanceId), DateTimeOffset asAtInstantiated = default(DateTimeOffset), ResourceId recDefinitionId = default(ResourceId), string recDefinitionDisplayName = default(string), int runNumber = default(int), DateTimeOffset runAsAt = default(DateTimeOffset), RecDatesReconciled datesReconciled = default(RecDatesReconciled), string resultType = default(string), string resultCardinality = default(string), string resultLifeCycle = default(string), RecResultException exception = default(RecResultException), RecResultReview review = default(RecResultReview), List<CoreRuleValues> coreRules = default(List<CoreRuleValues>), List<AggregateRuleValues> aggregateRules = default(List<AggregateRuleValues>), List<SupplementalAttributeValues> supplementalAttributes = default(List<SupplementalAttributeValues>), RecResultItemDetails items = default(RecResultItemDetails), List<RecLinkedResult> linkedResults = default(List<RecLinkedResult>), List<RecUserComment> comments = default(List<RecUserComment>), RecResultStreak streak = default(RecResultStreak), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), string assignedUser = default(string), string assignedRole = default(string), string href = default(string), ModelVersion varVersion = default(ModelVersion), List<Link> links = default(List<Link>))
+        public RecResult(string id = default(string), int resultNumber = default(int), int firstRunSeen = default(int), DateTimeOffset asAtFirstSeen = default(DateTimeOffset), string recType = default(string), string externalRecTypeName = default(string), string customEntityType = default(string), RecInstanceId instanceId = default(RecInstanceId), DateTimeOffset asAtInstantiated = default(DateTimeOffset), ResourceId recDefinitionId = default(ResourceId), string recDefinitionDisplayName = default(string), int runNumber = default(int), DateTimeOffset runAsAt = default(DateTimeOffset), RecDatesReconciled datesReconciled = default(RecDatesReconciled), string resultType = default(string), string resultCardinality = default(string), string resultLifeCycle = default(string), RecResultException exception = default(RecResultException), RecResultReview review = default(RecResultReview), List<CoreRuleValues> coreRules = default(List<CoreRuleValues>), List<AggregateRuleValues> aggregateRules = default(List<AggregateRuleValues>), List<SupplementalAttributeValues> supplementalAttributes = default(List<SupplementalAttributeValues>), RecResultItemDetails items = default(RecResultItemDetails), List<RecLinkedResult> linkedResults = default(List<RecLinkedResult>), List<RecUserComment> comments = default(List<RecUserComment>), RecResultStreak streak = default(RecResultStreak), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), string assignedUser = default(string), string assignedRole = default(string), Dictionary<string, RecCapability> currentUserCapabilities = default(Dictionary<string, RecCapability>), string href = default(string), ModelVersion varVersion = default(ModelVersion), List<Link> links = default(List<Link>))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -172,6 +173,12 @@ namespace Lusid.Sdk.Model
                 throw new ArgumentNullException("comments is a required property for RecResult and cannot be null");
             }
             this.Comments = comments;
+            // to ensure "currentUserCapabilities" is required (not null)
+            if (currentUserCapabilities == null)
+            {
+                throw new ArgumentNullException("currentUserCapabilities is a required property for RecResult and cannot be null");
+            }
+            this.CurrentUserCapabilities = currentUserCapabilities;
             this.ExternalRecTypeName = externalRecTypeName;
             this.CustomEntityType = customEntityType;
             this.Exception = exception;
@@ -381,6 +388,13 @@ namespace Lusid.Sdk.Model
         public string AssignedRole { get; set; }
 
         /// <summary>
+        /// The review operations that the calling user can try on the result, keyed by name: provideReviewDecision, assign and annotate. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A batch response uses the latest asAt. The endpoint for each operation checks its gates again.
+        /// </summary>
+        /// <value>The review operations that the calling user can try on the result, keyed by name: provideReviewDecision, assign and annotate. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A batch response uses the latest asAt. The endpoint for each operation checks its gates again.</value>
+        [DataMember(Name = "currentUserCapabilities", IsRequired = true, EmitDefaultValue = true)]
+        public Dictionary<string, RecCapability> CurrentUserCapabilities { get; set; }
+
+        /// <summary>
         /// The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.
         /// </summary>
         /// <value>The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.</value>
@@ -436,6 +450,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Properties: ").Append(Properties).Append("\n");
             sb.Append("  AssignedUser: ").Append(AssignedUser).Append("\n");
             sb.Append("  AssignedRole: ").Append(AssignedRole).Append("\n");
+            sb.Append("  CurrentUserCapabilities: ").Append(CurrentUserCapabilities).Append("\n");
             sb.Append("  Href: ").Append(Href).Append("\n");
             sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
@@ -623,6 +638,12 @@ namespace Lusid.Sdk.Model
                     this.AssignedRole.Equals(input.AssignedRole))
                 ) && 
                 (
+                    this.CurrentUserCapabilities == input.CurrentUserCapabilities ||
+                    this.CurrentUserCapabilities != null &&
+                    input.CurrentUserCapabilities != null &&
+                    this.CurrentUserCapabilities.SequenceEqual(input.CurrentUserCapabilities)
+                ) && 
+                (
                     this.Href == input.Href ||
                     (this.Href != null &&
                     this.Href.Equals(input.Href))
@@ -755,6 +776,10 @@ namespace Lusid.Sdk.Model
                 if (this.AssignedRole != null)
                 {
                     hashCode = (hashCode * 59) + this.AssignedRole.GetHashCode();
+                }
+                if (this.CurrentUserCapabilities != null)
+                {
+                    hashCode = (hashCode * 59) + this.CurrentUserCapabilities.GetHashCode();
                 }
                 if (this.Href != null)
                 {

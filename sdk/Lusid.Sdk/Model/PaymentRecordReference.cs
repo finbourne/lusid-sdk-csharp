@@ -177,9 +177,9 @@ namespace Lusid.Sdk.Model
         IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // TransactionId (string) maxLength
-            if (this.TransactionId != null && this.TransactionId.Length > 256)
+            if (this.TransactionId != null && this.TransactionId.Length > 1024)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TransactionId, length must be less than 256.", new [] { "TransactionId" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TransactionId, length must be less than 1024.", new [] { "TransactionId" });
             }
 
             // TransactionId (string) minLength

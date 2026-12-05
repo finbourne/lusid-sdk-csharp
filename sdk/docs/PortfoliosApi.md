@@ -34,6 +34,7 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 | [**ListPortfoliosForScope**](PortfoliosApi.md#listportfoliosforscope) | **GET** /api/portfolios/{scope} | ListPortfoliosForScope: List portfolios for scope |
 | [**PatchPortfolio**](PortfoliosApi.md#patchportfolio) | **PATCH** /api/portfolios/{scope}/{code} | PatchPortfolio: Patch portfolio. |
 | [**PatchPortfolioAccessMetadata**](PortfoliosApi.md#patchportfolioaccessmetadata) | **PATCH** /api/portfolios/{scope}/{code}/metadata | [EARLY ACCESS] PatchPortfolioAccessMetadata: Patch Access Metadata rules for a Portfolio. |
+| [**QueryApplicableHoldingEntitlements**](PortfoliosApi.md#queryapplicableholdingentitlements) | **POST** /api/portfolios/{scope}/{code}/holdingentitlements/$queryApplicable | [EARLY ACCESS] QueryApplicableHoldingEntitlements: [EARLY ACCESS] Query Applicable Holding Entitlements |
 | [**UpdatePortfolio**](PortfoliosApi.md#updateportfolio) | **PUT** /api/portfolios/{scope}/{code} | UpdatePortfolio: Update portfolio |
 | [**UpsertHoldingEntitlements**](PortfoliosApi.md#upsertholdingentitlements) | **POST** /api/portfolios/{scope}/{code}/holdingentitlements | [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements |
 | [**UpsertInstrumentEventInstructions**](PortfoliosApi.md#upsertinstrumenteventinstructions) | **POST** /api/portfolios/{scope}/{code}/instrumenteventinstructions | [EARLY ACCESS] UpsertInstrumentEventInstructions: Upsert Instrument Event Instructions |
@@ -3748,6 +3749,129 @@ catch (ApiException e)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The successfully patched items. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
+<a id="queryapplicableholdingentitlements"></a>
+# **QueryApplicableHoldingEntitlements**
+> ResourceListOfApplicableHoldingEntitlement QueryApplicableHoldingEntitlements (string scope, string code, DateTimeOffset? asAt = null, int? limit = null, string? page = null, QueryApplicableHoldingEntitlementsRequest? queryApplicableHoldingEntitlementsRequest = null)
+
+[EARLY ACCESS] QueryApplicableHoldingEntitlements: [EARLY ACCESS] Query Applicable Holding Entitlements
+
+Returns, for each holding entitlement of a particular portfolio and its hierarchy with an ex date in the window, the  transactions it booked, or why it booked nothing.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using Lusid.Sdk.Api;
+using Lusid.Sdk.Client;
+using Lusid.Sdk.Extensions;
+using Lusid.Sdk.Model;
+using Newtonsoft.Json;
+
+namespace Examples
+{
+    public static class Program
+    {
+        public static void Main()
+        {
+            var secretsFilename = "secrets.json";
+            var path = Path.Combine(Directory.GetCurrentDirectory(), secretsFilename);
+            // Replace with the relevant values
+            File.WriteAllText(
+                path, 
+                @"{
+                    ""api"": {
+                        ""tokenUrl"": ""<your-token-url>"",
+                        ""lusidUrl"": ""https://<your-domain>.lusid.com/api"",
+                        ""username"": ""<your-username>"",
+                        ""password"": ""<your-password>"",
+                        ""clientId"": ""<your-client-id>"",
+                        ""clientSecret"": ""<your-client-secret>""
+                    }
+                }");
+
+            // uncomment the below to use configuration overrides
+            // var opts = new ConfigurationOptions();
+            // opts.TimeoutMs = 30_000;
+
+            // uncomment the below to use an api factory with overrides
+            // var apiInstance = ApiFactoryBuilder.Build(secretsFilename, opts: opts).Api<PortfoliosApi>();
+
+            var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<PortfoliosApi>();
+            var scope = "scope_example";  // string | The scope of the portfolio.
+            var code = "code_example";  // string | The code of the portfolio. Together with the scope this uniquely identifies the portfolio.
+            var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? | The as at time to use. Defaults to latest if not specified. (optional) 
+            var limit = 100;  // int? | Optional. When paginating, limit the number of returned results to this many. If not specified, a default  of 100 is used. (optional)  (default to 100)
+            var page = "page_example";  // string? | Optional. The pagination token to use to continue listing items from a previous call. Page values are  returned from list calls, and must be supplied exactly as returned. (optional) 
+            var queryApplicableHoldingEntitlementsRequest = new QueryApplicableHoldingEntitlementsRequest?(); // QueryApplicableHoldingEntitlementsRequest? | The window of ex dates, and the optional timeline, to report on. (optional) 
+
+            try
+            {
+                // uncomment the below to set overrides at the request level
+                // ResourceListOfApplicableHoldingEntitlement result = apiInstance.QueryApplicableHoldingEntitlements(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest, opts: opts);
+
+                // [EARLY ACCESS] QueryApplicableHoldingEntitlements: [EARLY ACCESS] Query Applicable Holding Entitlements
+                ResourceListOfApplicableHoldingEntitlement result = apiInstance.QueryApplicableHoldingEntitlements(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest);
+                Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+            }
+            catch (ApiException e)
+            {
+                Console.WriteLine("Exception when calling PortfoliosApi.QueryApplicableHoldingEntitlements: " + e.Message);
+                Console.WriteLine("Status Code: " + e.ErrorCode);
+                Console.WriteLine(e.StackTrace);
+            }
+        }
+    }
+}
+```
+#### Using the QueryApplicableHoldingEntitlementsWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // [EARLY ACCESS] QueryApplicableHoldingEntitlements: [EARLY ACCESS] Query Applicable Holding Entitlements
+    ApiResponse<ResourceListOfApplicableHoldingEntitlement> response = apiInstance.QueryApplicableHoldingEntitlementsWithHttpInfo(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest);
+    Console.WriteLine("Status Code: " + response.StatusCode);
+    Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+    Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+}
+catch (ApiException e)
+{
+    Console.WriteLine("Exception when calling PortfoliosApi.QueryApplicableHoldingEntitlementsWithHttpInfo: " + e.Message);
+    Console.WriteLine("Status Code: " + e.ErrorCode);
+    Console.WriteLine(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **scope** | **string** | The scope of the portfolio. |  |
+| **code** | **string** | The code of the portfolio. Together with the scope this uniquely identifies the portfolio. |  |
+| **asAt** | **DateTimeOffset?** | The as at time to use. Defaults to latest if not specified. | [optional]  |
+| **limit** | **int?** | Optional. When paginating, limit the number of returned results to this many. If not specified, a default  of 100 is used. | [optional] [default to 100] |
+| **page** | **string?** | Optional. The pagination token to use to continue listing items from a previous call. Page values are  returned from list calls, and must be supplied exactly as returned. | [optional]  |
+| **queryApplicableHoldingEntitlementsRequest** | [**QueryApplicableHoldingEntitlementsRequest?**](QueryApplicableHoldingEntitlementsRequest?.md) | The window of ex dates, and the optional timeline, to report on. | [optional]  |
+
+### Return type
+
+[**ResourceListOfApplicableHoldingEntitlement**](ResourceListOfApplicableHoldingEntitlement.md)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Applicable holding entitlements |  -  |
 | **400** | The details of the input related failure |  -  |
 | **0** | Error response |  -  |
 

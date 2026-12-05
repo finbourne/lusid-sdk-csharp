@@ -37,14 +37,15 @@ namespace Lusid.Sdk.Model
         /// Initializes a new instance of the <see cref="WithholdingTaxDeMinimisCutOff" /> class.
         /// </summary>
         /// <param name="relationalDatasetDefinitionId">relationalDatasetDefinitionId (required).</param>
-        /// <param name="fund">fund.</param>
+        /// <param name="portfolio">portfolio.</param>
         /// <param name="taxMarket">The tax market the cut-off applies to: the country of the instrument that paid the income, not the tax country of the holder. It is compared exactly and case-sensitively, and it is not trimmed. Omitted for a cut-off that applies to every tax market..</param>
-        /// <param name="instrumentType">The instrument type the cut-off applies to: the LUSID instrument type of the instrument that paid the income. It is compared exactly and case-sensitively. Omitted for a cut-off that applies to every instrument type..</param>
+        /// <param name="instrumentType">The instrument type the cut-off applies to: your own class of the instrument that paid the income, the same value as in your withholding tax rate datasets. It is compared exactly and case-sensitively, and it is not trimmed. Omitted for a cut-off that applies to every instrument type..</param>
         /// <param name="effectiveAt">The effective datetime from which the cut-off applies. (required).</param>
-        /// <param name="cutOffAmount">The cut-off amount, in the base currency of the claim&#39;s fund. A withholding tax reclaim claim is de minimis when its outstanding amount, in base currency at the trade-date rate, is at or below this amount. It must not be negative. At zero, no claim with an amount outstanding is de minimis. (required).</param>
+        /// <param name="cutOffAmount">The cut-off amount, in the cut-off&#39;s base currency. A withholding tax reclaim claim is de minimis when its outstanding amount, in the base currency of its portfolio at the trade-date rate, is at or below this amount. It must not be negative. At zero, no claim with an amount outstanding is de minimis. (required).</param>
         /// <param name="effectiveAtEntered">The effectiveAt datetime as entered when the DataPoint was created. (required).</param>
         /// <param name="dataPointVersion">dataPointVersion.</param>
-        public WithholdingTaxDeMinimisCutOff(ResourceId relationalDatasetDefinitionId = default(ResourceId), ResourceId fund = default(ResourceId), string taxMarket = default(string), string instrumentType = default(string), DateTimeOffset effectiveAt = default(DateTimeOffset), decimal cutOffAmount = default(decimal), string effectiveAtEntered = default(string), DataPointVersion dataPointVersion = default(DataPointVersion))
+        /// <param name="baseCurrency">The base currency of the portfolios the cut-off applies to, which is the currency of the cut-off amount. The cut-off applies only to a portfolio with this base currency, and its amount is never converted. It is compared exactly and case-sensitively. (required).</param>
+        public WithholdingTaxDeMinimisCutOff(ResourceId relationalDatasetDefinitionId = default(ResourceId), ResourceId portfolio = default(ResourceId), string taxMarket = default(string), string instrumentType = default(string), DateTimeOffset effectiveAt = default(DateTimeOffset), decimal cutOffAmount = default(decimal), string effectiveAtEntered = default(string), DataPointVersion dataPointVersion = default(DataPointVersion), string baseCurrency = default(string))
         {
             // to ensure "relationalDatasetDefinitionId" is required (not null)
             if (relationalDatasetDefinitionId == null)
@@ -60,7 +61,13 @@ namespace Lusid.Sdk.Model
                 throw new ArgumentNullException("effectiveAtEntered is a required property for WithholdingTaxDeMinimisCutOff and cannot be null");
             }
             this.EffectiveAtEntered = effectiveAtEntered;
-            this.Fund = fund;
+            // to ensure "baseCurrency" is required (not null)
+            if (baseCurrency == null)
+            {
+                throw new ArgumentNullException("baseCurrency is a required property for WithholdingTaxDeMinimisCutOff and cannot be null");
+            }
+            this.BaseCurrency = baseCurrency;
+            this.Portfolio = portfolio;
             this.TaxMarket = taxMarket;
             this.InstrumentType = instrumentType;
             this.DataPointVersion = dataPointVersion;
@@ -73,10 +80,10 @@ namespace Lusid.Sdk.Model
         public ResourceId RelationalDatasetDefinitionId { get; set; }
 
         /// <summary>
-        /// Gets or Sets Fund
+        /// Gets or Sets Portfolio
         /// </summary>
-        [DataMember(Name = "fund", EmitDefaultValue = false)]
-        public ResourceId Fund { get; set; }
+        [DataMember(Name = "portfolio", EmitDefaultValue = false)]
+        public ResourceId Portfolio { get; set; }
 
         /// <summary>
         /// The tax market the cut-off applies to: the country of the instrument that paid the income, not the tax country of the holder. It is compared exactly and case-sensitively, and it is not trimmed. Omitted for a cut-off that applies to every tax market.
@@ -86,9 +93,9 @@ namespace Lusid.Sdk.Model
         public string TaxMarket { get; set; }
 
         /// <summary>
-        /// The instrument type the cut-off applies to: the LUSID instrument type of the instrument that paid the income. It is compared exactly and case-sensitively. Omitted for a cut-off that applies to every instrument type.
+        /// The instrument type the cut-off applies to: your own class of the instrument that paid the income, the same value as in your withholding tax rate datasets. It is compared exactly and case-sensitively, and it is not trimmed. Omitted for a cut-off that applies to every instrument type.
         /// </summary>
-        /// <value>The instrument type the cut-off applies to: the LUSID instrument type of the instrument that paid the income. It is compared exactly and case-sensitively. Omitted for a cut-off that applies to every instrument type.</value>
+        /// <value>The instrument type the cut-off applies to: your own class of the instrument that paid the income, the same value as in your withholding tax rate datasets. It is compared exactly and case-sensitively, and it is not trimmed. Omitted for a cut-off that applies to every instrument type.</value>
         [DataMember(Name = "instrumentType", EmitDefaultValue = true)]
         public string InstrumentType { get; set; }
 
@@ -100,9 +107,9 @@ namespace Lusid.Sdk.Model
         public DateTimeOffset EffectiveAt { get; set; }
 
         /// <summary>
-        /// The cut-off amount, in the base currency of the claim&#39;s fund. A withholding tax reclaim claim is de minimis when its outstanding amount, in base currency at the trade-date rate, is at or below this amount. It must not be negative. At zero, no claim with an amount outstanding is de minimis.
+        /// The cut-off amount, in the cut-off&#39;s base currency. A withholding tax reclaim claim is de minimis when its outstanding amount, in the base currency of its portfolio at the trade-date rate, is at or below this amount. It must not be negative. At zero, no claim with an amount outstanding is de minimis.
         /// </summary>
-        /// <value>The cut-off amount, in the base currency of the claim&#39;s fund. A withholding tax reclaim claim is de minimis when its outstanding amount, in base currency at the trade-date rate, is at or below this amount. It must not be negative. At zero, no claim with an amount outstanding is de minimis.</value>
+        /// <value>The cut-off amount, in the cut-off&#39;s base currency. A withholding tax reclaim claim is de minimis when its outstanding amount, in the base currency of its portfolio at the trade-date rate, is at or below this amount. It must not be negative. At zero, no claim with an amount outstanding is de minimis.</value>
         [DataMember(Name = "cutOffAmount", IsRequired = true, EmitDefaultValue = true)]
         public decimal CutOffAmount { get; set; }
 
@@ -120,6 +127,13 @@ namespace Lusid.Sdk.Model
         public DataPointVersion DataPointVersion { get; set; }
 
         /// <summary>
+        /// The base currency of the portfolios the cut-off applies to, which is the currency of the cut-off amount. The cut-off applies only to a portfolio with this base currency, and its amount is never converted. It is compared exactly and case-sensitively.
+        /// </summary>
+        /// <value>The base currency of the portfolios the cut-off applies to, which is the currency of the cut-off amount. The cut-off applies only to a portfolio with this base currency, and its amount is never converted. It is compared exactly and case-sensitively.</value>
+        [DataMember(Name = "baseCurrency", IsRequired = true, EmitDefaultValue = true)]
+        public string BaseCurrency { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -128,13 +142,14 @@ namespace Lusid.Sdk.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class WithholdingTaxDeMinimisCutOff {\n");
             sb.Append("  RelationalDatasetDefinitionId: ").Append(RelationalDatasetDefinitionId).Append("\n");
-            sb.Append("  Fund: ").Append(Fund).Append("\n");
+            sb.Append("  Portfolio: ").Append(Portfolio).Append("\n");
             sb.Append("  TaxMarket: ").Append(TaxMarket).Append("\n");
             sb.Append("  InstrumentType: ").Append(InstrumentType).Append("\n");
             sb.Append("  EffectiveAt: ").Append(EffectiveAt).Append("\n");
             sb.Append("  CutOffAmount: ").Append(CutOffAmount).Append("\n");
             sb.Append("  EffectiveAtEntered: ").Append(EffectiveAtEntered).Append("\n");
             sb.Append("  DataPointVersion: ").Append(DataPointVersion).Append("\n");
+            sb.Append("  BaseCurrency: ").Append(BaseCurrency).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -176,9 +191,9 @@ namespace Lusid.Sdk.Model
                     this.RelationalDatasetDefinitionId.Equals(input.RelationalDatasetDefinitionId))
                 ) && 
                 (
-                    this.Fund == input.Fund ||
-                    (this.Fund != null &&
-                    this.Fund.Equals(input.Fund))
+                    this.Portfolio == input.Portfolio ||
+                    (this.Portfolio != null &&
+                    this.Portfolio.Equals(input.Portfolio))
                 ) && 
                 (
                     this.TaxMarket == input.TaxMarket ||
@@ -208,6 +223,11 @@ namespace Lusid.Sdk.Model
                     this.DataPointVersion == input.DataPointVersion ||
                     (this.DataPointVersion != null &&
                     this.DataPointVersion.Equals(input.DataPointVersion))
+                ) && 
+                (
+                    this.BaseCurrency == input.BaseCurrency ||
+                    (this.BaseCurrency != null &&
+                    this.BaseCurrency.Equals(input.BaseCurrency))
                 );
         }
 
@@ -224,9 +244,9 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.RelationalDatasetDefinitionId.GetHashCode();
                 }
-                if (this.Fund != null)
+                if (this.Portfolio != null)
                 {
-                    hashCode = (hashCode * 59) + this.Fund.GetHashCode();
+                    hashCode = (hashCode * 59) + this.Portfolio.GetHashCode();
                 }
                 if (this.TaxMarket != null)
                 {
@@ -249,6 +269,10 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.DataPointVersion.GetHashCode();
                 }
+                if (this.BaseCurrency != null)
+                {
+                    hashCode = (hashCode * 59) + this.BaseCurrency.GetHashCode();
+                }
                 return hashCode;
             }
         }
@@ -264,6 +288,12 @@ namespace Lusid.Sdk.Model
             if (this.EffectiveAtEntered != null && this.EffectiveAtEntered.Length < 1)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for EffectiveAtEntered, length must be greater than 1.", new [] { "EffectiveAtEntered" });
+            }
+
+            // BaseCurrency (string) minLength
+            if (this.BaseCurrency != null && this.BaseCurrency.Length < 1)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for BaseCurrency, length must be greater than 1.", new [] { "BaseCurrency" });
             }
 
             yield break;

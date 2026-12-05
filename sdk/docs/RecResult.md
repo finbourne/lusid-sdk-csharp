@@ -34,6 +34,7 @@ Name | Type | Description | Notes
 **Properties** | [**Dictionary&lt;string, PerpetualProperty&gt;**](PerpetualProperty.md) | Properties in the RecResult domain. Filterable and sortable. Always includes the properties the matching ruleset populates, with a null value where the result holds none yet. | [optional] 
 **AssignedUser** | **string** | The LUSID user id assigned to the result. | [optional] 
 **AssignedRole** | **string** | The LUSID IAM role id assigned to the result. | [optional] 
+**CurrentUserCapabilities** | [**Dictionary&lt;string, RecCapability&gt;**](RecCapability.md) | The review operations that the calling user can try on the result, keyed by name: provideReviewDecision, assign and annotate. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A batch response uses the latest asAt. The endpoint for each operation checks its gates again. | 
 **Href** | **string** | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. | [optional] 
 **VarVersion** | [**ModelVersion**](ModelVersion.md) |  | [optional] 
 **Links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] 
@@ -67,6 +68,7 @@ RecResultStreak? streak = new RecResultStreak();
 Dictionary<string, PerpetualProperty> properties = new Dictionary<string, PerpetualProperty>();
 string assignedUser = "example assignedUser";
 string assignedRole = "example assignedRole";
+Dictionary<string, RecCapability> currentUserCapabilities = new Dictionary<string, RecCapability>();
 string href = "example href";
 ModelVersion? varVersion = new ModelVersion();
 
@@ -102,6 +104,7 @@ RecResult recResultInstance = new RecResult(
     properties: properties,
     assignedUser: assignedUser,
     assignedRole: assignedRole,
+    currentUserCapabilities: currentUserCapabilities,
     href: href,
     varVersion: varVersion,
     links: links);

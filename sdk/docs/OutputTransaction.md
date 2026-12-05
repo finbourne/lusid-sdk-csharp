@@ -52,6 +52,7 @@ Name | Type | Description | Notes
 **IsExcluded** | **bool** | Whether the transaction was excluded from the portfolio&#39;s holdings by the portfolio&#39;s transaction exclusion filter. | [optional] 
 **EntityLinks** | [**List&lt;TransactionEntityLink&gt;**](TransactionEntityLink.md) | Links to the entities that manage this transaction. | [optional] 
 **SourcePortfolioId** | [**ResourceId**](ResourceId.md) |  | [optional] 
+**SettledToPortfolioRate** | **decimal?** | The exchange rate between the settlement and portfolio currency, on the trade date and unrounded. It is the rate LUSID applies to a transaction type side whose rate is SettledToPortfolioRate, and so can convert any settlement currency amount to the portfolio currency. It is the effective transaction to portfolio rate divided by the exchange rate, and is null when either is zero. Read only. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -153,7 +154,8 @@ OutputTransaction outputTransactionInstance = new OutputTransaction(
     unresolvedCustodianAccounts: unresolvedCustodianAccounts,
     isExcluded: isExcluded,
     entityLinks: entityLinks,
-    sourcePortfolioId: sourcePortfolioId);
+    sourcePortfolioId: sourcePortfolioId,
+    settledToPortfolioRate: settledToPortfolioRate);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

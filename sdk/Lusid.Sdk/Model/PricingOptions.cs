@@ -63,7 +63,8 @@ namespace Lusid.Sdk.Model
         /// <param name="useLoanFacilityRolloverTemplate">If true, a LoanFacilityContractRolloverEvent is booked by its own transaction template, which moves the funded  balance between the contracts it names and, when the rollover is with interest, pays the accrued interest of the  contracts rolled out of. If false, the rollover is expanded into DrawdownEvents and LoanInterestRepaymentEvents  that book through the drawdown and interest repayment templates, as before. Only takes effect on the recipe used  to generate instrument events. Defaults to false..</param>
         /// <param name="maturedInstrumentValuation">How a position in an instrument that has matured is valued. One of \&quot;Fail\&quot; (default: the request fails  with a maturity error, as it always has), \&quot;ZeroPv\&quot; (the position is valued at zero with the maturity  error attached as a diagnostic) or \&quot;ValueAsHeld\&quot; (a Bond, ComplexBond or InflationLinked position  that is still held is valued at its recorded quantity times the supplied price, with zero accrued  interest, at and after maturity, under SimpleStatic, BondLookupPricer or OverrideOnlyPricer; a missing  price fails as it would before maturity, and other instrument types and models behave as under  \&quot;ZeroPv\&quot;). Supersedes returnZeroPv.instrumentMatured: when this is  absent, that flag set to true behaves as \&quot;ZeroPv\&quot; and false as \&quot;Fail\&quot;. Available values: Fail, ZeroPv, ValueAsHeld..</param>
         /// <param name="inflationLinkedBondIndexationEvents">Generate a daily InflationIndexationEvent for each inflation-linked bond on every day its index ratio changes.  The event books a memo transaction whose units carry the day&#39;s indexed-face change (the principal uplift) and  whose total consideration is zero; its movement is record-only, so nothing moves. Defaults to false.  The memo uses the InflationIndexation transaction type, which ships only in LUSID&#39;s default transaction type  source: a customised default source must add it, with its record-only movement, or every holding gets a  \&quot;not configured\&quot; transaction diagnostic for each day..</param>
-        public PricingOptions(ModelSelection modelSelection = default(ModelSelection), bool useInstrumentTypeToDeterminePricer = default(bool), bool allowAnyInstrumentsWithSecUidToPriceOffLookup = default(bool), bool allowPartiallySuccessfulEvaluation = default(bool), string riskEngine = default(string), string findOrCalculate = default(string), bool produceSeparateResultForLinearOtcLegs = default(bool), bool fxForwardContractsAsUnitsInBothLegs = default(bool), bool enableUseOfCachedUnitResults = default(bool), bool windowValuationOnInstrumentStartEnd = default(bool), bool removeContingentCashflowsInPaymentDiary = default(bool), bool useChildSubHoldingKeysForPortfolioExpansion = default(bool), bool validateDomesticAndQuoteCurrenciesAreConsistent = default(bool), bool mbsValuationUsingHoldingCurrentFace = default(bool), bool fixedIncomeValuationsUsingCurrentFace = default(bool), bool convertSrsCashFlowsToPortfolioCurrency = default(bool), string conservedQuantityForLookthroughExpansion = default(string), ReturnZeroPvOptions returnZeroPv = default(ReturnZeroPvOptions), bool enableLegLevelInferenceForCustomSrsColumns = default(bool), bool useInstrumentScaleFactorAsDefault = default(bool), bool scaleInstrumentAccruedOverrideByContractSize = default(bool), RiskBumpOptions riskBumpOptions = default(RiskBumpOptions), Dictionary<string, string> fundingCurveByCurrency = default(Dictionary<string, string>), bool defaultPoolFactorsToUnity = default(bool), bool findOrCalculateWriteThrough = default(bool), InflationConvexityOptions inflationConvexity = default(InflationConvexityOptions), bool allowFallbackOnModelDecline = default(bool), List<NamedPrice> namedPrices = default(List<NamedPrice>), bool suppressAutomaticLoanPrincipalRepayment = default(bool), bool useLoanFacilityRolloverTemplate = default(bool), string maturedInstrumentValuation = default(string), bool inflationLinkedBondIndexationEvents = default(bool))
+        /// <param name="swapNotionalStepTransactions">Book a SwapNotionalStep memo transaction for each notional step of a swap leg that carries an amortisation  schedule and exchanges no notional. The memo&#39;s units carry the leg&#39;s notional change for the units held and its  total consideration is zero; the type has no movements, so nothing moves. A leg that exchanges notional is  left out: its notional changes are the business of its principal cash flows, not of this memo. A leg that  amortises through a cash-flow override alone has no step schedule and books nothing. Defaults to false.  The memo uses the SwapNotionalStep transaction type, which ships only in LUSID&#39;s default transaction type  source: a customised default source must add it, with no movements, or every holding gets a \&quot;not configured\&quot;  transaction diagnostic for each step..</param>
+        public PricingOptions(ModelSelection modelSelection = default(ModelSelection), bool useInstrumentTypeToDeterminePricer = default(bool), bool allowAnyInstrumentsWithSecUidToPriceOffLookup = default(bool), bool allowPartiallySuccessfulEvaluation = default(bool), string riskEngine = default(string), string findOrCalculate = default(string), bool produceSeparateResultForLinearOtcLegs = default(bool), bool fxForwardContractsAsUnitsInBothLegs = default(bool), bool enableUseOfCachedUnitResults = default(bool), bool windowValuationOnInstrumentStartEnd = default(bool), bool removeContingentCashflowsInPaymentDiary = default(bool), bool useChildSubHoldingKeysForPortfolioExpansion = default(bool), bool validateDomesticAndQuoteCurrenciesAreConsistent = default(bool), bool mbsValuationUsingHoldingCurrentFace = default(bool), bool fixedIncomeValuationsUsingCurrentFace = default(bool), bool convertSrsCashFlowsToPortfolioCurrency = default(bool), string conservedQuantityForLookthroughExpansion = default(string), ReturnZeroPvOptions returnZeroPv = default(ReturnZeroPvOptions), bool enableLegLevelInferenceForCustomSrsColumns = default(bool), bool useInstrumentScaleFactorAsDefault = default(bool), bool scaleInstrumentAccruedOverrideByContractSize = default(bool), RiskBumpOptions riskBumpOptions = default(RiskBumpOptions), Dictionary<string, string> fundingCurveByCurrency = default(Dictionary<string, string>), bool defaultPoolFactorsToUnity = default(bool), bool findOrCalculateWriteThrough = default(bool), InflationConvexityOptions inflationConvexity = default(InflationConvexityOptions), bool allowFallbackOnModelDecline = default(bool), List<NamedPrice> namedPrices = default(List<NamedPrice>), bool suppressAutomaticLoanPrincipalRepayment = default(bool), bool useLoanFacilityRolloverTemplate = default(bool), string maturedInstrumentValuation = default(string), bool inflationLinkedBondIndexationEvents = default(bool), bool swapNotionalStepTransactions = default(bool))
         {
             this.ModelSelection = modelSelection;
             this.UseInstrumentTypeToDeterminePricer = useInstrumentTypeToDeterminePricer;
@@ -97,6 +98,7 @@ namespace Lusid.Sdk.Model
             this.UseLoanFacilityRolloverTemplate = useLoanFacilityRolloverTemplate;
             this.MaturedInstrumentValuation = maturedInstrumentValuation;
             this.InflationLinkedBondIndexationEvents = inflationLinkedBondIndexationEvents;
+            this.SwapNotionalStepTransactions = swapNotionalStepTransactions;
         }
 
         /// <summary>
@@ -319,6 +321,13 @@ namespace Lusid.Sdk.Model
         public bool InflationLinkedBondIndexationEvents { get; set; }
 
         /// <summary>
+        /// Book a SwapNotionalStep memo transaction for each notional step of a swap leg that carries an amortisation  schedule and exchanges no notional. The memo&#39;s units carry the leg&#39;s notional change for the units held and its  total consideration is zero; the type has no movements, so nothing moves. A leg that exchanges notional is  left out: its notional changes are the business of its principal cash flows, not of this memo. A leg that  amortises through a cash-flow override alone has no step schedule and books nothing. Defaults to false.  The memo uses the SwapNotionalStep transaction type, which ships only in LUSID&#39;s default transaction type  source: a customised default source must add it, with no movements, or every holding gets a \&quot;not configured\&quot;  transaction diagnostic for each step.
+        /// </summary>
+        /// <value>Book a SwapNotionalStep memo transaction for each notional step of a swap leg that carries an amortisation  schedule and exchanges no notional. The memo&#39;s units carry the leg&#39;s notional change for the units held and its  total consideration is zero; the type has no movements, so nothing moves. A leg that exchanges notional is  left out: its notional changes are the business of its principal cash flows, not of this memo. A leg that  amortises through a cash-flow override alone has no step schedule and books nothing. Defaults to false.  The memo uses the SwapNotionalStep transaction type, which ships only in LUSID&#39;s default transaction type  source: a customised default source must add it, with no movements, or every holding gets a \&quot;not configured\&quot;  transaction diagnostic for each step.</value>
+        [DataMember(Name = "swapNotionalStepTransactions", EmitDefaultValue = true)]
+        public bool SwapNotionalStepTransactions { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -358,6 +367,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  UseLoanFacilityRolloverTemplate: ").Append(UseLoanFacilityRolloverTemplate).Append("\n");
             sb.Append("  MaturedInstrumentValuation: ").Append(MaturedInstrumentValuation).Append("\n");
             sb.Append("  InflationLinkedBondIndexationEvents: ").Append(InflationLinkedBondIndexationEvents).Append("\n");
+            sb.Append("  SwapNotionalStepTransactions: ").Append(SwapNotionalStepTransactions).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -532,6 +542,10 @@ namespace Lusid.Sdk.Model
                 (
                     this.InflationLinkedBondIndexationEvents == input.InflationLinkedBondIndexationEvents ||
                     this.InflationLinkedBondIndexationEvents.Equals(input.InflationLinkedBondIndexationEvents)
+                ) && 
+                (
+                    this.SwapNotionalStepTransactions == input.SwapNotionalStepTransactions ||
+                    this.SwapNotionalStepTransactions.Equals(input.SwapNotionalStepTransactions)
                 );
         }
 
@@ -606,6 +620,7 @@ namespace Lusid.Sdk.Model
                     hashCode = (hashCode * 59) + this.MaturedInstrumentValuation.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.InflationLinkedBondIndexationEvents.GetHashCode();
+                hashCode = (hashCode * 59) + this.SwapNotionalStepTransactions.GetHashCode();
                 return hashCode;
             }
         }

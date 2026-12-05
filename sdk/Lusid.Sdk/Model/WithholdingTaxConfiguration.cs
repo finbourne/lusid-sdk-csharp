@@ -44,8 +44,10 @@ namespace Lusid.Sdk.Model
         /// <param name="valueSources">One declaration per customer-defined matching dimension across both datasets, naming where the engine reads that dimension&#39;s value from. A dataset column name cannot imply a storage location, so a declaration is required for every customer dimension: an unmapped dimension is never supplied by the matching request, so no row ever matches on it and the customer silently gets a broader rate than they configured. No declaration is required for taxCountry or profileType, which the engine fills from the waterfall, nor for ruleSource, which is compared against SourcePriority..</param>
         /// <param name="varVersion">varVersion.</param>
         /// <param name="claimDeadlineDataset">claimDeadlineDataset.</param>
+        /// <param name="defaultReviewTeam">The team that owns a new withholding tax reclaim review. Optional. A team is a label of at most 64 characters. It starts with a letter or a digit, and after that it has only letters, digits, single spaces and the characters &amp; . _ - ( ). A letter or a digit can carry combining marks, such as an accent written as a separate mark. A name cannot end with a space, and characters above U+FFFF are not accepted..</param>
+        /// <param name="otherReviewTeams">The other teams that a withholding tax reclaim review can be assigned to. Optional, and at most 50. Each name keeps the rules of the default review team&#39;s name. They need a default review team, and no team may appear twice across the two, whatever the case of its letters or the form of its accents..</param>
         /// <param name="links">links.</param>
-        public WithholdingTaxConfiguration(string href = default(string), ResourceId id = default(ResourceId), ResourceId anomalyDataset = default(ResourceId), ResourceId mainDataset = default(ResourceId), List<string> sourcePriority = default(List<string>), List<WithholdingTaxValueSource> valueSources = default(List<WithholdingTaxValueSource>), ModelVersion varVersion = default(ModelVersion), ResourceId claimDeadlineDataset = default(ResourceId), List<Link> links = default(List<Link>))
+        public WithholdingTaxConfiguration(string href = default(string), ResourceId id = default(ResourceId), ResourceId anomalyDataset = default(ResourceId), ResourceId mainDataset = default(ResourceId), List<string> sourcePriority = default(List<string>), List<WithholdingTaxValueSource> valueSources = default(List<WithholdingTaxValueSource>), ModelVersion varVersion = default(ModelVersion), ResourceId claimDeadlineDataset = default(ResourceId), string defaultReviewTeam = default(string), List<string> otherReviewTeams = default(List<string>), List<Link> links = default(List<Link>))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -70,6 +72,8 @@ namespace Lusid.Sdk.Model
             this.ValueSources = valueSources;
             this.VarVersion = varVersion;
             this.ClaimDeadlineDataset = claimDeadlineDataset;
+            this.DefaultReviewTeam = defaultReviewTeam;
+            this.OtherReviewTeams = otherReviewTeams;
             this.Links = links;
         }
 
@@ -125,6 +129,20 @@ namespace Lusid.Sdk.Model
         public ResourceId ClaimDeadlineDataset { get; set; }
 
         /// <summary>
+        /// The team that owns a new withholding tax reclaim review. Optional. A team is a label of at most 64 characters. It starts with a letter or a digit, and after that it has only letters, digits, single spaces and the characters &amp; . _ - ( ). A letter or a digit can carry combining marks, such as an accent written as a separate mark. A name cannot end with a space, and characters above U+FFFF are not accepted.
+        /// </summary>
+        /// <value>The team that owns a new withholding tax reclaim review. Optional. A team is a label of at most 64 characters. It starts with a letter or a digit, and after that it has only letters, digits, single spaces and the characters &amp; . _ - ( ). A letter or a digit can carry combining marks, such as an accent written as a separate mark. A name cannot end with a space, and characters above U+FFFF are not accepted.</value>
+        [DataMember(Name = "defaultReviewTeam", EmitDefaultValue = true)]
+        public string DefaultReviewTeam { get; set; }
+
+        /// <summary>
+        /// The other teams that a withholding tax reclaim review can be assigned to. Optional, and at most 50. Each name keeps the rules of the default review team&#39;s name. They need a default review team, and no team may appear twice across the two, whatever the case of its letters or the form of its accents.
+        /// </summary>
+        /// <value>The other teams that a withholding tax reclaim review can be assigned to. Optional, and at most 50. Each name keeps the rules of the default review team&#39;s name. They need a default review team, and no team may appear twice across the two, whatever the case of its letters or the form of its accents.</value>
+        [DataMember(Name = "otherReviewTeams", EmitDefaultValue = true)]
+        public List<string> OtherReviewTeams { get; set; }
+
+        /// <summary>
         /// Gets or Sets Links
         /// </summary>
         [DataMember(Name = "links", EmitDefaultValue = true)]
@@ -146,6 +164,8 @@ namespace Lusid.Sdk.Model
             sb.Append("  ValueSources: ").Append(ValueSources).Append("\n");
             sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
             sb.Append("  ClaimDeadlineDataset: ").Append(ClaimDeadlineDataset).Append("\n");
+            sb.Append("  DefaultReviewTeam: ").Append(DefaultReviewTeam).Append("\n");
+            sb.Append("  OtherReviewTeams: ").Append(OtherReviewTeams).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -225,6 +245,17 @@ namespace Lusid.Sdk.Model
                     this.ClaimDeadlineDataset.Equals(input.ClaimDeadlineDataset))
                 ) && 
                 (
+                    this.DefaultReviewTeam == input.DefaultReviewTeam ||
+                    (this.DefaultReviewTeam != null &&
+                    this.DefaultReviewTeam.Equals(input.DefaultReviewTeam))
+                ) && 
+                (
+                    this.OtherReviewTeams == input.OtherReviewTeams ||
+                    this.OtherReviewTeams != null &&
+                    input.OtherReviewTeams != null &&
+                    this.OtherReviewTeams.SequenceEqual(input.OtherReviewTeams)
+                ) && 
+                (
                     this.Links == input.Links ||
                     this.Links != null &&
                     input.Links != null &&
@@ -272,6 +303,14 @@ namespace Lusid.Sdk.Model
                 if (this.ClaimDeadlineDataset != null)
                 {
                     hashCode = (hashCode * 59) + this.ClaimDeadlineDataset.GetHashCode();
+                }
+                if (this.DefaultReviewTeam != null)
+                {
+                    hashCode = (hashCode * 59) + this.DefaultReviewTeam.GetHashCode();
+                }
+                if (this.OtherReviewTeams != null)
+                {
+                    hashCode = (hashCode * 59) + this.OtherReviewTeams.GetHashCode();
                 }
                 if (this.Links != null)
                 {

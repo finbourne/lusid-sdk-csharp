@@ -26,6 +26,9 @@ Name | Type | Description | Notes
 **Held** | **decimal** | The cash that the claim holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none. | [optional] 
 **OverreceivedBy** | **decimal?** | The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash. | [optional] 
 **Windfall** | **decimal** | The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed. | [optional] 
+**TaxMarket** | **string** | The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none. | [optional] 
+**Deadline** | **DateTimeOffset?** | The last day on which the claim is in time, at midnight UTC: the claim is in time for the whole of that UTC day. It comes from the claim deadline dataset of the withholding tax configuration of the portfolio, or of its fund when the portfolio has no withholding tax parameters of its own. Null when that configuration names no claim deadline dataset, or when no deadline applies to the claim. | [optional] 
+**NoDeadlineReason** | **string** | Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, or NoTaxMarket when the claim has no tax market. The rows of one claim id owe money together, so a row can show a reason when another row of its claim owes. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -45,6 +48,8 @@ decimal writtenOff = "writtenOff";
 decimal outstanding = "outstanding";
 
 List<string> instructionIds = new List<string>();decimal? held = "example held";decimal? windfall = "example windfall";
+string taxMarket = "example taxMarket";
+string noDeadlineReason = "example noDeadlineReason";
 
 WithholdingTaxClaim withholdingTaxClaimInstance = new WithholdingTaxClaim(
     claimId: claimId,
@@ -68,7 +73,10 @@ WithholdingTaxClaim withholdingTaxClaimInstance = new WithholdingTaxClaim(
     correctedUpBy: correctedUpBy,
     held: held,
     overreceivedBy: overreceivedBy,
-    windfall: windfall);
+    windfall: windfall,
+    taxMarket: taxMarket,
+    deadline: deadline,
+    noDeadlineReason: noDeadlineReason);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)
