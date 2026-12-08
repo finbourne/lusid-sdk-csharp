@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **SwingFrom** | **string** | The baseline the price swung away from. Absent when it did not swing. | [optional] 
 **PerValuationSource** | **string** | Bid or Offer when the dealing price is that side&#39;s share class price read as published, from a Bid or Offer baseline or a Market swing. Absent when the price is the mid or a stored spread was applied to it. | [optional] 
 **SpreadBps** | **decimal?** | The stored spread applied, in basis points. Absent when the price did not swing or swung to a market price. | [optional] 
+**PerValuationIncludesNdc** | **bool?** | Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -20,6 +21,7 @@ bool swung = //"True";
 string swingDirection = "example swingDirection";
 string swingFrom = "example swingFrom";
 string perValuationSource = "example perValuationSource";
+bool? perValuationIncludesNdc = //"True";
 
 SinglePriceDealing singlePriceDealingInstance = new SinglePriceDealing(
     dealingPrice: dealingPrice,
@@ -27,7 +29,8 @@ SinglePriceDealing singlePriceDealingInstance = new SinglePriceDealing(
     swingDirection: swingDirection,
     swingFrom: swingFrom,
     perValuationSource: perValuationSource,
-    spreadBps: spreadBps);
+    spreadBps: spreadBps,
+    perValuationIncludesNdc: perValuationIncludesNdc);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

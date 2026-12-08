@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **CorporateActionSourceId** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **Scenario** | [**ScenarioReference**](ScenarioReference.md) |  | [optional] 
 **NotionalDealingCostTableId** | [**ResourceId**](ResourceId.md) |  | [optional] 
+**AdditionalRecipes** | [**List&lt;AdditionalRecipeReference&gt;**](AdditionalRecipeReference.md) | Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -46,6 +47,7 @@ ScenarioReference? scenario = new ScenarioReference();
 
 ResourceId? notionalDealingCostTableId = new ResourceId();
 
+List<AdditionalRecipeReference> additionalRecipes = new List<AdditionalRecipeReference>();
 
 ValuationRequest valuationRequestInstance = new ValuationRequest(
     recipeId: recipeId,
@@ -63,7 +65,8 @@ ValuationRequest valuationRequestInstance = new ValuationRequest(
     marketDataOverrides: marketDataOverrides,
     corporateActionSourceId: corporateActionSourceId,
     scenario: scenario,
-    notionalDealingCostTableId: notionalDealingCostTableId);
+    notionalDealingCostTableId: notionalDealingCostTableId,
+    additionalRecipes: additionalRecipes);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

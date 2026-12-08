@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **MarketDataOverrides** | [**MarketDataOverrides**](MarketDataOverrides.md) |  | [optional] 
 **CorporateActionSourceId** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **Scenario** | [**ScenarioReference**](ScenarioReference.md) |  | [optional] 
+**AdditionalRecipes** | [**List&lt;AdditionalRecipeReference&gt;**](AdditionalRecipeReference.md) | Not supported on inline valuations: a request that holds any additional recipe is rejected. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -42,6 +43,7 @@ ResourceId? corporateActionSourceId = new ResourceId();
 
 ScenarioReference? scenario = new ScenarioReference();
 
+List<AdditionalRecipeReference> additionalRecipes = new List<AdditionalRecipeReference>();
 
 InlineValuationRequest inlineValuationRequestInstance = new InlineValuationRequest(
     recipeId: recipeId,
@@ -57,7 +59,8 @@ InlineValuationRequest inlineValuationRequestInstance = new InlineValuationReque
     instruments: instruments,
     marketDataOverrides: marketDataOverrides,
     corporateActionSourceId: corporateActionSourceId,
-    scenario: scenario);
+    scenario: scenario,
+    additionalRecipes: additionalRecipes);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

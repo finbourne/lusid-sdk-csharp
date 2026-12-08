@@ -6,7 +6,7 @@ The apportionment from overall fund level journal entry Line to the share class.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ShortCode** | **string** | The share class identifier. | [optional] 
-**ApportionmentFactor** | **decimal** | The share class apportionment factor (capital ratio). | [optional] 
+**ApportionmentFactor** | **decimal** | The share of the journal entry line attributed to the share class: its capital ratio on a fund level line, its allocation group factor on a group line, or 1 on a line of the share class&#39;s own. | [optional] 
 **LocalValue** | **decimal** | This journal entry line&#39;s local value amount after apportionment is applied. | [optional] 
 **BaseValue** | **decimal** | This journal entry line&#39;s base value amount after apportionment is applied | [optional] 
 

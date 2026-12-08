@@ -50,8 +50,8 @@ namespace Lusid.Sdk.Model
         /// <param name="consentAndExchangeElections">List of possible ConsentAndExchangeElections for this exchange offer event (CEXC).    - The event requires at least one election of any type.    - Any number of ConsentAndExchangeElections may be supplied.    - Exactly one election on the event must be the default, and at most one may be chosen.    - If ParticipationType is Mandatory, the event must carry exactly one election in total; if MandatoryWithChoices, at least two..</param>
         /// <param name="abstainElections">List of possible AbstainElections for this exchange offer event (ABST).    - The event requires at least one election of any type.    - Any number of AbstainElections may be supplied.    - Exactly one election on the event must be the default, and at most one may be chosen.    - If ParticipationType is Mandatory, the event must carry exactly one election in total; if MandatoryWithChoices, at least two..</param>
         /// <param name="unknownProceedsElections">List of possible UnknownProceedsElections for this exchange offer event (UNKNOWN).    - The event requires at least one election of any type.    - Any number of UnknownProceedsElections may be supplied.    - Exactly one election on the event must be the default, and at most one may be chosen.    - If ParticipationType is Mandatory, the event must carry exactly one election in total; if MandatoryWithChoices, at least two..</param>
-        /// <param name="minPieceSize">minPieceSize.</param>
-        /// <param name="minIncrement">minIncrement.</param>
+        /// <param name="minPieceSize">The smallest tradable amount, in face for a bond and in units otherwise. It lots the new units entitled, and  with AcceptedQuantityRounding RoundDown it also lots the units accepted..</param>
+        /// <param name="minIncrement">The tradable step above MinPieceSize, in the same unit. Requires MinPieceSize..</param>
         /// <param name="fractionalUnitsCashPrice">fractionalUnitsCashPrice.</param>
         /// <param name="fractionalUnitsCashCurrency">fractionalUnitsCashCurrency.</param>
         /// <param name="fractionalUnitsRoundingConvention">The convention used to round the fractional units entitlement. Defaults to Floor. Available values: Floor, Ceiling, RoundHalfUp, RoundHalfDown, RoundToDecimalPlaces, BuyUp, BankerRounding..</param>
@@ -59,8 +59,9 @@ namespace Lusid.Sdk.Model
         /// <param name="instructionReference">Optional reference for the instruction. Required when EventSource is Client (DWAC) and must be empty when  EventSource is Market..</param>
         /// <param name="accruedInterestPerUnit">Optional per-unit interest accrued on the old bond that the offer pays in cash, on the same basis as the  cash offer price. Taken from the offer terms and never calculated. If supplied and above zero, each chosen  election that removes the old units (security, cash, cash-and-security, consent-and-exchange or mixed lot)  books one additional cash transaction per holding of units removed multiplied by this value. Bond and  complex bond instrument types only. Must be 0 or more. If left empty or 0, no accrued interest is booked..</param>
         /// <param name="prorationRate">The fraction of the instructed units that the offeror accepts. Defaults to 1, the whole instruction.  Must be greater than 0 and less than or equal to 1. The event removes the instructed units multiplied by  this rate from the old instrument; the new units, the cash and the cost follow the accepted units. The  units not accepted stay on the old instrument at their own cost. (default to 1D).</param>
+        /// <param name="acceptedQuantityRounding">How the accepted quantity is placed on the tradable lot that MinPieceSize and MinIncrement set. RoundDown  rounds the accepted units down to the lot, or to a whole unit when no lot size is given, and below  MinPieceSize accepts nothing; the units not accepted stay on the old instrument at their own cost.  CashInLieu accepts the unrounded quantity, as when the field is omitted. Available values: RoundDown, CashInLieu..</param>
         /// <param name="instrumentEventType">The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent, FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent. (required) (default to InstrumentEventTypeEnum.ExchangeOfferEvent).</param>
-        public ExchangeOfferEvent(DateTimeOffset effectiveDate = default(DateTimeOffset), DateTimeOffset settlementDate = default(DateTimeOffset), string eventSource = default(string), NewInstrument newInstrument = default(NewInstrument), List<CashOfferElection> cashOfferElections = default(List<CashOfferElection>), List<SecurityOfferElection> securityOfferElections = default(List<SecurityOfferElection>), List<MixedLotConstituentsElection> mixedLotConstituentsElections = default(List<MixedLotConstituentsElection>), List<LapseElection> lapseElections = default(List<LapseElection>), List<CashAndSecurityOfferElection> cashAndSecurityOfferElections = default(List<CashAndSecurityOfferElection>), List<ConsentAndExchangeElection> consentAndExchangeElections = default(List<ConsentAndExchangeElection>), List<AbstainElection> abstainElections = default(List<AbstainElection>), List<UnknownProceedsElection> unknownProceedsElections = default(List<UnknownProceedsElection>), decimal? minPieceSize = default(decimal?), decimal? minIncrement = default(decimal?), decimal? fractionalUnitsCashPrice = default(decimal?), string fractionalUnitsCashCurrency = default(string), string fractionalUnitsRoundingConvention = default(string), int? fractionalUnitsDecimalPlaces = default(int?), string instructionReference = default(string), decimal? accruedInterestPerUnit = default(decimal?), decimal prorationRate = (decimal)1D, InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
+        public ExchangeOfferEvent(DateTimeOffset effectiveDate = default(DateTimeOffset), DateTimeOffset settlementDate = default(DateTimeOffset), string eventSource = default(string), NewInstrument newInstrument = default(NewInstrument), List<CashOfferElection> cashOfferElections = default(List<CashOfferElection>), List<SecurityOfferElection> securityOfferElections = default(List<SecurityOfferElection>), List<MixedLotConstituentsElection> mixedLotConstituentsElections = default(List<MixedLotConstituentsElection>), List<LapseElection> lapseElections = default(List<LapseElection>), List<CashAndSecurityOfferElection> cashAndSecurityOfferElections = default(List<CashAndSecurityOfferElection>), List<ConsentAndExchangeElection> consentAndExchangeElections = default(List<ConsentAndExchangeElection>), List<AbstainElection> abstainElections = default(List<AbstainElection>), List<UnknownProceedsElection> unknownProceedsElections = default(List<UnknownProceedsElection>), decimal? minPieceSize = default(decimal?), decimal? minIncrement = default(decimal?), decimal? fractionalUnitsCashPrice = default(decimal?), string fractionalUnitsCashCurrency = default(string), string fractionalUnitsRoundingConvention = default(string), int? fractionalUnitsDecimalPlaces = default(int?), string instructionReference = default(string), decimal? accruedInterestPerUnit = default(decimal?), decimal prorationRate = (decimal)1D, string acceptedQuantityRounding = default(string), InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
         {
             // to ensure "eventSource" is required (not null)
             if (eventSource == null)
@@ -88,6 +89,7 @@ namespace Lusid.Sdk.Model
             this.InstructionReference = instructionReference;
             this.AccruedInterestPerUnit = accruedInterestPerUnit;
             this.ProrationRate = prorationRate;
+            this.AcceptedQuantityRounding = acceptedQuantityRounding;
         }
 
         /// <summary>
@@ -174,14 +176,16 @@ namespace Lusid.Sdk.Model
         public List<UnknownProceedsElection> UnknownProceedsElections { get; set; }
 
         /// <summary>
-        /// Gets or Sets MinPieceSize
+        /// The smallest tradable amount, in face for a bond and in units otherwise. It lots the new units entitled, and  with AcceptedQuantityRounding RoundDown it also lots the units accepted.
         /// </summary>
+        /// <value>The smallest tradable amount, in face for a bond and in units otherwise. It lots the new units entitled, and  with AcceptedQuantityRounding RoundDown it also lots the units accepted.</value>
         [DataMember(Name = "minPieceSize", EmitDefaultValue = true)]
         public decimal? MinPieceSize { get; set; }
 
         /// <summary>
-        /// Gets or Sets MinIncrement
+        /// The tradable step above MinPieceSize, in the same unit. Requires MinPieceSize.
         /// </summary>
+        /// <value>The tradable step above MinPieceSize, in the same unit. Requires MinPieceSize.</value>
         [DataMember(Name = "minIncrement", EmitDefaultValue = true)]
         public decimal? MinIncrement { get; set; }
 
@@ -233,6 +237,13 @@ namespace Lusid.Sdk.Model
         public decimal ProrationRate { get; set; }
 
         /// <summary>
+        /// How the accepted quantity is placed on the tradable lot that MinPieceSize and MinIncrement set. RoundDown  rounds the accepted units down to the lot, or to a whole unit when no lot size is given, and below  MinPieceSize accepts nothing; the units not accepted stay on the old instrument at their own cost.  CashInLieu accepts the unrounded quantity, as when the field is omitted. Available values: RoundDown, CashInLieu.
+        /// </summary>
+        /// <value>How the accepted quantity is placed on the tradable lot that MinPieceSize and MinIncrement set. RoundDown  rounds the accepted units down to the lot, or to a whole unit when no lot size is given, and below  MinPieceSize accepts nothing; the units not accepted stay on the old instrument at their own cost.  CashInLieu accepts the unrounded quantity, as when the field is omitted. Available values: RoundDown, CashInLieu.</value>
+        [DataMember(Name = "acceptedQuantityRounding", EmitDefaultValue = true)]
+        public string AcceptedQuantityRounding { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -262,6 +273,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  InstructionReference: ").Append(InstructionReference).Append("\n");
             sb.Append("  AccruedInterestPerUnit: ").Append(AccruedInterestPerUnit).Append("\n");
             sb.Append("  ProrationRate: ").Append(ProrationRate).Append("\n");
+            sb.Append("  AcceptedQuantityRounding: ").Append(AcceptedQuantityRounding).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -408,6 +420,11 @@ namespace Lusid.Sdk.Model
                 (
                     this.ProrationRate == input.ProrationRate ||
                     this.ProrationRate.Equals(input.ProrationRate)
+                ) && base.Equals(input) && 
+                (
+                    this.AcceptedQuantityRounding == input.AcceptedQuantityRounding ||
+                    (this.AcceptedQuantityRounding != null &&
+                    this.AcceptedQuantityRounding.Equals(input.AcceptedQuantityRounding))
                 );
         }
 
@@ -501,6 +518,10 @@ namespace Lusid.Sdk.Model
                     hashCode = (hashCode * 59) + this.AccruedInterestPerUnit.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.ProrationRate.GetHashCode();
+                if (this.AcceptedQuantityRounding != null)
+                {
+                    hashCode = (hashCode * 59) + this.AcceptedQuantityRounding.GetHashCode();
+                }
                 return hashCode;
             }
         }

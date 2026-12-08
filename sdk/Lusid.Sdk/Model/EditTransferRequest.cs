@@ -40,7 +40,7 @@ namespace Lusid.Sdk.Model
         /// <param name="portfolioIdOut">portfolioIdOut (required).</param>
         /// <param name="portfolioIdIn">portfolioIdIn (required).</param>
         /// <param name="instrumentIdentifierOut">The LUSID instrument id of the instrument moving out. A position in this instrument must exist in the outgoing portfolio on the outgoing trade date. (required).</param>
-        /// <param name="instrumentIdentifierIn">The LUSID instrument id of the instrument moving in. Equal to InstrumentIdentifierOut for a transfer between portfolios. (required).</param>
+        /// <param name="instrumentIdentifierIn">The LUSID instrument id of the instrument moving in. Equal to InstrumentIdentifierOut for a transfer between portfolios, custodian accounts or counterparties. (required).</param>
         /// <param name="pricingMethod">How the legs are priced. &#39;AtCost&#39; uses the cost per unit of the outgoing holding; &#39;AtPrice&#39; uses the supplied TransactionPriceOut, which is then required. Available values: AtCost, AtPrice. (required).</param>
         /// <param name="taxLotStructure">What happens to the tax lots of the outgoing position. Defaults to &#39;Consolidate&#39;. &#39;Preserve&#39; carries each outgoing lot onto the incoming position; it is not supported when the incoming portfolio uses the AverageCost or Default accounting method, or across share classes in different currencies. Available values: Consolidate, Preserve..</param>
         /// <param name="unitsOut">The number of units to move out. Must be greater than zero. (required).</param>
@@ -54,9 +54,9 @@ namespace Lusid.Sdk.Model
         /// <param name="exchangeRateOut">The FX rate to apply to the outgoing leg..</param>
         /// <param name="exchangeRateIn">The FX rate to apply to the incoming leg..</param>
         /// <param name="transactionPriceOut">The unit price of the outgoing leg. Required when PricingMethod is &#39;AtPrice&#39;, and ignored when it is &#39;AtCost&#39;..</param>
-        /// <param name="transactionPriceIn">The unit price of the incoming leg. Not accepted for a transfer of one instrument between portfolios, which carries the outgoing price across. For a switch, required when PricingMethod is &#39;AtPrice&#39; and defaults to the outgoing price otherwise..</param>
+        /// <param name="transactionPriceIn">The unit price of the incoming leg. Not accepted for a transfer of one instrument between portfolios, custodian accounts or counterparties, which carries the outgoing price across. For a switch, required when PricingMethod is &#39;AtPrice&#39; and defaults to the outgoing price otherwise..</param>
         /// <param name="counterpartyIdOut">The counterparty identifier of the outgoing leg..</param>
-        /// <param name="counterpartyIdIn">The counterparty identifier of the incoming leg. Defaults to CounterpartyIdOut..</param>
+        /// <param name="counterpartyIdIn">The counterparty identifier of the incoming leg. The incoming leg has no counterparty when this is not supplied..</param>
         /// <param name="custodianAccountIdOut">custodianAccountIdOut.</param>
         /// <param name="custodianAccountIdIn">custodianAccountIdIn.</param>
         /// <param name="sourceOut">The transaction source the outgoing leg is booked against, and the incoming leg too when SourceIn is not supplied. Defaults to &#39;default&#39;..</param>
@@ -162,9 +162,9 @@ namespace Lusid.Sdk.Model
         public string InstrumentIdentifierOut { get; set; }
 
         /// <summary>
-        /// The LUSID instrument id of the instrument moving in. Equal to InstrumentIdentifierOut for a transfer between portfolios.
+        /// The LUSID instrument id of the instrument moving in. Equal to InstrumentIdentifierOut for a transfer between portfolios, custodian accounts or counterparties.
         /// </summary>
-        /// <value>The LUSID instrument id of the instrument moving in. Equal to InstrumentIdentifierOut for a transfer between portfolios.</value>
+        /// <value>The LUSID instrument id of the instrument moving in. Equal to InstrumentIdentifierOut for a transfer between portfolios, custodian accounts or counterparties.</value>
         [DataMember(Name = "instrumentIdentifierIn", IsRequired = true, EmitDefaultValue = true)]
         public string InstrumentIdentifierIn { get; set; }
 
@@ -260,9 +260,9 @@ namespace Lusid.Sdk.Model
         public decimal? TransactionPriceOut { get; set; }
 
         /// <summary>
-        /// The unit price of the incoming leg. Not accepted for a transfer of one instrument between portfolios, which carries the outgoing price across. For a switch, required when PricingMethod is &#39;AtPrice&#39; and defaults to the outgoing price otherwise.
+        /// The unit price of the incoming leg. Not accepted for a transfer of one instrument between portfolios, custodian accounts or counterparties, which carries the outgoing price across. For a switch, required when PricingMethod is &#39;AtPrice&#39; and defaults to the outgoing price otherwise.
         /// </summary>
-        /// <value>The unit price of the incoming leg. Not accepted for a transfer of one instrument between portfolios, which carries the outgoing price across. For a switch, required when PricingMethod is &#39;AtPrice&#39; and defaults to the outgoing price otherwise.</value>
+        /// <value>The unit price of the incoming leg. Not accepted for a transfer of one instrument between portfolios, custodian accounts or counterparties, which carries the outgoing price across. For a switch, required when PricingMethod is &#39;AtPrice&#39; and defaults to the outgoing price otherwise.</value>
         [DataMember(Name = "transactionPriceIn", EmitDefaultValue = true)]
         public decimal? TransactionPriceIn { get; set; }
 
@@ -274,9 +274,9 @@ namespace Lusid.Sdk.Model
         public string CounterpartyIdOut { get; set; }
 
         /// <summary>
-        /// The counterparty identifier of the incoming leg. Defaults to CounterpartyIdOut.
+        /// The counterparty identifier of the incoming leg. The incoming leg has no counterparty when this is not supplied.
         /// </summary>
-        /// <value>The counterparty identifier of the incoming leg. Defaults to CounterpartyIdOut.</value>
+        /// <value>The counterparty identifier of the incoming leg. The incoming leg has no counterparty when this is not supplied.</value>
         [DataMember(Name = "counterpartyIdIn", EmitDefaultValue = true)]
         public string CounterpartyIdIn { get; set; }
 

@@ -18,8 +18,8 @@ Name | Type | Description | Notes
 **ConsentAndExchangeElections** | [**List&lt;ConsentAndExchangeElection&gt;**](ConsentAndExchangeElection.md) | List of possible ConsentAndExchangeElections for this exchange offer event (CEXC).    - The event requires at least one election of any type.    - Any number of ConsentAndExchangeElections may be supplied.    - Exactly one election on the event must be the default, and at most one may be chosen.    - If ParticipationType is Mandatory, the event must carry exactly one election in total; if MandatoryWithChoices, at least two. | [optional] 
 **AbstainElections** | [**List&lt;AbstainElection&gt;**](AbstainElection.md) | List of possible AbstainElections for this exchange offer event (ABST).    - The event requires at least one election of any type.    - Any number of AbstainElections may be supplied.    - Exactly one election on the event must be the default, and at most one may be chosen.    - If ParticipationType is Mandatory, the event must carry exactly one election in total; if MandatoryWithChoices, at least two. | [optional] 
 **UnknownProceedsElections** | [**List&lt;UnknownProceedsElection&gt;**](UnknownProceedsElection.md) | List of possible UnknownProceedsElections for this exchange offer event (UNKNOWN).    - The event requires at least one election of any type.    - Any number of UnknownProceedsElections may be supplied.    - Exactly one election on the event must be the default, and at most one may be chosen.    - If ParticipationType is Mandatory, the event must carry exactly one election in total; if MandatoryWithChoices, at least two. | [optional] 
-**MinPieceSize** | **decimal?** |  | [optional] 
-**MinIncrement** | **decimal?** |  | [optional] 
+**MinPieceSize** | **decimal?** | The smallest tradable amount, in face for a bond and in units otherwise. It lots the new units entitled, and  with AcceptedQuantityRounding RoundDown it also lots the units accepted. | [optional] 
+**MinIncrement** | **decimal?** | The tradable step above MinPieceSize, in the same unit. Requires MinPieceSize. | [optional] 
 **FractionalUnitsCashPrice** | **decimal?** |  | [optional] 
 **FractionalUnitsCashCurrency** | **string** |  | [optional] 
 **FractionalUnitsRoundingConvention** | **string** | The convention used to round the fractional units entitlement. Defaults to Floor. Available values: Floor, Ceiling, RoundHalfUp, RoundHalfDown, RoundToDecimalPlaces, BuyUp, BankerRounding. | [optional] 
@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **InstructionReference** | **string** | Optional reference for the instruction. Required when EventSource is Client (DWAC) and must be empty when  EventSource is Market. | [optional] 
 **AccruedInterestPerUnit** | **decimal?** | Optional per-unit interest accrued on the old bond that the offer pays in cash, on the same basis as the  cash offer price. Taken from the offer terms and never calculated. If supplied and above zero, each chosen  election that removes the old units (security, cash, cash-and-security, consent-and-exchange or mixed lot)  books one additional cash transaction per holding of units removed multiplied by this value. Bond and  complex bond instrument types only. Must be 0 or more. If left empty or 0, no accrued interest is booked. | [optional] 
 **ProrationRate** | **decimal** | The fraction of the instructed units that the offeror accepts. Defaults to 1, the whole instruction.  Must be greater than 0 and less than or equal to 1. The event removes the instructed units multiplied by  this rate from the old instrument; the new units, the cash and the cost follow the accepted units. The  units not accepted stay on the old instrument at their own cost. | [optional] [default to 1D]
+**AcceptedQuantityRounding** | **string** | How the accepted quantity is placed on the tradable lot that MinPieceSize and MinIncrement set. RoundDown  rounds the accepted units down to the lot, or to a whole unit when no lot size is given, and below  MinPieceSize accepts nothing; the units not accepted stay on the old instrument at their own cost.  CashInLieu accepts the unrounded quantity, as when the field is omitted. Available values: RoundDown, CashInLieu. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -46,6 +47,7 @@ List<UnknownProceedsElection> unknownProceedsElections = new List<UnknownProceed
 string fractionalUnitsCashCurrency = "example fractionalUnitsCashCurrency";
 string fractionalUnitsRoundingConvention = "example fractionalUnitsRoundingConvention";
 string instructionReference = "example instructionReference";decimal? prorationRate = "example prorationRate";
+string acceptedQuantityRounding = "example acceptedQuantityRounding";
 
 ExchangeOfferEvent exchangeOfferEventInstance = new ExchangeOfferEvent(
     effectiveDate: effectiveDate,
@@ -68,7 +70,8 @@ ExchangeOfferEvent exchangeOfferEventInstance = new ExchangeOfferEvent(
     fractionalUnitsDecimalPlaces: fractionalUnitsDecimalPlaces,
     instructionReference: instructionReference,
     accruedInterestPerUnit: accruedInterestPerUnit,
-    prorationRate: prorationRate);
+    prorationRate: prorationRate,
+    acceptedQuantityRounding: acceptedQuantityRounding);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

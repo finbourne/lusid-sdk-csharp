@@ -32,7 +32,7 @@ namespace Lusid.Sdk.Model
         /// Initializes a new instance of the <see cref="JournalEntryLineShareClassBreakdown" /> class.
         /// </summary>
         /// <param name="shortCode">The share class identifier..</param>
-        /// <param name="apportionmentFactor">The share class apportionment factor (capital ratio)..</param>
+        /// <param name="apportionmentFactor">The share of the journal entry line attributed to the share class: its capital ratio on a fund level line, its allocation group factor on a group line, or 1 on a line of the share class&#39;s own..</param>
         /// <param name="localValue">This journal entry line&#39;s local value amount after apportionment is applied..</param>
         /// <param name="baseValue">This journal entry line&#39;s base value amount after apportionment is applied.</param>
         public JournalEntryLineShareClassBreakdown(string shortCode = default(string), decimal apportionmentFactor = default(decimal), decimal localValue = default(decimal), decimal baseValue = default(decimal))
@@ -51,9 +51,9 @@ namespace Lusid.Sdk.Model
         public string ShortCode { get; set; }
 
         /// <summary>
-        /// The share class apportionment factor (capital ratio).
+        /// The share of the journal entry line attributed to the share class: its capital ratio on a fund level line, its allocation group factor on a group line, or 1 on a line of the share class&#39;s own.
         /// </summary>
-        /// <value>The share class apportionment factor (capital ratio).</value>
+        /// <value>The share of the journal entry line attributed to the share class: its capital ratio on a fund level line, its allocation group factor on a group line, or 1 on a line of the share class&#39;s own.</value>
         [DataMember(Name = "apportionmentFactor", EmitDefaultValue = true)]
         public decimal ApportionmentFactor { get; set; }
 

@@ -43,7 +43,8 @@ namespace Lusid.Sdk.Model
         /// <param name="recipeProvenance">recipeProvenance.</param>
         /// <param name="warnings">warnings.</param>
         /// <param name="links">links.</param>
-        public ListAggregationResponse(DateTimeOffset aggregationEffectiveAt = default(DateTimeOffset), DateTimeOffset aggregationAsAt = default(DateTimeOffset), string href = default(string), List<Dictionary<string, Object>> data = default(List<Dictionary<string, Object>>), string aggregationCurrency = default(string), ResultDataSchema dataSchema = default(ResultDataSchema), List<AggregationMeasureFailureDetail> aggregationFailures = default(List<AggregationMeasureFailureDetail>), ResourceId recipeId = default(ResourceId), ScenarioDiagnostics scenarioDiagnostics = default(ScenarioDiagnostics), RecipeProvenance recipeProvenance = default(RecipeProvenance), List<Warning> warnings = default(List<Warning>), List<Link> links = default(List<Link>))
+        /// <param name="additionalResults">One entry per element of the request&#39;s additionalRecipes, in request order. Absent when none was requested.  Blocks are alternatives: join them by the groupBy key values and never by row position..</param>
+        public ListAggregationResponse(DateTimeOffset aggregationEffectiveAt = default(DateTimeOffset), DateTimeOffset aggregationAsAt = default(DateTimeOffset), string href = default(string), List<Dictionary<string, Object>> data = default(List<Dictionary<string, Object>>), string aggregationCurrency = default(string), ResultDataSchema dataSchema = default(ResultDataSchema), List<AggregationMeasureFailureDetail> aggregationFailures = default(List<AggregationMeasureFailureDetail>), ResourceId recipeId = default(ResourceId), ScenarioDiagnostics scenarioDiagnostics = default(ScenarioDiagnostics), RecipeProvenance recipeProvenance = default(RecipeProvenance), List<Warning> warnings = default(List<Warning>), List<Link> links = default(List<Link>), List<AdditionalRecipeResultOfListAggregationBlock> additionalResults = default(List<AdditionalRecipeResultOfListAggregationBlock>))
         {
             this.AggregationEffectiveAt = aggregationEffectiveAt;
             this.AggregationAsAt = aggregationAsAt;
@@ -57,6 +58,7 @@ namespace Lusid.Sdk.Model
             this.RecipeProvenance = recipeProvenance;
             this.Warnings = warnings;
             this.Links = links;
+            this.AdditionalResults = additionalResults;
         }
 
         /// <summary>
@@ -132,6 +134,13 @@ namespace Lusid.Sdk.Model
         public List<Link> Links { get; set; }
 
         /// <summary>
+        /// One entry per element of the request&#39;s additionalRecipes, in request order. Absent when none was requested.  Blocks are alternatives: join them by the groupBy key values and never by row position.
+        /// </summary>
+        /// <value>One entry per element of the request&#39;s additionalRecipes, in request order. Absent when none was requested.  Blocks are alternatives: join them by the groupBy key values and never by row position.</value>
+        [DataMember(Name = "additionalResults", EmitDefaultValue = true)]
+        public List<AdditionalRecipeResultOfListAggregationBlock> AdditionalResults { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -151,6 +160,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  RecipeProvenance: ").Append(RecipeProvenance).Append("\n");
             sb.Append("  Warnings: ").Append(Warnings).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
+            sb.Append("  AdditionalResults: ").Append(AdditionalResults).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -249,6 +259,12 @@ namespace Lusid.Sdk.Model
                     this.Links != null &&
                     input.Links != null &&
                     this.Links.SequenceEqual(input.Links)
+                ) && 
+                (
+                    this.AdditionalResults == input.AdditionalResults ||
+                    this.AdditionalResults != null &&
+                    input.AdditionalResults != null &&
+                    this.AdditionalResults.SequenceEqual(input.AdditionalResults)
                 );
         }
 
@@ -308,6 +324,10 @@ namespace Lusid.Sdk.Model
                 if (this.Links != null)
                 {
                     hashCode = (hashCode * 59) + this.Links.GetHashCode();
+                }
+                if (this.AdditionalResults != null)
+                {
+                    hashCode = (hashCode * 59) + this.AdditionalResults.GetHashCode();
                 }
                 return hashCode;
             }

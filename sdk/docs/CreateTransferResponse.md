@@ -6,7 +6,7 @@ The transfer that was created, and the transaction legs it booked.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **TransferId** | [**ResourceId**](ResourceId.md) |  | [optional] 
-**TransferType** | **string** | The derived type of the transfer: &#39;Transfer&#39; when the position moves between portfolios, &#39;Switch&#39; when one instrument is exchanged for another within a portfolio, and &#39;Twitch&#39; when the position moves between portfolios and changes instrument at the same time. | [optional] 
+**TransferType** | **string** | The derived type of the transfer: &#39;Transfer&#39; when the position moves between portfolios, custodian accounts or counterparties, &#39;Switch&#39; when one instrument is exchanged for another within a portfolio, and &#39;Twitch&#39; when the position moves between portfolios and changes instrument at the same time. | [optional] 
 **PortfolioIdOut** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **PortfolioIdIn** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **TransactionIdOut** | **string** | The transaction id of the created outgoing leg. | [optional] 

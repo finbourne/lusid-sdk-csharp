@@ -44,7 +44,7 @@ namespace Lusid.Sdk.Model
         /// <param name="frequency">Show the aggregated output returns on a Daily or Monthly period..</param>
         /// <param name="compositeMembers">The number of members in the Composite on the given day..</param>
         /// <param name="compositeMembersWithoutReturn">List containing Composite members which post no return on the given day..</param>
-        /// <param name="warnings">List of the warnings about the calculation of the aggregated return..</param>
+        /// <param name="warnings">List of the warnings about the calculation of the aggregated return. A day calculated on a zero or negative base is listed as ZeroOpeningValue or NegativeOpeningValue, followed by the day&#39;s date, opening and closing market values, base and return. A row that stands for several days lists the warnings of all of them..</param>
         public AggregatedReturn(DateTimeOffset effectiveAt = default(DateTimeOffset), DateTimeOffset endOfPeriod = default(DateTimeOffset), decimal? openingMarketValue = default(decimal?), decimal? closingMarketValue = default(decimal?), Dictionary<string, decimal> metricsValue = default(Dictionary<string, decimal>), string frequency = default(string), int? compositeMembers = default(int?), List<ResourceId> compositeMembersWithoutReturn = default(List<ResourceId>), List<string> warnings = default(List<string>))
         {
             this.EffectiveAt = effectiveAt;
@@ -120,9 +120,9 @@ namespace Lusid.Sdk.Model
         public List<ResourceId> CompositeMembersWithoutReturn { get; set; }
 
         /// <summary>
-        /// List of the warnings about the calculation of the aggregated return.
+        /// List of the warnings about the calculation of the aggregated return. A day calculated on a zero or negative base is listed as ZeroOpeningValue or NegativeOpeningValue, followed by the day&#39;s date, opening and closing market values, base and return. A row that stands for several days lists the warnings of all of them.
         /// </summary>
-        /// <value>List of the warnings about the calculation of the aggregated return.</value>
+        /// <value>List of the warnings about the calculation of the aggregated return. A day calculated on a zero or negative base is listed as ZeroOpeningValue or NegativeOpeningValue, followed by the day&#39;s date, opening and closing market values, base and return. A row that stands for several days lists the warnings of all of them.</value>
         [DataMember(Name = "warnings", EmitDefaultValue = true)]
         public List<string> Warnings { get; set; }
 

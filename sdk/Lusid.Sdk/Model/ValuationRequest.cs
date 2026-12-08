@@ -52,7 +52,8 @@ namespace Lusid.Sdk.Model
         /// <param name="corporateActionSourceId">corporateActionSourceId.</param>
         /// <param name="scenario">scenario.</param>
         /// <param name="notionalDealingCostTableId">notionalDealingCostTableId.</param>
-        public ValuationRequest(ResourceId recipeId = default(ResourceId), DateTimeOffset? asAt = default(DateTimeOffset?), List<AggregateSpec> metrics = default(List<AggregateSpec>), List<string> groupBy = default(List<string>), List<PropertyFilter> filters = default(List<PropertyFilter>), List<OrderBySpec> sort = default(List<OrderBySpec>), string reportCurrency = default(string), bool equipWithSubtotals = default(bool), bool returnResultAsExpandedTypes = default(bool), OrderFlowConfiguration includeOrderFlow = default(OrderFlowConfiguration), List<PortfolioEntityId> portfolioEntityIds = default(List<PortfolioEntityId>), ValuationSchedule valuationSchedule = default(ValuationSchedule), MarketDataOverrides marketDataOverrides = default(MarketDataOverrides), ResourceId corporateActionSourceId = default(ResourceId), ScenarioReference scenario = default(ScenarioReference), ResourceId notionalDealingCostTableId = default(ResourceId))
+        /// <param name="additionalRecipes">Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client..</param>
+        public ValuationRequest(ResourceId recipeId = default(ResourceId), DateTimeOffset? asAt = default(DateTimeOffset?), List<AggregateSpec> metrics = default(List<AggregateSpec>), List<string> groupBy = default(List<string>), List<PropertyFilter> filters = default(List<PropertyFilter>), List<OrderBySpec> sort = default(List<OrderBySpec>), string reportCurrency = default(string), bool equipWithSubtotals = default(bool), bool returnResultAsExpandedTypes = default(bool), OrderFlowConfiguration includeOrderFlow = default(OrderFlowConfiguration), List<PortfolioEntityId> portfolioEntityIds = default(List<PortfolioEntityId>), ValuationSchedule valuationSchedule = default(ValuationSchedule), MarketDataOverrides marketDataOverrides = default(MarketDataOverrides), ResourceId corporateActionSourceId = default(ResourceId), ScenarioReference scenario = default(ScenarioReference), ResourceId notionalDealingCostTableId = default(ResourceId), List<AdditionalRecipeReference> additionalRecipes = default(List<AdditionalRecipeReference>))
         {
             // to ensure "recipeId" is required (not null)
             if (recipeId == null)
@@ -90,6 +91,7 @@ namespace Lusid.Sdk.Model
             this.CorporateActionSourceId = corporateActionSourceId;
             this.Scenario = scenario;
             this.NotionalDealingCostTableId = notionalDealingCostTableId;
+            this.AdditionalRecipes = additionalRecipes;
         }
 
         /// <summary>
@@ -198,6 +200,13 @@ namespace Lusid.Sdk.Model
         public ResourceId NotionalDealingCostTableId { get; set; }
 
         /// <summary>
+        /// Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client.
+        /// </summary>
+        /// <value>Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client.</value>
+        [DataMember(Name = "additionalRecipes", EmitDefaultValue = true)]
+        public List<AdditionalRecipeReference> AdditionalRecipes { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -221,6 +230,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  CorporateActionSourceId: ").Append(CorporateActionSourceId).Append("\n");
             sb.Append("  Scenario: ").Append(Scenario).Append("\n");
             sb.Append("  NotionalDealingCostTableId: ").Append(NotionalDealingCostTableId).Append("\n");
+            sb.Append("  AdditionalRecipes: ").Append(AdditionalRecipes).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -338,6 +348,12 @@ namespace Lusid.Sdk.Model
                     this.NotionalDealingCostTableId == input.NotionalDealingCostTableId ||
                     (this.NotionalDealingCostTableId != null &&
                     this.NotionalDealingCostTableId.Equals(input.NotionalDealingCostTableId))
+                ) && 
+                (
+                    this.AdditionalRecipes == input.AdditionalRecipes ||
+                    this.AdditionalRecipes != null &&
+                    input.AdditionalRecipes != null &&
+                    this.AdditionalRecipes.SequenceEqual(input.AdditionalRecipes)
                 );
         }
 
@@ -407,6 +423,10 @@ namespace Lusid.Sdk.Model
                 if (this.NotionalDealingCostTableId != null)
                 {
                     hashCode = (hashCode * 59) + this.NotionalDealingCostTableId.GetHashCode();
+                }
+                if (this.AdditionalRecipes != null)
+                {
+                    hashCode = (hashCode * 59) + this.AdditionalRecipes.GetHashCode();
                 }
                 return hashCode;
             }

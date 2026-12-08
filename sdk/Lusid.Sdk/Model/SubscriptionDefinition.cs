@@ -52,7 +52,8 @@ namespace Lusid.Sdk.Model
         /// <param name="effectiveForwardDays">How far forward the subscription reports, as a number of calendar days past the live  edge — a rolling forward view that advances as time passes..</param>
         /// <param name="instrumentIdentifiers">The instrument identifiers each published change carries, as Instrument/default/{type} property keys, for  example Instrument/default/ClientInternal. Each must name an instrument identifier type. At most 5..</param>
         /// <param name="reportCurrency">The currency the report-currency values are given in, as a three-letter ISO code stored upper-case. Required  when addressKeys names any key other than the quantity, cost, current face, notional cost, variation margin  and currency keys: Holding/Units, Holding/SettledUnits, Holding/Cost/Dom, Holding/Cost/Pfolio,  Holding/CurrentFace, Holding/NotionalCost, Holding/VariationMargin, Holding/VariationMarginInPortfolioCcy,  Holding/HoldingType, Holding/DomCcy and Holding/PortfolioCcy. Not valid for a transactions subscription..</param>
-        public SubscriptionDefinition(string scope = default(string), string code = default(string), string displayName = default(string), string description = default(string), ResourceId portfolioId = default(ResourceId), ResourceId timelineId = default(ResourceId), string timelineProperty = default(string), string portfolioFilter = default(string), List<string> addressKeys = default(List<string>), bool byTaxLots = default(bool), string subscriptionType = default(string), DateTimeOffset? startEffectiveAt = default(DateTimeOffset?), DateTimeOffset? endEffectiveAt = default(DateTimeOffset?), int? effectiveForwardDays = default(int?), List<string> instrumentIdentifiers = default(List<string>), string reportCurrency = default(string))
+        /// <param name="transactionProperties">The property keys each published transaction carries, as for propertyKeys on the transactions API, for example  Transaction/MyScope/Broker or Instrument/MyScope/Sector. Each must be defined, in the Transaction, Instrument,  Leg or Portfolio domain, and readable by the caller; a derived property is supported. Each transaction  carries these keys as well as its stored properties and the system properties, each key once. At most 20.  Only valid for a transactions subscription..</param>
+        public SubscriptionDefinition(string scope = default(string), string code = default(string), string displayName = default(string), string description = default(string), ResourceId portfolioId = default(ResourceId), ResourceId timelineId = default(ResourceId), string timelineProperty = default(string), string portfolioFilter = default(string), List<string> addressKeys = default(List<string>), bool byTaxLots = default(bool), string subscriptionType = default(string), DateTimeOffset? startEffectiveAt = default(DateTimeOffset?), DateTimeOffset? endEffectiveAt = default(DateTimeOffset?), int? effectiveForwardDays = default(int?), List<string> instrumentIdentifiers = default(List<string>), string reportCurrency = default(string), List<string> transactionProperties = default(List<string>))
         {
             // to ensure "scope" is required (not null)
             if (scope == null)
@@ -90,6 +91,7 @@ namespace Lusid.Sdk.Model
             this.EffectiveForwardDays = effectiveForwardDays;
             this.InstrumentIdentifiers = instrumentIdentifiers;
             this.ReportCurrency = reportCurrency;
+            this.TransactionProperties = transactionProperties;
         }
 
         /// <summary>
@@ -197,6 +199,13 @@ namespace Lusid.Sdk.Model
         public string ReportCurrency { get; set; }
 
         /// <summary>
+        /// The property keys each published transaction carries, as for propertyKeys on the transactions API, for example  Transaction/MyScope/Broker or Instrument/MyScope/Sector. Each must be defined, in the Transaction, Instrument,  Leg or Portfolio domain, and readable by the caller; a derived property is supported. Each transaction  carries these keys as well as its stored properties and the system properties, each key once. At most 20.  Only valid for a transactions subscription.
+        /// </summary>
+        /// <value>The property keys each published transaction carries, as for propertyKeys on the transactions API, for example  Transaction/MyScope/Broker or Instrument/MyScope/Sector. Each must be defined, in the Transaction, Instrument,  Leg or Portfolio domain, and readable by the caller; a derived property is supported. Each transaction  carries these keys as well as its stored properties and the system properties, each key once. At most 20.  Only valid for a transactions subscription.</value>
+        [DataMember(Name = "transactionProperties", EmitDefaultValue = true)]
+        public List<string> TransactionProperties { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -220,6 +229,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  EffectiveForwardDays: ").Append(EffectiveForwardDays).Append("\n");
             sb.Append("  InstrumentIdentifiers: ").Append(InstrumentIdentifiers).Append("\n");
             sb.Append("  ReportCurrency: ").Append(ReportCurrency).Append("\n");
+            sb.Append("  TransactionProperties: ").Append(TransactionProperties).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -335,6 +345,12 @@ namespace Lusid.Sdk.Model
                     this.ReportCurrency == input.ReportCurrency ||
                     (this.ReportCurrency != null &&
                     this.ReportCurrency.Equals(input.ReportCurrency))
+                ) && 
+                (
+                    this.TransactionProperties == input.TransactionProperties ||
+                    this.TransactionProperties != null &&
+                    input.TransactionProperties != null &&
+                    this.TransactionProperties.SequenceEqual(input.TransactionProperties)
                 );
         }
 
@@ -407,6 +423,10 @@ namespace Lusid.Sdk.Model
                 if (this.ReportCurrency != null)
                 {
                     hashCode = (hashCode * 59) + this.ReportCurrency.GetHashCode();
+                }
+                if (this.TransactionProperties != null)
+                {
+                    hashCode = (hashCode * 59) + this.TransactionProperties.GetHashCode();
                 }
                 return hashCode;
             }

@@ -45,11 +45,15 @@ namespace Lusid.Sdk.Model
         /// <param name="outflowTrigger">outflowTrigger.</param>
         /// <param name="dealingFlows">dealingFlows.</param>
         /// <param name="estimateValuation">estimateValuation.</param>
-        /// <param name="approvalStatus">Where a manually approved swing decision stands. Pending until a manager approves or overrides the engine&#39;s proposal, or when the proposal has changed since the decision was taken; Approved when the decision equals the proposal; Overridden when it differs. Absent when the swing policy approves automatically..</param>
-        /// <param name="dealingLinesNotValued">The dealing lines read for the swing decision that could not be valued into the share class currency: an amount in a currency that is neither the fund&#39;s nor any share class&#39;s, or a weight-only line. While any are present and no pricingMethodologyOverride has been submitted, no swing decision is taken, the dealing price is absent and the valuation point cannot be finalised; under an override the override&#39;s price stands and the lines remain listed here. Absent when every line was valued or the methodology does not swing..</param>
+        /// <param name="approvalStatus">Where a manually approved swing decision stands. Pending until a manager approves or overrides the engine&#39;s proposal, or when the proposal has changed since the decision was taken; Approved when the decision equals the proposal; Overridden when it differs. Under an Instructed swing policy, Pending until an instruction is recorded and Instructed once it is. Absent when the swing policy approves automatically..</param>
+        /// <param name="dealingLinesNotValued">The dealing lines read for the swing decision that could not be valued into the share class currency: an amount in a currency that is neither the fund&#39;s nor any share class&#39;s, or a weight-only line. While any are present and no pricingMethodologyOverride has been submitted, no swing decision is taken, the dealing price is absent and the valuation point cannot be finalised; under an override the override&#39;s price stands and the lines remain listed here. Under an Instructed swing policy the lines are listed for information and withhold nothing, as no decision is taken from the net cashflow they are missing from. Absent when every line was valued or the methodology does not swing..</param>
         /// <param name="completeness">completeness.</param>
         /// <param name="dilutionOfNav">dilutionOfNav.</param>
-        public PricingMethodologyAudit(decimal netCashflow = default(decimal), decimal? netCashflowPctOfNav = default(decimal?), SwingSpreadApplied spreadsApplied = default(SwingSpreadApplied), PricingMethodologyEngineProposal engineProposal = default(PricingMethodologyEngineProposal), PricingMethodologyOverride varOverride = default(PricingMethodologyOverride), SwingTriggerEvaluation inflowTrigger = default(SwingTriggerEvaluation), SwingTriggerEvaluation outflowTrigger = default(SwingTriggerEvaluation), DealingFlowSummary dealingFlows = default(DealingFlowSummary), EstimateValuation estimateValuation = default(EstimateValuation), string approvalStatus = default(string), List<DealingLineNotValued> dealingLinesNotValued = default(List<DealingLineNotValued>), DealingBookCompleteness completeness = default(DealingBookCompleteness), DilutionOfNavMeasurement dilutionOfNav = default(DilutionOfNavMeasurement))
+        /// <param name="decisionBasis">Instructed when the fund&#39;s swing policy is instructed, so the engine made no proposal and the dealing price moves only on a manager&#39;s instruction. Absent when the engine decides by the fund&#39;s rules..</param>
+        /// <param name="sideHoldingsNotPriced">The holdings the bid or offer side could not price, for each side the NAV type&#39;s recipe has its own market rules for. One unpriced holding leaves that side&#39;s price absent for every share class, so each entry names the holding, its units, the side, the recipe rules it was looked for in and the market data that was missing. A short position, which leaves both sides unpublished, is listed too. Absent when every holding was priced on both sides..</param>
+        /// <param name="sideHoldingsReadAtMid">The holdings whose own price the bid or offer side read at mid or derived from mid, for each side the NAV type&#39;s recipe has its own market rules for: the side&#39;s missing price policy took the mid price, a rule in the side&#39;s market rules itself reads the mid field, or a Spread rule derived the price from mid. Curves, volatility surfaces and yield quotes read at mid are listed in sideMarketDataReadAtMid, not here. Absent when no holding&#39;s price on a side was the mid price or derived from it..</param>
+        /// <param name="sideMarketDataReadAtMid">The curves, volatility surfaces and yield or rate quotes the bid or offer side read at their mid values, for each side the NAV type&#39;s recipe has its own market rules for. Each is listed once for the side, with how many holdings depend on it, however many those are. A holding that depends on one is valued on that side with mid market data behind its price, so its value there is not wholly a side value. Absent when neither side read any at mid..</param>
+        public PricingMethodologyAudit(decimal netCashflow = default(decimal), decimal? netCashflowPctOfNav = default(decimal?), SwingSpreadApplied spreadsApplied = default(SwingSpreadApplied), PricingMethodologyEngineProposal engineProposal = default(PricingMethodologyEngineProposal), PricingMethodologyOverride varOverride = default(PricingMethodologyOverride), SwingTriggerEvaluation inflowTrigger = default(SwingTriggerEvaluation), SwingTriggerEvaluation outflowTrigger = default(SwingTriggerEvaluation), DealingFlowSummary dealingFlows = default(DealingFlowSummary), EstimateValuation estimateValuation = default(EstimateValuation), string approvalStatus = default(string), List<DealingLineNotValued> dealingLinesNotValued = default(List<DealingLineNotValued>), DealingBookCompleteness completeness = default(DealingBookCompleteness), DilutionOfNavMeasurement dilutionOfNav = default(DilutionOfNavMeasurement), string decisionBasis = default(string), List<SideHoldingNotPriced> sideHoldingsNotPriced = default(List<SideHoldingNotPriced>), List<SideHoldingReadAtMid> sideHoldingsReadAtMid = default(List<SideHoldingReadAtMid>), List<SideMarketDataReadAtMid> sideMarketDataReadAtMid = default(List<SideMarketDataReadAtMid>))
         {
             this.NetCashflow = netCashflow;
             // to ensure "engineProposal" is required (not null)
@@ -69,6 +73,10 @@ namespace Lusid.Sdk.Model
             this.DealingLinesNotValued = dealingLinesNotValued;
             this.Completeness = completeness;
             this.DilutionOfNav = dilutionOfNav;
+            this.DecisionBasis = decisionBasis;
+            this.SideHoldingsNotPriced = sideHoldingsNotPriced;
+            this.SideHoldingsReadAtMid = sideHoldingsReadAtMid;
+            this.SideMarketDataReadAtMid = sideMarketDataReadAtMid;
         }
 
         /// <summary>
@@ -128,16 +136,16 @@ namespace Lusid.Sdk.Model
         public EstimateValuation EstimateValuation { get; set; }
 
         /// <summary>
-        /// Where a manually approved swing decision stands. Pending until a manager approves or overrides the engine&#39;s proposal, or when the proposal has changed since the decision was taken; Approved when the decision equals the proposal; Overridden when it differs. Absent when the swing policy approves automatically.
+        /// Where a manually approved swing decision stands. Pending until a manager approves or overrides the engine&#39;s proposal, or when the proposal has changed since the decision was taken; Approved when the decision equals the proposal; Overridden when it differs. Under an Instructed swing policy, Pending until an instruction is recorded and Instructed once it is. Absent when the swing policy approves automatically.
         /// </summary>
-        /// <value>Where a manually approved swing decision stands. Pending until a manager approves or overrides the engine&#39;s proposal, or when the proposal has changed since the decision was taken; Approved when the decision equals the proposal; Overridden when it differs. Absent when the swing policy approves automatically.</value>
+        /// <value>Where a manually approved swing decision stands. Pending until a manager approves or overrides the engine&#39;s proposal, or when the proposal has changed since the decision was taken; Approved when the decision equals the proposal; Overridden when it differs. Under an Instructed swing policy, Pending until an instruction is recorded and Instructed once it is. Absent when the swing policy approves automatically.</value>
         [DataMember(Name = "approvalStatus", EmitDefaultValue = true)]
         public string ApprovalStatus { get; set; }
 
         /// <summary>
-        /// The dealing lines read for the swing decision that could not be valued into the share class currency: an amount in a currency that is neither the fund&#39;s nor any share class&#39;s, or a weight-only line. While any are present and no pricingMethodologyOverride has been submitted, no swing decision is taken, the dealing price is absent and the valuation point cannot be finalised; under an override the override&#39;s price stands and the lines remain listed here. Absent when every line was valued or the methodology does not swing.
+        /// The dealing lines read for the swing decision that could not be valued into the share class currency: an amount in a currency that is neither the fund&#39;s nor any share class&#39;s, or a weight-only line. While any are present and no pricingMethodologyOverride has been submitted, no swing decision is taken, the dealing price is absent and the valuation point cannot be finalised; under an override the override&#39;s price stands and the lines remain listed here. Under an Instructed swing policy the lines are listed for information and withhold nothing, as no decision is taken from the net cashflow they are missing from. Absent when every line was valued or the methodology does not swing.
         /// </summary>
-        /// <value>The dealing lines read for the swing decision that could not be valued into the share class currency: an amount in a currency that is neither the fund&#39;s nor any share class&#39;s, or a weight-only line. While any are present and no pricingMethodologyOverride has been submitted, no swing decision is taken, the dealing price is absent and the valuation point cannot be finalised; under an override the override&#39;s price stands and the lines remain listed here. Absent when every line was valued or the methodology does not swing.</value>
+        /// <value>The dealing lines read for the swing decision that could not be valued into the share class currency: an amount in a currency that is neither the fund&#39;s nor any share class&#39;s, or a weight-only line. While any are present and no pricingMethodologyOverride has been submitted, no swing decision is taken, the dealing price is absent and the valuation point cannot be finalised; under an override the override&#39;s price stands and the lines remain listed here. Under an Instructed swing policy the lines are listed for information and withhold nothing, as no decision is taken from the net cashflow they are missing from. Absent when every line was valued or the methodology does not swing.</value>
         [DataMember(Name = "dealingLinesNotValued", EmitDefaultValue = true)]
         public List<DealingLineNotValued> DealingLinesNotValued { get; set; }
 
@@ -152,6 +160,34 @@ namespace Lusid.Sdk.Model
         /// </summary>
         [DataMember(Name = "dilutionOfNav", EmitDefaultValue = false)]
         public DilutionOfNavMeasurement DilutionOfNav { get; set; }
+
+        /// <summary>
+        /// Instructed when the fund&#39;s swing policy is instructed, so the engine made no proposal and the dealing price moves only on a manager&#39;s instruction. Absent when the engine decides by the fund&#39;s rules.
+        /// </summary>
+        /// <value>Instructed when the fund&#39;s swing policy is instructed, so the engine made no proposal and the dealing price moves only on a manager&#39;s instruction. Absent when the engine decides by the fund&#39;s rules.</value>
+        [DataMember(Name = "decisionBasis", EmitDefaultValue = true)]
+        public string DecisionBasis { get; set; }
+
+        /// <summary>
+        /// The holdings the bid or offer side could not price, for each side the NAV type&#39;s recipe has its own market rules for. One unpriced holding leaves that side&#39;s price absent for every share class, so each entry names the holding, its units, the side, the recipe rules it was looked for in and the market data that was missing. A short position, which leaves both sides unpublished, is listed too. Absent when every holding was priced on both sides.
+        /// </summary>
+        /// <value>The holdings the bid or offer side could not price, for each side the NAV type&#39;s recipe has its own market rules for. One unpriced holding leaves that side&#39;s price absent for every share class, so each entry names the holding, its units, the side, the recipe rules it was looked for in and the market data that was missing. A short position, which leaves both sides unpublished, is listed too. Absent when every holding was priced on both sides.</value>
+        [DataMember(Name = "sideHoldingsNotPriced", EmitDefaultValue = true)]
+        public List<SideHoldingNotPriced> SideHoldingsNotPriced { get; set; }
+
+        /// <summary>
+        /// The holdings whose own price the bid or offer side read at mid or derived from mid, for each side the NAV type&#39;s recipe has its own market rules for: the side&#39;s missing price policy took the mid price, a rule in the side&#39;s market rules itself reads the mid field, or a Spread rule derived the price from mid. Curves, volatility surfaces and yield quotes read at mid are listed in sideMarketDataReadAtMid, not here. Absent when no holding&#39;s price on a side was the mid price or derived from it.
+        /// </summary>
+        /// <value>The holdings whose own price the bid or offer side read at mid or derived from mid, for each side the NAV type&#39;s recipe has its own market rules for: the side&#39;s missing price policy took the mid price, a rule in the side&#39;s market rules itself reads the mid field, or a Spread rule derived the price from mid. Curves, volatility surfaces and yield quotes read at mid are listed in sideMarketDataReadAtMid, not here. Absent when no holding&#39;s price on a side was the mid price or derived from it.</value>
+        [DataMember(Name = "sideHoldingsReadAtMid", EmitDefaultValue = true)]
+        public List<SideHoldingReadAtMid> SideHoldingsReadAtMid { get; set; }
+
+        /// <summary>
+        /// The curves, volatility surfaces and yield or rate quotes the bid or offer side read at their mid values, for each side the NAV type&#39;s recipe has its own market rules for. Each is listed once for the side, with how many holdings depend on it, however many those are. A holding that depends on one is valued on that side with mid market data behind its price, so its value there is not wholly a side value. Absent when neither side read any at mid.
+        /// </summary>
+        /// <value>The curves, volatility surfaces and yield or rate quotes the bid or offer side read at their mid values, for each side the NAV type&#39;s recipe has its own market rules for. Each is listed once for the side, with how many holdings depend on it, however many those are. A holding that depends on one is valued on that side with mid market data behind its price, so its value there is not wholly a side value. Absent when neither side read any at mid.</value>
+        [DataMember(Name = "sideMarketDataReadAtMid", EmitDefaultValue = true)]
+        public List<SideMarketDataReadAtMid> SideMarketDataReadAtMid { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -174,6 +210,10 @@ namespace Lusid.Sdk.Model
             sb.Append("  DealingLinesNotValued: ").Append(DealingLinesNotValued).Append("\n");
             sb.Append("  Completeness: ").Append(Completeness).Append("\n");
             sb.Append("  DilutionOfNav: ").Append(DilutionOfNav).Append("\n");
+            sb.Append("  DecisionBasis: ").Append(DecisionBasis).Append("\n");
+            sb.Append("  SideHoldingsNotPriced: ").Append(SideHoldingsNotPriced).Append("\n");
+            sb.Append("  SideHoldingsReadAtMid: ").Append(SideHoldingsReadAtMid).Append("\n");
+            sb.Append("  SideMarketDataReadAtMid: ").Append(SideMarketDataReadAtMid).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -273,6 +313,29 @@ namespace Lusid.Sdk.Model
                     this.DilutionOfNav == input.DilutionOfNav ||
                     (this.DilutionOfNav != null &&
                     this.DilutionOfNav.Equals(input.DilutionOfNav))
+                ) && 
+                (
+                    this.DecisionBasis == input.DecisionBasis ||
+                    (this.DecisionBasis != null &&
+                    this.DecisionBasis.Equals(input.DecisionBasis))
+                ) && 
+                (
+                    this.SideHoldingsNotPriced == input.SideHoldingsNotPriced ||
+                    this.SideHoldingsNotPriced != null &&
+                    input.SideHoldingsNotPriced != null &&
+                    this.SideHoldingsNotPriced.SequenceEqual(input.SideHoldingsNotPriced)
+                ) && 
+                (
+                    this.SideHoldingsReadAtMid == input.SideHoldingsReadAtMid ||
+                    this.SideHoldingsReadAtMid != null &&
+                    input.SideHoldingsReadAtMid != null &&
+                    this.SideHoldingsReadAtMid.SequenceEqual(input.SideHoldingsReadAtMid)
+                ) && 
+                (
+                    this.SideMarketDataReadAtMid == input.SideMarketDataReadAtMid ||
+                    this.SideMarketDataReadAtMid != null &&
+                    input.SideMarketDataReadAtMid != null &&
+                    this.SideMarketDataReadAtMid.SequenceEqual(input.SideMarketDataReadAtMid)
                 );
         }
 
@@ -333,6 +396,22 @@ namespace Lusid.Sdk.Model
                 if (this.DilutionOfNav != null)
                 {
                     hashCode = (hashCode * 59) + this.DilutionOfNav.GetHashCode();
+                }
+                if (this.DecisionBasis != null)
+                {
+                    hashCode = (hashCode * 59) + this.DecisionBasis.GetHashCode();
+                }
+                if (this.SideHoldingsNotPriced != null)
+                {
+                    hashCode = (hashCode * 59) + this.SideHoldingsNotPriced.GetHashCode();
+                }
+                if (this.SideHoldingsReadAtMid != null)
+                {
+                    hashCode = (hashCode * 59) + this.SideHoldingsReadAtMid.GetHashCode();
+                }
+                if (this.SideMarketDataReadAtMid != null)
+                {
+                    hashCode = (hashCode * 59) + this.SideMarketDataReadAtMid.GetHashCode();
                 }
                 return hashCode;
             }
