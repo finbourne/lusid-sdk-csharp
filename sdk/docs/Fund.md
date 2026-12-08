@@ -36,6 +36,7 @@ Name | Type | Description | Notes
 **WhtParameters** | [**WhtParameters**](WhtParameters.md) |  | [optional] 
 **ValuationTemplateId** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **PartnershipAccountingPortfolioId** | [**ResourceId**](ResourceId.md) |  | [optional] 
+**TimeZoneConventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] 
 **Links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] 
 
 ```csharp
@@ -82,6 +83,8 @@ ResourceId? valuationTemplateId = new ResourceId();
 
 ResourceId? partnershipAccountingPortfolioId = new ResourceId();
 
+TimeZoneConventions? timeZoneConventions = new TimeZoneConventions();
+
 List<Link> links = new List<Link>();
 
 Fund fundInstance = new Fund(
@@ -116,6 +119,7 @@ Fund fundInstance = new Fund(
     whtParameters: whtParameters,
     valuationTemplateId: valuationTemplateId,
     partnershipAccountingPortfolioId: partnershipAccountingPortfolioId,
+    timeZoneConventions: timeZoneConventions,
     links: links);
 ```
 

@@ -31,6 +31,7 @@ Name | Type | Description | Notes
 **WhtParameters** | [**WhtParameters**](WhtParameters.md) |  | [optional] 
 **ValuationTemplateId** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **PartnershipAccountingPortfolioId** | [**ResourceId**](ResourceId.md) |  | [optional] 
+**TimeZoneConventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -65,6 +66,8 @@ ResourceId? valuationTemplateId = new ResourceId();
 
 ResourceId? partnershipAccountingPortfolioId = new ResourceId();
 
+TimeZoneConventions? timeZoneConventions = new TimeZoneConventions();
+
 
 FundDefinitionRequest fundDefinitionRequestInstance = new FundDefinitionRequest(
     code: code,
@@ -92,7 +95,8 @@ FundDefinitionRequest fundDefinitionRequestInstance = new FundDefinitionRequest(
     dealingEstimates: dealingEstimates,
     whtParameters: whtParameters,
     valuationTemplateId: valuationTemplateId,
-    partnershipAccountingPortfolioId: partnershipAccountingPortfolioId);
+    partnershipAccountingPortfolioId: partnershipAccountingPortfolioId,
+    timeZoneConventions: timeZoneConventions);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)
