@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **Properties** | [**Dictionary&lt;string, PerpetualProperty&gt;**](PerpetualProperty.md) | The properties which have been requested to be decorated onto the settlement instruction. These will be from the &#39;SettlementInstruction&#39;, &#39;Portfolio&#39;, or &#39;Instrument&#39; domains. | [optional] 
 **VarVersion** | [**ModelVersion**](ModelVersion.md) |  | [optional] 
 **ProblemCode** | **string** | Why the settlement instruction was not applied. Set only when the status is Invalid, Orphan or Rejected. | [optional] 
+**ApplyTolerance** | **bool** | Whether the portfolio&#39;s settlement tolerance may be applied to this instruction. Defaults to true. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -45,6 +46,7 @@ Dictionary<string, PerpetualProperty> properties = new Dictionary<string, Perpet
 ModelVersion? varVersion = new ModelVersion();
 
 string problemCode = "example problemCode";
+bool applyTolerance = //"True";
 
 TransactionSettlementInstruction transactionSettlementInstructionInstance = new TransactionSettlementInstruction(
     settlementInstructionId: settlementInstructionId,
@@ -64,7 +66,8 @@ TransactionSettlementInstruction transactionSettlementInstructionInstance = new 
     isActive: isActive,
     properties: properties,
     varVersion: varVersion,
-    problemCode: problemCode);
+    problemCode: problemCode,
+    applyTolerance: applyTolerance);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

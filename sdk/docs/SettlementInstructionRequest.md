@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **InstructionToPortfolioRate** | **decimal?** |  | [optional] 
 **SettlementInLieu** | [**SettlementInLieu**](SettlementInLieu.md) |  | [optional] 
 **Properties** | [**List&lt;PerpetualProperty&gt;**](PerpetualProperty.md) |  | [optional] 
+**ApplyTolerance** | **bool?** |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -34,6 +35,7 @@ ResourceId? custodianAccountOverride = new ResourceId();
 SettlementInLieu? settlementInLieu = new SettlementInLieu();
 
 List<PerpetualProperty> properties = new List<PerpetualProperty>();
+bool? applyTolerance = //"True";
 
 SettlementInstructionRequest settlementInstructionRequestInstance = new SettlementInstructionRequest(
     settlementInstructionId: settlementInstructionId,
@@ -48,7 +50,8 @@ SettlementInstructionRequest settlementInstructionRequestInstance = new Settleme
     custodianAccountOverride: custodianAccountOverride,
     instructionToPortfolioRate: instructionToPortfolioRate,
     settlementInLieu: settlementInLieu,
-    properties: properties);
+    properties: properties,
+    applyTolerance: applyTolerance);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

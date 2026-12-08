@@ -49,7 +49,8 @@ namespace Lusid.Sdk.Model
         /// <param name="instructionToPortfolioRate">instructionToPortfolioRate.</param>
         /// <param name="settlementInLieu">settlementInLieu.</param>
         /// <param name="properties">properties.</param>
-        public SettlementInstructionRequest(string settlementInstructionId = default(string), string transactionId = default(string), string settlementCategory = default(string), string instructionType = default(string), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), DateTimeOffset? contractualSettlementDate = default(DateTimeOffset?), DateTimeOffset actualSettlementDate = default(DateTimeOffset), decimal units = default(decimal), Dictionary<string, PerpetualProperty> subHoldingKeyOverrides = default(Dictionary<string, PerpetualProperty>), ResourceId custodianAccountOverride = default(ResourceId), decimal? instructionToPortfolioRate = default(decimal?), SettlementInLieu settlementInLieu = default(SettlementInLieu), List<PerpetualProperty> properties = default(List<PerpetualProperty>))
+        /// <param name="applyTolerance">applyTolerance.</param>
+        public SettlementInstructionRequest(string settlementInstructionId = default(string), string transactionId = default(string), string settlementCategory = default(string), string instructionType = default(string), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), DateTimeOffset? contractualSettlementDate = default(DateTimeOffset?), DateTimeOffset actualSettlementDate = default(DateTimeOffset), decimal units = default(decimal), Dictionary<string, PerpetualProperty> subHoldingKeyOverrides = default(Dictionary<string, PerpetualProperty>), ResourceId custodianAccountOverride = default(ResourceId), decimal? instructionToPortfolioRate = default(decimal?), SettlementInLieu settlementInLieu = default(SettlementInLieu), List<PerpetualProperty> properties = default(List<PerpetualProperty>), bool? applyTolerance = default(bool?))
         {
             // to ensure "settlementInstructionId" is required (not null)
             if (settlementInstructionId == null)
@@ -84,6 +85,7 @@ namespace Lusid.Sdk.Model
             this.InstructionToPortfolioRate = instructionToPortfolioRate;
             this.SettlementInLieu = settlementInLieu;
             this.Properties = properties;
+            this.ApplyTolerance = applyTolerance;
         }
 
         /// <summary>
@@ -167,6 +169,12 @@ namespace Lusid.Sdk.Model
         public List<PerpetualProperty> Properties { get; set; }
 
         /// <summary>
+        /// Gets or Sets ApplyTolerance
+        /// </summary>
+        [DataMember(Name = "applyTolerance", EmitDefaultValue = true)]
+        public bool? ApplyTolerance { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -187,6 +195,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  InstructionToPortfolioRate: ").Append(InstructionToPortfolioRate).Append("\n");
             sb.Append("  SettlementInLieu: ").Append(SettlementInLieu).Append("\n");
             sb.Append("  Properties: ").Append(Properties).Append("\n");
+            sb.Append("  ApplyTolerance: ").Append(ApplyTolerance).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -288,6 +297,11 @@ namespace Lusid.Sdk.Model
                     this.Properties != null &&
                     input.Properties != null &&
                     this.Properties.SequenceEqual(input.Properties)
+                ) && 
+                (
+                    this.ApplyTolerance == input.ApplyTolerance ||
+                    (this.ApplyTolerance != null &&
+                    this.ApplyTolerance.Equals(input.ApplyTolerance))
                 );
         }
 
@@ -348,6 +362,10 @@ namespace Lusid.Sdk.Model
                 if (this.Properties != null)
                 {
                     hashCode = (hashCode * 59) + this.Properties.GetHashCode();
+                }
+                if (this.ApplyTolerance != null)
+                {
+                    hashCode = (hashCode * 59) + this.ApplyTolerance.GetHashCode();
                 }
                 return hashCode;
             }
