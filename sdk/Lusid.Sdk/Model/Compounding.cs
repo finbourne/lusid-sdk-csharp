@@ -43,7 +43,8 @@ namespace Lusid.Sdk.Model
         /// <param name="shift">Defines the number of days to lockout or shift observation period by - should be a non-negative integer.  Defaults to 0 if not set..</param>
         /// <param name="spreadCompoundingMethod">Defines how the computed leg spread is applied to compounded rate.  It applies only when CompoundingMethod &#x3D; ‘Compounding‘ or ‘CompoundedIndex‘.    Available compounding methods:    | Method | Description |  | - -- -- - | - -- -- -- -- -- |  | Straight | Compounding rate in each compound period includes the spread. |  | Flat | Compounding rate does not include the spread, and the spread is used for simple interest in each compound period. |  | SpreadExclusive | Compounding rate does not include the spread, and the spread is used for simple interest for whole accrual period. |    The values \&quot;IsdaCompounding\&quot;, \&quot;NoCompounding\&quot;, \&quot;IsdaFlatCompounding\&quot;, and \&quot;None\&quot; are accepted for compatibility  with existing instruments and their use is discouraged.    Supported string (enumeration) values are: [Straight, IsdaCompounding, NoCompounding, SpreadExclusive, IsdaFlatCompounding, Flat, None].  Defaults to \&quot;None\&quot; if not set..</param>
         /// <param name="roundingPrecision">Defines the number of decimal places the compounded rate (expressed as a decimal) should be rounded to.  This is an optional field, leaving it blank will mean no rounding takes place in Compounding..</param>
-        public Compounding(string averagingMethod = default(string), string calculationShiftMethod = default(string), string compoundingMethod = default(string), string resetFrequency = default(string), int shift = default(int), string spreadCompoundingMethod = default(string), int? roundingPrecision = default(int?))
+        /// <param name="resetGridAnchor">Where the grid of reset dates starts when the reset frequency is longer than one day.  PaymentPeriodStart restarts the grid at each payment period. LegStart runs it on from the leg&#39;s start date  by whole multiples of the reset frequency, so a payment period&#39;s first and last reset periods can be  stubs of a grid period, each fixing on the grid date (for example weekly CNY FR007 resets).  LegStart cannot be used with CompoundingMethod &#39;CompoundedIndex&#39; or annualised direct rates.    Default value: PaymentPeriodStart. Available values: PaymentPeriodStart, LegStart..</param>
+        public Compounding(string averagingMethod = default(string), string calculationShiftMethod = default(string), string compoundingMethod = default(string), string resetFrequency = default(string), int shift = default(int), string spreadCompoundingMethod = default(string), int? roundingPrecision = default(int?), string resetGridAnchor = default(string))
         {
             // to ensure "compoundingMethod" is required (not null)
             if (compoundingMethod == null)
@@ -62,6 +63,7 @@ namespace Lusid.Sdk.Model
             this.Shift = shift;
             this.SpreadCompoundingMethod = spreadCompoundingMethod;
             this.RoundingPrecision = roundingPrecision;
+            this.ResetGridAnchor = resetGridAnchor;
         }
 
         /// <summary>
@@ -114,6 +116,13 @@ namespace Lusid.Sdk.Model
         public int? RoundingPrecision { get; set; }
 
         /// <summary>
+        /// Where the grid of reset dates starts when the reset frequency is longer than one day.  PaymentPeriodStart restarts the grid at each payment period. LegStart runs it on from the leg&#39;s start date  by whole multiples of the reset frequency, so a payment period&#39;s first and last reset periods can be  stubs of a grid period, each fixing on the grid date (for example weekly CNY FR007 resets).  LegStart cannot be used with CompoundingMethod &#39;CompoundedIndex&#39; or annualised direct rates.    Default value: PaymentPeriodStart. Available values: PaymentPeriodStart, LegStart.
+        /// </summary>
+        /// <value>Where the grid of reset dates starts when the reset frequency is longer than one day.  PaymentPeriodStart restarts the grid at each payment period. LegStart runs it on from the leg&#39;s start date  by whole multiples of the reset frequency, so a payment period&#39;s first and last reset periods can be  stubs of a grid period, each fixing on the grid date (for example weekly CNY FR007 resets).  LegStart cannot be used with CompoundingMethod &#39;CompoundedIndex&#39; or annualised direct rates.    Default value: PaymentPeriodStart. Available values: PaymentPeriodStart, LegStart.</value>
+        [DataMember(Name = "resetGridAnchor", EmitDefaultValue = true)]
+        public string ResetGridAnchor { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -128,6 +137,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Shift: ").Append(Shift).Append("\n");
             sb.Append("  SpreadCompoundingMethod: ").Append(SpreadCompoundingMethod).Append("\n");
             sb.Append("  RoundingPrecision: ").Append(RoundingPrecision).Append("\n");
+            sb.Append("  ResetGridAnchor: ").Append(ResetGridAnchor).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -196,6 +206,11 @@ namespace Lusid.Sdk.Model
                     this.RoundingPrecision == input.RoundingPrecision ||
                     (this.RoundingPrecision != null &&
                     this.RoundingPrecision.Equals(input.RoundingPrecision))
+                ) && 
+                (
+                    this.ResetGridAnchor == input.ResetGridAnchor ||
+                    (this.ResetGridAnchor != null &&
+                    this.ResetGridAnchor.Equals(input.ResetGridAnchor))
                 );
         }
 
@@ -232,6 +247,10 @@ namespace Lusid.Sdk.Model
                 if (this.RoundingPrecision != null)
                 {
                     hashCode = (hashCode * 59) + this.RoundingPrecision.GetHashCode();
+                }
+                if (this.ResetGridAnchor != null)
+                {
+                    hashCode = (hashCode * 59) + this.ResetGridAnchor.GetHashCode();
                 }
                 return hashCode;
             }
@@ -278,6 +297,18 @@ namespace Lusid.Sdk.Model
             if (this.SpreadCompoundingMethod != null && this.SpreadCompoundingMethod.Length < 0)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SpreadCompoundingMethod, length must be greater than 0.", new [] { "SpreadCompoundingMethod" });
+            }
+
+            // ResetGridAnchor (string) maxLength
+            if (this.ResetGridAnchor != null && this.ResetGridAnchor.Length > 32)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ResetGridAnchor, length must be less than 32.", new [] { "ResetGridAnchor" });
+            }
+
+            // ResetGridAnchor (string) minLength
+            if (this.ResetGridAnchor != null && this.ResetGridAnchor.Length < 0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ResetGridAnchor, length must be greater than 0.", new [] { "ResetGridAnchor" });
             }
 
             yield break;
