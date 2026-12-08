@@ -32,7 +32,7 @@ namespace Lusid.Sdk.Model
         /// Initializes a new instance of the <see cref="SweepBlocksResponse" /> class.
         /// </summary>
         /// <param name="values">The identifiers of blocks which have been successfully swept..</param>
-        /// <param name="failed">The identifiers of blocks that could not be swept, along with a reason for their failure..</param>
+        /// <param name="failed">The identifiers of blocks that could not be swept, along with the reasons. The errorDetails of each block has one entry for each reason, giving the type, scope and code of the entity the reason is about, the reason, and the value it refers to..</param>
         public SweepBlocksResponse(List<ResourceId> values = default(List<ResourceId>), Dictionary<string, ErrorDetail> failed = default(Dictionary<string, ErrorDetail>))
         {
             this.Values = values;
@@ -47,9 +47,9 @@ namespace Lusid.Sdk.Model
         public List<ResourceId> Values { get; set; }
 
         /// <summary>
-        /// The identifiers of blocks that could not be swept, along with a reason for their failure.
+        /// The identifiers of blocks that could not be swept, along with the reasons. The errorDetails of each block has one entry for each reason, giving the type, scope and code of the entity the reason is about, the reason, and the value it refers to.
         /// </summary>
-        /// <value>The identifiers of blocks that could not be swept, along with a reason for their failure.</value>
+        /// <value>The identifiers of blocks that could not be swept, along with the reasons. The errorDetails of each block has one entry for each reason, giving the type, scope and code of the entity the reason is about, the reason, and the value it refers to.</value>
         [DataMember(Name = "failed", EmitDefaultValue = true)]
         public Dictionary<string, ErrorDetail> Failed { get; set; }
 

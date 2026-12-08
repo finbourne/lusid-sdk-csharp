@@ -41,9 +41,9 @@ namespace Lusid.Sdk.Model
         /// <param name="portfolioIdIn">portfolioIdIn (required).</param>
         /// <param name="instrumentIdentifierOut">The LUSID instrument id of the instrument moving out. A position in this instrument must exist in the outgoing portfolio on the outgoing trade date. (required).</param>
         /// <param name="instrumentIdentifierIn">The LUSID instrument id of the instrument moving in. Equal to InstrumentIdentifierOut for a transfer between portfolios, custodian accounts or counterparties. (required).</param>
-        /// <param name="pricingMethod">How the legs are priced. &#39;AtCost&#39; uses the cost per unit of the outgoing holding; &#39;AtPrice&#39; uses the supplied TransactionPriceOut, which is then required. Available values: AtCost, AtPrice. (required).</param>
-        /// <param name="taxLotStructure">What happens to the tax lots of the outgoing position. Defaults to &#39;Consolidate&#39;. &#39;Preserve&#39; carries each outgoing lot onto the incoming position; it is not supported when the incoming portfolio uses the AverageCost or Default accounting method, or across share classes in different currencies. Available values: Consolidate, Preserve..</param>
-        /// <param name="unitsOut">The number of units to move out. Must be greater than zero. (required).</param>
+        /// <param name="pricingMethod">How the legs are priced. &#39;AtCost&#39; uses the cost per unit of the outgoing holding; &#39;AtPrice&#39; uses the supplied TransactionPriceOut, which is then required for anything but a transfer of cash. Available values: AtCost, AtPrice. (required).</param>
+        /// <param name="taxLotStructure">What happens to the tax lots of the outgoing position. Defaults to &#39;Consolidate&#39;. &#39;Preserve&#39; carries each outgoing lot onto the incoming position; it is not supported when the incoming portfolio uses the AverageCost or Default accounting method, across share classes in different currencies, or for a transfer of cash. Available values: Consolidate, Preserve..</param>
+        /// <param name="unitsOut">The number of units to move out. Must be greater than zero. A transfer of cash may move more than the outgoing portfolio holds and take it overdrawn; any other instrument may not. (required).</param>
         /// <param name="unitsIn">The number of units to move in. Must be greater than zero. (required).</param>
         /// <param name="amountOut">The total consideration of the outgoing leg. Recorded, not applied..</param>
         /// <param name="weightOut">The weighting factor of the outgoing leg. Recorded, not applied..</param>
@@ -53,7 +53,7 @@ namespace Lusid.Sdk.Model
         /// <param name="settlementDateIn">The settlement date of the incoming leg. Defaults to SettlementDateOut when not supplied..</param>
         /// <param name="exchangeRateOut">The FX rate to apply to the outgoing leg..</param>
         /// <param name="exchangeRateIn">The FX rate to apply to the incoming leg..</param>
-        /// <param name="transactionPriceOut">The unit price of the outgoing leg. Required when PricingMethod is &#39;AtPrice&#39;, and ignored when it is &#39;AtCost&#39;..</param>
+        /// <param name="transactionPriceOut">The unit price of the outgoing leg. Required when PricingMethod is &#39;AtPrice&#39;, and ignored when it is &#39;AtCost&#39;. A transfer of cash is always priced at 1: it needs no price, and any other price is refused..</param>
         /// <param name="transactionPriceIn">The unit price of the incoming leg. Not accepted for a transfer of one instrument between portfolios, custodian accounts or counterparties, which carries the outgoing price across. For a switch, required when PricingMethod is &#39;AtPrice&#39; and defaults to the outgoing price otherwise..</param>
         /// <param name="counterpartyIdOut">The counterparty identifier of the outgoing leg..</param>
         /// <param name="counterpartyIdIn">The counterparty identifier of the incoming leg. The incoming leg has no counterparty when this is not supplied..</param>
@@ -64,8 +64,8 @@ namespace Lusid.Sdk.Model
         /// <param name="propertiesOut">Transaction Properties to set on the outgoing transaction leg, and on the incoming transaction leg when PropertiesIn is absent. Supplying an empty collection for PropertiesIn leaves the incoming leg with no properties..</param>
         /// <param name="propertiesIn">Transaction Properties to set on the incoming transaction leg, replacing rather than adding to PropertiesOut..</param>
         /// <param name="properties">Properties to set on the transfer itself, in the Transfer domain. These are separate from PropertiesOut and PropertiesIn, which are Transaction domain and land on the legs..</param>
-        /// <param name="transactionToPortfolioRateOut">The rate from the outgoing leg&#39;s trade currency to the outgoing portfolio&#39;s base currency, applied whenever supplied..</param>
-        /// <param name="transactionToPortfolioRateIn">The rate from the incoming leg&#39;s trade currency to the incoming portfolio&#39;s base currency. Required when the two portfolios have different base currencies, and applied whenever supplied..</param>
+        /// <param name="transactionToPortfolioRateOut">The rate from the outgoing leg&#39;s trade currency to the outgoing portfolio&#39;s base currency, applied whenever supplied. For a transfer of cash in another currency, a rate not supplied is looked up through the outgoing portfolio&#39;s recipe on the outgoing trade date..</param>
+        /// <param name="transactionToPortfolioRateIn">The rate from the incoming leg&#39;s trade currency to the incoming portfolio&#39;s base currency. Required when the two portfolios have different base currencies, and applied whenever supplied. For a transfer of cash in another currency, a rate not supplied is looked up through the incoming portfolio&#39;s recipe on the incoming trade date..</param>
         /// <param name="sourceIn">The transaction source the incoming leg is booked against. Defaults to SourceOut..</param>
         /// <param name="transactionTypeOut">The transaction type to book the outgoing leg as. Supply it together with TransactionTypeIn, or supply neither. If not supplied, it will be derived from the transfer type. It must be a different type from TransactionTypeIn, must be configured under SourceOut in the transaction type scope of PortfolioIdOut, and must reduce a position..</param>
         /// <param name="transactionTypeIn">The transaction type to book the incoming leg as. Supply it together with TransactionTypeOut, or supply neither. If not supplied, it will be derived from the transfer type. It must be configured under SourceIn in the transaction type scope of PortfolioIdIn, and must increase a position..</param>
@@ -169,23 +169,23 @@ namespace Lusid.Sdk.Model
         public string InstrumentIdentifierIn { get; set; }
 
         /// <summary>
-        /// How the legs are priced. &#39;AtCost&#39; uses the cost per unit of the outgoing holding; &#39;AtPrice&#39; uses the supplied TransactionPriceOut, which is then required. Available values: AtCost, AtPrice.
+        /// How the legs are priced. &#39;AtCost&#39; uses the cost per unit of the outgoing holding; &#39;AtPrice&#39; uses the supplied TransactionPriceOut, which is then required for anything but a transfer of cash. Available values: AtCost, AtPrice.
         /// </summary>
-        /// <value>How the legs are priced. &#39;AtCost&#39; uses the cost per unit of the outgoing holding; &#39;AtPrice&#39; uses the supplied TransactionPriceOut, which is then required. Available values: AtCost, AtPrice.</value>
+        /// <value>How the legs are priced. &#39;AtCost&#39; uses the cost per unit of the outgoing holding; &#39;AtPrice&#39; uses the supplied TransactionPriceOut, which is then required for anything but a transfer of cash. Available values: AtCost, AtPrice.</value>
         [DataMember(Name = "pricingMethod", IsRequired = true, EmitDefaultValue = true)]
         public string PricingMethod { get; set; }
 
         /// <summary>
-        /// What happens to the tax lots of the outgoing position. Defaults to &#39;Consolidate&#39;. &#39;Preserve&#39; carries each outgoing lot onto the incoming position; it is not supported when the incoming portfolio uses the AverageCost or Default accounting method, or across share classes in different currencies. Available values: Consolidate, Preserve.
+        /// What happens to the tax lots of the outgoing position. Defaults to &#39;Consolidate&#39;. &#39;Preserve&#39; carries each outgoing lot onto the incoming position; it is not supported when the incoming portfolio uses the AverageCost or Default accounting method, across share classes in different currencies, or for a transfer of cash. Available values: Consolidate, Preserve.
         /// </summary>
-        /// <value>What happens to the tax lots of the outgoing position. Defaults to &#39;Consolidate&#39;. &#39;Preserve&#39; carries each outgoing lot onto the incoming position; it is not supported when the incoming portfolio uses the AverageCost or Default accounting method, or across share classes in different currencies. Available values: Consolidate, Preserve.</value>
+        /// <value>What happens to the tax lots of the outgoing position. Defaults to &#39;Consolidate&#39;. &#39;Preserve&#39; carries each outgoing lot onto the incoming position; it is not supported when the incoming portfolio uses the AverageCost or Default accounting method, across share classes in different currencies, or for a transfer of cash. Available values: Consolidate, Preserve.</value>
         [DataMember(Name = "taxLotStructure", EmitDefaultValue = true)]
         public string TaxLotStructure { get; set; }
 
         /// <summary>
-        /// The number of units to move out. Must be greater than zero.
+        /// The number of units to move out. Must be greater than zero. A transfer of cash may move more than the outgoing portfolio holds and take it overdrawn; any other instrument may not.
         /// </summary>
-        /// <value>The number of units to move out. Must be greater than zero.</value>
+        /// <value>The number of units to move out. Must be greater than zero. A transfer of cash may move more than the outgoing portfolio holds and take it overdrawn; any other instrument may not.</value>
         [DataMember(Name = "unitsOut", IsRequired = true, EmitDefaultValue = true)]
         public decimal UnitsOut { get; set; }
 
@@ -253,9 +253,9 @@ namespace Lusid.Sdk.Model
         public decimal? ExchangeRateIn { get; set; }
 
         /// <summary>
-        /// The unit price of the outgoing leg. Required when PricingMethod is &#39;AtPrice&#39;, and ignored when it is &#39;AtCost&#39;.
+        /// The unit price of the outgoing leg. Required when PricingMethod is &#39;AtPrice&#39;, and ignored when it is &#39;AtCost&#39;. A transfer of cash is always priced at 1: it needs no price, and any other price is refused.
         /// </summary>
-        /// <value>The unit price of the outgoing leg. Required when PricingMethod is &#39;AtPrice&#39;, and ignored when it is &#39;AtCost&#39;.</value>
+        /// <value>The unit price of the outgoing leg. Required when PricingMethod is &#39;AtPrice&#39;, and ignored when it is &#39;AtCost&#39;. A transfer of cash is always priced at 1: it needs no price, and any other price is refused.</value>
         [DataMember(Name = "transactionPriceOut", EmitDefaultValue = true)]
         public decimal? TransactionPriceOut { get; set; }
 
@@ -328,16 +328,16 @@ namespace Lusid.Sdk.Model
         public Dictionary<string, PerpetualProperty> Properties { get; set; }
 
         /// <summary>
-        /// The rate from the outgoing leg&#39;s trade currency to the outgoing portfolio&#39;s base currency, applied whenever supplied.
+        /// The rate from the outgoing leg&#39;s trade currency to the outgoing portfolio&#39;s base currency, applied whenever supplied. For a transfer of cash in another currency, a rate not supplied is looked up through the outgoing portfolio&#39;s recipe on the outgoing trade date.
         /// </summary>
-        /// <value>The rate from the outgoing leg&#39;s trade currency to the outgoing portfolio&#39;s base currency, applied whenever supplied.</value>
+        /// <value>The rate from the outgoing leg&#39;s trade currency to the outgoing portfolio&#39;s base currency, applied whenever supplied. For a transfer of cash in another currency, a rate not supplied is looked up through the outgoing portfolio&#39;s recipe on the outgoing trade date.</value>
         [DataMember(Name = "transactionToPortfolioRateOut", EmitDefaultValue = true)]
         public decimal? TransactionToPortfolioRateOut { get; set; }
 
         /// <summary>
-        /// The rate from the incoming leg&#39;s trade currency to the incoming portfolio&#39;s base currency. Required when the two portfolios have different base currencies, and applied whenever supplied.
+        /// The rate from the incoming leg&#39;s trade currency to the incoming portfolio&#39;s base currency. Required when the two portfolios have different base currencies, and applied whenever supplied. For a transfer of cash in another currency, a rate not supplied is looked up through the incoming portfolio&#39;s recipe on the incoming trade date.
         /// </summary>
-        /// <value>The rate from the incoming leg&#39;s trade currency to the incoming portfolio&#39;s base currency. Required when the two portfolios have different base currencies, and applied whenever supplied.</value>
+        /// <value>The rate from the incoming leg&#39;s trade currency to the incoming portfolio&#39;s base currency. Required when the two portfolios have different base currencies, and applied whenever supplied. For a transfer of cash in another currency, a rate not supplied is looked up through the incoming portfolio&#39;s recipe on the incoming trade date.</value>
         [DataMember(Name = "transactionToPortfolioRateIn", EmitDefaultValue = true)]
         public decimal? TransactionToPortfolioRateIn { get; set; }
 

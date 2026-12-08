@@ -39,7 +39,8 @@ namespace Lusid.Sdk.Model
         /// <param name="age">The ISO 8601 duration from the startResult&#39;s asAtFirstSeen to the runAsAt of this result&#39;s latest run. Zero when the predecessor does not extend the sub-streak. (required).</param>
         /// <param name="countInstances">The number of instances in the sub-streak, including this one. Null when the predecessor does not extend the sub-streak; otherwise 2 or more..</param>
         /// <param name="startResult">startResult.</param>
-        public RecResultSubStreak(string age = default(string), int? countInstances = default(int?), RecAgedResult startResult = default(RecAgedResult))
+        /// <param name="countComments">The number of comments on the earlier members of the sub-streak, as they stood at this result&#39;s latest run. 0 when the predecessor does not extend the sub-streak. (required).</param>
+        public RecResultSubStreak(string age = default(string), int? countInstances = default(int?), RecAgedResult startResult = default(RecAgedResult), int countComments = default(int))
         {
             // to ensure "age" is required (not null)
             if (age == null)
@@ -47,6 +48,7 @@ namespace Lusid.Sdk.Model
                 throw new ArgumentNullException("age is a required property for RecResultSubStreak and cannot be null");
             }
             this.Age = age;
+            this.CountComments = countComments;
             this.CountInstances = countInstances;
             this.StartResult = startResult;
         }
@@ -72,6 +74,13 @@ namespace Lusid.Sdk.Model
         public RecAgedResult StartResult { get; set; }
 
         /// <summary>
+        /// The number of comments on the earlier members of the sub-streak, as they stood at this result&#39;s latest run. 0 when the predecessor does not extend the sub-streak.
+        /// </summary>
+        /// <value>The number of comments on the earlier members of the sub-streak, as they stood at this result&#39;s latest run. 0 when the predecessor does not extend the sub-streak.</value>
+        [DataMember(Name = "countComments", IsRequired = true, EmitDefaultValue = true)]
+        public int CountComments { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -82,6 +91,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Age: ").Append(Age).Append("\n");
             sb.Append("  CountInstances: ").Append(CountInstances).Append("\n");
             sb.Append("  StartResult: ").Append(StartResult).Append("\n");
+            sb.Append("  CountComments: ").Append(CountComments).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -131,6 +141,10 @@ namespace Lusid.Sdk.Model
                     this.StartResult == input.StartResult ||
                     (this.StartResult != null &&
                     this.StartResult.Equals(input.StartResult))
+                ) && 
+                (
+                    this.CountComments == input.CountComments ||
+                    this.CountComments.Equals(input.CountComments)
                 );
         }
 
@@ -155,6 +169,7 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.StartResult.GetHashCode();
                 }
+                hashCode = (hashCode * 59) + this.CountComments.GetHashCode();
                 return hashCode;
             }
         }

@@ -52,7 +52,7 @@ namespace Lusid.Sdk.Model
         /// <param name="corporateActionSourceId">corporateActionSourceId.</param>
         /// <param name="scenario">scenario.</param>
         /// <param name="notionalDealingCostTableId">notionalDealingCostTableId.</param>
-        /// <param name="additionalRecipes">Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client..</param>
+        /// <param name="additionalRecipes">Further recipes to value the same request under, one after another, each returned as one block of additionalResults as if it were the recipe of a separate request. Early access: off unless enabled for the client.  Each must match the recipe on every setting that changes which rows exist, and groupBy, sort and filters may only use keys whose value is the same under every recipe..</param>
         public ValuationRequest(ResourceId recipeId = default(ResourceId), DateTimeOffset? asAt = default(DateTimeOffset?), List<AggregateSpec> metrics = default(List<AggregateSpec>), List<string> groupBy = default(List<string>), List<PropertyFilter> filters = default(List<PropertyFilter>), List<OrderBySpec> sort = default(List<OrderBySpec>), string reportCurrency = default(string), bool equipWithSubtotals = default(bool), bool returnResultAsExpandedTypes = default(bool), OrderFlowConfiguration includeOrderFlow = default(OrderFlowConfiguration), List<PortfolioEntityId> portfolioEntityIds = default(List<PortfolioEntityId>), ValuationSchedule valuationSchedule = default(ValuationSchedule), MarketDataOverrides marketDataOverrides = default(MarketDataOverrides), ResourceId corporateActionSourceId = default(ResourceId), ScenarioReference scenario = default(ScenarioReference), ResourceId notionalDealingCostTableId = default(ResourceId), List<AdditionalRecipeReference> additionalRecipes = default(List<AdditionalRecipeReference>))
         {
             // to ensure "recipeId" is required (not null)
@@ -200,9 +200,9 @@ namespace Lusid.Sdk.Model
         public ResourceId NotionalDealingCostTableId { get; set; }
 
         /// <summary>
-        /// Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client.
+        /// Further recipes to value the same request under, one after another, each returned as one block of additionalResults as if it were the recipe of a separate request. Early access: off unless enabled for the client.  Each must match the recipe on every setting that changes which rows exist, and groupBy, sort and filters may only use keys whose value is the same under every recipe.
         /// </summary>
-        /// <value>Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client.</value>
+        /// <value>Further recipes to value the same request under, one after another, each returned as one block of additionalResults as if it were the recipe of a separate request. Early access: off unless enabled for the client.  Each must match the recipe on every setting that changes which rows exist, and groupBy, sort and filters may only use keys whose value is the same under every recipe.</value>
         [DataMember(Name = "additionalRecipes", EmitDefaultValue = true)]
         public List<AdditionalRecipeReference> AdditionalRecipes { get; set; }
 

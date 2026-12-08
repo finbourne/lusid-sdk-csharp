@@ -50,8 +50,9 @@ namespace Lusid.Sdk.Model
         /// <param name="lapseElections">The election to decline the call, leaving the partly-paid line unchanged. Exactly one is required  under MandatoryWithChoices participation; none may be supplied under Mandatory participation..</param>
         /// <param name="fractionalUnitsRoundingConvention">The convention used to round the fractional units entitlement. Defaults to Floor.  Supported values: Floor, Ceiling, RoundHalfUp, RoundHalfDown, BankerRounding. Available values: Floor, Ceiling, RoundHalfUp, RoundHalfDown, RoundToDecimalPlaces, BuyUp, BankerRounding..</param>
         /// <param name="fractionalUnitsDecimalPlaces">The number of decimal places to round to. Not used by any of the supported rounding conventions..</param>
+        /// <param name="prorationRate">The fraction of the instructed units that the issuer allocates. Defaults to 1, the whole instruction.  Must be greater than 0 and less than or equal to 1. The call acts on the instructed units multiplied by  this rate, rounded down to a whole unit when the rate is less than 1. The units removed, the cash paid,  the new units and the cost follow the accepted units. The units not accepted stay on the partly-paid  line at their own cost. Send the units that the holder instructed, not the units that the issuer allocated. (default to 1D).</param>
         /// <param name="instrumentEventType">The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent, FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent. (required) (default to InstrumentEventTypeEnum.InstalmentCallEvent).</param>
-        public InstalmentCallEvent(DateTimeOffset paymentDate = default(DateTimeOffset), DateTimeOffset? recordDate = default(DateTimeOffset?), DateTimeOffset? responseDeadlineDate = default(DateTimeOffset?), DateTimeOffset? marketDeadlineDate = default(DateTimeOffset?), NewInstrument newInstrument = default(NewInstrument), UnitsRatio unitsRatio = default(UnitsRatio), decimal callPricePerUnit = default(decimal), string callCurrency = default(string), List<OptionExerciseElection> optionExerciseElections = default(List<OptionExerciseElection>), List<LapseElection> lapseElections = default(List<LapseElection>), string fractionalUnitsRoundingConvention = default(string), int? fractionalUnitsDecimalPlaces = default(int?), InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
+        public InstalmentCallEvent(DateTimeOffset paymentDate = default(DateTimeOffset), DateTimeOffset? recordDate = default(DateTimeOffset?), DateTimeOffset? responseDeadlineDate = default(DateTimeOffset?), DateTimeOffset? marketDeadlineDate = default(DateTimeOffset?), NewInstrument newInstrument = default(NewInstrument), UnitsRatio unitsRatio = default(UnitsRatio), decimal callPricePerUnit = default(decimal), string callCurrency = default(string), List<OptionExerciseElection> optionExerciseElections = default(List<OptionExerciseElection>), List<LapseElection> lapseElections = default(List<LapseElection>), string fractionalUnitsRoundingConvention = default(string), int? fractionalUnitsDecimalPlaces = default(int?), decimal prorationRate = (decimal)1D, InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
         {
             // to ensure "newInstrument" is required (not null)
             if (newInstrument == null)
@@ -80,6 +81,7 @@ namespace Lusid.Sdk.Model
             this.LapseElections = lapseElections;
             this.FractionalUnitsRoundingConvention = fractionalUnitsRoundingConvention;
             this.FractionalUnitsDecimalPlaces = fractionalUnitsDecimalPlaces;
+            this.ProrationRate = prorationRate;
         }
 
         /// <summary>
@@ -165,6 +167,13 @@ namespace Lusid.Sdk.Model
         public int? FractionalUnitsDecimalPlaces { get; set; }
 
         /// <summary>
+        /// The fraction of the instructed units that the issuer allocates. Defaults to 1, the whole instruction.  Must be greater than 0 and less than or equal to 1. The call acts on the instructed units multiplied by  this rate, rounded down to a whole unit when the rate is less than 1. The units removed, the cash paid,  the new units and the cost follow the accepted units. The units not accepted stay on the partly-paid  line at their own cost. Send the units that the holder instructed, not the units that the issuer allocated.
+        /// </summary>
+        /// <value>The fraction of the instructed units that the issuer allocates. Defaults to 1, the whole instruction.  Must be greater than 0 and less than or equal to 1. The call acts on the instructed units multiplied by  this rate, rounded down to a whole unit when the rate is less than 1. The units removed, the cash paid,  the new units and the cost follow the accepted units. The units not accepted stay on the partly-paid  line at their own cost. Send the units that the holder instructed, not the units that the issuer allocated.</value>
+        [DataMember(Name = "prorationRate", EmitDefaultValue = true)]
+        public decimal ProrationRate { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -185,6 +194,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  LapseElections: ").Append(LapseElections).Append("\n");
             sb.Append("  FractionalUnitsRoundingConvention: ").Append(FractionalUnitsRoundingConvention).Append("\n");
             sb.Append("  FractionalUnitsDecimalPlaces: ").Append(FractionalUnitsDecimalPlaces).Append("\n");
+            sb.Append("  ProrationRate: ").Append(ProrationRate).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -280,6 +290,10 @@ namespace Lusid.Sdk.Model
                     this.FractionalUnitsDecimalPlaces == input.FractionalUnitsDecimalPlaces ||
                     (this.FractionalUnitsDecimalPlaces != null &&
                     this.FractionalUnitsDecimalPlaces.Equals(input.FractionalUnitsDecimalPlaces))
+                ) && base.Equals(input) && 
+                (
+                    this.ProrationRate == input.ProrationRate ||
+                    this.ProrationRate.Equals(input.ProrationRate)
                 );
         }
 
@@ -337,6 +351,7 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.FractionalUnitsDecimalPlaces.GetHashCode();
                 }
+                hashCode = (hashCode * 59) + this.ProrationRate.GetHashCode();
                 return hashCode;
             }
         }

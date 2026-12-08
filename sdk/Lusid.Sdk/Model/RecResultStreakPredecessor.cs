@@ -37,7 +37,7 @@ namespace Lusid.Sdk.Model
         /// Initializes a new instance of the <see cref="RecResultStreakPredecessor" /> class.
         /// </summary>
         /// <param name="result">result (required).</param>
-        /// <param name="streakTypes">Which streaks the predecessor extends: always Core, and Difference if the aggregate rule differences are unchanged. Open is not set yet. Available values: Core, Difference, Open. (required).</param>
+        /// <param name="streakTypes">Which streaks the predecessor extends: always Core, Difference if the aggregate rule differences are unchanged, and Open if the exceptions of the predecessor and of this result are open. Available values: Core, Difference, Open. (required).</param>
         public RecResultStreakPredecessor(RecAgedResult result = default(RecAgedResult), List<string> streakTypes = default(List<string>))
         {
             // to ensure "result" is required (not null)
@@ -61,9 +61,9 @@ namespace Lusid.Sdk.Model
         public RecAgedResult Result { get; set; }
 
         /// <summary>
-        /// Which streaks the predecessor extends: always Core, and Difference if the aggregate rule differences are unchanged. Open is not set yet. Available values: Core, Difference, Open.
+        /// Which streaks the predecessor extends: always Core, Difference if the aggregate rule differences are unchanged, and Open if the exceptions of the predecessor and of this result are open. Available values: Core, Difference, Open.
         /// </summary>
-        /// <value>Which streaks the predecessor extends: always Core, and Difference if the aggregate rule differences are unchanged. Open is not set yet. Available values: Core, Difference, Open.</value>
+        /// <value>Which streaks the predecessor extends: always Core, Difference if the aggregate rule differences are unchanged, and Open if the exceptions of the predecessor and of this result are open. Available values: Core, Difference, Open.</value>
         [DataMember(Name = "streakTypes", IsRequired = true, EmitDefaultValue = true)]
         public List<string> StreakTypes { get; set; }
 

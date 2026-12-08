@@ -4,13 +4,13 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**QuerySettlementActivity**](SettlementActivityApi.md#querysettlementactivity) | **POST** /api/settlementactivities/$query | [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity |
+| [**QuerySettlementActivity**](SettlementActivityApi.md#querysettlementactivity) | **POST** /api/settlementactivities/$query | QuerySettlementActivity: Query Settlement Activity |
 
 <a id="querysettlementactivity"></a>
 # **QuerySettlementActivity**
 > ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery QuerySettlementActivity (SettlementActivityQuery settlementActivityQuery)
 
-[EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity
+QuerySettlementActivity: Query Settlement Activity
 
 Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
 
@@ -60,7 +60,7 @@ namespace Examples
                 // uncomment the below to set overrides at the request level
                 // ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery result = apiInstance.QuerySettlementActivity(settlementActivityQuery, opts: opts);
 
-                // [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity
+                // QuerySettlementActivity: Query Settlement Activity
                 ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery result = apiInstance.QuerySettlementActivity(settlementActivityQuery);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
@@ -80,7 +80,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    // [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity
+    // QuerySettlementActivity: Query Settlement Activity
     ApiResponse<ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery> response = apiInstance.QuerySettlementActivityWithHttpInfo(settlementActivityQuery);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));

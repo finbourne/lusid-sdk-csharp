@@ -6,7 +6,7 @@ The same result in the previous instance, and which streaks it extends.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Result** | [**RecAgedResult**](RecAgedResult.md) |  | 
-**StreakTypes** | **List&lt;string&gt;** | Which streaks the predecessor extends: always Core, and Difference if the aggregate rule differences are unchanged. Open is not set yet. Available values: Core, Difference, Open. | 
+**StreakTypes** | **List&lt;string&gt;** | Which streaks the predecessor extends: always Core, Difference if the aggregate rule differences are unchanged, and Open if the exceptions of the predecessor and of this result are open. Available values: Core, Difference, Open. | 
 
 ```csharp
 using Lusid.Sdk.Model;

@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **LapseElections** | [**List&lt;LapseElection&gt;**](LapseElection.md) | The election to decline the call, leaving the partly-paid line unchanged. Exactly one is required  under MandatoryWithChoices participation; none may be supplied under Mandatory participation. | [optional] 
 **FractionalUnitsRoundingConvention** | **string** | The convention used to round the fractional units entitlement. Defaults to Floor.  Supported values: Floor, Ceiling, RoundHalfUp, RoundHalfDown, BankerRounding. Available values: Floor, Ceiling, RoundHalfUp, RoundHalfDown, RoundToDecimalPlaces, BuyUp, BankerRounding. | [optional] 
 **FractionalUnitsDecimalPlaces** | **int?** | The number of decimal places to round to. Not used by any of the supported rounding conventions. | [optional] 
+**ProrationRate** | **decimal** | The fraction of the instructed units that the issuer allocates. Defaults to 1, the whole instruction.  Must be greater than 0 and less than or equal to 1. The call acts on the instructed units multiplied by  this rate, rounded down to a whole unit when the rate is less than 1. The units removed, the cash paid,  the new units and the cost follow the accepted units. The units not accepted stay on the partly-paid  line at their own cost. Send the units that the holder instructed, not the units that the issuer allocated. | [optional] [default to 1D]
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -29,7 +30,7 @@ UnitsRatio unitsRatio = new UnitsRatio();decimal callPricePerUnit = "callPricePe
 string callCurrency = "callCurrency";
 List<OptionExerciseElection> optionExerciseElections = new List<OptionExerciseElection>();
 List<LapseElection> lapseElections = new List<LapseElection>();
-string fractionalUnitsRoundingConvention = "example fractionalUnitsRoundingConvention";
+string fractionalUnitsRoundingConvention = "example fractionalUnitsRoundingConvention";decimal? prorationRate = "example prorationRate";
 
 InstalmentCallEvent instalmentCallEventInstance = new InstalmentCallEvent(
     paymentDate: paymentDate,
@@ -43,7 +44,8 @@ InstalmentCallEvent instalmentCallEventInstance = new InstalmentCallEvent(
     optionExerciseElections: optionExerciseElections,
     lapseElections: lapseElections,
     fractionalUnitsRoundingConvention: fractionalUnitsRoundingConvention,
-    fractionalUnitsDecimalPlaces: fractionalUnitsDecimalPlaces);
+    fractionalUnitsDecimalPlaces: fractionalUnitsDecimalPlaces,
+    prorationRate: prorationRate);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

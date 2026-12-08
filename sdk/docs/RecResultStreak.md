@@ -11,6 +11,8 @@ Name | Type | Description | Notes
 **StartResult** | [**RecAgedResult**](RecAgedResult.md) |  | 
 **DifferenceStreak** | [**RecResultSubStreak**](RecResultSubStreak.md) |  | 
 **OpenStreak** | [**RecResultSubStreak**](RecResultSubStreak.md) |  | 
+**CountComments** | **int** | The number of comments on all earlier members of the streak, open or closed, as they stood at this result&#39;s latest run. Comments on a member whose result has since been cleared are not counted. Read from the members&#39; current comments at the run, so a comment added, edited or deleted later shows when this instance is re-run. | 
+**LatestComment** | [**RecResultStreakComment**](RecResultStreakComment.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -21,6 +23,8 @@ string age = "age";
 RecAgedResult startResult = new RecAgedResult();
 RecResultSubStreak differenceStreak = new RecResultSubStreak();
 RecResultSubStreak openStreak = new RecResultSubStreak();
+RecResultStreakComment? latestComment = new RecResultStreakComment();
+
 
 RecResultStreak recResultStreakInstance = new RecResultStreak(
     predecessor: predecessor,
@@ -28,7 +32,9 @@ RecResultStreak recResultStreakInstance = new RecResultStreak(
     countInstances: countInstances,
     startResult: startResult,
     differenceStreak: differenceStreak,
-    openStreak: openStreak);
+    openStreak: openStreak,
+    countComments: countComments,
+    latestComment: latestComment);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

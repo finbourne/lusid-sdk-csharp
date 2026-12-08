@@ -61,7 +61,8 @@ namespace Lusid.Sdk.Model
         /// <param name="taxMarket">The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none..</param>
         /// <param name="deadline">The last day on which the claim is in time, at midnight UTC: the claim is in time for the whole of that UTC day. It comes from the claim deadline dataset of the withholding tax configuration of the portfolio, or of its fund when the portfolio has no withholding tax parameters of its own. Null when that configuration names no claim deadline dataset, or when no deadline applies to the claim..</param>
         /// <param name="noDeadlineReason">Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, or NoTaxMarket when the claim has no tax market. The rows of one claim id owe money together, so a row can show a reason when another row of its claim owes. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket..</param>
-        public WithholdingTaxClaim(string claimId = default(string), ResourceId portfolioId = default(ResourceId), ResourceId fundId = default(ResourceId), string lusidInstrumentId = default(string), Dictionary<string, PerpetualProperty> subHoldingKeys = default(Dictionary<string, PerpetualProperty>), string currency = default(string), decimal claimAmount = default(decimal), string baseCurrency = default(string), decimal? baseAmountAtCreation = default(decimal?), decimal? baseOutstandingAtCreation = default(decimal?), DateTimeOffset tradeDate = default(DateTimeOffset), DateTimeOffset payDate = default(DateTimeOffset), string status = default(string), decimal received = default(decimal), decimal writtenOff = default(decimal), decimal outstanding = default(decimal), int ageInDays = default(int), List<string> instructionIds = default(List<string>), decimal? correctedUpBy = default(decimal?), decimal held = default(decimal), decimal? overreceivedBy = default(decimal?), decimal windfall = default(decimal), string taxMarket = default(string), DateTimeOffset? deadline = default(DateTimeOffset?), string noDeadlineReason = default(string))
+        /// <param name="flags">The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, so every part of one dividend&#39;s claim shows the same flags. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp..</param>
+        public WithholdingTaxClaim(string claimId = default(string), ResourceId portfolioId = default(ResourceId), ResourceId fundId = default(ResourceId), string lusidInstrumentId = default(string), Dictionary<string, PerpetualProperty> subHoldingKeys = default(Dictionary<string, PerpetualProperty>), string currency = default(string), decimal claimAmount = default(decimal), string baseCurrency = default(string), decimal? baseAmountAtCreation = default(decimal?), decimal? baseOutstandingAtCreation = default(decimal?), DateTimeOffset tradeDate = default(DateTimeOffset), DateTimeOffset payDate = default(DateTimeOffset), string status = default(string), decimal received = default(decimal), decimal writtenOff = default(decimal), decimal outstanding = default(decimal), int ageInDays = default(int), List<string> instructionIds = default(List<string>), decimal? correctedUpBy = default(decimal?), decimal held = default(decimal), decimal? overreceivedBy = default(decimal?), decimal windfall = default(decimal), string taxMarket = default(string), DateTimeOffset? deadline = default(DateTimeOffset?), string noDeadlineReason = default(string), List<string> flags = default(List<string>))
         {
             // to ensure "claimId" is required (not null)
             if (claimId == null)
@@ -123,6 +124,7 @@ namespace Lusid.Sdk.Model
             this.TaxMarket = taxMarket;
             this.Deadline = deadline;
             this.NoDeadlineReason = noDeadlineReason;
+            this.Flags = flags;
         }
 
         /// <summary>
@@ -299,6 +301,13 @@ namespace Lusid.Sdk.Model
         public string NoDeadlineReason { get; set; }
 
         /// <summary>
+        /// The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, so every part of one dividend&#39;s claim shows the same flags. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.
+        /// </summary>
+        /// <value>The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, so every part of one dividend&#39;s claim shows the same flags. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.</value>
+        [DataMember(Name = "flags", EmitDefaultValue = true)]
+        public List<string> Flags { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -331,6 +340,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  TaxMarket: ").Append(TaxMarket).Append("\n");
             sb.Append("  Deadline: ").Append(Deadline).Append("\n");
             sb.Append("  NoDeadlineReason: ").Append(NoDeadlineReason).Append("\n");
+            sb.Append("  Flags: ").Append(Flags).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -485,6 +495,12 @@ namespace Lusid.Sdk.Model
                     this.NoDeadlineReason == input.NoDeadlineReason ||
                     (this.NoDeadlineReason != null &&
                     this.NoDeadlineReason.Equals(input.NoDeadlineReason))
+                ) && 
+                (
+                    this.Flags == input.Flags ||
+                    this.Flags != null &&
+                    input.Flags != null &&
+                    this.Flags.SequenceEqual(input.Flags)
                 );
         }
 
@@ -575,6 +591,10 @@ namespace Lusid.Sdk.Model
                 if (this.NoDeadlineReason != null)
                 {
                     hashCode = (hashCode * 59) + this.NoDeadlineReason.GetHashCode();
+                }
+                if (this.Flags != null)
+                {
+                    hashCode = (hashCode * 59) + this.Flags.GetHashCode();
                 }
                 return hashCode;
             }

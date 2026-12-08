@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **CorporateActionSourceId** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **Scenario** | [**ScenarioReference**](ScenarioReference.md) |  | [optional] 
 **NotionalDealingCostTableId** | [**ResourceId**](ResourceId.md) |  | [optional] 
-**AdditionalRecipes** | [**List&lt;AdditionalRecipeReference&gt;**](AdditionalRecipeReference.md) | Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client. | [optional] 
+**AdditionalRecipes** | [**List&lt;AdditionalRecipeReference&gt;**](AdditionalRecipeReference.md) | Further recipes to value the same request under, one after another, each returned as one block of additionalResults as if it were the recipe of a separate request. Early access: off unless enabled for the client.  Each must match the recipe on every setting that changes which rows exist, and groupBy, sort and filters may only use keys whose value is the same under every recipe. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
