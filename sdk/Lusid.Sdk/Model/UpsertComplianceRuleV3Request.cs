@@ -47,7 +47,9 @@ namespace Lusid.Sdk.Model
         /// <param name="check">check (required).</param>
         /// <param name="computedFilter">computedFilter.</param>
         /// <param name="schedule">Available values: PreTrade, PostTrade, PreAndPostTrade..</param>
-        public UpsertComplianceRuleV3Request(ResourceId id = default(ResourceId), string name = default(string), string description = default(string), bool active = default(bool), string subject = default(string), ComplianceRuleV3FilterNode filter = default(ComplianceRuleV3FilterNode), List<string> groupBy = default(List<string>), ComplianceRuleV3Measure measure = default(ComplianceRuleV3Measure), ComplianceRuleV3Check check = default(ComplianceRuleV3Check), ComplianceRuleV3ComputedFilter computedFilter = default(ComplianceRuleV3ComputedFilter), string schedule = default(string))
+        /// <param name="effectiveFrom">effectiveFrom.</param>
+        /// <param name="effectiveUntil">effectiveUntil.</param>
+        public UpsertComplianceRuleV3Request(ResourceId id = default(ResourceId), string name = default(string), string description = default(string), bool active = default(bool), string subject = default(string), ComplianceRuleV3FilterNode filter = default(ComplianceRuleV3FilterNode), List<string> groupBy = default(List<string>), ComplianceRuleV3Measure measure = default(ComplianceRuleV3Measure), ComplianceRuleV3Check check = default(ComplianceRuleV3Check), ComplianceRuleV3ComputedFilter computedFilter = default(ComplianceRuleV3ComputedFilter), string schedule = default(string), DateTimeOffset? effectiveFrom = default(DateTimeOffset?), DateTimeOffset? effectiveUntil = default(DateTimeOffset?))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -80,6 +82,8 @@ namespace Lusid.Sdk.Model
             this.GroupBy = groupBy;
             this.ComputedFilter = computedFilter;
             this.Schedule = schedule;
+            this.EffectiveFrom = effectiveFrom;
+            this.EffectiveUntil = effectiveUntil;
         }
 
         /// <summary>
@@ -151,6 +155,18 @@ namespace Lusid.Sdk.Model
         public string Schedule { get; set; }
 
         /// <summary>
+        /// Gets or Sets EffectiveFrom
+        /// </summary>
+        [DataMember(Name = "effectiveFrom", EmitDefaultValue = true)]
+        public DateTimeOffset? EffectiveFrom { get; set; }
+
+        /// <summary>
+        /// Gets or Sets EffectiveUntil
+        /// </summary>
+        [DataMember(Name = "effectiveUntil", EmitDefaultValue = true)]
+        public DateTimeOffset? EffectiveUntil { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -169,6 +185,8 @@ namespace Lusid.Sdk.Model
             sb.Append("  Check: ").Append(Check).Append("\n");
             sb.Append("  ComputedFilter: ").Append(ComputedFilter).Append("\n");
             sb.Append("  Schedule: ").Append(Schedule).Append("\n");
+            sb.Append("  EffectiveFrom: ").Append(EffectiveFrom).Append("\n");
+            sb.Append("  EffectiveUntil: ").Append(EffectiveUntil).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -258,6 +276,16 @@ namespace Lusid.Sdk.Model
                     this.Schedule == input.Schedule ||
                     (this.Schedule != null &&
                     this.Schedule.Equals(input.Schedule))
+                ) && 
+                (
+                    this.EffectiveFrom == input.EffectiveFrom ||
+                    (this.EffectiveFrom != null &&
+                    this.EffectiveFrom.Equals(input.EffectiveFrom))
+                ) && 
+                (
+                    this.EffectiveUntil == input.EffectiveUntil ||
+                    (this.EffectiveUntil != null &&
+                    this.EffectiveUntil.Equals(input.EffectiveUntil))
                 );
         }
 
@@ -310,6 +338,14 @@ namespace Lusid.Sdk.Model
                 if (this.Schedule != null)
                 {
                     hashCode = (hashCode * 59) + this.Schedule.GetHashCode();
+                }
+                if (this.EffectiveFrom != null)
+                {
+                    hashCode = (hashCode * 59) + this.EffectiveFrom.GetHashCode();
+                }
+                if (this.EffectiveUntil != null)
+                {
+                    hashCode = (hashCode * 59) + this.EffectiveUntil.GetHashCode();
                 }
                 return hashCode;
             }

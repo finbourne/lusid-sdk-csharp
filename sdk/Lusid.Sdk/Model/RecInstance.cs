@@ -45,10 +45,11 @@ namespace Lusid.Sdk.Model
         /// <param name="datesLocked">datesLocked.</param>
         /// <param name="closedPeriods">closedPeriods.</param>
         /// <param name="runLogs">The instance&#39;s run history, keyed by rec type. Contains an entry for each rec type that has produced a result set, so a run appears only once it has completed or failed. Empty while the instance&#39;s first run is still in flight. (required).</param>
+        /// <param name="currentUserCapabilities">The lifecycle transitions that the calling user can try on the instance, keyed by name: reRun, lock and unlock. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. The transition endpoint checks the gates again. (required).</param>
         /// <param name="href">The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime..</param>
         /// <param name="varVersion">varVersion.</param>
         /// <param name="links">links.</param>
-        public RecInstance(RecInstanceId id = default(RecInstanceId), ResourceId recDefinitionId = default(ResourceId), string recDefinitionDisplayName = default(string), DateTimeOffset asAtInstantiated = default(DateTimeOffset), string status = default(string), DateTimeOffset? asAtLocked = default(DateTimeOffset?), RecDatesReconciled datesLocked = default(RecDatesReconciled), RecClosedPeriods closedPeriods = default(RecClosedPeriods), Dictionary<string, RecRunLog> runLogs = default(Dictionary<string, RecRunLog>), string href = default(string), ModelVersion varVersion = default(ModelVersion), List<Link> links = default(List<Link>))
+        public RecInstance(RecInstanceId id = default(RecInstanceId), ResourceId recDefinitionId = default(ResourceId), string recDefinitionDisplayName = default(string), DateTimeOffset asAtInstantiated = default(DateTimeOffset), string status = default(string), DateTimeOffset? asAtLocked = default(DateTimeOffset?), RecDatesReconciled datesLocked = default(RecDatesReconciled), RecClosedPeriods closedPeriods = default(RecClosedPeriods), Dictionary<string, RecRunLog> runLogs = default(Dictionary<string, RecRunLog>), Dictionary<string, RecCapability> currentUserCapabilities = default(Dictionary<string, RecCapability>), string href = default(string), ModelVersion varVersion = default(ModelVersion), List<Link> links = default(List<Link>))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -81,6 +82,12 @@ namespace Lusid.Sdk.Model
                 throw new ArgumentNullException("runLogs is a required property for RecInstance and cannot be null");
             }
             this.RunLogs = runLogs;
+            // to ensure "currentUserCapabilities" is required (not null)
+            if (currentUserCapabilities == null)
+            {
+                throw new ArgumentNullException("currentUserCapabilities is a required property for RecInstance and cannot be null");
+            }
+            this.CurrentUserCapabilities = currentUserCapabilities;
             this.AsAtLocked = asAtLocked;
             this.DatesLocked = datesLocked;
             this.ClosedPeriods = closedPeriods;
@@ -149,6 +156,13 @@ namespace Lusid.Sdk.Model
         public Dictionary<string, RecRunLog> RunLogs { get; set; }
 
         /// <summary>
+        /// The lifecycle transitions that the calling user can try on the instance, keyed by name: reRun, lock and unlock. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. The transition endpoint checks the gates again.
+        /// </summary>
+        /// <value>The lifecycle transitions that the calling user can try on the instance, keyed by name: reRun, lock and unlock. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. The transition endpoint checks the gates again.</value>
+        [DataMember(Name = "currentUserCapabilities", IsRequired = true, EmitDefaultValue = true)]
+        public Dictionary<string, RecCapability> CurrentUserCapabilities { get; set; }
+
+        /// <summary>
         /// The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.
         /// </summary>
         /// <value>The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.</value>
@@ -184,6 +198,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  DatesLocked: ").Append(DatesLocked).Append("\n");
             sb.Append("  ClosedPeriods: ").Append(ClosedPeriods).Append("\n");
             sb.Append("  RunLogs: ").Append(RunLogs).Append("\n");
+            sb.Append("  CurrentUserCapabilities: ").Append(CurrentUserCapabilities).Append("\n");
             sb.Append("  Href: ").Append(Href).Append("\n");
             sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
@@ -269,6 +284,12 @@ namespace Lusid.Sdk.Model
                     this.RunLogs.SequenceEqual(input.RunLogs)
                 ) && 
                 (
+                    this.CurrentUserCapabilities == input.CurrentUserCapabilities ||
+                    this.CurrentUserCapabilities != null &&
+                    input.CurrentUserCapabilities != null &&
+                    this.CurrentUserCapabilities.SequenceEqual(input.CurrentUserCapabilities)
+                ) && 
+                (
                     this.Href == input.Href ||
                     (this.Href != null &&
                     this.Href.Equals(input.Href))
@@ -330,6 +351,10 @@ namespace Lusid.Sdk.Model
                 if (this.RunLogs != null)
                 {
                     hashCode = (hashCode * 59) + this.RunLogs.GetHashCode();
+                }
+                if (this.CurrentUserCapabilities != null)
+                {
+                    hashCode = (hashCode * 59) + this.CurrentUserCapabilities.GetHashCode();
                 }
                 if (this.Href != null)
                 {

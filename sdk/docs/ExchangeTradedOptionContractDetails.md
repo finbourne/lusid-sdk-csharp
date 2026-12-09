@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **DeliveryDays** | **int** | Number of business days between exercise date and settlement of the option payoff or underlying.  Defaults to 0 if not set. | [optional] 
 **BusinessDayConvention** | **string** | The adjustment type to apply to dates that fall upon a non-business day, e.g. modified following or following.  Default value: F. Available values: NoAdjustment, None, Previous, P, Following, F, ModifiedPrevious, MP, ModifiedFollowing, MF, HalfMonthModifiedFollowing, Nearest, Invalid. | [optional] 
 **SettlementCalendars** | **List&lt;string&gt;** | An array of strings denoting calendars used in calculating the option settlement date. | [optional] 
+**UnderlyingFuturePointValue** | **decimal?** | The value of one point of the underlying future&#39;s quoted price, per contract of the future, in the option&#39;s currency. Optional.  The option&#39;s contract size counts futures, so a point of the option&#39;s price is only an amount of money once it is multiplied by this.  If set, PV, gross trade amount and exposure are scaled by it as well as by the contract size.  If omitted, the option&#39;s own contract size alone scales its price. Set it only on an option whose underlying is a future. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -57,7 +58,8 @@ ExchangeTradedOptionContractDetails exchangeTradedOptionContractDetailsInstance 
     underlyingCode: underlyingCode,
     deliveryDays: deliveryDays,
     businessDayConvention: businessDayConvention,
-    settlementCalendars: settlementCalendars);
+    settlementCalendars: settlementCalendars,
+    underlyingFuturePointValue: underlyingFuturePointValue);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

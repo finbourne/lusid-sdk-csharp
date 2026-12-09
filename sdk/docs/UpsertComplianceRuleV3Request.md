@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **Check** | [**ComplianceRuleV3Check**](ComplianceRuleV3Check.md) |  | 
 **ComputedFilter** | [**ComplianceRuleV3ComputedFilter**](ComplianceRuleV3ComputedFilter.md) |  | [optional] 
 **Schedule** | **string** | Available values: PreTrade, PostTrade, PreAndPostTrade. | [optional] 
+**EffectiveFrom** | **DateTimeOffset?** |  | [optional] 
+**EffectiveUntil** | **DateTimeOffset?** |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -46,7 +48,9 @@ UpsertComplianceRuleV3Request upsertComplianceRuleV3RequestInstance = new Upsert
     measure: measure,
     check: check,
     computedFilter: computedFilter,
-    schedule: schedule);
+    schedule: schedule,
+    effectiveFrom: effectiveFrom,
+    effectiveUntil: effectiveUntil);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

@@ -23,7 +23,7 @@ using OpenAPIDateConverter = Lusid.Sdk.Client.OpenAPIDateConverter;
 namespace Lusid.Sdk.Model
 {
     /// <summary>
-    /// One holding, and where known the tax lot within it, that a transaction or settlement activity item impacted.  Also holds the display names of the holding&#39;s instrument.
+    /// One holding, and where known the tax lot within it, that a transaction or settlement activity item impacted.  Also holds the holding type of the impacted holding and the display names of the holding&#39;s instrument.
     /// </summary>
     [DataContract(Name = "RecResultHoldingImpact")]
     public partial class RecResultHoldingImpact : IEquatable<RecResultHoldingImpact>, IValidatableObject
@@ -38,10 +38,11 @@ namespace Lusid.Sdk.Model
         /// </summary>
         /// <param name="holdingId">The impacted holding, at holding level: the id a holding item over it carries. (required).</param>
         /// <param name="taxLotId">The impacted tax lot within the holding, where the source states one; null when the impact is known at holding level only. Opaque: compare it whole, do not parse it..</param>
+        /// <param name="holdingType">The holding type code of the impacted holding, for example B for a cash balance and C for a cash commitment. Null on a settlement activity item, and where the impact is known at holding level only..</param>
         /// <param name="holdingInstrumentScope">The scope of the impacted holding&#39;s instrument. Null where the source does not state one..</param>
         /// <param name="holdingLusidInstrumentId">The LUID of the impacted holding&#39;s instrument. Null where the source does not state it..</param>
         /// <param name="holdingInstrumentName">The name of the impacted holding&#39;s instrument, as it stood at the asAt the run read its data. Null where the run did not resolve it..</param>
-        public RecResultHoldingImpact(string holdingId = default(string), string taxLotId = default(string), string holdingInstrumentScope = default(string), string holdingLusidInstrumentId = default(string), string holdingInstrumentName = default(string))
+        public RecResultHoldingImpact(string holdingId = default(string), string taxLotId = default(string), string holdingType = default(string), string holdingInstrumentScope = default(string), string holdingLusidInstrumentId = default(string), string holdingInstrumentName = default(string))
         {
             // to ensure "holdingId" is required (not null)
             if (holdingId == null)
@@ -50,6 +51,7 @@ namespace Lusid.Sdk.Model
             }
             this.HoldingId = holdingId;
             this.TaxLotId = taxLotId;
+            this.HoldingType = holdingType;
             this.HoldingInstrumentScope = holdingInstrumentScope;
             this.HoldingLusidInstrumentId = holdingLusidInstrumentId;
             this.HoldingInstrumentName = holdingInstrumentName;
@@ -68,6 +70,13 @@ namespace Lusid.Sdk.Model
         /// <value>The impacted tax lot within the holding, where the source states one; null when the impact is known at holding level only. Opaque: compare it whole, do not parse it.</value>
         [DataMember(Name = "taxLotId", EmitDefaultValue = true)]
         public string TaxLotId { get; set; }
+
+        /// <summary>
+        /// The holding type code of the impacted holding, for example B for a cash balance and C for a cash commitment. Null on a settlement activity item, and where the impact is known at holding level only.
+        /// </summary>
+        /// <value>The holding type code of the impacted holding, for example B for a cash balance and C for a cash commitment. Null on a settlement activity item, and where the impact is known at holding level only.</value>
+        [DataMember(Name = "holdingType", EmitDefaultValue = true)]
+        public string HoldingType { get; set; }
 
         /// <summary>
         /// The scope of the impacted holding&#39;s instrument. Null where the source does not state one.
@@ -100,6 +109,7 @@ namespace Lusid.Sdk.Model
             sb.Append("class RecResultHoldingImpact {\n");
             sb.Append("  HoldingId: ").Append(HoldingId).Append("\n");
             sb.Append("  TaxLotId: ").Append(TaxLotId).Append("\n");
+            sb.Append("  HoldingType: ").Append(HoldingType).Append("\n");
             sb.Append("  HoldingInstrumentScope: ").Append(HoldingInstrumentScope).Append("\n");
             sb.Append("  HoldingLusidInstrumentId: ").Append(HoldingLusidInstrumentId).Append("\n");
             sb.Append("  HoldingInstrumentName: ").Append(HoldingInstrumentName).Append("\n");
@@ -149,6 +159,11 @@ namespace Lusid.Sdk.Model
                     this.TaxLotId.Equals(input.TaxLotId))
                 ) && 
                 (
+                    this.HoldingType == input.HoldingType ||
+                    (this.HoldingType != null &&
+                    this.HoldingType.Equals(input.HoldingType))
+                ) && 
+                (
                     this.HoldingInstrumentScope == input.HoldingInstrumentScope ||
                     (this.HoldingInstrumentScope != null &&
                     this.HoldingInstrumentScope.Equals(input.HoldingInstrumentScope))
@@ -181,6 +196,10 @@ namespace Lusid.Sdk.Model
                 if (this.TaxLotId != null)
                 {
                     hashCode = (hashCode * 59) + this.TaxLotId.GetHashCode();
+                }
+                if (this.HoldingType != null)
+                {
+                    hashCode = (hashCode * 59) + this.HoldingType.GetHashCode();
                 }
                 if (this.HoldingInstrumentScope != null)
                 {

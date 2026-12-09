@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **DatesLocked** | [**RecDatesReconciled**](RecDatesReconciled.md) |  | [optional] 
 **ClosedPeriods** | [**RecClosedPeriods**](RecClosedPeriods.md) |  | [optional] 
 **RunLogs** | [**Dictionary&lt;string, RecRunLog&gt;**](RecRunLog.md) | The instance&#39;s run history, keyed by rec type. Contains an entry for each rec type that has produced a result set, so a run appears only once it has completed or failed. Empty while the instance&#39;s first run is still in flight. | 
+**CurrentUserCapabilities** | [**Dictionary&lt;string, RecCapability&gt;**](RecCapability.md) | The lifecycle transitions that the calling user can try on the instance, keyed by name: reRun, lock and unlock. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. The transition endpoint checks the gates again. | 
 **Href** | **string** | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. | [optional] 
 **VarVersion** | [**ModelVersion**](ModelVersion.md) |  | [optional] 
 **Links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] 
@@ -31,6 +32,7 @@ RecDatesReconciled? datesLocked = new RecDatesReconciled();
 RecClosedPeriods? closedPeriods = new RecClosedPeriods();
 
 Dictionary<string, RecRunLog> runLogs = new Dictionary<string, RecRunLog>();
+Dictionary<string, RecCapability> currentUserCapabilities = new Dictionary<string, RecCapability>();
 string href = "example href";
 ModelVersion? varVersion = new ModelVersion();
 
@@ -46,6 +48,7 @@ RecInstance recInstanceInstance = new RecInstance(
     datesLocked: datesLocked,
     closedPeriods: closedPeriods,
     runLogs: runLogs,
+    currentUserCapabilities: currentUserCapabilities,
     href: href,
     varVersion: varVersion,
     links: links);

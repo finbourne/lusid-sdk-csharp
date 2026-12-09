@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **Check** | [**ComplianceRuleV3Check**](ComplianceRuleV3Check.md) |  | [optional] 
 **ComputedFilter** | [**ComplianceRuleV3ComputedFilter**](ComplianceRuleV3ComputedFilter.md) |  | [optional] 
 **Schedule** | **string** | Available values: PreTrade, PostTrade, PreAndPostTrade. | [optional] 
+**EffectiveFrom** | **DateTimeOffset?** |  | [optional] 
+**EffectiveUntil** | **DateTimeOffset?** |  | [optional] 
 **VarVersion** | [**ModelVersion**](ModelVersion.md) |  | [optional] 
 **PlainEnglish** | **string** |  | [optional] 
 **Links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] 
@@ -57,6 +59,8 @@ ComplianceRuleV3Response complianceRuleV3ResponseInstance = new ComplianceRuleV3
     check: check,
     computedFilter: computedFilter,
     schedule: schedule,
+    effectiveFrom: effectiveFrom,
+    effectiveUntil: effectiveUntil,
     varVersion: varVersion,
     plainEnglish: plainEnglish,
     links: links);

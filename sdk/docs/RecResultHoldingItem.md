@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **PortfolioDisplayName** | **string** | The display name of the item&#39;s portfolio, as it stood at the asAt the run read its data. Null where the run did not read it. | [optional] 
 **HoldingId** | **string** | The holding identifier, at holding level: the same id whichever granularity the holding was read at, so that items of different rec types over one holding name it alike. | [optional] 
 **TaxLotId** | **string** | The tax lot the item is, where the source row was a single lot: a lot of a position read by tax lot, or a cash commitment. Null for an aggregated position and for a cash balance. Opaque: compare it whole, do not parse it. | [optional] 
+**HoldingType** | **string** | The holding type code of the source row, for example P for a position, B for a cash balance and C for a cash commitment. Null where the source row does not state one. | [optional] 
 **HoldingInstrumentScope** | **string** | The scope of the holding&#39;s instrument. Null where the source does not state one. | [optional] 
 **HoldingLusidInstrumentId** | **string** | The LUID of the holding&#39;s instrument. Null where the source does not state it. | [optional] 
 **HoldingInstrumentName** | **string** | The name of the holding&#39;s instrument, as it stood at the asAt the run read its data. Null where the run did not resolve it. | [optional] 
@@ -24,6 +25,7 @@ ResourceId portfolioId = new ResourceId();
 string portfolioDisplayName = "example portfolioDisplayName";
 string holdingId = "example holdingId";
 string taxLotId = "example taxLotId";
+string holdingType = "example holdingType";
 string holdingInstrumentScope = "example holdingInstrumentScope";
 string holdingLusidInstrumentId = "example holdingLusidInstrumentId";
 string holdingInstrumentName = "example holdingInstrumentName";
@@ -36,6 +38,7 @@ RecResultHoldingItem recResultHoldingItemInstance = new RecResultHoldingItem(
     portfolioDisplayName: portfolioDisplayName,
     holdingId: holdingId,
     taxLotId: taxLotId,
+    holdingType: holdingType,
     holdingInstrumentScope: holdingInstrumentScope,
     holdingLusidInstrumentId: holdingLusidInstrumentId,
     holdingInstrumentName: holdingInstrumentName,

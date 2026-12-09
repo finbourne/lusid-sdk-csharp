@@ -1,5 +1,5 @@
 # Lusid.Sdk.Model.ComplianceBreachV3Response
-A post-trade compliance breach as returned by the API: one episode of a V3 compliance rule breaching for one  portfolio, from the instant it was first raised, with every run that has seen it, oldest first.
+A post-trade compliance breach as returned by the API: one episode of a V3 compliance rule breaching for one  portfolio and one group of the rule's grouping, from the instant it was first raised, with every run that has seen it, oldest first.
 
 ## Properties
 
@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Id** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **RuleId** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **PortfolioId** | [**ResourceId**](ResourceId.md) |  | [optional] 
+**Group** | **string** |  | [optional] 
 **Type** | **string** | Available values: Warning, Failure. | [optional] 
 **Status** | **string** | Available values: Open, Resolved, Closed. | [optional] 
 **EffectiveAt** | **DateTimeOffset** |  | [optional] 
@@ -32,6 +33,7 @@ ResourceId? ruleId = new ResourceId();
 
 ResourceId? portfolioId = new ResourceId();
 
+string group = "example group";
 string type = "example type";
 string status = "example status";
 List<ComplianceBreachV3RunResponse> runs = new List<ComplianceBreachV3RunResponse>();
@@ -49,6 +51,7 @@ ComplianceBreachV3Response complianceBreachV3ResponseInstance = new ComplianceBr
     id: id,
     ruleId: ruleId,
     portfolioId: portfolioId,
+    group: group,
     type: type,
     status: status,
     effectiveAt: effectiveAt,
