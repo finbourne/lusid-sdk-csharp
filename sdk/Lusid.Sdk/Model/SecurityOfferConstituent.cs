@@ -41,7 +41,8 @@ namespace Lusid.Sdk.Model
         /// <param name="settlementDate">settlementDate (required).</param>
         /// <param name="minPieceSize">minPieceSize.</param>
         /// <param name="minIncrement">minIncrement.</param>
-        public SecurityOfferConstituent(NewInstrument newInstrument = default(NewInstrument), UnitsRatio unitsRatio = default(UnitsRatio), DateTimeOffset settlementDate = default(DateTimeOffset), decimal? minPieceSize = default(decimal?), decimal? minIncrement = default(decimal?))
+        /// <param name="costAllocationFactor">Optional. The share of the cost of the old holding that is carried to this constituent, from 0 to 1. Only supported on a BankruptcyEvent. Supply it on every security constituent of the election or on none. Without a cash constituent the factors must add up to 1 (within 0.000001). With a cash constituent the cash share of the cost is 1 minus the sum of the factors. Without it the cost is split by the units each constituent delivers..</param>
+        public SecurityOfferConstituent(NewInstrument newInstrument = default(NewInstrument), UnitsRatio unitsRatio = default(UnitsRatio), DateTimeOffset settlementDate = default(DateTimeOffset), decimal? minPieceSize = default(decimal?), decimal? minIncrement = default(decimal?), decimal? costAllocationFactor = default(decimal?))
         {
             // to ensure "newInstrument" is required (not null)
             if (newInstrument == null)
@@ -58,6 +59,7 @@ namespace Lusid.Sdk.Model
             this.SettlementDate = settlementDate;
             this.MinPieceSize = minPieceSize;
             this.MinIncrement = minIncrement;
+            this.CostAllocationFactor = costAllocationFactor;
         }
 
         /// <summary>
@@ -91,6 +93,13 @@ namespace Lusid.Sdk.Model
         public decimal? MinIncrement { get; set; }
 
         /// <summary>
+        /// Optional. The share of the cost of the old holding that is carried to this constituent, from 0 to 1. Only supported on a BankruptcyEvent. Supply it on every security constituent of the election or on none. Without a cash constituent the factors must add up to 1 (within 0.000001). With a cash constituent the cash share of the cost is 1 minus the sum of the factors. Without it the cost is split by the units each constituent delivers.
+        /// </summary>
+        /// <value>Optional. The share of the cost of the old holding that is carried to this constituent, from 0 to 1. Only supported on a BankruptcyEvent. Supply it on every security constituent of the election or on none. Without a cash constituent the factors must add up to 1 (within 0.000001). With a cash constituent the cash share of the cost is 1 minus the sum of the factors. Without it the cost is split by the units each constituent delivers.</value>
+        [DataMember(Name = "costAllocationFactor", EmitDefaultValue = true)]
+        public decimal? CostAllocationFactor { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -103,6 +112,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  SettlementDate: ").Append(SettlementDate).Append("\n");
             sb.Append("  MinPieceSize: ").Append(MinPieceSize).Append("\n");
             sb.Append("  MinIncrement: ").Append(MinIncrement).Append("\n");
+            sb.Append("  CostAllocationFactor: ").Append(CostAllocationFactor).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -162,6 +172,11 @@ namespace Lusid.Sdk.Model
                     this.MinIncrement == input.MinIncrement ||
                     (this.MinIncrement != null &&
                     this.MinIncrement.Equals(input.MinIncrement))
+                ) && 
+                (
+                    this.CostAllocationFactor == input.CostAllocationFactor ||
+                    (this.CostAllocationFactor != null &&
+                    this.CostAllocationFactor.Equals(input.CostAllocationFactor))
                 );
         }
 
@@ -193,6 +208,10 @@ namespace Lusid.Sdk.Model
                 if (this.MinIncrement != null)
                 {
                     hashCode = (hashCode * 59) + this.MinIncrement.GetHashCode();
+                }
+                if (this.CostAllocationFactor != null)
+                {
+                    hashCode = (hashCode * 59) + this.CostAllocationFactor.GetHashCode();
                 }
                 return hashCode;
             }
