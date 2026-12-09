@@ -29,6 +29,8 @@ Name | Type | Description | Notes
 **UnsettledUnits** | **decimal** | The number of unsettled units for the holding. | [optional] 
 **OverdueUnits** | **decimal** | The number of unsettled units for the holding that are beyond their contractual settlement date. | [optional] 
 **CustodianAccount** | [**CustodianAccount**](CustodianAccount.md) |  | [optional] 
+**VariationMarginAccrued** | [**CurrencyAndAmount**](CurrencyAndAmount.md) |  | [optional] 
+**VariationMarginAccruedPortfolioCcy** | [**CurrencyAndAmount**](CurrencyAndAmount.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -62,6 +64,10 @@ ResourceId? custodianAccountId = new ResourceId();
 decimal? unsettledUnits = "example unsettledUnits";decimal? overdueUnits = "example overdueUnits";
 CustodianAccount? custodianAccount = new CustodianAccount();
 
+CurrencyAndAmount? variationMarginAccrued = new CurrencyAndAmount();
+
+CurrencyAndAmount? variationMarginAccruedPortfolioCcy = new CurrencyAndAmount();
+
 
 PortfolioHolding portfolioHoldingInstance = new PortfolioHolding(
     instrumentScope: instrumentScope,
@@ -87,7 +93,9 @@ PortfolioHolding portfolioHoldingInstance = new PortfolioHolding(
     custodianAccountId: custodianAccountId,
     unsettledUnits: unsettledUnits,
     overdueUnits: overdueUnits,
-    custodianAccount: custodianAccount);
+    custodianAccount: custodianAccount,
+    variationMarginAccrued: variationMarginAccrued,
+    variationMarginAccruedPortfolioCcy: variationMarginAccruedPortfolioCcy);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

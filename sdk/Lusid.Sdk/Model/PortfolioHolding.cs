@@ -60,7 +60,9 @@ namespace Lusid.Sdk.Model
         /// <param name="unsettledUnits">The number of unsettled units for the holding..</param>
         /// <param name="overdueUnits">The number of unsettled units for the holding that are beyond their contractual settlement date..</param>
         /// <param name="custodianAccount">custodianAccount.</param>
-        public PortfolioHolding(string instrumentScope = default(string), string instrumentUid = default(string), Dictionary<string, PerpetualProperty> subHoldingKeys = default(Dictionary<string, PerpetualProperty>), Dictionary<string, Property> properties = default(Dictionary<string, Property>), string holdingType = default(string), decimal units = default(decimal), decimal settledUnits = default(decimal), CurrencyAndAmount cost = default(CurrencyAndAmount), CurrencyAndAmount costPortfolioCcy = default(CurrencyAndAmount), Transaction transaction = default(Transaction), string currency = default(string), string holdingTypeName = default(string), long? holdingId = default(long?), CurrencyAndAmount notionalCost = default(CurrencyAndAmount), CurrencyAndAmount amortisedCost = default(CurrencyAndAmount), CurrencyAndAmount amortisedCostPortfolioCcy = default(CurrencyAndAmount), CurrencyAndAmount variationMargin = default(CurrencyAndAmount), CurrencyAndAmount variationMarginPortfolioCcy = default(CurrencyAndAmount), List<SettlementSchedule> settlementSchedule = default(List<SettlementSchedule>), decimal? currentFace = default(decimal?), ResourceId custodianAccountId = default(ResourceId), decimal unsettledUnits = default(decimal), decimal overdueUnits = default(decimal), CustodianAccount custodianAccount = default(CustodianAccount))
+        /// <param name="variationMarginAccrued">variationMarginAccrued.</param>
+        /// <param name="variationMarginAccruedPortfolioCcy">variationMarginAccruedPortfolioCcy.</param>
+        public PortfolioHolding(string instrumentScope = default(string), string instrumentUid = default(string), Dictionary<string, PerpetualProperty> subHoldingKeys = default(Dictionary<string, PerpetualProperty>), Dictionary<string, Property> properties = default(Dictionary<string, Property>), string holdingType = default(string), decimal units = default(decimal), decimal settledUnits = default(decimal), CurrencyAndAmount cost = default(CurrencyAndAmount), CurrencyAndAmount costPortfolioCcy = default(CurrencyAndAmount), Transaction transaction = default(Transaction), string currency = default(string), string holdingTypeName = default(string), long? holdingId = default(long?), CurrencyAndAmount notionalCost = default(CurrencyAndAmount), CurrencyAndAmount amortisedCost = default(CurrencyAndAmount), CurrencyAndAmount amortisedCostPortfolioCcy = default(CurrencyAndAmount), CurrencyAndAmount variationMargin = default(CurrencyAndAmount), CurrencyAndAmount variationMarginPortfolioCcy = default(CurrencyAndAmount), List<SettlementSchedule> settlementSchedule = default(List<SettlementSchedule>), decimal? currentFace = default(decimal?), ResourceId custodianAccountId = default(ResourceId), decimal unsettledUnits = default(decimal), decimal overdueUnits = default(decimal), CustodianAccount custodianAccount = default(CustodianAccount), CurrencyAndAmount variationMarginAccrued = default(CurrencyAndAmount), CurrencyAndAmount variationMarginAccruedPortfolioCcy = default(CurrencyAndAmount))
         {
             // to ensure "instrumentUid" is required (not null)
             if (instrumentUid == null)
@@ -106,6 +108,8 @@ namespace Lusid.Sdk.Model
             this.UnsettledUnits = unsettledUnits;
             this.OverdueUnits = overdueUnits;
             this.CustodianAccount = custodianAccount;
+            this.VariationMarginAccrued = variationMarginAccrued;
+            this.VariationMarginAccruedPortfolioCcy = variationMarginAccruedPortfolioCcy;
         }
 
         /// <summary>
@@ -267,6 +271,18 @@ namespace Lusid.Sdk.Model
         public CustodianAccount CustodianAccount { get; set; }
 
         /// <summary>
+        /// Gets or Sets VariationMarginAccrued
+        /// </summary>
+        [DataMember(Name = "variationMarginAccrued", EmitDefaultValue = false)]
+        public CurrencyAndAmount VariationMarginAccrued { get; set; }
+
+        /// <summary>
+        /// Gets or Sets VariationMarginAccruedPortfolioCcy
+        /// </summary>
+        [DataMember(Name = "variationMarginAccruedPortfolioCcy", EmitDefaultValue = false)]
+        public CurrencyAndAmount VariationMarginAccruedPortfolioCcy { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -298,6 +314,8 @@ namespace Lusid.Sdk.Model
             sb.Append("  UnsettledUnits: ").Append(UnsettledUnits).Append("\n");
             sb.Append("  OverdueUnits: ").Append(OverdueUnits).Append("\n");
             sb.Append("  CustodianAccount: ").Append(CustodianAccount).Append("\n");
+            sb.Append("  VariationMarginAccrued: ").Append(VariationMarginAccrued).Append("\n");
+            sb.Append("  VariationMarginAccruedPortfolioCcy: ").Append(VariationMarginAccruedPortfolioCcy).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -451,6 +469,16 @@ namespace Lusid.Sdk.Model
                     this.CustodianAccount == input.CustodianAccount ||
                     (this.CustodianAccount != null &&
                     this.CustodianAccount.Equals(input.CustodianAccount))
+                ) && 
+                (
+                    this.VariationMarginAccrued == input.VariationMarginAccrued ||
+                    (this.VariationMarginAccrued != null &&
+                    this.VariationMarginAccrued.Equals(input.VariationMarginAccrued))
+                ) && 
+                (
+                    this.VariationMarginAccruedPortfolioCcy == input.VariationMarginAccruedPortfolioCcy ||
+                    (this.VariationMarginAccruedPortfolioCcy != null &&
+                    this.VariationMarginAccruedPortfolioCcy.Equals(input.VariationMarginAccruedPortfolioCcy))
                 );
         }
 
@@ -546,6 +574,14 @@ namespace Lusid.Sdk.Model
                 if (this.CustodianAccount != null)
                 {
                     hashCode = (hashCode * 59) + this.CustodianAccount.GetHashCode();
+                }
+                if (this.VariationMarginAccrued != null)
+                {
+                    hashCode = (hashCode * 59) + this.VariationMarginAccrued.GetHashCode();
+                }
+                if (this.VariationMarginAccruedPortfolioCcy != null)
+                {
+                    hashCode = (hashCode * 59) + this.VariationMarginAccruedPortfolioCcy.GetHashCode();
                 }
                 return hashCode;
             }

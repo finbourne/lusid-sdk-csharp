@@ -48,7 +48,9 @@ namespace Lusid.Sdk.Model
         /// <param name="amortisedCost">The amortised cost of the tax-lot in the settlement currency, for example a supplied amortised cost at migration. If supplied, this value seeds the tax-lot&#39;s amortised cost at the adjustment date and amortisation continues forward from it; if not supplied, the amortised cost defaults to the cost of the tax-lot..</param>
         /// <param name="currentFace">The current face of the tax-lot, i.e. its outstanding notional after any reduction by the instrument&#39;s pool factor. If supplied, this value seeds the tax-lot&#39;s current face, so that later paydowns on an asset-backed instrument reduce the cost against it; if not supplied, a tax-lot that already has a current face keeps its pool factor as its units change..</param>
         /// <param name="chargeableGainsTakeOn">chargeableGainsTakeOn.</param>
-        public TargetTaxLotRequest(decimal units = default(decimal), CurrencyAndAmount cost = default(CurrencyAndAmount), decimal? portfolioCost = default(decimal?), decimal? price = default(decimal?), DateTimeOffset? purchaseDate = default(DateTimeOffset?), DateTimeOffset? settlementDate = default(DateTimeOffset?), decimal? notionalCost = default(decimal?), decimal? variationMargin = default(decimal?), decimal? variationMarginPortfolioCcy = default(decimal?), decimal? amortisedCost = default(decimal?), decimal? currentFace = default(decimal?), ChargeableGainsTakeOn chargeableGainsTakeOn = default(ChargeableGainsTakeOn))
+        /// <param name="variationMarginAccrued">The accrued interest already settled through variation margin on the tax-lot, in the settlement currency..</param>
+        /// <param name="variationMarginAccruedPortfolioCcy">The accrued interest already settled through variation margin on the tax-lot, in the portfolio currency..</param>
+        public TargetTaxLotRequest(decimal units = default(decimal), CurrencyAndAmount cost = default(CurrencyAndAmount), decimal? portfolioCost = default(decimal?), decimal? price = default(decimal?), DateTimeOffset? purchaseDate = default(DateTimeOffset?), DateTimeOffset? settlementDate = default(DateTimeOffset?), decimal? notionalCost = default(decimal?), decimal? variationMargin = default(decimal?), decimal? variationMarginPortfolioCcy = default(decimal?), decimal? amortisedCost = default(decimal?), decimal? currentFace = default(decimal?), ChargeableGainsTakeOn chargeableGainsTakeOn = default(ChargeableGainsTakeOn), decimal? variationMarginAccrued = default(decimal?), decimal? variationMarginAccruedPortfolioCcy = default(decimal?))
         {
             this.Units = units;
             this.Cost = cost;
@@ -62,6 +64,8 @@ namespace Lusid.Sdk.Model
             this.AmortisedCost = amortisedCost;
             this.CurrentFace = currentFace;
             this.ChargeableGainsTakeOn = chargeableGainsTakeOn;
+            this.VariationMarginAccrued = variationMarginAccrued;
+            this.VariationMarginAccruedPortfolioCcy = variationMarginAccruedPortfolioCcy;
         }
 
         /// <summary>
@@ -147,6 +151,20 @@ namespace Lusid.Sdk.Model
         public ChargeableGainsTakeOn ChargeableGainsTakeOn { get; set; }
 
         /// <summary>
+        /// The accrued interest already settled through variation margin on the tax-lot, in the settlement currency.
+        /// </summary>
+        /// <value>The accrued interest already settled through variation margin on the tax-lot, in the settlement currency.</value>
+        [DataMember(Name = "variationMarginAccrued", EmitDefaultValue = true)]
+        public decimal? VariationMarginAccrued { get; set; }
+
+        /// <summary>
+        /// The accrued interest already settled through variation margin on the tax-lot, in the portfolio currency.
+        /// </summary>
+        /// <value>The accrued interest already settled through variation margin on the tax-lot, in the portfolio currency.</value>
+        [DataMember(Name = "variationMarginAccruedPortfolioCcy", EmitDefaultValue = true)]
+        public decimal? VariationMarginAccruedPortfolioCcy { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -166,6 +184,8 @@ namespace Lusid.Sdk.Model
             sb.Append("  AmortisedCost: ").Append(AmortisedCost).Append("\n");
             sb.Append("  CurrentFace: ").Append(CurrentFace).Append("\n");
             sb.Append("  ChargeableGainsTakeOn: ").Append(ChargeableGainsTakeOn).Append("\n");
+            sb.Append("  VariationMarginAccrued: ").Append(VariationMarginAccrued).Append("\n");
+            sb.Append("  VariationMarginAccruedPortfolioCcy: ").Append(VariationMarginAccruedPortfolioCcy).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -259,6 +279,16 @@ namespace Lusid.Sdk.Model
                     this.ChargeableGainsTakeOn == input.ChargeableGainsTakeOn ||
                     (this.ChargeableGainsTakeOn != null &&
                     this.ChargeableGainsTakeOn.Equals(input.ChargeableGainsTakeOn))
+                ) && 
+                (
+                    this.VariationMarginAccrued == input.VariationMarginAccrued ||
+                    (this.VariationMarginAccrued != null &&
+                    this.VariationMarginAccrued.Equals(input.VariationMarginAccrued))
+                ) && 
+                (
+                    this.VariationMarginAccruedPortfolioCcy == input.VariationMarginAccruedPortfolioCcy ||
+                    (this.VariationMarginAccruedPortfolioCcy != null &&
+                    this.VariationMarginAccruedPortfolioCcy.Equals(input.VariationMarginAccruedPortfolioCcy))
                 );
         }
 
@@ -315,6 +345,14 @@ namespace Lusid.Sdk.Model
                 if (this.ChargeableGainsTakeOn != null)
                 {
                     hashCode = (hashCode * 59) + this.ChargeableGainsTakeOn.GetHashCode();
+                }
+                if (this.VariationMarginAccrued != null)
+                {
+                    hashCode = (hashCode * 59) + this.VariationMarginAccrued.GetHashCode();
+                }
+                if (this.VariationMarginAccruedPortfolioCcy != null)
+                {
+                    hashCode = (hashCode * 59) + this.VariationMarginAccruedPortfolioCcy.GetHashCode();
                 }
                 return hashCode;
             }
