@@ -1,12 +1,12 @@
 # Lusid.Sdk.Model.ComplianceBreachV3RunResponse
-One compliance run that saw a breach: the run, when it completed, and the result it had for the breach's rule and  portfolio.
+One compliance run that saw a breach: the run, the instant it evaluated at, and the result it had for the breach's  rule and portfolio.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **RunId** | [**ResourceId**](ResourceId.md) |  | [optional] 
-**CompletedAt** | **DateTimeOffset** |  | [optional] 
+**EvaluatedAt** | **DateTimeOffset** |  | [optional] 
 **Result** | **string** | Available values: Success, Warning, Failure. | [optional] 
 
 ```csharp
@@ -19,7 +19,7 @@ string result = "example result";
 
 ComplianceBreachV3RunResponse complianceBreachV3RunResponseInstance = new ComplianceBreachV3RunResponse(
     runId: runId,
-    completedAt: completedAt,
+    evaluatedAt: evaluatedAt,
     result: result);
 ```
 
