@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **AsAtDecided** | **DateTimeOffset?** | When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. Filterable and sortable. A null sorts last in either direction. | [optional] 
 **PropagateUntil** | **DateTimeOffset?** | The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction. | [optional] 
 **Propagated** | **bool** | Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable. | 
+**AdoptedBy** | [**RecResultAdoptedBy**](RecResultAdoptedBy.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -21,6 +22,8 @@ string decision = "example decision";
 RecResultDecisionGroup? decisionGroup = new RecResultDecisionGroup();
 
 bool propagated = //"True";
+RecResultAdoptedBy? adoptedBy = new RecResultAdoptedBy();
+
 
 RecResultReview recResultReviewInstance = new RecResultReview(
     status: status,
@@ -28,7 +31,8 @@ RecResultReview recResultReviewInstance = new RecResultReview(
     decisionGroup: decisionGroup,
     asAtDecided: asAtDecided,
     propagateUntil: propagateUntil,
-    propagated: propagated);
+    propagated: propagated,
+    adoptedBy: adoptedBy);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

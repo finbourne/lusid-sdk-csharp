@@ -37,7 +37,7 @@ namespace Lusid.Sdk.Model
         /// Initializes a new instance of the <see cref="CoreDateTolerance" /> class.
         /// </summary>
         /// <param name="referenceSide">Reference side (source of truth). Available values: Left, Right. (required).</param>
-        /// <param name="interval">The allowed tolerance for date time core rule values, defined as an ISO Period. (required).</param>
+        /// <param name="interval">The allowed tolerance for date time core rule values. An ISO 8601 period of years, months, days, hours, minutes and seconds (P[n]Y[n]M[n]DT[n]H[n]M[n]S), e.g. P1D, P7D, PT12H or PT0.5S. Only the seconds can carry a fraction, to six places. Weeks are not supported: write P7D for P1W. Must be greater than zero, with no negative component. Evaluated in UTC, so P1D is exactly 24 hours. (required).</param>
         /// <param name="offset">How the interval should be applied to the reference side value. Defaults to Either. Available values: Earlier, Later, Either..</param>
         /// <param name="toleranceType">Polymorphic discriminator. Supported types: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric, CoreMatchingSet. Available values: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric, CoreMatchingSet. (required).</param>
         /// <param name="ruleName">The reference name of the rule that this tolerance relaxes. (required).</param>
@@ -78,9 +78,9 @@ namespace Lusid.Sdk.Model
         public string ReferenceSide { get; set; }
 
         /// <summary>
-        /// The allowed tolerance for date time core rule values, defined as an ISO Period.
+        /// The allowed tolerance for date time core rule values. An ISO 8601 period of years, months, days, hours, minutes and seconds (P[n]Y[n]M[n]DT[n]H[n]M[n]S), e.g. P1D, P7D, PT12H or PT0.5S. Only the seconds can carry a fraction, to six places. Weeks are not supported: write P7D for P1W. Must be greater than zero, with no negative component. Evaluated in UTC, so P1D is exactly 24 hours.
         /// </summary>
-        /// <value>The allowed tolerance for date time core rule values, defined as an ISO Period.</value>
+        /// <value>The allowed tolerance for date time core rule values. An ISO 8601 period of years, months, days, hours, minutes and seconds (P[n]Y[n]M[n]DT[n]H[n]M[n]S), e.g. P1D, P7D, PT12H or PT0.5S. Only the seconds can carry a fraction, to six places. Weeks are not supported: write P7D for P1W. Must be greater than zero, with no negative component. Evaluated in UTC, so P1D is exactly 24 hours.</value>
         [DataMember(Name = "interval", IsRequired = true, EmitDefaultValue = true)]
         public string Interval { get; set; }
 

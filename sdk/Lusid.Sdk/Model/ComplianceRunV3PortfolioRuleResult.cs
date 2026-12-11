@@ -36,13 +36,15 @@ namespace Lusid.Sdk.Model
         /// <param name="successfulGroupCount">successfulGroupCount.</param>
         /// <param name="description">description.</param>
         /// <param name="groupResults">groupResults.</param>
-        public ComplianceRunV3PortfolioRuleResult(ResourceId ruleId = default(ResourceId), string errorReason = default(string), int successfulGroupCount = default(int), string description = default(string), List<ComplianceRunV3PortfolioGroupResult> groupResults = default(List<ComplianceRunV3PortfolioGroupResult>))
+        /// <param name="attachedDirectly">attachedDirectly.</param>
+        public ComplianceRunV3PortfolioRuleResult(ResourceId ruleId = default(ResourceId), string errorReason = default(string), int successfulGroupCount = default(int), string description = default(string), List<ComplianceRunV3PortfolioGroupResult> groupResults = default(List<ComplianceRunV3PortfolioGroupResult>), bool attachedDirectly = default(bool))
         {
             this.RuleId = ruleId;
             this.ErrorReason = errorReason;
             this.SuccessfulGroupCount = successfulGroupCount;
             this.Description = description;
             this.GroupResults = groupResults;
+            this.AttachedDirectly = attachedDirectly;
         }
 
         /// <summary>
@@ -76,6 +78,12 @@ namespace Lusid.Sdk.Model
         public List<ComplianceRunV3PortfolioGroupResult> GroupResults { get; set; }
 
         /// <summary>
+        /// Gets or Sets AttachedDirectly
+        /// </summary>
+        [DataMember(Name = "attachedDirectly", EmitDefaultValue = true)]
+        public bool AttachedDirectly { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -88,6 +96,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  SuccessfulGroupCount: ").Append(SuccessfulGroupCount).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  GroupResults: ").Append(GroupResults).Append("\n");
+            sb.Append("  AttachedDirectly: ").Append(AttachedDirectly).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -147,6 +156,10 @@ namespace Lusid.Sdk.Model
                     this.GroupResults != null &&
                     input.GroupResults != null &&
                     this.GroupResults.SequenceEqual(input.GroupResults)
+                ) && 
+                (
+                    this.AttachedDirectly == input.AttachedDirectly ||
+                    this.AttachedDirectly.Equals(input.AttachedDirectly)
                 );
         }
 
@@ -176,6 +189,7 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.GroupResults.GetHashCode();
                 }
+                hashCode = (hashCode * 59) + this.AttachedDirectly.GetHashCode();
                 return hashCode;
             }
         }

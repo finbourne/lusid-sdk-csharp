@@ -48,7 +48,9 @@ namespace Lusid.Sdk.Model
         /// <param name="marketDataOverrides">marketDataOverrides.</param>
         /// <param name="corporateActionSourceId">corporateActionSourceId.</param>
         /// <param name="recipeId">recipeId.</param>
-        public FundValuationRequest(DateTimeOffset? asAt = default(DateTimeOffset?), List<AggregateSpec> metrics = default(List<AggregateSpec>), List<string> groupBy = default(List<string>), List<PropertyFilter> filters = default(List<PropertyFilter>), List<OrderBySpec> sort = default(List<OrderBySpec>), bool equipWithSubtotals = default(bool), bool returnResultAsExpandedTypes = default(bool), OrderFlowConfiguration includeOrderFlow = default(OrderFlowConfiguration), FundValuationSchedule fundValuationSchedule = default(FundValuationSchedule), MarketDataOverrides marketDataOverrides = default(MarketDataOverrides), ResourceId corporateActionSourceId = default(ResourceId), ResourceId recipeId = default(ResourceId))
+        /// <param name="additionalRecipes">Further recipes to value the same request under, each returned as one block of additionalResults as if it were the NAV type&#39;s recipe. Early access: off unless enabled for the client.  Each block keeps the NAV type&#39;s portfolios, timeline, closed period, pricing basis and notional dealing cost table. Not supported in audit mode..</param>
+        /// <param name="useNavTypeAdditionalRecipes">Also value under the additional recipes stored on the NAV type. A NAV type cannot store them yet, so this has no effect today..</param>
+        public FundValuationRequest(DateTimeOffset? asAt = default(DateTimeOffset?), List<AggregateSpec> metrics = default(List<AggregateSpec>), List<string> groupBy = default(List<string>), List<PropertyFilter> filters = default(List<PropertyFilter>), List<OrderBySpec> sort = default(List<OrderBySpec>), bool equipWithSubtotals = default(bool), bool returnResultAsExpandedTypes = default(bool), OrderFlowConfiguration includeOrderFlow = default(OrderFlowConfiguration), FundValuationSchedule fundValuationSchedule = default(FundValuationSchedule), MarketDataOverrides marketDataOverrides = default(MarketDataOverrides), ResourceId corporateActionSourceId = default(ResourceId), ResourceId recipeId = default(ResourceId), List<AdditionalRecipeReference> additionalRecipes = default(List<AdditionalRecipeReference>), bool useNavTypeAdditionalRecipes = default(bool))
         {
             // to ensure "metrics" is required (not null)
             if (metrics == null)
@@ -72,6 +74,8 @@ namespace Lusid.Sdk.Model
             this.MarketDataOverrides = marketDataOverrides;
             this.CorporateActionSourceId = corporateActionSourceId;
             this.RecipeId = recipeId;
+            this.AdditionalRecipes = additionalRecipes;
+            this.UseNavTypeAdditionalRecipes = useNavTypeAdditionalRecipes;
         }
 
         /// <summary>
@@ -154,6 +158,20 @@ namespace Lusid.Sdk.Model
         public ResourceId RecipeId { get; set; }
 
         /// <summary>
+        /// Further recipes to value the same request under, each returned as one block of additionalResults as if it were the NAV type&#39;s recipe. Early access: off unless enabled for the client.  Each block keeps the NAV type&#39;s portfolios, timeline, closed period, pricing basis and notional dealing cost table. Not supported in audit mode.
+        /// </summary>
+        /// <value>Further recipes to value the same request under, each returned as one block of additionalResults as if it were the NAV type&#39;s recipe. Early access: off unless enabled for the client.  Each block keeps the NAV type&#39;s portfolios, timeline, closed period, pricing basis and notional dealing cost table. Not supported in audit mode.</value>
+        [DataMember(Name = "additionalRecipes", EmitDefaultValue = true)]
+        public List<AdditionalRecipeReference> AdditionalRecipes { get; set; }
+
+        /// <summary>
+        /// Also value under the additional recipes stored on the NAV type. A NAV type cannot store them yet, so this has no effect today.
+        /// </summary>
+        /// <value>Also value under the additional recipes stored on the NAV type. A NAV type cannot store them yet, so this has no effect today.</value>
+        [DataMember(Name = "useNavTypeAdditionalRecipes", EmitDefaultValue = true)]
+        public bool UseNavTypeAdditionalRecipes { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -173,6 +191,8 @@ namespace Lusid.Sdk.Model
             sb.Append("  MarketDataOverrides: ").Append(MarketDataOverrides).Append("\n");
             sb.Append("  CorporateActionSourceId: ").Append(CorporateActionSourceId).Append("\n");
             sb.Append("  RecipeId: ").Append(RecipeId).Append("\n");
+            sb.Append("  AdditionalRecipes: ").Append(AdditionalRecipes).Append("\n");
+            sb.Append("  UseNavTypeAdditionalRecipes: ").Append(UseNavTypeAdditionalRecipes).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -269,6 +289,16 @@ namespace Lusid.Sdk.Model
                     this.RecipeId == input.RecipeId ||
                     (this.RecipeId != null &&
                     this.RecipeId.Equals(input.RecipeId))
+                ) && 
+                (
+                    this.AdditionalRecipes == input.AdditionalRecipes ||
+                    this.AdditionalRecipes != null &&
+                    input.AdditionalRecipes != null &&
+                    this.AdditionalRecipes.SequenceEqual(input.AdditionalRecipes)
+                ) && 
+                (
+                    this.UseNavTypeAdditionalRecipes == input.UseNavTypeAdditionalRecipes ||
+                    this.UseNavTypeAdditionalRecipes.Equals(input.UseNavTypeAdditionalRecipes)
                 );
         }
 
@@ -323,6 +353,11 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.RecipeId.GetHashCode();
                 }
+                if (this.AdditionalRecipes != null)
+                {
+                    hashCode = (hashCode * 59) + this.AdditionalRecipes.GetHashCode();
+                }
+                hashCode = (hashCode * 59) + this.UseNavTypeAdditionalRecipes.GetHashCode();
                 return hashCode;
             }
         }

@@ -38,11 +38,11 @@ namespace Lusid.Sdk.Model
         /// </summary>
         /// <param name="dealingPrice">The price subscriptions and redemptions deal at, rounded as the share class unit price is. Absent when the class has no units in issue..</param>
         /// <param name="swung">Whether the dealing price moved away from its baseline. (required).</param>
-        /// <param name="swingDirection">Offer when a net inflow swung the price up, Bid when a net outflow swung it down. Absent when the price did not swing..</param>
+        /// <param name="swingDirection">Offer when a net inflow swung the price up, Bid when a net outflow swung it down. Absent when the price did not swing, and when it moved from a Bid or Offer baseline to the mid..</param>
         /// <param name="swingFrom">The baseline the price swung away from. Absent when it did not swing..</param>
-        /// <param name="perValuationSource">Bid or Offer when the dealing price is that side&#39;s share class price read as published, from a Bid or Offer baseline or a Market swing. Absent when the price is the mid or a stored spread was applied to it..</param>
+        /// <param name="perValuationSource">Bid or Offer when the dealing price is that side&#39;s share class price read as published, from a Bid or Offer baseline or a Market swing. Mid when the price moved from a Bid or Offer baseline to the struck mid. Absent when the price is the mid of a Mid baseline or a stored spread was applied to it..</param>
         /// <param name="spreadBps">The stored spread applied, in basis points. Absent when the price did not swing or swung to a market price..</param>
-        /// <param name="perValuationIncludesNdc">Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is..</param>
+        /// <param name="perValuationIncludesNdc">Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is absent or Mid..</param>
         public SinglePriceDealing(decimal? dealingPrice = default(decimal?), bool swung = default(bool), string swingDirection = default(string), string swingFrom = default(string), string perValuationSource = default(string), decimal? spreadBps = default(decimal?), bool? perValuationIncludesNdc = default(bool?))
         {
             this.Swung = swung;
@@ -69,9 +69,9 @@ namespace Lusid.Sdk.Model
         public bool Swung { get; set; }
 
         /// <summary>
-        /// Offer when a net inflow swung the price up, Bid when a net outflow swung it down. Absent when the price did not swing.
+        /// Offer when a net inflow swung the price up, Bid when a net outflow swung it down. Absent when the price did not swing, and when it moved from a Bid or Offer baseline to the mid.
         /// </summary>
-        /// <value>Offer when a net inflow swung the price up, Bid when a net outflow swung it down. Absent when the price did not swing.</value>
+        /// <value>Offer when a net inflow swung the price up, Bid when a net outflow swung it down. Absent when the price did not swing, and when it moved from a Bid or Offer baseline to the mid.</value>
         [DataMember(Name = "swingDirection", EmitDefaultValue = true)]
         public string SwingDirection { get; set; }
 
@@ -83,9 +83,9 @@ namespace Lusid.Sdk.Model
         public string SwingFrom { get; set; }
 
         /// <summary>
-        /// Bid or Offer when the dealing price is that side&#39;s share class price read as published, from a Bid or Offer baseline or a Market swing. Absent when the price is the mid or a stored spread was applied to it.
+        /// Bid or Offer when the dealing price is that side&#39;s share class price read as published, from a Bid or Offer baseline or a Market swing. Mid when the price moved from a Bid or Offer baseline to the struck mid. Absent when the price is the mid of a Mid baseline or a stored spread was applied to it.
         /// </summary>
-        /// <value>Bid or Offer when the dealing price is that side&#39;s share class price read as published, from a Bid or Offer baseline or a Market swing. Absent when the price is the mid or a stored spread was applied to it.</value>
+        /// <value>Bid or Offer when the dealing price is that side&#39;s share class price read as published, from a Bid or Offer baseline or a Market swing. Mid when the price moved from a Bid or Offer baseline to the struck mid. Absent when the price is the mid of a Mid baseline or a stored spread was applied to it.</value>
         [DataMember(Name = "perValuationSource", EmitDefaultValue = true)]
         public string PerValuationSource { get; set; }
 
@@ -97,9 +97,9 @@ namespace Lusid.Sdk.Model
         public decimal? SpreadBps { get; set; }
 
         /// <summary>
-        /// Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is.
+        /// Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is absent or Mid.
         /// </summary>
-        /// <value>Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is.</value>
+        /// <value>Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is absent or Mid.</value>
         [DataMember(Name = "perValuationIncludesNdc", EmitDefaultValue = true)]
         public bool? PerValuationIncludesNdc { get; set; }
 

@@ -214,6 +214,7 @@ Class | Method | HTTP request | Description
 *ComplianceApi* | [**ResolveComplianceV3PortfolioRules**](docs/ComplianceApi.md#resolvecompliancev3portfoliorules) | **GET** /api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}/$resolve | [EXPERIMENTAL] ResolveComplianceV3PortfolioRules: [EXPERIMENTAL] Resolve the V3 compliance rules that apply to a portfolio.
 *ComplianceApi* | [**RunCompliance**](docs/ComplianceApi.md#runcompliance) | **POST** /api/compliance/runs | [EARLY ACCESS] RunCompliance: Run a compliance check.
 *ComplianceApi* | [**RunCompliancePreview**](docs/ComplianceApi.md#runcompliancepreview) | **POST** /api/compliance/preview/runs | [EARLY ACCESS] RunCompliancePreview: Run a compliance check.
+*ComplianceApi* | [**RunComplianceV3Standard**](docs/ComplianceApi.md#runcompliancev3standard) | **POST** /api/compliance/v3/runs/$standard | [EXPERIMENTAL] RunComplianceV3Standard: [EXPERIMENTAL] Start a Standard run of one or more individual portfolios against the V3 compliance rules  attached to each.
 *ComplianceApi* | [**RunComplianceV3Test**](docs/ComplianceApi.md#runcompliancev3test) | **POST** /api/compliance/v3/runs/$test | [EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios.
 *ComplianceApi* | [**SetComplianceV3PortfolioAssignment**](docs/ComplianceApi.md#setcompliancev3portfolioassignment) | **PUT** /api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode} | [EXPERIMENTAL] SetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Set the V3 compliance rules attached to a portfolio.
 *ComplianceApi* | [**UpdateComplianceTemplate**](docs/ComplianceApi.md#updatecompliancetemplate) | **PUT** /api/compliance/templates/{scope}/{code} | [EARLY ACCESS] UpdateComplianceTemplate: Update a ComplianceRuleTemplate
@@ -841,6 +842,7 @@ Class | Method | HTTP request | Description
 *SequencesApi* | [**GetSequence**](docs/SequencesApi.md#getsequence) | **GET** /api/sequences/{scope}/{code} | [EARLY ACCESS] GetSequence: Get a specified sequence
 *SequencesApi* | [**ListSequences**](docs/SequencesApi.md#listsequences) | **GET** /api/sequences | [EARLY ACCESS] ListSequences: List Sequences
 *SequencesApi* | [**Next**](docs/SequencesApi.md#next) | **GET** /api/sequences/{scope}/{code}/next | [EARLY ACCESS] Next: Get next values from sequence
+*SequencesApi* | [**SetSequencePurpose**](docs/SequencesApi.md#setsequencepurpose) | **PUT** /api/sequences/{scope}/{code}/purpose | [EARLY ACCESS] SetSequencePurpose: Set the purpose of a sequence
 *SettlementActivityApi* | [**QuerySettlementActivity**](docs/SettlementActivityApi.md#querysettlementactivity) | **POST** /api/settlementactivities/$query | QuerySettlementActivity: Query Settlement Activity
 *SimplePositionPortfoliosApi* | [**CreateSimplePositionPortfolio**](docs/SimplePositionPortfoliosApi.md#createsimplepositionportfolio) | **POST** /api/simpleposition/{scope} | [EARLY ACCESS] CreateSimplePositionPortfolio: Create simple position portfolio
 *StagedModificationsApi* | [**AddDecision**](docs/StagedModificationsApi.md#adddecision) | **POST** /api/stagedmodifications/{id}/decision | AddDecision: AddDecision
@@ -2562,6 +2564,7 @@ Class | Method | HTTP request | Description
  - [RealisedGainLossMatchedLot](docs/RealisedGainLossMatchedLot.md)
  - [RecActivitySinceEffectiveAt](docs/RecActivitySinceEffectiveAt.md)
  - [RecActivityWindow](docs/RecActivityWindow.md)
+ - [RecAdoptedResultCounts](docs/RecAdoptedResultCounts.md)
  - [RecAgedResult](docs/RecAgedResult.md)
  - [RecApprovalDecision](docs/RecApprovalDecision.md)
  - [RecAsAtPolicy](docs/RecAsAtPolicy.md)
@@ -2597,6 +2600,7 @@ Class | Method | HTTP request | Description
  - [RecRequestedResultRevision](docs/RecRequestedResultRevision.md)
  - [RecRequiredApproval](docs/RecRequiredApproval.md)
  - [RecResult](docs/RecResult.md)
+ - [RecResultAdoptedBy](docs/RecResultAdoptedBy.md)
  - [RecResultAssignmentUpdate](docs/RecResultAssignmentUpdate.md)
  - [RecResultCountByReviewStatus](docs/RecResultCountByReviewStatus.md)
  - [RecResultCounts](docs/RecResultCounts.md)
@@ -2624,6 +2628,7 @@ Class | Method | HTTP request | Description
  - [RecResultTransactionItem](docs/RecResultTransactionItem.md)
  - [RecReview](docs/RecReview.md)
  - [RecReviewConfiguration](docs/RecReviewConfiguration.md)
+ - [RecReviewPreviousInstances](docs/RecReviewPreviousInstances.md)
  - [RecReviewRequiredApproval](docs/RecReviewRequiredApproval.md)
  - [RecReviewRequirementRule](docs/RecReviewRequirementRule.md)
  - [RecRunLog](docs/RecRunLog.md)
@@ -2837,6 +2842,7 @@ Class | Method | HTTP request | Description
  - [RunCheckRequest](docs/RunCheckRequest.md)
  - [RunCheckResponse](docs/RunCheckResponse.md)
  - [RunComplianceV3Request](docs/RunComplianceV3Request.md)
+ - [RunStandardComplianceV3Request](docs/RunStandardComplianceV3Request.md)
  - [SaveAllocationsRequest](docs/SaveAllocationsRequest.md)
  - [ScalingMethodology](docs/ScalingMethodology.md)
  - [ScenarioDefinition](docs/ScenarioDefinition.md)
@@ -2878,6 +2884,7 @@ Class | Method | HTTP request | Description
  - [SetLegalEntityPropertiesRequest](docs/SetLegalEntityPropertiesRequest.md)
  - [SetPersonIdentifiersRequest](docs/SetPersonIdentifiersRequest.md)
  - [SetPersonPropertiesRequest](docs/SetPersonPropertiesRequest.md)
+ - [SetSequencePurposeRequest](docs/SetSequencePurposeRequest.md)
  - [SetShareClassInstrumentsRequest](docs/SetShareClassInstrumentsRequest.md)
  - [SetTransactionConfigurationAlias](docs/SetTransactionConfigurationAlias.md)
  - [SetTransactionConfigurationSourceRequest](docs/SetTransactionConfigurationSourceRequest.md)

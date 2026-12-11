@@ -38,7 +38,7 @@ namespace Lusid.Sdk.Model
         /// </summary>
         /// <param name="approvalCode">Client-defined identifier for the approval slot (e.g. &#39;Desk&#39;, &#39;Risk&#39;). (required).</param>
         /// <param name="description">Human-readable label for the approval slot..</param>
-        /// <param name="currentUserCanDecide">Whether the calling user may decide this approval slot, pre-evaluated at request time..</param>
+        /// <param name="currentUserCanDecide">Whether the calling user can decide this approval slot, evaluated at request time. It is true if the user meets the decidingUser of the slot, nobody holds a standing decision on the slot, and the user holds no standing decision on another slot. It does not include the approval status, the instance status or the entitlement. The provideApprovalDecision capability of the result set reports those. Always false within previousRuns..</param>
         public RecRequiredApproval(string approvalCode = default(string), string description = default(string), bool currentUserCanDecide = default(bool))
         {
             // to ensure "approvalCode" is required (not null)
@@ -66,9 +66,9 @@ namespace Lusid.Sdk.Model
         public string Description { get; set; }
 
         /// <summary>
-        /// Whether the calling user may decide this approval slot, pre-evaluated at request time.
+        /// Whether the calling user can decide this approval slot, evaluated at request time. It is true if the user meets the decidingUser of the slot, nobody holds a standing decision on the slot, and the user holds no standing decision on another slot. It does not include the approval status, the instance status or the entitlement. The provideApprovalDecision capability of the result set reports those. Always false within previousRuns.
         /// </summary>
-        /// <value>Whether the calling user may decide this approval slot, pre-evaluated at request time.</value>
+        /// <value>Whether the calling user can decide this approval slot, evaluated at request time. It is true if the user meets the decidingUser of the slot, nobody holds a standing decision on the slot, and the user holds no standing decision on another slot. It does not include the approval status, the instance status or the entitlement. The provideApprovalDecision capability of the result set reports those. Always false within previousRuns.</value>
         [DataMember(Name = "currentUserCanDecide", EmitDefaultValue = true)]
         public bool CurrentUserCanDecide { get; set; }
 

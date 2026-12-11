@@ -2129,7 +2129,7 @@ catch (ApiException e)
 
 <a id="queryinstrumentcapabilities"></a>
 # **QueryInstrumentCapabilities**
-> InstrumentCapabilities QueryInstrumentCapabilities (LusidInstrument lusidInstrument, string? model = null)
+> InstrumentCapabilities QueryInstrumentCapabilities (LusidInstrument lusidInstrument, string? model = null, string? instrumentScope = null)
 
 QueryInstrumentCapabilities: Query capabilities of a particular instrument in advance of creating it. These include instrument features, and if model is provided it also includes supported address keys and economic dependencies.
 
@@ -2176,14 +2176,15 @@ namespace Examples
             var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<InstrumentsApi>();
             var lusidInstrument = new LusidInstrument(); // LusidInstrument | The definition of the instrument.
             var model = "model_example";  // string? | A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided. (optional) 
+            var instrumentScope = "\"default\"";  // string? | The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is 'default'. (optional)  (default to "default")
 
             try
             {
                 // uncomment the below to set overrides at the request level
-                // InstrumentCapabilities result = apiInstance.QueryInstrumentCapabilities(lusidInstrument, model, opts: opts);
+                // InstrumentCapabilities result = apiInstance.QueryInstrumentCapabilities(lusidInstrument, model, instrumentScope, opts: opts);
 
                 // QueryInstrumentCapabilities: Query capabilities of a particular instrument in advance of creating it. These include instrument features, and if model is provided it also includes supported address keys and economic dependencies.
-                InstrumentCapabilities result = apiInstance.QueryInstrumentCapabilities(lusidInstrument, model);
+                InstrumentCapabilities result = apiInstance.QueryInstrumentCapabilities(lusidInstrument, model, instrumentScope);
                 Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
             }
             catch (ApiException e)
@@ -2203,7 +2204,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // QueryInstrumentCapabilities: Query capabilities of a particular instrument in advance of creating it. These include instrument features, and if model is provided it also includes supported address keys and economic dependencies.
-    ApiResponse<InstrumentCapabilities> response = apiInstance.QueryInstrumentCapabilitiesWithHttpInfo(lusidInstrument, model);
+    ApiResponse<InstrumentCapabilities> response = apiInstance.QueryInstrumentCapabilitiesWithHttpInfo(lusidInstrument, model, instrumentScope);
     Console.WriteLine("Status Code: " + response.StatusCode);
     Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
     Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
@@ -2222,6 +2223,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **lusidInstrument** | [**LusidInstrument**](LusidInstrument.md) | The definition of the instrument. |  |
 | **model** | **string?** | A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided. | [optional]  |
+| **instrumentScope** | **string?** | The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is &#39;default&#39;. | [optional] [default to &quot;default&quot;] |
 
 ### Return type
 

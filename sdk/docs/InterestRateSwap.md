@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **AdditionalPayments** | [**List&lt;AdditionalPayment&gt;**](AdditionalPayment.md) | Optional additional payments at a given date e.g. to level off an uneven fixed-floating swap.  The dates must be distinct and either all payments are Pay or all payments are Receive. | [optional] 
 **TimeZoneConventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] 
 **CancelSchedule** | [**CancelSchedule**](CancelSchedule.md) |  | [optional] 
+**TradingConventions** | [**TradingConventions**](TradingConventions.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -27,6 +28,8 @@ TimeZoneConventions? timeZoneConventions = new TimeZoneConventions();
 
 CancelSchedule? cancelSchedule = new CancelSchedule();
 
+TradingConventions? tradingConventions = new TradingConventions();
+
 
 InterestRateSwap interestRateSwapInstance = new InterestRateSwap(
     startDate: startDate,
@@ -36,7 +39,8 @@ InterestRateSwap interestRateSwapInstance = new InterestRateSwap(
     settlementCcy: settlementCcy,
     additionalPayments: additionalPayments,
     timeZoneConventions: timeZoneConventions,
-    cancelSchedule: cancelSchedule);
+    cancelSchedule: cancelSchedule,
+    tradingConventions: tradingConventions);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

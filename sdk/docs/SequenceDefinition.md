@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **Value** | **long?** | The last used value of the sequence | [optional] 
 **Cycle** | **bool** | Indicates if the sequence would start from minimun value once it reaches maximum value. If set to false, a failure would return if the sequence reaches maximum value. | 
 **Pattern** | **string** | The pattern to be used to generate next values in the sequence. | [optional] 
+**Purpose** | **string** | What the values of the sequence are intended to be used for. Null if the sequence has no purpose. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId. | [optional] 
 **Links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] 
 
 ```csharp
@@ -21,6 +22,7 @@ using System;
 ResourceId id = new ResourceId();
 bool cycle = //"True";
 string pattern = "example pattern";
+string purpose = "example purpose";
 List<Link> links = new List<Link>();
 
 SequenceDefinition sequenceDefinitionInstance = new SequenceDefinition(
@@ -32,6 +34,7 @@ SequenceDefinition sequenceDefinitionInstance = new SequenceDefinition(
     value: value,
     cycle: cycle,
     pattern: pattern,
+    purpose: purpose,
     links: links);
 ```
 

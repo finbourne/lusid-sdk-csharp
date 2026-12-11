@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **Submissions** | [**List&lt;RecSubmission&gt;**](RecSubmission.md) | An append-only log of review submissions. May be empty. | 
 **Decisions** | [**List&lt;RecApprovalDecision&gt;**](RecApprovalDecision.md) | An append-only log of approver decisions. May be empty. | 
 **PreviousRuns** | [**List&lt;RecSupersededRun&gt;**](RecSupersededRun.md) | Prior run snapshots, each frozen at the point of re-run. Populated only when includePreviousRuns is true. | 
+**CurrentUserCapabilities** | [**Dictionary&lt;string, RecCapability&gt;**](RecCapability.md) | The approval operations that the calling user can try on the result set, keyed by name: submitForApproval and provideApprovalDecision. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A client must also check currentUserCanDecide of the approval slot before it offers a decision. The endpoint for each operation checks its gates again. | 
 **Href** | **string** | The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime. | [optional] 
 **VarVersion** | [**ModelVersion**](ModelVersion.md) |  | [optional] 
 **Links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] 
@@ -41,6 +42,7 @@ List<RecRequiredApproval> requiredApprovals = new List<RecRequiredApproval>();
 List<RecSubmission> submissions = new List<RecSubmission>();
 List<RecApprovalDecision> decisions = new List<RecApprovalDecision>();
 List<RecSupersededRun> previousRuns = new List<RecSupersededRun>();
+Dictionary<string, RecCapability> currentUserCapabilities = new Dictionary<string, RecCapability>();
 string href = "example href";
 ModelVersion? varVersion = new ModelVersion();
 
@@ -62,6 +64,7 @@ RecResultSet recResultSetInstance = new RecResultSet(
     submissions: submissions,
     decisions: decisions,
     previousRuns: previousRuns,
+    currentUserCapabilities: currentUserCapabilities,
     href: href,
     varVersion: varVersion,
     links: links);

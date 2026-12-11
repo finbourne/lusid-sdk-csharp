@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **OpenExceptions** | [**RecReviewRequirementRule**](RecReviewRequirementRule.md) |  | [optional] 
 **ClosedExceptions** | [**RecReviewRequirementRule**](RecReviewRequirementRule.md) |  | [optional] 
 **Matches** | [**RecReviewRequirementRule**](RecReviewRequirementRule.md) |  | [optional] 
+**PreviousInstances** | [**RecReviewPreviousInstances**](RecReviewPreviousInstances.md) |  | [optional] 
 **RequiredApprovals** | [**List&lt;RecReviewRequiredApproval&gt;**](RecReviewRequiredApproval.md) | The approvals a submitted review has to collect. All are required and may be given in any order, and no user may give more than one of them. Empty means no approvals are required and the reviewer self-approves on submission. | [optional] 
 
 ```csharp
@@ -20,12 +21,15 @@ RecReviewRequirementRule? closedExceptions = new RecReviewRequirementRule();
 
 RecReviewRequirementRule? matches = new RecReviewRequirementRule();
 
+RecReviewPreviousInstances? previousInstances = new RecReviewPreviousInstances();
+
 List<RecReviewRequiredApproval> requiredApprovals = new List<RecReviewRequiredApproval>();
 
 RecReviewConfiguration recReviewConfigurationInstance = new RecReviewConfiguration(
     openExceptions: openExceptions,
     closedExceptions: closedExceptions,
     matches: matches,
+    previousInstances: previousInstances,
     requiredApprovals: requiredApprovals);
 ```
 

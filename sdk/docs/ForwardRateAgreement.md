@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **Notional** | **decimal** | The amount for which the FRA is traded. | 
 **IndexConvention** | [**IndexConvention**](IndexConvention.md) |  | [optional] 
 **TimeZoneConventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] 
+**TradingConventions** | [**TradingConventions**](TradingConventions.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -26,6 +27,8 @@ IndexConvention? indexConvention = new IndexConvention();
 
 TimeZoneConventions? timeZoneConventions = new TimeZoneConventions();
 
+TradingConventions? tradingConventions = new TradingConventions();
+
 
 ForwardRateAgreement forwardRateAgreementInstance = new ForwardRateAgreement(
     startDate: startDate,
@@ -35,7 +38,8 @@ ForwardRateAgreement forwardRateAgreementInstance = new ForwardRateAgreement(
     fraRate: fraRate,
     notional: notional,
     indexConvention: indexConvention,
-    timeZoneConventions: timeZoneConventions);
+    timeZoneConventions: timeZoneConventions,
+    tradingConventions: tradingConventions);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

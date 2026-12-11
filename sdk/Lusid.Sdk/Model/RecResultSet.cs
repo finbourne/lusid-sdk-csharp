@@ -51,10 +51,11 @@ namespace Lusid.Sdk.Model
         /// <param name="submissions">An append-only log of review submissions. May be empty. (required).</param>
         /// <param name="decisions">An append-only log of approver decisions. May be empty. (required).</param>
         /// <param name="previousRuns">Prior run snapshots, each frozen at the point of re-run. Populated only when includePreviousRuns is true. (required).</param>
+        /// <param name="currentUserCapabilities">The approval operations that the calling user can try on the result set, keyed by name: submitForApproval and provideApprovalDecision. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A client must also check currentUserCanDecide of the approval slot before it offers a decision. The endpoint for each operation checks its gates again. (required).</param>
         /// <param name="href">The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime..</param>
         /// <param name="varVersion">varVersion.</param>
         /// <param name="links">links.</param>
-        public RecResultSet(string recType = default(string), string externalRecTypeName = default(string), string customEntityType = default(string), RecInstanceSummary recInstance = default(RecInstanceSummary), int runNumber = default(int), DateTimeOffset runAsAt = default(DateTimeOffset), RecExecution execution = default(RecExecution), RecDatesReconciled datesReconciled = default(RecDatesReconciled), RecResultCounts resultCounts = default(RecResultCounts), RecReview review = default(RecReview), string approvalStatus = default(string), List<RecRequiredApproval> requiredApprovals = default(List<RecRequiredApproval>), List<RecSubmission> submissions = default(List<RecSubmission>), List<RecApprovalDecision> decisions = default(List<RecApprovalDecision>), List<RecSupersededRun> previousRuns = default(List<RecSupersededRun>), string href = default(string), ModelVersion varVersion = default(ModelVersion), List<Link> links = default(List<Link>))
+        public RecResultSet(string recType = default(string), string externalRecTypeName = default(string), string customEntityType = default(string), RecInstanceSummary recInstance = default(RecInstanceSummary), int runNumber = default(int), DateTimeOffset runAsAt = default(DateTimeOffset), RecExecution execution = default(RecExecution), RecDatesReconciled datesReconciled = default(RecDatesReconciled), RecResultCounts resultCounts = default(RecResultCounts), RecReview review = default(RecReview), string approvalStatus = default(string), List<RecRequiredApproval> requiredApprovals = default(List<RecRequiredApproval>), List<RecSubmission> submissions = default(List<RecSubmission>), List<RecApprovalDecision> decisions = default(List<RecApprovalDecision>), List<RecSupersededRun> previousRuns = default(List<RecSupersededRun>), Dictionary<string, RecCapability> currentUserCapabilities = default(Dictionary<string, RecCapability>), string href = default(string), ModelVersion varVersion = default(ModelVersion), List<Link> links = default(List<Link>))
         {
             // to ensure "recType" is required (not null)
             if (recType == null)
@@ -124,6 +125,12 @@ namespace Lusid.Sdk.Model
                 throw new ArgumentNullException("previousRuns is a required property for RecResultSet and cannot be null");
             }
             this.PreviousRuns = previousRuns;
+            // to ensure "currentUserCapabilities" is required (not null)
+            if (currentUserCapabilities == null)
+            {
+                throw new ArgumentNullException("currentUserCapabilities is a required property for RecResultSet and cannot be null");
+            }
+            this.CurrentUserCapabilities = currentUserCapabilities;
             this.ExternalRecTypeName = externalRecTypeName;
             this.CustomEntityType = customEntityType;
             this.Href = href;
@@ -232,6 +239,13 @@ namespace Lusid.Sdk.Model
         public List<RecSupersededRun> PreviousRuns { get; set; }
 
         /// <summary>
+        /// The approval operations that the calling user can try on the result set, keyed by name: submitForApproval and provideApprovalDecision. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A client must also check currentUserCanDecide of the approval slot before it offers a decision. The endpoint for each operation checks its gates again.
+        /// </summary>
+        /// <value>The approval operations that the calling user can try on the result set, keyed by name: submitForApproval and provideApprovalDecision. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. A client must also check currentUserCanDecide of the approval slot before it offers a decision. The endpoint for each operation checks its gates again.</value>
+        [DataMember(Name = "currentUserCapabilities", IsRequired = true, EmitDefaultValue = true)]
+        public Dictionary<string, RecCapability> CurrentUserCapabilities { get; set; }
+
+        /// <summary>
         /// The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.
         /// </summary>
         /// <value>The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.</value>
@@ -273,6 +287,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Submissions: ").Append(Submissions).Append("\n");
             sb.Append("  Decisions: ").Append(Decisions).Append("\n");
             sb.Append("  PreviousRuns: ").Append(PreviousRuns).Append("\n");
+            sb.Append("  CurrentUserCapabilities: ").Append(CurrentUserCapabilities).Append("\n");
             sb.Append("  Href: ").Append(Href).Append("\n");
             sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
@@ -390,6 +405,12 @@ namespace Lusid.Sdk.Model
                     this.PreviousRuns.SequenceEqual(input.PreviousRuns)
                 ) && 
                 (
+                    this.CurrentUserCapabilities == input.CurrentUserCapabilities ||
+                    this.CurrentUserCapabilities != null &&
+                    input.CurrentUserCapabilities != null &&
+                    this.CurrentUserCapabilities.SequenceEqual(input.CurrentUserCapabilities)
+                ) && 
+                (
                     this.Href == input.Href ||
                     (this.Href != null &&
                     this.Href.Equals(input.Href))
@@ -472,6 +493,10 @@ namespace Lusid.Sdk.Model
                 if (this.PreviousRuns != null)
                 {
                     hashCode = (hashCode * 59) + this.PreviousRuns.GetHashCode();
+                }
+                if (this.CurrentUserCapabilities != null)
+                {
+                    hashCode = (hashCode * 59) + this.CurrentUserCapabilities.GetHashCode();
                 }
                 if (this.Href != null)
                 {

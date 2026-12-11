@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **FixedLeg** | [**FixedLeg**](FixedLeg.md) |  | [optional] 
 **AdditionalPayments** | [**List&lt;AdditionalPayment&gt;**](AdditionalPayment.md) | Optional additional payments at a given date e.g. to level off an uneven inflation swap.  The dates must be distinct and either all payments are Pay or all payments are Receive. | [optional] 
 **TimeZoneConventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] 
+**TradingConventions** | [**TradingConventions**](TradingConventions.md) |  | [optional] 
 **Legs** | [**List&lt;LusidInstrument&gt;**](LusidInstrument.md) | The legs of the swap: exactly two, exactly one of them an InflationLeg and the other a FixedLeg or a  FloatingLeg, one paid and one received, each starting on or after the swap and maturing on or before it.  The legs may be in different currencies; the first leg&#39;s currency is the swap&#39;s domestic currency.  Not set together with InflationLeg and FixedLeg. In this shape capRate and floorRate are accepted only on  a YearOnYear inflation leg. | [optional] 
 
 ```csharp
@@ -25,6 +26,8 @@ FixedLeg? fixedLeg = new FixedLeg();
 List<AdditionalPayment> additionalPayments = new List<AdditionalPayment>();
 TimeZoneConventions? timeZoneConventions = new TimeZoneConventions();
 
+TradingConventions? tradingConventions = new TradingConventions();
+
 List<LusidInstrument> legs = new List<LusidInstrument>();
 
 InflationSwap inflationSwapInstance = new InflationSwap(
@@ -34,6 +37,7 @@ InflationSwap inflationSwapInstance = new InflationSwap(
     fixedLeg: fixedLeg,
     additionalPayments: additionalPayments,
     timeZoneConventions: timeZoneConventions,
+    tradingConventions: tradingConventions,
     legs: legs);
 ```
 

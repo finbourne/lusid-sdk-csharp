@@ -44,8 +44,9 @@ namespace Lusid.Sdk.Model
         /// <param name="value">The last used value of the sequence.</param>
         /// <param name="cycle">Indicates if the sequence would start from minimun value once it reaches maximum value. If set to false, a failure would return if the sequence reaches maximum value. (required).</param>
         /// <param name="pattern">The pattern to be used to generate next values in the sequence..</param>
+        /// <param name="purpose">What the values of the sequence are intended to be used for. Null if the sequence has no purpose. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId..</param>
         /// <param name="links">links.</param>
-        public SequenceDefinition(ResourceId id = default(ResourceId), long increment = default(long), long minValue = default(long), long maxValue = default(long), long start = default(long), long? value = default(long?), bool cycle = default(bool), string pattern = default(string), List<Link> links = default(List<Link>))
+        public SequenceDefinition(ResourceId id = default(ResourceId), long increment = default(long), long minValue = default(long), long maxValue = default(long), long start = default(long), long? value = default(long?), bool cycle = default(bool), string pattern = default(string), string purpose = default(string), List<Link> links = default(List<Link>))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -60,6 +61,7 @@ namespace Lusid.Sdk.Model
             this.Cycle = cycle;
             this.Value = value;
             this.Pattern = pattern;
+            this.Purpose = purpose;
             this.Links = links;
         }
 
@@ -119,6 +121,13 @@ namespace Lusid.Sdk.Model
         public string Pattern { get; set; }
 
         /// <summary>
+        /// What the values of the sequence are intended to be used for. Null if the sequence has no purpose. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId.
+        /// </summary>
+        /// <value>What the values of the sequence are intended to be used for. Null if the sequence has no purpose. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId.</value>
+        [DataMember(Name = "purpose", EmitDefaultValue = true)]
+        public string Purpose { get; set; }
+
+        /// <summary>
         /// Gets or Sets Links
         /// </summary>
         [DataMember(Name = "links", EmitDefaultValue = true)]
@@ -140,6 +149,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Value: ").Append(Value).Append("\n");
             sb.Append("  Cycle: ").Append(Cycle).Append("\n");
             sb.Append("  Pattern: ").Append(Pattern).Append("\n");
+            sb.Append("  Purpose: ").Append(Purpose).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -212,6 +222,11 @@ namespace Lusid.Sdk.Model
                     this.Pattern.Equals(input.Pattern))
                 ) && 
                 (
+                    this.Purpose == input.Purpose ||
+                    (this.Purpose != null &&
+                    this.Purpose.Equals(input.Purpose))
+                ) && 
+                (
                     this.Links == input.Links ||
                     this.Links != null &&
                     input.Links != null &&
@@ -244,6 +259,10 @@ namespace Lusid.Sdk.Model
                 if (this.Pattern != null)
                 {
                     hashCode = (hashCode * 59) + this.Pattern.GetHashCode();
+                }
+                if (this.Purpose != null)
+                {
+                    hashCode = (hashCode * 59) + this.Purpose.GetHashCode();
                 }
                 if (this.Links != null)
                 {

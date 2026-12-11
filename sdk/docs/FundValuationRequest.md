@@ -17,6 +17,8 @@ Name | Type | Description | Notes
 **MarketDataOverrides** | [**MarketDataOverrides**](MarketDataOverrides.md) |  | [optional] 
 **CorporateActionSourceId** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **RecipeId** | [**ResourceId**](ResourceId.md) |  | [optional] 
+**AdditionalRecipes** | [**List&lt;AdditionalRecipeReference&gt;**](AdditionalRecipeReference.md) | Further recipes to value the same request under, each returned as one block of additionalResults as if it were the NAV type&#39;s recipe. Early access: off unless enabled for the client.  Each block keeps the NAV type&#39;s portfolios, timeline, closed period, pricing basis and notional dealing cost table. Not supported in audit mode. | [optional] 
+**UseNavTypeAdditionalRecipes** | **bool** | Also value under the additional recipes stored on the NAV type. A NAV type cannot store them yet, so this has no effect today. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -37,6 +39,8 @@ ResourceId? corporateActionSourceId = new ResourceId();
 
 ResourceId? recipeId = new ResourceId();
 
+List<AdditionalRecipeReference> additionalRecipes = new List<AdditionalRecipeReference>();
+bool useNavTypeAdditionalRecipes = //"True";
 
 FundValuationRequest fundValuationRequestInstance = new FundValuationRequest(
     asAt: asAt,
@@ -50,7 +54,9 @@ FundValuationRequest fundValuationRequestInstance = new FundValuationRequest(
     fundValuationSchedule: fundValuationSchedule,
     marketDataOverrides: marketDataOverrides,
     corporateActionSourceId: corporateActionSourceId,
-    recipeId: recipeId);
+    recipeId: recipeId,
+    additionalRecipes: additionalRecipes,
+    useNavTypeAdditionalRecipes: useNavTypeAdditionalRecipes);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

@@ -43,7 +43,8 @@ namespace Lusid.Sdk.Model
         /// <param name="start">The start value of the sequence.</param>
         /// <param name="cycle">Set to true to start the sequence over again when it reaches the end. Defaults to false if not provided..</param>
         /// <param name="pattern">The pattern to be used to generate next values in the sequence. Defaults to null if not provided..</param>
-        public CreateSequenceRequest(string code = default(string), long? increment = default(long?), long? minValue = default(long?), long? maxValue = default(long?), long? start = default(long?), bool cycle = default(bool), string pattern = default(string))
+        /// <param name="purpose">What the values of the sequence are intended to be used for. The purpose is descriptive and does not restrict where the sequence can be used. Defaults to null if not provided. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId..</param>
+        public CreateSequenceRequest(string code = default(string), long? increment = default(long?), long? minValue = default(long?), long? maxValue = default(long?), long? start = default(long?), bool cycle = default(bool), string pattern = default(string), string purpose = default(string))
         {
             // to ensure "code" is required (not null)
             if (code == null)
@@ -57,6 +58,7 @@ namespace Lusid.Sdk.Model
             this.Start = start;
             this.Cycle = cycle;
             this.Pattern = pattern;
+            this.Purpose = purpose;
         }
 
         /// <summary>
@@ -109,6 +111,13 @@ namespace Lusid.Sdk.Model
         public string Pattern { get; set; }
 
         /// <summary>
+        /// What the values of the sequence are intended to be used for. The purpose is descriptive and does not restrict where the sequence can be used. Defaults to null if not provided. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId.
+        /// </summary>
+        /// <value>What the values of the sequence are intended to be used for. The purpose is descriptive and does not restrict where the sequence can be used. Defaults to null if not provided. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId.</value>
+        [DataMember(Name = "purpose", EmitDefaultValue = true)]
+        public string Purpose { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -123,6 +132,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Start: ").Append(Start).Append("\n");
             sb.Append("  Cycle: ").Append(Cycle).Append("\n");
             sb.Append("  Pattern: ").Append(Pattern).Append("\n");
+            sb.Append("  Purpose: ").Append(Purpose).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -191,6 +201,11 @@ namespace Lusid.Sdk.Model
                     this.Pattern == input.Pattern ||
                     (this.Pattern != null &&
                     this.Pattern.Equals(input.Pattern))
+                ) && 
+                (
+                    this.Purpose == input.Purpose ||
+                    (this.Purpose != null &&
+                    this.Purpose.Equals(input.Purpose))
                 );
         }
 
@@ -227,6 +242,10 @@ namespace Lusid.Sdk.Model
                 if (this.Pattern != null)
                 {
                     hashCode = (hashCode * 59) + this.Pattern.GetHashCode();
+                }
+                if (this.Purpose != null)
+                {
+                    hashCode = (hashCode * 59) + this.Purpose.GetHashCode();
                 }
                 return hashCode;
             }
