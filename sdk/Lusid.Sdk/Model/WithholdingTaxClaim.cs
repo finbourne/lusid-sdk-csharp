@@ -36,33 +36,33 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="WithholdingTaxClaim" /> class.
         /// </summary>
-        /// <param name="claimId">The id of the claim: the id of the dividend transaction that created it. A dividend with more than one reclaim leg has one claim for each sub-holding key. (required).</param>
+        /// <param name="claimId">The id of the claim: the id of the instrument event that booked its dividends, or the id of the dividend transaction when the dividend is not from an event. The claims of one event that differ in custodian account, currency, pay date or direction have the same id. (required).</param>
         /// <param name="portfolioId">portfolioId (required).</param>
         /// <param name="fundId">fundId.</param>
         /// <param name="lusidInstrumentId">The LUSID instrument id of the instrument that paid the dividend. (required).</param>
-        /// <param name="subHoldingKeys">The sub-holding keys of the claim..</param>
+        /// <param name="custodianAccountId">custodianAccountId.</param>
         /// <param name="currency">The currency of the claim. (required).</param>
-        /// <param name="claimAmount">The amount of tax to reclaim, in the claim currency. (required).</param>
+        /// <param name="claimAmount">The amount of tax to reclaim, in the claim currency: the total of the parts. (required).</param>
         /// <param name="baseCurrency">The base currency of the portfolio. (required).</param>
-        /// <param name="baseAmountAtCreation">The claim amount in the base currency, at the exchange rate of the dividend&#39;s trade date. Null when the dividend recorded no rate..</param>
-        /// <param name="baseOutstandingAtCreation">The amount still owed in the base currency, at the exchange rate of the dividend&#39;s trade date. Null when the dividend recorded no rate..</param>
-        /// <param name="tradeDate">The trade date of the dividend that created the claim. (required).</param>
-        /// <param name="payDate">The datetime at which the claim falls due: the contractual settlement date of its reclaim leg. (required).</param>
-        /// <param name="status">The status of the claim. Available values: Open, PartiallyReceived, FullyReceived, WrittenOff. (required).</param>
-        /// <param name="received">The amount received in cash, in the claim currency. (required).</param>
-        /// <param name="writtenOff">The amount written off, in the claim currency. (required).</param>
-        /// <param name="outstanding">The amount still owed, in the claim currency. (required).</param>
+        /// <param name="baseAmountAtCreation">The claim amount in the base currency, at the exchange rate of each dividend&#39;s trade date. Null when a dividend recorded no rate..</param>
+        /// <param name="baseOutstandingAtCreation">The amount still owed in the base currency, at the exchange rate of each dividend&#39;s trade date. Null when a dividend recorded no rate..</param>
+        /// <param name="tradeDate">The trade date of the dividends that created the claim. The earliest one, if they differ. (required).</param>
+        /// <param name="payDate">The datetime at which the claim falls due: the contractual settlement date of its reclaim legs. (required).</param>
+        /// <param name="status">The status of the claim, from the totals of its parts. Available values: Open, PartiallyReceived, FullyReceived, WrittenOff. (required).</param>
+        /// <param name="received">The amount received in cash, in the claim currency: the total of the parts. (required).</param>
+        /// <param name="writtenOff">The amount written off, in the claim currency: the total of the parts. (required).</param>
+        /// <param name="outstanding">The amount still owed, in the claim currency: the total of the parts. (required).</param>
         /// <param name="ageInDays">The age of the claim in whole days, from its pay date to the effective datetime of the query. It is negative before the pay date. (required).</param>
-        /// <param name="instructionIds">The ids of the settlement instructions that settled or wrote off the claim, in settlement date order. (required).</param>
-        /// <param name="correctedUpBy">The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes..</param>
-        /// <param name="held">The cash that the claim holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none..</param>
-        /// <param name="overreceivedBy">The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash..</param>
-        /// <param name="windfall">The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed..</param>
-        /// <param name="taxMarket">The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none..</param>
+        /// <param name="instructionIds">The ids of the settlement instructions that settled or wrote off a part of the claim, once each, in settlement date order. (required).</param>
+        /// <param name="held">The cash that the parts of the claim hold beyond their amounts, in the claim currency, with the sign of the claim amount: the total of the parts. Zero when they hold none..</param>
+        /// <param name="windfall">The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount: the total of the parts. Zero when none is confirmed..</param>
+        /// <param name="taxMarket">The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none, or when it read different ones for the dividends of the claim..</param>
         /// <param name="deadline">The last day on which the claim is in time, at midnight UTC: the claim is in time for the whole of that UTC day. It comes from the claim deadline dataset of the withholding tax configuration of the portfolio, or of its fund when the portfolio has no withholding tax parameters of its own. Null when that configuration names no claim deadline dataset, or when no deadline applies to the claim..</param>
-        /// <param name="noDeadlineReason">Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, or NoTaxMarket when the claim has no tax market. The rows of one claim id owe money together, so a row can show a reason when another row of its claim owes. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket..</param>
-        /// <param name="flags">The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, so every part of one dividend&#39;s claim shows the same flags. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp..</param>
-        public WithholdingTaxClaim(string claimId = default(string), ResourceId portfolioId = default(ResourceId), ResourceId fundId = default(ResourceId), string lusidInstrumentId = default(string), Dictionary<string, PerpetualProperty> subHoldingKeys = default(Dictionary<string, PerpetualProperty>), string currency = default(string), decimal claimAmount = default(decimal), string baseCurrency = default(string), decimal? baseAmountAtCreation = default(decimal?), decimal? baseOutstandingAtCreation = default(decimal?), DateTimeOffset tradeDate = default(DateTimeOffset), DateTimeOffset payDate = default(DateTimeOffset), string status = default(string), decimal received = default(decimal), decimal writtenOff = default(decimal), decimal outstanding = default(decimal), int ageInDays = default(int), List<string> instructionIds = default(List<string>), decimal? correctedUpBy = default(decimal?), decimal held = default(decimal), decimal? overreceivedBy = default(decimal?), decimal windfall = default(decimal), string taxMarket = default(string), DateTimeOffset? deadline = default(DateTimeOffset?), string noDeadlineReason = default(string), List<string> flags = default(List<string>))
+        /// <param name="noDeadlineReason">Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, NoTaxMarket when the claim has no tax market, or TaxMarketsDiffer when its dividends read different tax markets. The parts of a claim owe money together. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket, TaxMarketsDiffer..</param>
+        /// <param name="flags">The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp..</param>
+        /// <param name="parts">The parts of the claim: one for each dividend of the claim and each sub-holding key that the dividend booked a reclaim leg under. A claim has at least one part. (required).</param>
+        /// <param name="futureBookings">The receipts, write-offs and confirmations of held cash that are booked on the claim for a datetime after the effective datetime of the list, in date order. The list shows what is booked: the amounts and the status of the claim do not count them, and a booking is not shared over the parts. A booking that names an event shows on each claim of the event that it can settle, with its whole amount, so one booking can show on more than one claim. Empty when the claim has none. (required).</param>
+        public WithholdingTaxClaim(string claimId = default(string), ResourceId portfolioId = default(ResourceId), ResourceId fundId = default(ResourceId), string lusidInstrumentId = default(string), ResourceId custodianAccountId = default(ResourceId), string currency = default(string), decimal claimAmount = default(decimal), string baseCurrency = default(string), decimal? baseAmountAtCreation = default(decimal?), decimal? baseOutstandingAtCreation = default(decimal?), DateTimeOffset tradeDate = default(DateTimeOffset), DateTimeOffset payDate = default(DateTimeOffset), string status = default(string), decimal received = default(decimal), decimal writtenOff = default(decimal), decimal outstanding = default(decimal), int ageInDays = default(int), List<string> instructionIds = default(List<string>), decimal held = default(decimal), decimal windfall = default(decimal), string taxMarket = default(string), DateTimeOffset? deadline = default(DateTimeOffset?), string noDeadlineReason = default(string), List<string> flags = default(List<string>), List<WithholdingTaxClaimPart> parts = default(List<WithholdingTaxClaimPart>), List<WithholdingTaxClaimFutureBooking> futureBookings = default(List<WithholdingTaxClaimFutureBooking>))
         {
             // to ensure "claimId" is required (not null)
             if (claimId == null)
@@ -113,13 +113,23 @@ namespace Lusid.Sdk.Model
                 throw new ArgumentNullException("instructionIds is a required property for WithholdingTaxClaim and cannot be null");
             }
             this.InstructionIds = instructionIds;
+            // to ensure "parts" is required (not null)
+            if (parts == null)
+            {
+                throw new ArgumentNullException("parts is a required property for WithholdingTaxClaim and cannot be null");
+            }
+            this.Parts = parts;
+            // to ensure "futureBookings" is required (not null)
+            if (futureBookings == null)
+            {
+                throw new ArgumentNullException("futureBookings is a required property for WithholdingTaxClaim and cannot be null");
+            }
+            this.FutureBookings = futureBookings;
             this.FundId = fundId;
-            this.SubHoldingKeys = subHoldingKeys;
+            this.CustodianAccountId = custodianAccountId;
             this.BaseAmountAtCreation = baseAmountAtCreation;
             this.BaseOutstandingAtCreation = baseOutstandingAtCreation;
-            this.CorrectedUpBy = correctedUpBy;
             this.Held = held;
-            this.OverreceivedBy = overreceivedBy;
             this.Windfall = windfall;
             this.TaxMarket = taxMarket;
             this.Deadline = deadline;
@@ -128,9 +138,9 @@ namespace Lusid.Sdk.Model
         }
 
         /// <summary>
-        /// The id of the claim: the id of the dividend transaction that created it. A dividend with more than one reclaim leg has one claim for each sub-holding key.
+        /// The id of the claim: the id of the instrument event that booked its dividends, or the id of the dividend transaction when the dividend is not from an event. The claims of one event that differ in custodian account, currency, pay date or direction have the same id.
         /// </summary>
-        /// <value>The id of the claim: the id of the dividend transaction that created it. A dividend with more than one reclaim leg has one claim for each sub-holding key.</value>
+        /// <value>The id of the claim: the id of the instrument event that booked its dividends, or the id of the dividend transaction when the dividend is not from an event. The claims of one event that differ in custodian account, currency, pay date or direction have the same id.</value>
         [DataMember(Name = "claimId", IsRequired = true, EmitDefaultValue = true)]
         public string ClaimId { get; set; }
 
@@ -154,11 +164,10 @@ namespace Lusid.Sdk.Model
         public string LusidInstrumentId { get; set; }
 
         /// <summary>
-        /// The sub-holding keys of the claim.
+        /// Gets or Sets CustodianAccountId
         /// </summary>
-        /// <value>The sub-holding keys of the claim.</value>
-        [DataMember(Name = "subHoldingKeys", EmitDefaultValue = true)]
-        public Dictionary<string, PerpetualProperty> SubHoldingKeys { get; set; }
+        [DataMember(Name = "custodianAccountId", EmitDefaultValue = false)]
+        public ResourceId CustodianAccountId { get; set; }
 
         /// <summary>
         /// The currency of the claim.
@@ -168,9 +177,9 @@ namespace Lusid.Sdk.Model
         public string Currency { get; set; }
 
         /// <summary>
-        /// The amount of tax to reclaim, in the claim currency.
+        /// The amount of tax to reclaim, in the claim currency: the total of the parts.
         /// </summary>
-        /// <value>The amount of tax to reclaim, in the claim currency.</value>
+        /// <value>The amount of tax to reclaim, in the claim currency: the total of the parts.</value>
         [DataMember(Name = "claimAmount", IsRequired = true, EmitDefaultValue = true)]
         public decimal ClaimAmount { get; set; }
 
@@ -182,58 +191,58 @@ namespace Lusid.Sdk.Model
         public string BaseCurrency { get; set; }
 
         /// <summary>
-        /// The claim amount in the base currency, at the exchange rate of the dividend&#39;s trade date. Null when the dividend recorded no rate.
+        /// The claim amount in the base currency, at the exchange rate of each dividend&#39;s trade date. Null when a dividend recorded no rate.
         /// </summary>
-        /// <value>The claim amount in the base currency, at the exchange rate of the dividend&#39;s trade date. Null when the dividend recorded no rate.</value>
+        /// <value>The claim amount in the base currency, at the exchange rate of each dividend&#39;s trade date. Null when a dividend recorded no rate.</value>
         [DataMember(Name = "baseAmountAtCreation", EmitDefaultValue = true)]
         public decimal? BaseAmountAtCreation { get; set; }
 
         /// <summary>
-        /// The amount still owed in the base currency, at the exchange rate of the dividend&#39;s trade date. Null when the dividend recorded no rate.
+        /// The amount still owed in the base currency, at the exchange rate of each dividend&#39;s trade date. Null when a dividend recorded no rate.
         /// </summary>
-        /// <value>The amount still owed in the base currency, at the exchange rate of the dividend&#39;s trade date. Null when the dividend recorded no rate.</value>
+        /// <value>The amount still owed in the base currency, at the exchange rate of each dividend&#39;s trade date. Null when a dividend recorded no rate.</value>
         [DataMember(Name = "baseOutstandingAtCreation", EmitDefaultValue = true)]
         public decimal? BaseOutstandingAtCreation { get; set; }
 
         /// <summary>
-        /// The trade date of the dividend that created the claim.
+        /// The trade date of the dividends that created the claim. The earliest one, if they differ.
         /// </summary>
-        /// <value>The trade date of the dividend that created the claim.</value>
+        /// <value>The trade date of the dividends that created the claim. The earliest one, if they differ.</value>
         [DataMember(Name = "tradeDate", IsRequired = true, EmitDefaultValue = true)]
         public DateTimeOffset TradeDate { get; set; }
 
         /// <summary>
-        /// The datetime at which the claim falls due: the contractual settlement date of its reclaim leg.
+        /// The datetime at which the claim falls due: the contractual settlement date of its reclaim legs.
         /// </summary>
-        /// <value>The datetime at which the claim falls due: the contractual settlement date of its reclaim leg.</value>
+        /// <value>The datetime at which the claim falls due: the contractual settlement date of its reclaim legs.</value>
         [DataMember(Name = "payDate", IsRequired = true, EmitDefaultValue = true)]
         public DateTimeOffset PayDate { get; set; }
 
         /// <summary>
-        /// The status of the claim. Available values: Open, PartiallyReceived, FullyReceived, WrittenOff.
+        /// The status of the claim, from the totals of its parts. Available values: Open, PartiallyReceived, FullyReceived, WrittenOff.
         /// </summary>
-        /// <value>The status of the claim. Available values: Open, PartiallyReceived, FullyReceived, WrittenOff.</value>
+        /// <value>The status of the claim, from the totals of its parts. Available values: Open, PartiallyReceived, FullyReceived, WrittenOff.</value>
         [DataMember(Name = "status", IsRequired = true, EmitDefaultValue = true)]
         public string Status { get; set; }
 
         /// <summary>
-        /// The amount received in cash, in the claim currency.
+        /// The amount received in cash, in the claim currency: the total of the parts.
         /// </summary>
-        /// <value>The amount received in cash, in the claim currency.</value>
+        /// <value>The amount received in cash, in the claim currency: the total of the parts.</value>
         [DataMember(Name = "received", IsRequired = true, EmitDefaultValue = true)]
         public decimal Received { get; set; }
 
         /// <summary>
-        /// The amount written off, in the claim currency.
+        /// The amount written off, in the claim currency: the total of the parts.
         /// </summary>
-        /// <value>The amount written off, in the claim currency.</value>
+        /// <value>The amount written off, in the claim currency: the total of the parts.</value>
         [DataMember(Name = "writtenOff", IsRequired = true, EmitDefaultValue = true)]
         public decimal WrittenOff { get; set; }
 
         /// <summary>
-        /// The amount still owed, in the claim currency.
+        /// The amount still owed, in the claim currency: the total of the parts.
         /// </summary>
-        /// <value>The amount still owed, in the claim currency.</value>
+        /// <value>The amount still owed, in the claim currency: the total of the parts.</value>
         [DataMember(Name = "outstanding", IsRequired = true, EmitDefaultValue = true)]
         public decimal Outstanding { get; set; }
 
@@ -245,44 +254,30 @@ namespace Lusid.Sdk.Model
         public int AgeInDays { get; set; }
 
         /// <summary>
-        /// The ids of the settlement instructions that settled or wrote off the claim, in settlement date order.
+        /// The ids of the settlement instructions that settled or wrote off a part of the claim, once each, in settlement date order.
         /// </summary>
-        /// <value>The ids of the settlement instructions that settled or wrote off the claim, in settlement date order.</value>
+        /// <value>The ids of the settlement instructions that settled or wrote off a part of the claim, once each, in settlement date order.</value>
         [DataMember(Name = "instructionIds", IsRequired = true, EmitDefaultValue = true)]
         public List<string> InstructionIds { get; set; }
 
         /// <summary>
-        /// The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes.
+        /// The cash that the parts of the claim hold beyond their amounts, in the claim currency, with the sign of the claim amount: the total of the parts. Zero when they hold none.
         /// </summary>
-        /// <value>The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes.</value>
-        [DataMember(Name = "correctedUpBy", EmitDefaultValue = true)]
-        public decimal? CorrectedUpBy { get; set; }
-
-        /// <summary>
-        /// The cash that the claim holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none.
-        /// </summary>
-        /// <value>The cash that the claim holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none.</value>
+        /// <value>The cash that the parts of the claim hold beyond their amounts, in the claim currency, with the sign of the claim amount: the total of the parts. Zero when they hold none.</value>
         [DataMember(Name = "held", EmitDefaultValue = true)]
         public decimal Held { get; set; }
 
         /// <summary>
-        /// The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash.
+        /// The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount: the total of the parts. Zero when none is confirmed.
         /// </summary>
-        /// <value>The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash.</value>
-        [DataMember(Name = "overreceivedBy", EmitDefaultValue = true)]
-        public decimal? OverreceivedBy { get; set; }
-
-        /// <summary>
-        /// The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed.
-        /// </summary>
-        /// <value>The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed.</value>
+        /// <value>The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount: the total of the parts. Zero when none is confirmed.</value>
         [DataMember(Name = "windfall", EmitDefaultValue = true)]
         public decimal Windfall { get; set; }
 
         /// <summary>
-        /// The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none.
+        /// The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none, or when it read different ones for the dividends of the claim.
         /// </summary>
-        /// <value>The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none.</value>
+        /// <value>The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none, or when it read different ones for the dividends of the claim.</value>
         [DataMember(Name = "taxMarket", EmitDefaultValue = true)]
         public string TaxMarket { get; set; }
 
@@ -294,18 +289,32 @@ namespace Lusid.Sdk.Model
         public DateTimeOffset? Deadline { get; set; }
 
         /// <summary>
-        /// Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, or NoTaxMarket when the claim has no tax market. The rows of one claim id owe money together, so a row can show a reason when another row of its claim owes. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket.
+        /// Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, NoTaxMarket when the claim has no tax market, or TaxMarketsDiffer when its dividends read different tax markets. The parts of a claim owe money together. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket, TaxMarketsDiffer.
         /// </summary>
-        /// <value>Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, or NoTaxMarket when the claim has no tax market. The rows of one claim id owe money together, so a row can show a reason when another row of its claim owes. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket.</value>
+        /// <value>Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, NoTaxMarket when the claim has no tax market, or TaxMarketsDiffer when its dividends read different tax markets. The parts of a claim owe money together. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket, TaxMarketsDiffer.</value>
         [DataMember(Name = "noDeadlineReason", EmitDefaultValue = true)]
         public string NoDeadlineReason { get; set; }
 
         /// <summary>
-        /// The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, so every part of one dividend&#39;s claim shows the same flags. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.
+        /// The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.
         /// </summary>
-        /// <value>The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, so every part of one dividend&#39;s claim shows the same flags. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.</value>
+        /// <value>The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.</value>
         [DataMember(Name = "flags", EmitDefaultValue = true)]
         public List<string> Flags { get; set; }
+
+        /// <summary>
+        /// The parts of the claim: one for each dividend of the claim and each sub-holding key that the dividend booked a reclaim leg under. A claim has at least one part.
+        /// </summary>
+        /// <value>The parts of the claim: one for each dividend of the claim and each sub-holding key that the dividend booked a reclaim leg under. A claim has at least one part.</value>
+        [DataMember(Name = "parts", IsRequired = true, EmitDefaultValue = true)]
+        public List<WithholdingTaxClaimPart> Parts { get; set; }
+
+        /// <summary>
+        /// The receipts, write-offs and confirmations of held cash that are booked on the claim for a datetime after the effective datetime of the list, in date order. The list shows what is booked: the amounts and the status of the claim do not count them, and a booking is not shared over the parts. A booking that names an event shows on each claim of the event that it can settle, with its whole amount, so one booking can show on more than one claim. Empty when the claim has none.
+        /// </summary>
+        /// <value>The receipts, write-offs and confirmations of held cash that are booked on the claim for a datetime after the effective datetime of the list, in date order. The list shows what is booked: the amounts and the status of the claim do not count them, and a booking is not shared over the parts. A booking that names an event shows on each claim of the event that it can settle, with its whole amount, so one booking can show on more than one claim. Empty when the claim has none.</value>
+        [DataMember(Name = "futureBookings", IsRequired = true, EmitDefaultValue = true)]
+        public List<WithholdingTaxClaimFutureBooking> FutureBookings { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -319,7 +328,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  PortfolioId: ").Append(PortfolioId).Append("\n");
             sb.Append("  FundId: ").Append(FundId).Append("\n");
             sb.Append("  LusidInstrumentId: ").Append(LusidInstrumentId).Append("\n");
-            sb.Append("  SubHoldingKeys: ").Append(SubHoldingKeys).Append("\n");
+            sb.Append("  CustodianAccountId: ").Append(CustodianAccountId).Append("\n");
             sb.Append("  Currency: ").Append(Currency).Append("\n");
             sb.Append("  ClaimAmount: ").Append(ClaimAmount).Append("\n");
             sb.Append("  BaseCurrency: ").Append(BaseCurrency).Append("\n");
@@ -333,14 +342,14 @@ namespace Lusid.Sdk.Model
             sb.Append("  Outstanding: ").Append(Outstanding).Append("\n");
             sb.Append("  AgeInDays: ").Append(AgeInDays).Append("\n");
             sb.Append("  InstructionIds: ").Append(InstructionIds).Append("\n");
-            sb.Append("  CorrectedUpBy: ").Append(CorrectedUpBy).Append("\n");
             sb.Append("  Held: ").Append(Held).Append("\n");
-            sb.Append("  OverreceivedBy: ").Append(OverreceivedBy).Append("\n");
             sb.Append("  Windfall: ").Append(Windfall).Append("\n");
             sb.Append("  TaxMarket: ").Append(TaxMarket).Append("\n");
             sb.Append("  Deadline: ").Append(Deadline).Append("\n");
             sb.Append("  NoDeadlineReason: ").Append(NoDeadlineReason).Append("\n");
             sb.Append("  Flags: ").Append(Flags).Append("\n");
+            sb.Append("  Parts: ").Append(Parts).Append("\n");
+            sb.Append("  FutureBookings: ").Append(FutureBookings).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -397,10 +406,9 @@ namespace Lusid.Sdk.Model
                     this.LusidInstrumentId.Equals(input.LusidInstrumentId))
                 ) && 
                 (
-                    this.SubHoldingKeys == input.SubHoldingKeys ||
-                    this.SubHoldingKeys != null &&
-                    input.SubHoldingKeys != null &&
-                    this.SubHoldingKeys.SequenceEqual(input.SubHoldingKeys)
+                    this.CustodianAccountId == input.CustodianAccountId ||
+                    (this.CustodianAccountId != null &&
+                    this.CustodianAccountId.Equals(input.CustodianAccountId))
                 ) && 
                 (
                     this.Currency == input.Currency ||
@@ -464,18 +472,8 @@ namespace Lusid.Sdk.Model
                     this.InstructionIds.SequenceEqual(input.InstructionIds)
                 ) && 
                 (
-                    this.CorrectedUpBy == input.CorrectedUpBy ||
-                    (this.CorrectedUpBy != null &&
-                    this.CorrectedUpBy.Equals(input.CorrectedUpBy))
-                ) && 
-                (
                     this.Held == input.Held ||
                     this.Held.Equals(input.Held)
-                ) && 
-                (
-                    this.OverreceivedBy == input.OverreceivedBy ||
-                    (this.OverreceivedBy != null &&
-                    this.OverreceivedBy.Equals(input.OverreceivedBy))
                 ) && 
                 (
                     this.Windfall == input.Windfall ||
@@ -501,6 +499,18 @@ namespace Lusid.Sdk.Model
                     this.Flags != null &&
                     input.Flags != null &&
                     this.Flags.SequenceEqual(input.Flags)
+                ) && 
+                (
+                    this.Parts == input.Parts ||
+                    this.Parts != null &&
+                    input.Parts != null &&
+                    this.Parts.SequenceEqual(input.Parts)
+                ) && 
+                (
+                    this.FutureBookings == input.FutureBookings ||
+                    this.FutureBookings != null &&
+                    input.FutureBookings != null &&
+                    this.FutureBookings.SequenceEqual(input.FutureBookings)
                 );
         }
 
@@ -529,9 +539,9 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.LusidInstrumentId.GetHashCode();
                 }
-                if (this.SubHoldingKeys != null)
+                if (this.CustodianAccountId != null)
                 {
-                    hashCode = (hashCode * 59) + this.SubHoldingKeys.GetHashCode();
+                    hashCode = (hashCode * 59) + this.CustodianAccountId.GetHashCode();
                 }
                 if (this.Currency != null)
                 {
@@ -570,15 +580,7 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.InstructionIds.GetHashCode();
                 }
-                if (this.CorrectedUpBy != null)
-                {
-                    hashCode = (hashCode * 59) + this.CorrectedUpBy.GetHashCode();
-                }
                 hashCode = (hashCode * 59) + this.Held.GetHashCode();
-                if (this.OverreceivedBy != null)
-                {
-                    hashCode = (hashCode * 59) + this.OverreceivedBy.GetHashCode();
-                }
                 hashCode = (hashCode * 59) + this.Windfall.GetHashCode();
                 if (this.TaxMarket != null)
                 {
@@ -595,6 +597,14 @@ namespace Lusid.Sdk.Model
                 if (this.Flags != null)
                 {
                     hashCode = (hashCode * 59) + this.Flags.GetHashCode();
+                }
+                if (this.Parts != null)
+                {
+                    hashCode = (hashCode * 59) + this.Parts.GetHashCode();
+                }
+                if (this.FutureBookings != null)
+                {
+                    hashCode = (hashCode * 59) + this.FutureBookings.GetHashCode();
                 }
                 return hashCode;
             }
