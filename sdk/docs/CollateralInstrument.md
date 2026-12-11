@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Units** | **decimal** | The amount of the instrument in the basket for this repurchase agreement. | 
 **Instrument** | [**MasteredInstrument**](MasteredInstrument.md) |  | 
-**CollateralStartDate** | **DateTimeOffset?** | The date from which the instrument is held as collateral for this repurchase agreement.  Read only: an instrument upsert cannot set or change it. An existing value must be sent back unchanged.  When not set, the instrument is held from the StartDate of the FlexibleRepo. | [optional] 
-**CollateralEndDate** | **DateTimeOffset?** | The date on which the instrument stops being held as collateral for this repurchase agreement.  Read only: an instrument upsert cannot set or change it. An existing value must be sent back unchanged.  When not set, the instrument is held until the MaturityDate of the FlexibleRepo. | [optional] 
+**CollateralStartDate** | **DateTimeOffset?** | Deprecated. The date from which the instrument is held as collateral for this repurchase agreement. Not read:  the collateral timeline is derived from the FlexibleRepoCollateralSubstitutionEvents stored against the repo. | [optional] 
+**CollateralEndDate** | **DateTimeOffset?** | Deprecated. The date on which the instrument stops being held as collateral for this repurchase agreement. Not  read: the collateral timeline is derived from the FlexibleRepoCollateralSubstitutionEvents stored against the  repo. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;

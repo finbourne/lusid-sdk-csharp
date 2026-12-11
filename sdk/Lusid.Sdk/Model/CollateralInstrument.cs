@@ -38,8 +38,8 @@ namespace Lusid.Sdk.Model
         /// </summary>
         /// <param name="units">The amount of the instrument in the basket for this repurchase agreement. (required).</param>
         /// <param name="instrument">instrument (required).</param>
-        /// <param name="collateralStartDate">The date from which the instrument is held as collateral for this repurchase agreement.  Read only: an instrument upsert cannot set or change it. An existing value must be sent back unchanged.  When not set, the instrument is held from the StartDate of the FlexibleRepo..</param>
-        /// <param name="collateralEndDate">The date on which the instrument stops being held as collateral for this repurchase agreement.  Read only: an instrument upsert cannot set or change it. An existing value must be sent back unchanged.  When not set, the instrument is held until the MaturityDate of the FlexibleRepo..</param>
+        /// <param name="collateralStartDate">Deprecated. The date from which the instrument is held as collateral for this repurchase agreement. Not read:  the collateral timeline is derived from the FlexibleRepoCollateralSubstitutionEvents stored against the repo..</param>
+        /// <param name="collateralEndDate">Deprecated. The date on which the instrument stops being held as collateral for this repurchase agreement. Not  read: the collateral timeline is derived from the FlexibleRepoCollateralSubstitutionEvents stored against the  repo..</param>
         public CollateralInstrument(decimal units = default(decimal), MasteredInstrument instrument = default(MasteredInstrument), DateTimeOffset? collateralStartDate = default(DateTimeOffset?), DateTimeOffset? collateralEndDate = default(DateTimeOffset?))
         {
             this.Units = units;
@@ -67,16 +67,16 @@ namespace Lusid.Sdk.Model
         public MasteredInstrument Instrument { get; set; }
 
         /// <summary>
-        /// The date from which the instrument is held as collateral for this repurchase agreement.  Read only: an instrument upsert cannot set or change it. An existing value must be sent back unchanged.  When not set, the instrument is held from the StartDate of the FlexibleRepo.
+        /// Deprecated. The date from which the instrument is held as collateral for this repurchase agreement. Not read:  the collateral timeline is derived from the FlexibleRepoCollateralSubstitutionEvents stored against the repo.
         /// </summary>
-        /// <value>The date from which the instrument is held as collateral for this repurchase agreement.  Read only: an instrument upsert cannot set or change it. An existing value must be sent back unchanged.  When not set, the instrument is held from the StartDate of the FlexibleRepo.</value>
+        /// <value>Deprecated. The date from which the instrument is held as collateral for this repurchase agreement. Not read:  the collateral timeline is derived from the FlexibleRepoCollateralSubstitutionEvents stored against the repo.</value>
         [DataMember(Name = "collateralStartDate", EmitDefaultValue = true)]
         public DateTimeOffset? CollateralStartDate { get; set; }
 
         /// <summary>
-        /// The date on which the instrument stops being held as collateral for this repurchase agreement.  Read only: an instrument upsert cannot set or change it. An existing value must be sent back unchanged.  When not set, the instrument is held until the MaturityDate of the FlexibleRepo.
+        /// Deprecated. The date on which the instrument stops being held as collateral for this repurchase agreement. Not  read: the collateral timeline is derived from the FlexibleRepoCollateralSubstitutionEvents stored against the  repo.
         /// </summary>
-        /// <value>The date on which the instrument stops being held as collateral for this repurchase agreement.  Read only: an instrument upsert cannot set or change it. An existing value must be sent back unchanged.  When not set, the instrument is held until the MaturityDate of the FlexibleRepo.</value>
+        /// <value>Deprecated. The date on which the instrument stops being held as collateral for this repurchase agreement. Not  read: the collateral timeline is derived from the FlexibleRepoCollateralSubstitutionEvents stored against the  repo.</value>
         [DataMember(Name = "collateralEndDate", EmitDefaultValue = true)]
         public DateTimeOffset? CollateralEndDate { get; set; }
 

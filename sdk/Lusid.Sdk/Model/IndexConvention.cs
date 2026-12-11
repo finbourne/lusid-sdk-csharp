@@ -42,9 +42,11 @@ namespace Lusid.Sdk.Model
         /// <param name="dayCountConvention">when calculating the fraction of a year between two dates, what convention is used to represent the number of days in a year  and difference between them.  For more information on day counts, see [Day count conventions supported by LUSID](https://support.lusid.com/docs/day-count-conventions-supported-by-lusid)                Supported string (enumeration) values are: [Actual360, Act360, MoneyMarket, Actual365, Act365, Thirty360, ThirtyU360, Bond, ThirtyE360, EuroBond, ActualActual, ActAct, ActActIsda, ActActIcma, ActActIsma, OneOne, Act364, Act365F, Act365L, Act365_25, Act252, Bus252, NL360, NL365]. (required).</param>
         /// <param name="currency">Currency of the index convention. (required).</param>
         /// <param name="indexName">The name of the index for which this represents the conventions of.  For instance, \&quot;SOFR\&quot;, \&quot;LIBOR\&quot;, \&quot;EURIBOR\&quot;, etc.  Defaults to \&quot;INDEX\&quot; if not specified..</param>
+        /// <param name="swapFixedLegPaymentTenor">For a swap-rate (CMS) index, such as EURIBOR ICE Swap Rate, the payment tenor of the fixed leg of the swap  whose par rate the index quotes, e.g. \&quot;1Y\&quot;. When both this and SwapFixedLegDayCountConvention are set, unfixed  fixings of the index are projected as the forward par swap rate of PaymentTenor, rather than as a simple forward  rate over PaymentTenor. Optional: omit for any other index.  Defaults to null - not a swap-rate index - when not supplied.                For more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid).</param>
+        /// <param name="swapFixedLegDayCountConvention">For a swap-rate (CMS) index, the day count convention of the fixed leg of the swap whose par rate the index  quotes, e.g. \&quot;ThirtyE360Isda\&quot;. See SwapFixedLegPaymentTenor. Optional: omit for any other index.  Defaults to null - not a swap-rate index - when not supplied.                Supported string (enumeration) values are: [Actual360, Act360, MoneyMarket, Actual365, Act365, Thirty360, ThirtyU360, Bond, ThirtyE360, EuroBond, ActualActual, ActAct, ActActIsda, ActActIcma, ActActIsma, OneOne, Act364, Act365F, Act365L, Act365_25, Act252, Bus252, NL360, NL365, ActActAFB, Act365Cad, ThirtyActIsda, Thirty365Isda, ThirtyEActIsda, ThirtyE360Isda, ThirtyE365Isda, ThirtyU360EOM]..</param>
         /// <param name="scope">The scope used when updating or inserting the convention..</param>
         /// <param name="code">The code of the convention..</param>
-        public IndexConvention(string fixingReference = default(string), int publicationDayLag = default(int), string paymentTenor = default(string), string dayCountConvention = default(string), string currency = default(string), string indexName = default(string), string scope = default(string), string code = default(string))
+        public IndexConvention(string fixingReference = default(string), int publicationDayLag = default(int), string paymentTenor = default(string), string dayCountConvention = default(string), string currency = default(string), string indexName = default(string), string swapFixedLegPaymentTenor = default(string), string swapFixedLegDayCountConvention = default(string), string scope = default(string), string code = default(string))
         {
             // to ensure "fixingReference" is required (not null)
             if (fixingReference == null)
@@ -72,6 +74,8 @@ namespace Lusid.Sdk.Model
             }
             this.Currency = currency;
             this.IndexName = indexName;
+            this.SwapFixedLegPaymentTenor = swapFixedLegPaymentTenor;
+            this.SwapFixedLegDayCountConvention = swapFixedLegDayCountConvention;
             this.Scope = scope;
             this.Code = code;
         }
@@ -119,6 +123,20 @@ namespace Lusid.Sdk.Model
         public string IndexName { get; set; }
 
         /// <summary>
+        /// For a swap-rate (CMS) index, such as EURIBOR ICE Swap Rate, the payment tenor of the fixed leg of the swap  whose par rate the index quotes, e.g. \&quot;1Y\&quot;. When both this and SwapFixedLegDayCountConvention are set, unfixed  fixings of the index are projected as the forward par swap rate of PaymentTenor, rather than as a simple forward  rate over PaymentTenor. Optional: omit for any other index.  Defaults to null - not a swap-rate index - when not supplied.                For more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid)
+        /// </summary>
+        /// <value>For a swap-rate (CMS) index, such as EURIBOR ICE Swap Rate, the payment tenor of the fixed leg of the swap  whose par rate the index quotes, e.g. \&quot;1Y\&quot;. When both this and SwapFixedLegDayCountConvention are set, unfixed  fixings of the index are projected as the forward par swap rate of PaymentTenor, rather than as a simple forward  rate over PaymentTenor. Optional: omit for any other index.  Defaults to null - not a swap-rate index - when not supplied.                For more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid)</value>
+        [DataMember(Name = "swapFixedLegPaymentTenor", EmitDefaultValue = true)]
+        public string SwapFixedLegPaymentTenor { get; set; }
+
+        /// <summary>
+        /// For a swap-rate (CMS) index, the day count convention of the fixed leg of the swap whose par rate the index  quotes, e.g. \&quot;ThirtyE360Isda\&quot;. See SwapFixedLegPaymentTenor. Optional: omit for any other index.  Defaults to null - not a swap-rate index - when not supplied.                Supported string (enumeration) values are: [Actual360, Act360, MoneyMarket, Actual365, Act365, Thirty360, ThirtyU360, Bond, ThirtyE360, EuroBond, ActualActual, ActAct, ActActIsda, ActActIcma, ActActIsma, OneOne, Act364, Act365F, Act365L, Act365_25, Act252, Bus252, NL360, NL365, ActActAFB, Act365Cad, ThirtyActIsda, Thirty365Isda, ThirtyEActIsda, ThirtyE360Isda, ThirtyE365Isda, ThirtyU360EOM].
+        /// </summary>
+        /// <value>For a swap-rate (CMS) index, the day count convention of the fixed leg of the swap whose par rate the index  quotes, e.g. \&quot;ThirtyE360Isda\&quot;. See SwapFixedLegPaymentTenor. Optional: omit for any other index.  Defaults to null - not a swap-rate index - when not supplied.                Supported string (enumeration) values are: [Actual360, Act360, MoneyMarket, Actual365, Act365, Thirty360, ThirtyU360, Bond, ThirtyE360, EuroBond, ActualActual, ActAct, ActActIsda, ActActIcma, ActActIsma, OneOne, Act364, Act365F, Act365L, Act365_25, Act252, Bus252, NL360, NL365, ActActAFB, Act365Cad, ThirtyActIsda, Thirty365Isda, ThirtyEActIsda, ThirtyE360Isda, ThirtyE365Isda, ThirtyU360EOM].</value>
+        [DataMember(Name = "swapFixedLegDayCountConvention", EmitDefaultValue = true)]
+        public string SwapFixedLegDayCountConvention { get; set; }
+
+        /// <summary>
         /// The scope used when updating or inserting the convention.
         /// </summary>
         /// <value>The scope used when updating or inserting the convention.</value>
@@ -146,6 +164,8 @@ namespace Lusid.Sdk.Model
             sb.Append("  DayCountConvention: ").Append(DayCountConvention).Append("\n");
             sb.Append("  Currency: ").Append(Currency).Append("\n");
             sb.Append("  IndexName: ").Append(IndexName).Append("\n");
+            sb.Append("  SwapFixedLegPaymentTenor: ").Append(SwapFixedLegPaymentTenor).Append("\n");
+            sb.Append("  SwapFixedLegDayCountConvention: ").Append(SwapFixedLegDayCountConvention).Append("\n");
             sb.Append("  Scope: ").Append(Scope).Append("\n");
             sb.Append("  Code: ").Append(Code).Append("\n");
             sb.Append("}\n");
@@ -213,6 +233,16 @@ namespace Lusid.Sdk.Model
                     this.IndexName.Equals(input.IndexName))
                 ) && 
                 (
+                    this.SwapFixedLegPaymentTenor == input.SwapFixedLegPaymentTenor ||
+                    (this.SwapFixedLegPaymentTenor != null &&
+                    this.SwapFixedLegPaymentTenor.Equals(input.SwapFixedLegPaymentTenor))
+                ) && 
+                (
+                    this.SwapFixedLegDayCountConvention == input.SwapFixedLegDayCountConvention ||
+                    (this.SwapFixedLegDayCountConvention != null &&
+                    this.SwapFixedLegDayCountConvention.Equals(input.SwapFixedLegDayCountConvention))
+                ) && 
+                (
                     this.Scope == input.Scope ||
                     (this.Scope != null &&
                     this.Scope.Equals(input.Scope))
@@ -253,6 +283,14 @@ namespace Lusid.Sdk.Model
                 if (this.IndexName != null)
                 {
                     hashCode = (hashCode * 59) + this.IndexName.GetHashCode();
+                }
+                if (this.SwapFixedLegPaymentTenor != null)
+                {
+                    hashCode = (hashCode * 59) + this.SwapFixedLegPaymentTenor.GetHashCode();
+                }
+                if (this.SwapFixedLegDayCountConvention != null)
+                {
+                    hashCode = (hashCode * 59) + this.SwapFixedLegDayCountConvention.GetHashCode();
                 }
                 if (this.Scope != null)
                 {
@@ -319,6 +357,30 @@ namespace Lusid.Sdk.Model
             if (this.IndexName != null && this.IndexName.Length < 0)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for IndexName, length must be greater than 0.", new [] { "IndexName" });
+            }
+
+            // SwapFixedLegPaymentTenor (string) maxLength
+            if (this.SwapFixedLegPaymentTenor != null && this.SwapFixedLegPaymentTenor.Length > 32)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SwapFixedLegPaymentTenor, length must be less than 32.", new [] { "SwapFixedLegPaymentTenor" });
+            }
+
+            // SwapFixedLegPaymentTenor (string) minLength
+            if (this.SwapFixedLegPaymentTenor != null && this.SwapFixedLegPaymentTenor.Length < 0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SwapFixedLegPaymentTenor, length must be greater than 0.", new [] { "SwapFixedLegPaymentTenor" });
+            }
+
+            // SwapFixedLegDayCountConvention (string) maxLength
+            if (this.SwapFixedLegDayCountConvention != null && this.SwapFixedLegDayCountConvention.Length > 32)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SwapFixedLegDayCountConvention, length must be less than 32.", new [] { "SwapFixedLegDayCountConvention" });
+            }
+
+            // SwapFixedLegDayCountConvention (string) minLength
+            if (this.SwapFixedLegDayCountConvention != null && this.SwapFixedLegDayCountConvention.Length < 0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SwapFixedLegDayCountConvention, length must be greater than 0.", new [] { "SwapFixedLegDayCountConvention" });
             }
 
             // Scope (string) maxLength

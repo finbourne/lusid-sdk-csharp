@@ -855,7 +855,13 @@ namespace Lusid.Sdk.Model
         /// Enum InformationNoticeEvent for value: InformationNoticeEvent
         /// </summary>
         [EnumMember(Value = "InformationNoticeEvent")]
-        InformationNoticeEvent = 138
+        InformationNoticeEvent = 138,
+
+        /// <summary>
+        /// Enum MbsMaturityEvent for value: MbsMaturityEvent
+        /// </summary>
+        [EnumMember(Value = "MbsMaturityEvent")]
+        MbsMaturityEvent = 139
     }
 
 }
