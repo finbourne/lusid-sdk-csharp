@@ -43,7 +43,7 @@ namespace Lusid.Sdk.Model
         /// <param name="pnlFilters">The set of filters used to decide which JE lines are included in the PnL..</param>
         /// <param name="backOutFilters">The set of filters used to decide which JE lines are included in the back outs..</param>
         /// <param name="externalFeeFilters">The set of filters used to decide which JE lines are used for inputting fees from an external source..</param>
-        /// <param name="bucketSets">The ordered set of component bucket set definitions for this fund configuration. Each bucket set defines how JE lines are grouped into buckets at VP finalisation..</param>
+        /// <param name="bucketSets">The ordered set of component bucket set definitions for this fund configuration. Each bucket set defines how JE lines are grouped into buckets at VP finalisation. A change is refused while a Fee of a Fund that uses this fund configuration reads a bucket the change would remove, or would have it read from another bucket set..</param>
         /// <param name="properties">A set of properties for the Fund Configuration..</param>
         /// <param name="apportionmentBucketSet">The code of the bucket set definition within this fund configuration that is designated as the apportionment bucket set. Must reference a BucketSetDefinition code within the BucketSets collection..</param>
         /// <param name="apportionmentMethodProperty">apportionmentMethodProperty.</param>
@@ -124,9 +124,9 @@ namespace Lusid.Sdk.Model
         public List<ExternalFeeComponentFilter> ExternalFeeFilters { get; set; }
 
         /// <summary>
-        /// The ordered set of component bucket set definitions for this fund configuration. Each bucket set defines how JE lines are grouped into buckets at VP finalisation.
+        /// The ordered set of component bucket set definitions for this fund configuration. Each bucket set defines how JE lines are grouped into buckets at VP finalisation. A change is refused while a Fee of a Fund that uses this fund configuration reads a bucket the change would remove, or would have it read from another bucket set.
         /// </summary>
-        /// <value>The ordered set of component bucket set definitions for this fund configuration. Each bucket set defines how JE lines are grouped into buckets at VP finalisation.</value>
+        /// <value>The ordered set of component bucket set definitions for this fund configuration. Each bucket set defines how JE lines are grouped into buckets at VP finalisation. A change is refused while a Fee of a Fund that uses this fund configuration reads a bucket the change would remove, or would have it read from another bucket set.</value>
         [DataMember(Name = "bucketSets", EmitDefaultValue = true)]
         public List<BucketSetDefinition> BucketSets { get; set; }
 
