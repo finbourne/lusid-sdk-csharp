@@ -30,6 +30,7 @@ Name | Type | Description | Notes
 **Flags** | **List&lt;string&gt;** | The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp. | [optional] 
 **Parts** | [**List&lt;WithholdingTaxClaimPart&gt;**](WithholdingTaxClaimPart.md) | The parts of the claim: one for each dividend of the claim and each sub-holding key that the dividend booked a reclaim leg under. A claim has at least one part. | 
 **FutureBookings** | [**List&lt;WithholdingTaxClaimFutureBooking&gt;**](WithholdingTaxClaimFutureBooking.md) | The receipts, write-offs and confirmations of held cash that are booked on the claim for a datetime after the effective datetime of the list, in date order. The list shows what is booked: the amounts and the status of the claim do not count them, and a booking is not shared over the parts. A booking that names an event shows on each claim of the event that it can settle, with its whole amount, so one booking can show on more than one claim. Empty when the claim has none. | 
+**Instructions** | [**List&lt;WithholdingTaxClaimInstruction&gt;**](WithholdingTaxClaimInstruction.md) | The receipts, write-offs and confirmations of held cash that name the claim, dated up to the effective datetime of the list, in date order. Each one shows what LUSID did with it. Empty when the claim has none. | 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -55,6 +56,7 @@ string noDeadlineReason = "example noDeadlineReason";
 List<string> flags = new List<string>();
 List<WithholdingTaxClaimPart> parts = new List<WithholdingTaxClaimPart>();
 List<WithholdingTaxClaimFutureBooking> futureBookings = new List<WithholdingTaxClaimFutureBooking>();
+List<WithholdingTaxClaimInstruction> instructions = new List<WithholdingTaxClaimInstruction>();
 
 WithholdingTaxClaim withholdingTaxClaimInstance = new WithholdingTaxClaim(
     claimId: claimId,
@@ -82,7 +84,8 @@ WithholdingTaxClaim withholdingTaxClaimInstance = new WithholdingTaxClaim(
     noDeadlineReason: noDeadlineReason,
     flags: flags,
     parts: parts,
-    futureBookings: futureBookings);
+    futureBookings: futureBookings,
+    instructions: instructions);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

@@ -38,7 +38,7 @@ namespace Lusid.Sdk.Model
         /// </summary>
         /// <param name="portfolioEntityIds">The portfolios and portfolio groups to list claims for. The request is refused if the caller may not read one of them, or one of their sub-holding keys. (required).</param>
         /// <param name="tradeDateFrom">The earliest dividend trade date to list closed claims for, as a datetime or cut label. A claim that still owes money or holds cash at the effective datetime is listed even when its trade date is earlier. Defaults to the claims of every dividend up to tradeDateTo..</param>
-        /// <param name="tradeDateTo">The latest dividend trade date to list claims for, as a datetime or cut label. Defaults to the effective datetime, and a later date also lists up to the effective datetime..</param>
+        /// <param name="tradeDateTo">The latest dividend trade date to list claims for, as a datetime or cut label. Defaults to the effective datetime, and a later date also lists up to the effective datetime. A claim is listed by the earliest trade date of its dividends, so a listed claim also shows its dividends that trade after this date..</param>
         /// <param name="effectiveAt">The effective datetime or cut label of the list. Each claim shows what was received and written off up to this datetime, and its age at this datetime. Defaults to the current LUSID system datetime..</param>
         public QueryWithholdingTaxClaimsRequest(List<PortfolioEntityId> portfolioEntityIds = default(List<PortfolioEntityId>), DateTimeOrCutLabel tradeDateFrom = default(DateTimeOrCutLabel), DateTimeOrCutLabel tradeDateTo = default(DateTimeOrCutLabel), DateTimeOrCutLabel effectiveAt = default(DateTimeOrCutLabel))
         {
@@ -68,9 +68,9 @@ namespace Lusid.Sdk.Model
         public DateTimeOrCutLabel TradeDateFrom { get; set; }
 
         /// <summary>
-        /// The latest dividend trade date to list claims for, as a datetime or cut label. Defaults to the effective datetime, and a later date also lists up to the effective datetime.
+        /// The latest dividend trade date to list claims for, as a datetime or cut label. Defaults to the effective datetime, and a later date also lists up to the effective datetime. A claim is listed by the earliest trade date of its dividends, so a listed claim also shows its dividends that trade after this date.
         /// </summary>
-        /// <value>The latest dividend trade date to list claims for, as a datetime or cut label. Defaults to the effective datetime, and a later date also lists up to the effective datetime.</value>
+        /// <value>The latest dividend trade date to list claims for, as a datetime or cut label. Defaults to the effective datetime, and a later date also lists up to the effective datetime. A claim is listed by the earliest trade date of its dividends, so a listed claim also shows its dividends that trade after this date.</value>
         [DataMember(Name = "tradeDateTo", EmitDefaultValue = true)]
         public DateTimeOrCutLabel TradeDateTo { get; set; }
 

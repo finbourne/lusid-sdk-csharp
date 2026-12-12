@@ -36,7 +36,7 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="EstimateValuation" /> class.
         /// </summary>
-        /// <param name="decisionPrice">The unit price the swing decision was taken on. &#39;EstimatePrice&#39; is the price struck at this valuation point; &#39;LastOfficialPrice&#39; is the unit price the previous valuation point published or, for a share class that has not published one yet, the launch price the class was set up with. (required).</param>
+        /// <param name="decisionPrice">The unit price the swing decision was taken on. &#39;EstimatePrice&#39; is the price struck at this valuation point; &#39;LastOfficialPrice&#39; is the unit price the share class last published at an earlier valuation point or, for a share class that has not published one yet, the launch price the class was set up with. (required).</param>
         /// <param name="atEstimatePrice">atEstimatePrice (required).</param>
         /// <param name="atLastOfficialPrice">atLastOfficialPrice.</param>
         /// <param name="difference">difference.</param>
@@ -59,9 +59,9 @@ namespace Lusid.Sdk.Model
         }
 
         /// <summary>
-        /// The unit price the swing decision was taken on. &#39;EstimatePrice&#39; is the price struck at this valuation point; &#39;LastOfficialPrice&#39; is the unit price the previous valuation point published or, for a share class that has not published one yet, the launch price the class was set up with.
+        /// The unit price the swing decision was taken on. &#39;EstimatePrice&#39; is the price struck at this valuation point; &#39;LastOfficialPrice&#39; is the unit price the share class last published at an earlier valuation point or, for a share class that has not published one yet, the launch price the class was set up with.
         /// </summary>
-        /// <value>The unit price the swing decision was taken on. &#39;EstimatePrice&#39; is the price struck at this valuation point; &#39;LastOfficialPrice&#39; is the unit price the previous valuation point published or, for a share class that has not published one yet, the launch price the class was set up with.</value>
+        /// <value>The unit price the swing decision was taken on. &#39;EstimatePrice&#39; is the price struck at this valuation point; &#39;LastOfficialPrice&#39; is the unit price the share class last published at an earlier valuation point or, for a share class that has not published one yet, the launch price the class was set up with.</value>
         [DataMember(Name = "decisionPrice", IsRequired = true, EmitDefaultValue = true)]
         public string DecisionPrice { get; set; }
 

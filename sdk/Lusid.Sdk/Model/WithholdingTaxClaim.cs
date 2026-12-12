@@ -62,7 +62,8 @@ namespace Lusid.Sdk.Model
         /// <param name="flags">The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp..</param>
         /// <param name="parts">The parts of the claim: one for each dividend of the claim and each sub-holding key that the dividend booked a reclaim leg under. A claim has at least one part. (required).</param>
         /// <param name="futureBookings">The receipts, write-offs and confirmations of held cash that are booked on the claim for a datetime after the effective datetime of the list, in date order. The list shows what is booked: the amounts and the status of the claim do not count them, and a booking is not shared over the parts. A booking that names an event shows on each claim of the event that it can settle, with its whole amount, so one booking can show on more than one claim. Empty when the claim has none. (required).</param>
-        public WithholdingTaxClaim(string claimId = default(string), ResourceId portfolioId = default(ResourceId), ResourceId fundId = default(ResourceId), string lusidInstrumentId = default(string), ResourceId custodianAccountId = default(ResourceId), string currency = default(string), decimal claimAmount = default(decimal), string baseCurrency = default(string), decimal? baseAmountAtCreation = default(decimal?), decimal? baseOutstandingAtCreation = default(decimal?), DateTimeOffset tradeDate = default(DateTimeOffset), DateTimeOffset payDate = default(DateTimeOffset), string status = default(string), decimal received = default(decimal), decimal writtenOff = default(decimal), decimal outstanding = default(decimal), int ageInDays = default(int), List<string> instructionIds = default(List<string>), decimal held = default(decimal), decimal windfall = default(decimal), string taxMarket = default(string), DateTimeOffset? deadline = default(DateTimeOffset?), string noDeadlineReason = default(string), List<string> flags = default(List<string>), List<WithholdingTaxClaimPart> parts = default(List<WithholdingTaxClaimPart>), List<WithholdingTaxClaimFutureBooking> futureBookings = default(List<WithholdingTaxClaimFutureBooking>))
+        /// <param name="instructions">The receipts, write-offs and confirmations of held cash that name the claim, dated up to the effective datetime of the list, in date order. Each one shows what LUSID did with it. Empty when the claim has none. (required).</param>
+        public WithholdingTaxClaim(string claimId = default(string), ResourceId portfolioId = default(ResourceId), ResourceId fundId = default(ResourceId), string lusidInstrumentId = default(string), ResourceId custodianAccountId = default(ResourceId), string currency = default(string), decimal claimAmount = default(decimal), string baseCurrency = default(string), decimal? baseAmountAtCreation = default(decimal?), decimal? baseOutstandingAtCreation = default(decimal?), DateTimeOffset tradeDate = default(DateTimeOffset), DateTimeOffset payDate = default(DateTimeOffset), string status = default(string), decimal received = default(decimal), decimal writtenOff = default(decimal), decimal outstanding = default(decimal), int ageInDays = default(int), List<string> instructionIds = default(List<string>), decimal held = default(decimal), decimal windfall = default(decimal), string taxMarket = default(string), DateTimeOffset? deadline = default(DateTimeOffset?), string noDeadlineReason = default(string), List<string> flags = default(List<string>), List<WithholdingTaxClaimPart> parts = default(List<WithholdingTaxClaimPart>), List<WithholdingTaxClaimFutureBooking> futureBookings = default(List<WithholdingTaxClaimFutureBooking>), List<WithholdingTaxClaimInstruction> instructions = default(List<WithholdingTaxClaimInstruction>))
         {
             // to ensure "claimId" is required (not null)
             if (claimId == null)
@@ -125,6 +126,12 @@ namespace Lusid.Sdk.Model
                 throw new ArgumentNullException("futureBookings is a required property for WithholdingTaxClaim and cannot be null");
             }
             this.FutureBookings = futureBookings;
+            // to ensure "instructions" is required (not null)
+            if (instructions == null)
+            {
+                throw new ArgumentNullException("instructions is a required property for WithholdingTaxClaim and cannot be null");
+            }
+            this.Instructions = instructions;
             this.FundId = fundId;
             this.CustodianAccountId = custodianAccountId;
             this.BaseAmountAtCreation = baseAmountAtCreation;
@@ -317,6 +324,13 @@ namespace Lusid.Sdk.Model
         public List<WithholdingTaxClaimFutureBooking> FutureBookings { get; set; }
 
         /// <summary>
+        /// The receipts, write-offs and confirmations of held cash that name the claim, dated up to the effective datetime of the list, in date order. Each one shows what LUSID did with it. Empty when the claim has none.
+        /// </summary>
+        /// <value>The receipts, write-offs and confirmations of held cash that name the claim, dated up to the effective datetime of the list, in date order. Each one shows what LUSID did with it. Empty when the claim has none.</value>
+        [DataMember(Name = "instructions", IsRequired = true, EmitDefaultValue = true)]
+        public List<WithholdingTaxClaimInstruction> Instructions { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -350,6 +364,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Flags: ").Append(Flags).Append("\n");
             sb.Append("  Parts: ").Append(Parts).Append("\n");
             sb.Append("  FutureBookings: ").Append(FutureBookings).Append("\n");
+            sb.Append("  Instructions: ").Append(Instructions).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -511,6 +526,12 @@ namespace Lusid.Sdk.Model
                     this.FutureBookings != null &&
                     input.FutureBookings != null &&
                     this.FutureBookings.SequenceEqual(input.FutureBookings)
+                ) && 
+                (
+                    this.Instructions == input.Instructions ||
+                    this.Instructions != null &&
+                    input.Instructions != null &&
+                    this.Instructions.SequenceEqual(input.Instructions)
                 );
         }
 
@@ -605,6 +626,10 @@ namespace Lusid.Sdk.Model
                 if (this.FutureBookings != null)
                 {
                     hashCode = (hashCode * 59) + this.FutureBookings.GetHashCode();
+                }
+                if (this.Instructions != null)
+                {
+                    hashCode = (hashCode * 59) + this.Instructions.GetHashCode();
                 }
                 return hashCode;
             }

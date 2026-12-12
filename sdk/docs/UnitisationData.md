@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **SharesInIssue** | **decimal** | The number of shares in issue at a valuation point. | 
-**UnitPrice** | **decimal** | The price of one unit of the share class at a valuation point. | 
+**UnitPrice** | **decimal?** | The price of one unit of the share class at a valuation point. May be absent: a share class with no units in issue has no unit price. | [optional] 
 **NetDealingUnits** | **decimal** | The net dealing in units for the share class at a valuation point. This could be the sum of negative redemptions (in units) and positive subscriptions (in units). | 
 **BidPrice** | **decimal?** | The price of one unit of the share class on the bid side at a valuation point: the class&#39;s NAV with the fund&#39;s holdings marked at their bid prices. Equal to the unit price when the fund is struck on the bid. Absent when a holding&#39;s bid could not be priced. | [optional] 
 **OfferPrice** | **decimal?** | The price of one unit of the share class on the offer side at a valuation point: the class&#39;s NAV with the fund&#39;s holdings marked at their ask prices. Equal to the unit price when the fund is struck on the ask. Absent when a holding&#39;s ask could not be priced. | [optional] 
@@ -16,7 +16,6 @@ Name | Type | Description | Notes
 using Lusid.Sdk.Model;
 using System;
 decimal sharesInIssue = "sharesInIssue";
-decimal unitPrice = "unitPrice";
 decimal netDealingUnits = "netDealingUnits";
 
 
