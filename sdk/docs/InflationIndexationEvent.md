@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **IndexRatioAfter** | **decimal** | The bond&#39;s un-floored inflation index ratio on the event date. | 
 **IndexRatioBefore** | **decimal** | The bond&#39;s un-floored inflation index ratio on the day before the event date. | 
 **IndexedFaceChangePerUnit** | **decimal** | The day&#39;s change in indexed face per unit: the un-indexed face per unit multiplied by  (index ratio after minus index ratio before). | 
+**SettlementDate** | **DateTimeOffset?** | The date the indexation settles. LUSID sets it on the events it generates when the recipe&#39;s bond lookup pricer  reads the index ratio a number of business days after the valuation date  (InflationIndexRatioBusinessDayOffset): it is then the date whose ratio the event books. When not set, the  indexation settles on the event date. An upserted event may give it with any offset; it is normalised to UTC  when stored. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -26,7 +27,8 @@ InflationIndexationEvent inflationIndexationEventInstance = new InflationIndexat
     eventDate: eventDate,
     indexRatioAfter: indexRatioAfter,
     indexRatioBefore: indexRatioBefore,
-    indexedFaceChangePerUnit: indexedFaceChangePerUnit);
+    indexedFaceChangePerUnit: indexedFaceChangePerUnit,
+    settlementDate: settlementDate);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

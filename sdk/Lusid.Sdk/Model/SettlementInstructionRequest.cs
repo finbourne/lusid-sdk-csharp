@@ -36,20 +36,20 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="SettlementInstructionRequest" /> class.
         /// </summary>
-        /// <param name="settlementInstructionId">settlementInstructionId (required).</param>
-        /// <param name="transactionId">transactionId (required).</param>
-        /// <param name="settlementCategory">Available values: StockSettlement, CashSettlement, DeferredCashReceipt. (required).</param>
-        /// <param name="instructionType">Available values: Complete, CancelAutomatic, Partial..</param>
-        /// <param name="instrumentIdentifiers">instrumentIdentifiers (required).</param>
-        /// <param name="contractualSettlementDate">contractualSettlementDate.</param>
-        /// <param name="actualSettlementDate">actualSettlementDate (required).</param>
-        /// <param name="units">units (required).</param>
-        /// <param name="subHoldingKeyOverrides">subHoldingKeyOverrides.</param>
+        /// <param name="settlementInstructionId">The instruction identifier. Unique within the portfolio. (required).</param>
+        /// <param name="transactionId">The ID for the transaction being instructed. (required).</param>
+        /// <param name="settlementCategory">A category representing the set of movement types that this instruction applies to. Available values: StockSettlement, CashSettlement, DeferredCashReceipt. (required).</param>
+        /// <param name="instructionType">The type of instruction which can be Complete or CancelAutomatic. Complete means that the instruction is intended to completely settle a settlement bucket. CancelAutomatic means that it is intended to cancel Automatic settlement. Available values: Complete, CancelAutomatic, Partial..</param>
+        /// <param name="instrumentIdentifiers">A set of instrument identifiers that can resolve the settlement instruction to a unique instrument. (required).</param>
+        /// <param name="contractualSettlementDate">The contractual settlement date. Used to match the instruction to the correct settlement bucket. Required when the portfolio&#39;s settlement method for the instruction&#39;s settlement category is Automatic, or when that category has an override settlement method, whatever value the override returns and whatever the transaction type. An instruction without the date is then refused. The date can be left out only when the settlement method for the category is Instructed and the category has no override settlement method. An instruction of type CancelAutomatic always needs the date, and it must equal the actual settlement date. A date that differs from the transaction&#39;s settlement date is accepted, but the instruction then does not match the settlement bucket and does not settle it..</param>
+        /// <param name="actualSettlementDate">The date that settlement takes place. (required).</param>
+        /// <param name="units">The number of units for the instruction. (required).</param>
+        /// <param name="subHoldingKeyOverrides">Allows one or more sub-holding keys to be overridden for any movement being settled by an instruction. Providing a key and value will set the sub-holding key to the specified value; Providing a key only will nullify the sub-holding key. Not referenced sub-holding keys will not be impacted. .</param>
         /// <param name="custodianAccountOverride">custodianAccountOverride.</param>
-        /// <param name="instructionToPortfolioRate">instructionToPortfolioRate.</param>
+        /// <param name="instructionToPortfolioRate">The exchange rate between the Settlement Instruction and Portfolio..</param>
         /// <param name="settlementInLieu">settlementInLieu.</param>
-        /// <param name="properties">properties.</param>
-        /// <param name="applyTolerance">applyTolerance.</param>
+        /// <param name="properties">A list of unique settlement instruction properties and associated values to store for the instruction. Each property must be from the &#39;SettlementInstruction&#39; domain..</param>
+        /// <param name="applyTolerance">Whether the portfolio&#39;s settlement tolerance may be applied to this instruction. If not provided, a new instruction defaults to true and an existing instruction keeps its current value..</param>
         public SettlementInstructionRequest(string settlementInstructionId = default(string), string transactionId = default(string), string settlementCategory = default(string), string instructionType = default(string), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), DateTimeOffset? contractualSettlementDate = default(DateTimeOffset?), DateTimeOffset actualSettlementDate = default(DateTimeOffset), decimal units = default(decimal), Dictionary<string, PerpetualProperty> subHoldingKeyOverrides = default(Dictionary<string, PerpetualProperty>), ResourceId custodianAccountOverride = default(ResourceId), decimal? instructionToPortfolioRate = default(decimal?), SettlementInLieu settlementInLieu = default(SettlementInLieu), List<PerpetualProperty> properties = default(List<PerpetualProperty>), bool? applyTolerance = default(bool?))
         {
             // to ensure "settlementInstructionId" is required (not null)
@@ -89,58 +89,65 @@ namespace Lusid.Sdk.Model
         }
 
         /// <summary>
-        /// Gets or Sets SettlementInstructionId
+        /// The instruction identifier. Unique within the portfolio.
         /// </summary>
+        /// <value>The instruction identifier. Unique within the portfolio.</value>
         [DataMember(Name = "settlementInstructionId", IsRequired = true, EmitDefaultValue = true)]
         public string SettlementInstructionId { get; set; }
 
         /// <summary>
-        /// Gets or Sets TransactionId
+        /// The ID for the transaction being instructed.
         /// </summary>
+        /// <value>The ID for the transaction being instructed.</value>
         [DataMember(Name = "transactionId", IsRequired = true, EmitDefaultValue = true)]
         public string TransactionId { get; set; }
 
         /// <summary>
-        /// Available values: StockSettlement, CashSettlement, DeferredCashReceipt.
+        /// A category representing the set of movement types that this instruction applies to. Available values: StockSettlement, CashSettlement, DeferredCashReceipt.
         /// </summary>
-        /// <value>Available values: StockSettlement, CashSettlement, DeferredCashReceipt.</value>
+        /// <value>A category representing the set of movement types that this instruction applies to. Available values: StockSettlement, CashSettlement, DeferredCashReceipt.</value>
         [DataMember(Name = "settlementCategory", IsRequired = true, EmitDefaultValue = true)]
         public string SettlementCategory { get; set; }
 
         /// <summary>
-        /// Available values: Complete, CancelAutomatic, Partial.
+        /// The type of instruction which can be Complete or CancelAutomatic. Complete means that the instruction is intended to completely settle a settlement bucket. CancelAutomatic means that it is intended to cancel Automatic settlement. Available values: Complete, CancelAutomatic, Partial.
         /// </summary>
-        /// <value>Available values: Complete, CancelAutomatic, Partial.</value>
+        /// <value>The type of instruction which can be Complete or CancelAutomatic. Complete means that the instruction is intended to completely settle a settlement bucket. CancelAutomatic means that it is intended to cancel Automatic settlement. Available values: Complete, CancelAutomatic, Partial.</value>
         [DataMember(Name = "instructionType", EmitDefaultValue = true)]
         public string InstructionType { get; set; }
 
         /// <summary>
-        /// Gets or Sets InstrumentIdentifiers
+        /// A set of instrument identifiers that can resolve the settlement instruction to a unique instrument.
         /// </summary>
+        /// <value>A set of instrument identifiers that can resolve the settlement instruction to a unique instrument.</value>
         [DataMember(Name = "instrumentIdentifiers", IsRequired = true, EmitDefaultValue = true)]
         public Dictionary<string, string> InstrumentIdentifiers { get; set; }
 
         /// <summary>
-        /// Gets or Sets ContractualSettlementDate
+        /// The contractual settlement date. Used to match the instruction to the correct settlement bucket. Required when the portfolio&#39;s settlement method for the instruction&#39;s settlement category is Automatic, or when that category has an override settlement method, whatever value the override returns and whatever the transaction type. An instruction without the date is then refused. The date can be left out only when the settlement method for the category is Instructed and the category has no override settlement method. An instruction of type CancelAutomatic always needs the date, and it must equal the actual settlement date. A date that differs from the transaction&#39;s settlement date is accepted, but the instruction then does not match the settlement bucket and does not settle it.
         /// </summary>
+        /// <value>The contractual settlement date. Used to match the instruction to the correct settlement bucket. Required when the portfolio&#39;s settlement method for the instruction&#39;s settlement category is Automatic, or when that category has an override settlement method, whatever value the override returns and whatever the transaction type. An instruction without the date is then refused. The date can be left out only when the settlement method for the category is Instructed and the category has no override settlement method. An instruction of type CancelAutomatic always needs the date, and it must equal the actual settlement date. A date that differs from the transaction&#39;s settlement date is accepted, but the instruction then does not match the settlement bucket and does not settle it.</value>
         [DataMember(Name = "contractualSettlementDate", EmitDefaultValue = true)]
         public DateTimeOffset? ContractualSettlementDate { get; set; }
 
         /// <summary>
-        /// Gets or Sets ActualSettlementDate
+        /// The date that settlement takes place.
         /// </summary>
+        /// <value>The date that settlement takes place.</value>
         [DataMember(Name = "actualSettlementDate", IsRequired = true, EmitDefaultValue = true)]
         public DateTimeOffset ActualSettlementDate { get; set; }
 
         /// <summary>
-        /// Gets or Sets Units
+        /// The number of units for the instruction.
         /// </summary>
+        /// <value>The number of units for the instruction.</value>
         [DataMember(Name = "units", IsRequired = true, EmitDefaultValue = true)]
         public decimal Units { get; set; }
 
         /// <summary>
-        /// Gets or Sets SubHoldingKeyOverrides
+        /// Allows one or more sub-holding keys to be overridden for any movement being settled by an instruction. Providing a key and value will set the sub-holding key to the specified value; Providing a key only will nullify the sub-holding key. Not referenced sub-holding keys will not be impacted. 
         /// </summary>
+        /// <value>Allows one or more sub-holding keys to be overridden for any movement being settled by an instruction. Providing a key and value will set the sub-holding key to the specified value; Providing a key only will nullify the sub-holding key. Not referenced sub-holding keys will not be impacted. </value>
         [DataMember(Name = "subHoldingKeyOverrides", EmitDefaultValue = true)]
         public Dictionary<string, PerpetualProperty> SubHoldingKeyOverrides { get; set; }
 
@@ -151,8 +158,9 @@ namespace Lusid.Sdk.Model
         public ResourceId CustodianAccountOverride { get; set; }
 
         /// <summary>
-        /// Gets or Sets InstructionToPortfolioRate
+        /// The exchange rate between the Settlement Instruction and Portfolio.
         /// </summary>
+        /// <value>The exchange rate between the Settlement Instruction and Portfolio.</value>
         [DataMember(Name = "instructionToPortfolioRate", EmitDefaultValue = true)]
         public decimal? InstructionToPortfolioRate { get; set; }
 
@@ -163,14 +171,16 @@ namespace Lusid.Sdk.Model
         public SettlementInLieu SettlementInLieu { get; set; }
 
         /// <summary>
-        /// Gets or Sets Properties
+        /// A list of unique settlement instruction properties and associated values to store for the instruction. Each property must be from the &#39;SettlementInstruction&#39; domain.
         /// </summary>
+        /// <value>A list of unique settlement instruction properties and associated values to store for the instruction. Each property must be from the &#39;SettlementInstruction&#39; domain.</value>
         [DataMember(Name = "properties", EmitDefaultValue = true)]
         public List<PerpetualProperty> Properties { get; set; }
 
         /// <summary>
-        /// Gets or Sets ApplyTolerance
+        /// Whether the portfolio&#39;s settlement tolerance may be applied to this instruction. If not provided, a new instruction defaults to true and an existing instruction keeps its current value.
         /// </summary>
+        /// <value>Whether the portfolio&#39;s settlement tolerance may be applied to this instruction. If not provided, a new instruction defaults to true and an existing instruction keeps its current value.</value>
         [DataMember(Name = "applyTolerance", EmitDefaultValue = true)]
         public bool? ApplyTolerance { get; set; }
 

@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **HoldingsAsAtOverride** | **DateTimeOffset?** | The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt. | [optional] 
 **ValuationsAsAtOverride** | **DateTimeOffset?** | The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt. | [optional] 
 **DateOfLastPcaScan** | **DateTimeOffset?** | The last date a PCA scan was conducted for a Valuation Point | [optional] 
-**ApplyDeemedDisposals** | [**List&lt;ResourceId&gt;**](ResourceId.md) | The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none. | [optional] 
+**ApplyDeemedDisposals** | [**List&lt;DeemedDisposalSelection&gt;**](DeemedDisposalSelection.md) | The deemed disposal definitions the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none. | [optional] 
 **Properties** | [**Dictionary&lt;string, Property&gt;**](Property.md) | The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain. | [optional] 
 **VarVersion** | [**ModelVersion**](ModelVersion.md) |  | 
 
@@ -22,7 +22,7 @@ using System;
 string variant = "example variant";
 string displayName = "displayName";
 string description = "example description";
-List<ResourceId> applyDeemedDisposals = new List<ResourceId>();
+List<DeemedDisposalSelection> applyDeemedDisposals = new List<DeemedDisposalSelection>();
 Dictionary<string, Property> properties = new Dictionary<string, Property>();
 ModelVersion varVersion = new ModelVersion();
 

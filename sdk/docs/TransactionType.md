@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **Properties** | [**Dictionary&lt;string, PerpetualProperty&gt;**](PerpetualProperty.md) | Properties attached to the transaction type | [optional] 
 **Calculations** | [**List&lt;TransactionTypeCalculation&gt;**](TransactionTypeCalculation.md) | Calculations to be performed for the transaction type | [optional] 
 **Scope** | **string** | The scope in which the transaction type exists. | [optional] 
+**Metadata** | **Dictionary&lt;string, List&lt;ResponseMetaData&gt;&gt;** | Contains warnings related to the transaction type as saved, such as a copy of a platform transaction type whose movement lacks an option the platform&#39;s type now carries. | [optional] 
 **Links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] 
 
 ```csharp
@@ -20,6 +21,7 @@ List<TransactionTypeMovement> movements = new List<TransactionTypeMovement>();
 Dictionary<string, PerpetualProperty> properties = new Dictionary<string, PerpetualProperty>();
 List<TransactionTypeCalculation> calculations = new List<TransactionTypeCalculation>();
 string scope = "example scope";
+Dictionary<string, List<ResponseMetaData>> metadata = new Dictionary<string, List<ResponseMetaData>>();
 List<Link> links = new List<Link>();
 
 TransactionType transactionTypeInstance = new TransactionType(
@@ -28,6 +30,7 @@ TransactionType transactionTypeInstance = new TransactionType(
     properties: properties,
     calculations: calculations,
     scope: scope,
+    metadata: metadata,
     links: links);
 ```
 

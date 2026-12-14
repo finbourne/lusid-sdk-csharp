@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **ValuationsAsAtOverride** | **DateTimeOffset?** | The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt. | [optional] 
 **UpdateInclusionDateNavAdjustments** | **bool** | Defaults to false. Set to true if you have the required licence and want the InclusionDate property values to be used to determine whether items should be automatically included in the post close activities. | [optional] 
 **BucketSetSeeds** | [**List&lt;BucketSetSeedRequest&gt;**](BucketSetSeedRequest.md) | Defaults to null. The closing balances to seed for bucket sets at this estimate valuation point, at most one per bucket set. While the valuation point is an estimate, each seeded bucket set&#39;s flow bucket values are its seed; finalising the valuation point stores them, and the next valuation point opens from them. A bucket set can only be seeded when the previous final valuation point has no values for it. The seed is trusted input: it is not reconciled to the share class NAVs. | [optional] 
-**ApplyDeemedDisposals** | [**List&lt;ResourceId&gt;**](ResourceId.md) | Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. Each estimate variant carries its own selection. | [optional] 
+**ApplyDeemedDisposals** | [**List&lt;DeemedDisposalSelection&gt;**](DeemedDisposalSelection.md) | Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. Each may carry a mode, &#39;Recalculate&#39; or &#39;Fixed&#39;; one given without a mode is &#39;Recalculate&#39;. Each estimate variant carries its own selection. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -29,7 +29,7 @@ Dictionary<string, Property> properties = new Dictionary<string, Property>();
 bool applyClearDown = //"True";
 bool updateInclusionDateNavAdjustments = //"True";
 List<BucketSetSeedRequest> bucketSetSeeds = new List<BucketSetSeedRequest>();
-List<ResourceId> applyDeemedDisposals = new List<ResourceId>();
+List<DeemedDisposalSelection> applyDeemedDisposals = new List<DeemedDisposalSelection>();
 
 CreateValuationPointRequest createValuationPointRequestInstance = new CreateValuationPointRequest(
     valuationPointCode: valuationPointCode,

@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **FundTerms** | [**FundTerms**](FundTerms.md) |  | [optional] 
 **Closings** | [**List&lt;FundClosing&gt;**](FundClosing.md) | The register of fund closings (first close, subsequent closes, final close) for partnership funds using this configuration. | [optional] 
 **SplitMappings** | [**List&lt;SplitMapping&gt;**](SplitMapping.md) | How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split. | [optional] 
+**BucketSetMappings** | **Dictionary&lt;string, string&gt;** | Maps a usage that LUSID knows, for example UKCorporationTax, to the code of the bucket set on this FundConfiguration that serves it. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -42,6 +43,7 @@ FundTerms? fundTerms = new FundTerms();
 
 List<FundClosing> closings = new List<FundClosing>();
 List<SplitMapping> splitMappings = new List<SplitMapping>();
+Dictionary<string, string> bucketSetMappings = new Dictionary<string, string>();
 
 FundConfigurationRequest fundConfigurationRequestInstance = new FundConfigurationRequest(
     code: code,
@@ -58,7 +60,8 @@ FundConfigurationRequest fundConfigurationRequestInstance = new FundConfiguratio
     partnershipAccounting: partnershipAccounting,
     fundTerms: fundTerms,
     closings: closings,
-    splitMappings: splitMappings);
+    splitMappings: splitMappings,
+    bucketSetMappings: bucketSetMappings);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

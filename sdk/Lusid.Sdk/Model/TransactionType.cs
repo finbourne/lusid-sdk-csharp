@@ -41,8 +41,9 @@ namespace Lusid.Sdk.Model
         /// <param name="properties">Properties attached to the transaction type.</param>
         /// <param name="calculations">Calculations to be performed for the transaction type.</param>
         /// <param name="scope">The scope in which the transaction type exists..</param>
+        /// <param name="metadata">Contains warnings related to the transaction type as saved, such as a copy of a platform transaction type whose movement lacks an option the platform&#39;s type now carries..</param>
         /// <param name="links">links.</param>
-        public TransactionType(List<TransactionTypeAlias> aliases = default(List<TransactionTypeAlias>), List<TransactionTypeMovement> movements = default(List<TransactionTypeMovement>), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), List<TransactionTypeCalculation> calculations = default(List<TransactionTypeCalculation>), string scope = default(string), List<Link> links = default(List<Link>))
+        public TransactionType(List<TransactionTypeAlias> aliases = default(List<TransactionTypeAlias>), List<TransactionTypeMovement> movements = default(List<TransactionTypeMovement>), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), List<TransactionTypeCalculation> calculations = default(List<TransactionTypeCalculation>), string scope = default(string), Dictionary<string, List<ResponseMetaData>> metadata = default(Dictionary<string, List<ResponseMetaData>>), List<Link> links = default(List<Link>))
         {
             // to ensure "aliases" is required (not null)
             if (aliases == null)
@@ -59,6 +60,7 @@ namespace Lusid.Sdk.Model
             this.Properties = properties;
             this.Calculations = calculations;
             this.Scope = scope;
+            this.Metadata = metadata;
             this.Links = links;
         }
 
@@ -98,6 +100,13 @@ namespace Lusid.Sdk.Model
         public string Scope { get; set; }
 
         /// <summary>
+        /// Contains warnings related to the transaction type as saved, such as a copy of a platform transaction type whose movement lacks an option the platform&#39;s type now carries.
+        /// </summary>
+        /// <value>Contains warnings related to the transaction type as saved, such as a copy of a platform transaction type whose movement lacks an option the platform&#39;s type now carries.</value>
+        [DataMember(Name = "metadata", EmitDefaultValue = true)]
+        public Dictionary<string, List<ResponseMetaData>> Metadata { get; set; }
+
+        /// <summary>
         /// Gets or Sets Links
         /// </summary>
         [DataMember(Name = "links", EmitDefaultValue = true)]
@@ -116,6 +125,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Properties: ").Append(Properties).Append("\n");
             sb.Append("  Calculations: ").Append(Calculations).Append("\n");
             sb.Append("  Scope: ").Append(Scope).Append("\n");
+            sb.Append("  Metadata: ").Append(Metadata).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -182,6 +192,12 @@ namespace Lusid.Sdk.Model
                     this.Scope.Equals(input.Scope))
                 ) && 
                 (
+                    this.Metadata == input.Metadata ||
+                    this.Metadata != null &&
+                    input.Metadata != null &&
+                    this.Metadata.SequenceEqual(input.Metadata)
+                ) && 
+                (
                     this.Links == input.Links ||
                     this.Links != null &&
                     input.Links != null &&
@@ -217,6 +233,10 @@ namespace Lusid.Sdk.Model
                 if (this.Scope != null)
                 {
                     hashCode = (hashCode * 59) + this.Scope.GetHashCode();
+                }
+                if (this.Metadata != null)
+                {
+                    hashCode = (hashCode * 59) + this.Metadata.GetHashCode();
                 }
                 if (this.Links != null)
                 {

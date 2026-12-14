@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **HoldingsAsAtOverride** | **DateTimeOffset?** | The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt. | [optional] 
 **ValuationsAsAtOverride** | **DateTimeOffset?** | The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt. | [optional] 
 **UpdateInclusionDateNavAdjustments** | **bool** | Defaults to false. Set to true if you have the required licence and want the InclusionDate property values to be used to determine whether items should be automatically included in the post close activities. | [optional] 
-**ApplyDeemedDisposals** | [**List&lt;ResourceId&gt;**](ResourceId.md) | Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. | [optional] 
+**ApplyDeemedDisposals** | [**List&lt;DeemedDisposalSelection&gt;**](DeemedDisposalSelection.md) | Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. Each may carry a mode, &#39;Recalculate&#39; or &#39;Fixed&#39;; one given without a mode is &#39;Recalculate&#39;. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -27,7 +27,7 @@ string name = "example name";
 Dictionary<string, Property> properties = new Dictionary<string, Property>();
 bool applyClearDown = //"True";
 bool updateInclusionDateNavAdjustments = //"True";
-List<ResourceId> applyDeemedDisposals = new List<ResourceId>();
+List<DeemedDisposalSelection> applyDeemedDisposals = new List<DeemedDisposalSelection>();
 
 UpsertValuationPointRequest upsertValuationPointRequestInstance = new UpsertValuationPointRequest(
     diaryEntryCode: diaryEntryCode,

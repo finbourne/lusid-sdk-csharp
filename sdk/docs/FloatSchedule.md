@@ -28,6 +28,7 @@ Name | Type | Description | Notes
 **CapRate** | **decimal?** | The maximum floating rate which a cashflow can accrue. | [optional] 
 **FloorRate** | **decimal?** | The minimum floating rate which a cashflow can accrue. | [optional] 
 **ScheduleId** | **string** | Optional: identifier for the Schedule. This is only used for Schedules on FlexibleDeposit instruments where the list of Schedules  on the instrument definition can be modified by upsert of a DepositRollEvent. | [optional] 
+**CouponDayCountSource** | **string** | Optional. The day count the coupon amount is calculated on. Supported values are:  Index &#x3D; the day count of the index conventions. This is the default.  Flow &#x3D; the day count of the flow conventions, the one the accrued interest is calculated on.  The day count of the index conventions governs fixing, forward projection and compounding whichever is chosen. Available values: Index, Flow. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -50,6 +51,7 @@ Compounding? compounding = new Compounding();
 string resetConvention = "example resetConvention";
 bool useAnnualisedDirectRates = //"True";
 string scheduleId = "example scheduleId";
+string couponDayCountSource = "example couponDayCountSource";
 
 FloatSchedule floatScheduleInstance = new FloatSchedule(
     startDate: startDate,
@@ -73,7 +75,8 @@ FloatSchedule floatScheduleInstance = new FloatSchedule(
     useAnnualisedDirectRates: useAnnualisedDirectRates,
     capRate: capRate,
     floorRate: floorRate,
-    scheduleId: scheduleId);
+    scheduleId: scheduleId,
+    couponDayCountSource: couponDayCountSource);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

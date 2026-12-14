@@ -51,9 +51,9 @@ namespace Lusid.Sdk.Model
         /// <param name="varVersion">varVersion.</param>
         /// <param name="stagedModifications">stagedModifications.</param>
         /// <param name="bucketSetSeeds">The bucket set seeds set on this variant of the Valuation Point. Null when it has none..</param>
-        /// <param name="applyDeemedDisposals">The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none..</param>
+        /// <param name="applyDeemedDisposals">The deemed disposal definitions this variant of the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none..</param>
         /// <param name="links">links.</param>
-        public ValuationPoint(string href = default(string), string valuationPointCode = default(string), string variant = default(string), string name = default(string), string status = default(string), bool applyClearDown = default(bool), DateTimeOffset effectiveAt = default(DateTimeOffset), DateTimeOffset queryAsAt = default(DateTimeOffset), DateTimeOffset holdingsAsAt = default(DateTimeOffset), DateTimeOffset valuationAsAt = default(DateTimeOffset), PreviousValuationPoint previous = default(PreviousValuationPoint), Dictionary<string, Property> properties = default(Dictionary<string, Property>), ModelVersion varVersion = default(ModelVersion), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo), List<BucketSetSeed> bucketSetSeeds = default(List<BucketSetSeed>), List<ResourceId> applyDeemedDisposals = default(List<ResourceId>), List<Link> links = default(List<Link>))
+        public ValuationPoint(string href = default(string), string valuationPointCode = default(string), string variant = default(string), string name = default(string), string status = default(string), bool applyClearDown = default(bool), DateTimeOffset effectiveAt = default(DateTimeOffset), DateTimeOffset queryAsAt = default(DateTimeOffset), DateTimeOffset holdingsAsAt = default(DateTimeOffset), DateTimeOffset valuationAsAt = default(DateTimeOffset), PreviousValuationPoint previous = default(PreviousValuationPoint), Dictionary<string, Property> properties = default(Dictionary<string, Property>), ModelVersion varVersion = default(ModelVersion), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo), List<BucketSetSeed> bucketSetSeeds = default(List<BucketSetSeed>), List<DeemedDisposalSelection> applyDeemedDisposals = default(List<DeemedDisposalSelection>), List<Link> links = default(List<Link>))
         {
             // to ensure "status" is required (not null)
             if (status == null)
@@ -182,11 +182,11 @@ namespace Lusid.Sdk.Model
         public List<BucketSetSeed> BucketSetSeeds { get; set; }
 
         /// <summary>
-        /// The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.
+        /// The deemed disposal definitions this variant of the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none.
         /// </summary>
-        /// <value>The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.</value>
+        /// <value>The deemed disposal definitions this variant of the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none.</value>
         [DataMember(Name = "applyDeemedDisposals", EmitDefaultValue = true)]
-        public List<ResourceId> ApplyDeemedDisposals { get; set; }
+        public List<DeemedDisposalSelection> ApplyDeemedDisposals { get; set; }
 
         /// <summary>
         /// Gets or Sets Links

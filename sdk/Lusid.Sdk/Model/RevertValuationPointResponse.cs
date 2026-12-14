@@ -41,13 +41,13 @@ namespace Lusid.Sdk.Model
         /// <param name="navTypeCode">The navTypeCode of the Fund Calendar Entry. This is the code of the NAV type that this Calendar Entry is associated with..</param>
         /// <param name="status">The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Initialising, Unofficial. (required).</param>
         /// <param name="applyClearDown">Indicates whether a clear down was applied when the Valuation Point was created..</param>
-        /// <param name="applyDeemedDisposals">The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none..</param>
+        /// <param name="applyDeemedDisposals">The deemed disposal definitions this variant of the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none..</param>
         /// <param name="effectiveAt">The effective time of the Valuation Point. (required).</param>
         /// <param name="previous">previous.</param>
         /// <param name="variants">The variants of the Estimate Valuation Point. .</param>
         /// <param name="stagedModifications">stagedModifications.</param>
         /// <param name="links">links.</param>
-        public RevertValuationPointResponse(string href = default(string), string valuationPointCode = default(string), string navTypeCode = default(string), string status = default(string), bool applyClearDown = default(bool), List<ResourceId> applyDeemedDisposals = default(List<ResourceId>), DateTimeOffset effectiveAt = default(DateTimeOffset), PreviousValuationPoint previous = default(PreviousValuationPoint), List<EstimateVariant> variants = default(List<EstimateVariant>), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo), List<Link> links = default(List<Link>))
+        public RevertValuationPointResponse(string href = default(string), string valuationPointCode = default(string), string navTypeCode = default(string), string status = default(string), bool applyClearDown = default(bool), List<DeemedDisposalSelection> applyDeemedDisposals = default(List<DeemedDisposalSelection>), DateTimeOffset effectiveAt = default(DateTimeOffset), PreviousValuationPoint previous = default(PreviousValuationPoint), List<EstimateVariant> variants = default(List<EstimateVariant>), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo), List<Link> links = default(List<Link>))
         {
             // to ensure "status" is required (not null)
             if (status == null)
@@ -103,11 +103,11 @@ namespace Lusid.Sdk.Model
         public bool ApplyClearDown { get; set; }
 
         /// <summary>
-        /// The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.
+        /// The deemed disposal definitions this variant of the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none.
         /// </summary>
-        /// <value>The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.</value>
+        /// <value>The deemed disposal definitions this variant of the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none.</value>
         [DataMember(Name = "applyDeemedDisposals", EmitDefaultValue = true)]
-        public List<ResourceId> ApplyDeemedDisposals { get; set; }
+        public List<DeemedDisposalSelection> ApplyDeemedDisposals { get; set; }
 
         /// <summary>
         /// The effective time of the Valuation Point.

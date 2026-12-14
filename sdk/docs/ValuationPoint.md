@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **VarVersion** | [**ModelVersion**](ModelVersion.md) |  | [optional] 
 **StagedModifications** | [**StagedModificationsInfo**](StagedModificationsInfo.md) |  | [optional] 
 **BucketSetSeeds** | [**List&lt;BucketSetSeed&gt;**](BucketSetSeed.md) | The bucket set seeds set on this variant of the Valuation Point. Null when it has none. | [optional] 
-**ApplyDeemedDisposals** | [**List&lt;ResourceId&gt;**](ResourceId.md) | The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none. | [optional] 
+**ApplyDeemedDisposals** | [**List&lt;DeemedDisposalSelection&gt;**](DeemedDisposalSelection.md) | The deemed disposal definitions this variant of the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none. | [optional] 
 **Links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] 
 
 ```csharp
@@ -40,7 +40,7 @@ ModelVersion? varVersion = new ModelVersion();
 StagedModificationsInfo? stagedModifications = new StagedModificationsInfo();
 
 List<BucketSetSeed> bucketSetSeeds = new List<BucketSetSeed>();
-List<ResourceId> applyDeemedDisposals = new List<ResourceId>();
+List<DeemedDisposalSelection> applyDeemedDisposals = new List<DeemedDisposalSelection>();
 List<Link> links = new List<Link>();
 
 ValuationPoint valuationPointInstance = new ValuationPoint(

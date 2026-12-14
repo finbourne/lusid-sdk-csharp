@@ -43,8 +43,9 @@ namespace Lusid.Sdk.Model
         /// <param name="indexRatioAfter">The bond&#39;s un-floored inflation index ratio on the event date. (required).</param>
         /// <param name="indexRatioBefore">The bond&#39;s un-floored inflation index ratio on the day before the event date. (required).</param>
         /// <param name="indexedFaceChangePerUnit">The day&#39;s change in indexed face per unit: the un-indexed face per unit multiplied by  (index ratio after minus index ratio before). (required).</param>
+        /// <param name="settlementDate">The date the indexation settles. LUSID sets it on the events it generates when the recipe&#39;s bond lookup pricer  reads the index ratio a number of business days after the valuation date  (InflationIndexRatioBusinessDayOffset): it is then the date whose ratio the event books. When not set, the  indexation settles on the event date. An upserted event may give it with any offset; it is normalised to UTC  when stored..</param>
         /// <param name="instrumentEventType">The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent, FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent, MbsMaturityEvent. (required) (default to InstrumentEventTypeEnum.InflationIndexationEvent).</param>
-        public InflationIndexationEvent(string currency = default(string), DateTimeOffset eventDate = default(DateTimeOffset), decimal indexRatioAfter = default(decimal), decimal indexRatioBefore = default(decimal), decimal indexedFaceChangePerUnit = default(decimal), InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
+        public InflationIndexationEvent(string currency = default(string), DateTimeOffset eventDate = default(DateTimeOffset), decimal indexRatioAfter = default(decimal), decimal indexRatioBefore = default(decimal), decimal indexedFaceChangePerUnit = default(decimal), DateTimeOffset? settlementDate = default(DateTimeOffset?), InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
         {
             // to ensure "currency" is required (not null)
             if (currency == null)
@@ -56,6 +57,7 @@ namespace Lusid.Sdk.Model
             this.IndexRatioBefore = indexRatioBefore;
             this.IndexedFaceChangePerUnit = indexedFaceChangePerUnit;
             this.EventDate = eventDate;
+            this.SettlementDate = settlementDate;
         }
 
         /// <summary>
@@ -94,6 +96,13 @@ namespace Lusid.Sdk.Model
         public decimal IndexedFaceChangePerUnit { get; set; }
 
         /// <summary>
+        /// The date the indexation settles. LUSID sets it on the events it generates when the recipe&#39;s bond lookup pricer  reads the index ratio a number of business days after the valuation date  (InflationIndexRatioBusinessDayOffset): it is then the date whose ratio the event books. When not set, the  indexation settles on the event date. An upserted event may give it with any offset; it is normalised to UTC  when stored.
+        /// </summary>
+        /// <value>The date the indexation settles. LUSID sets it on the events it generates when the recipe&#39;s bond lookup pricer  reads the index ratio a number of business days after the valuation date  (InflationIndexRatioBusinessDayOffset): it is then the date whose ratio the event books. When not set, the  indexation settles on the event date. An upserted event may give it with any offset; it is normalised to UTC  when stored.</value>
+        [DataMember(Name = "settlementDate", EmitDefaultValue = true)]
+        public DateTimeOffset? SettlementDate { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -107,6 +116,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  IndexRatioAfter: ").Append(IndexRatioAfter).Append("\n");
             sb.Append("  IndexRatioBefore: ").Append(IndexRatioBefore).Append("\n");
             sb.Append("  IndexedFaceChangePerUnit: ").Append(IndexedFaceChangePerUnit).Append("\n");
+            sb.Append("  SettlementDate: ").Append(SettlementDate).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -163,6 +173,11 @@ namespace Lusid.Sdk.Model
                 (
                     this.IndexedFaceChangePerUnit == input.IndexedFaceChangePerUnit ||
                     this.IndexedFaceChangePerUnit.Equals(input.IndexedFaceChangePerUnit)
+                ) && base.Equals(input) && 
+                (
+                    this.SettlementDate == input.SettlementDate ||
+                    (this.SettlementDate != null &&
+                    this.SettlementDate.Equals(input.SettlementDate))
                 );
         }
 
@@ -186,6 +201,10 @@ namespace Lusid.Sdk.Model
                 hashCode = (hashCode * 59) + this.IndexRatioAfter.GetHashCode();
                 hashCode = (hashCode * 59) + this.IndexRatioBefore.GetHashCode();
                 hashCode = (hashCode * 59) + this.IndexedFaceChangePerUnit.GetHashCode();
+                if (this.SettlementDate != null)
+                {
+                    hashCode = (hashCode * 59) + this.SettlementDate.GetHashCode();
+                }
                 return hashCode;
             }
         }

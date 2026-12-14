@@ -23,7 +23,7 @@ using OpenAPIDateConverter = Lusid.Sdk.Client.OpenAPIDateConverter;
 namespace Lusid.Sdk.Model
 {
     /// <summary>
-    /// One item of a batch review request: applies review content to its targeted rec result(s). Exactly  one target, except FixAsGroup/ForceMatch which require two or more. A result id is unique within one  instance. Every item names the rec type of its targets, so a group decision covers results of one rec type  only.
+    /// One item of a batch review request: applies review content to its targeted rec result(s), the instance&#39;s own and  those it has adopted. Exactly one target, except FixAsGroup/ForceMatch which require two or more. A result id is  unique within one instance. Every item names the rec type of its targets, so a group decision covers results of one  rec type only.
     /// </summary>
     [DataContract(Name = "BatchReviewRecResultRequest")]
     public partial class BatchReviewRecResultRequest : IEquatable<BatchReviewRecResultRequest>, IValidatableObject
@@ -38,13 +38,14 @@ namespace Lusid.Sdk.Model
         /// </summary>
         /// <param name="instanceId">instanceId (required).</param>
         /// <param name="recType">The rec type whose results this item targets (e.g. Holding). Available values: Holding, CashHolding, Valuation, InputTransaction, OutputTransaction, SettlementActivity, External, Instrument, LegalEntity, Portfolio, CustomEntity, Person. (required).</param>
-        /// <param name="recResultIds">The rec results targeted by this batch item. Exactly one, except FixAsGroup/ForceMatch which require two or more. (required).</param>
+        /// <param name="recResultIds">The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more. (required).</param>
+        /// <param name="adoptedResults">Results of earlier instances that this item&#39;s instance has adopted, decided in this instance&#39;s result set. Optional. Each must have review.adoptedBy naming this item&#39;s instance and be of this item&#39;s rec type. FixAtSource, FixAsGroup and propagateUntil are refused on them..</param>
         /// <param name="decision">decision.</param>
         /// <param name="assignedUser">assignedUser.</param>
         /// <param name="assignedRole">assignedRole.</param>
         /// <param name="addCommentText">Optional comment text to add to each targeted result..</param>
         /// <param name="properties">Properties in the RecResult domain to set on each result. A property with a null value is deleted and omitted properties are left unchanged..</param>
-        public BatchReviewRecResultRequest(RecInstanceId instanceId = default(RecInstanceId), string recType = default(string), List<string> recResultIds = default(List<string>), RecResultDecisionUpdate decision = default(RecResultDecisionUpdate), RecResultAssignmentUpdate assignedUser = default(RecResultAssignmentUpdate), RecResultAssignmentUpdate assignedRole = default(RecResultAssignmentUpdate), string addCommentText = default(string), List<PerpetualProperty> properties = default(List<PerpetualProperty>))
+        public BatchReviewRecResultRequest(RecInstanceId instanceId = default(RecInstanceId), string recType = default(string), List<string> recResultIds = default(List<string>), List<BatchReviewAdoptedRecResult> adoptedResults = default(List<BatchReviewAdoptedRecResult>), RecResultDecisionUpdate decision = default(RecResultDecisionUpdate), RecResultAssignmentUpdate assignedUser = default(RecResultAssignmentUpdate), RecResultAssignmentUpdate assignedRole = default(RecResultAssignmentUpdate), string addCommentText = default(string), List<PerpetualProperty> properties = default(List<PerpetualProperty>))
         {
             // to ensure "instanceId" is required (not null)
             if (instanceId == null)
@@ -64,6 +65,7 @@ namespace Lusid.Sdk.Model
                 throw new ArgumentNullException("recResultIds is a required property for BatchReviewRecResultRequest and cannot be null");
             }
             this.RecResultIds = recResultIds;
+            this.AdoptedResults = adoptedResults;
             this.Decision = decision;
             this.AssignedUser = assignedUser;
             this.AssignedRole = assignedRole;
@@ -85,11 +87,18 @@ namespace Lusid.Sdk.Model
         public string RecType { get; set; }
 
         /// <summary>
-        /// The rec results targeted by this batch item. Exactly one, except FixAsGroup/ForceMatch which require two or more.
+        /// The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more.
         /// </summary>
-        /// <value>The rec results targeted by this batch item. Exactly one, except FixAsGroup/ForceMatch which require two or more.</value>
+        /// <value>The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more.</value>
         [DataMember(Name = "recResultIds", IsRequired = true, EmitDefaultValue = true)]
         public List<string> RecResultIds { get; set; }
+
+        /// <summary>
+        /// Results of earlier instances that this item&#39;s instance has adopted, decided in this instance&#39;s result set. Optional. Each must have review.adoptedBy naming this item&#39;s instance and be of this item&#39;s rec type. FixAtSource, FixAsGroup and propagateUntil are refused on them.
+        /// </summary>
+        /// <value>Results of earlier instances that this item&#39;s instance has adopted, decided in this instance&#39;s result set. Optional. Each must have review.adoptedBy naming this item&#39;s instance and be of this item&#39;s rec type. FixAtSource, FixAsGroup and propagateUntil are refused on them.</value>
+        [DataMember(Name = "adoptedResults", EmitDefaultValue = true)]
+        public List<BatchReviewAdoptedRecResult> AdoptedResults { get; set; }
 
         /// <summary>
         /// Gets or Sets Decision
@@ -134,6 +143,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  InstanceId: ").Append(InstanceId).Append("\n");
             sb.Append("  RecType: ").Append(RecType).Append("\n");
             sb.Append("  RecResultIds: ").Append(RecResultIds).Append("\n");
+            sb.Append("  AdoptedResults: ").Append(AdoptedResults).Append("\n");
             sb.Append("  Decision: ").Append(Decision).Append("\n");
             sb.Append("  AssignedUser: ").Append(AssignedUser).Append("\n");
             sb.Append("  AssignedRole: ").Append(AssignedRole).Append("\n");
@@ -191,6 +201,12 @@ namespace Lusid.Sdk.Model
                     this.RecResultIds.SequenceEqual(input.RecResultIds)
                 ) && 
                 (
+                    this.AdoptedResults == input.AdoptedResults ||
+                    this.AdoptedResults != null &&
+                    input.AdoptedResults != null &&
+                    this.AdoptedResults.SequenceEqual(input.AdoptedResults)
+                ) && 
+                (
                     this.Decision == input.Decision ||
                     (this.Decision != null &&
                     this.Decision.Equals(input.Decision))
@@ -238,6 +254,10 @@ namespace Lusid.Sdk.Model
                 if (this.RecResultIds != null)
                 {
                     hashCode = (hashCode * 59) + this.RecResultIds.GetHashCode();
+                }
+                if (this.AdoptedResults != null)
+                {
+                    hashCode = (hashCode * 59) + this.AdoptedResults.GetHashCode();
                 }
                 if (this.Decision != null)
                 {

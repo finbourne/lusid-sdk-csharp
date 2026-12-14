@@ -43,10 +43,10 @@ namespace Lusid.Sdk.Model
         /// <param name="holdingsAsAtOverride">The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt..</param>
         /// <param name="valuationsAsAtOverride">The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt..</param>
         /// <param name="dateOfLastPcaScan">The last date a PCA scan was conducted for a Valuation Point.</param>
-        /// <param name="applyDeemedDisposals">The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none..</param>
+        /// <param name="applyDeemedDisposals">The deemed disposal definitions the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none..</param>
         /// <param name="properties">The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain..</param>
         /// <param name="varVersion">varVersion (required).</param>
-        public EstimateVariant(string variant = default(string), string displayName = default(string), string description = default(string), DateTimeOffset asAt = default(DateTimeOffset), DateTimeOffset? holdingsAsAtOverride = default(DateTimeOffset?), DateTimeOffset? valuationsAsAtOverride = default(DateTimeOffset?), DateTimeOffset? dateOfLastPcaScan = default(DateTimeOffset?), List<ResourceId> applyDeemedDisposals = default(List<ResourceId>), Dictionary<string, Property> properties = default(Dictionary<string, Property>), ModelVersion varVersion = default(ModelVersion))
+        public EstimateVariant(string variant = default(string), string displayName = default(string), string description = default(string), DateTimeOffset asAt = default(DateTimeOffset), DateTimeOffset? holdingsAsAtOverride = default(DateTimeOffset?), DateTimeOffset? valuationsAsAtOverride = default(DateTimeOffset?), DateTimeOffset? dateOfLastPcaScan = default(DateTimeOffset?), List<DeemedDisposalSelection> applyDeemedDisposals = default(List<DeemedDisposalSelection>), Dictionary<string, Property> properties = default(Dictionary<string, Property>), ModelVersion varVersion = default(ModelVersion))
         {
             // to ensure "displayName" is required (not null)
             if (displayName == null)
@@ -120,11 +120,11 @@ namespace Lusid.Sdk.Model
         public DateTimeOffset? DateOfLastPcaScan { get; set; }
 
         /// <summary>
-        /// The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none.
+        /// The deemed disposal definitions the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none.
         /// </summary>
-        /// <value>The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none.</value>
+        /// <value>The deemed disposal definitions the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none.</value>
         [DataMember(Name = "applyDeemedDisposals", EmitDefaultValue = true)]
-        public List<ResourceId> ApplyDeemedDisposals { get; set; }
+        public List<DeemedDisposalSelection> ApplyDeemedDisposals { get; set; }
 
         /// <summary>
         /// The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain.

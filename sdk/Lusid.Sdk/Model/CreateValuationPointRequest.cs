@@ -47,8 +47,8 @@ namespace Lusid.Sdk.Model
         /// <param name="valuationsAsAtOverride">The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt..</param>
         /// <param name="updateInclusionDateNavAdjustments">Defaults to false. Set to true if you have the required licence and want the InclusionDate property values to be used to determine whether items should be automatically included in the post close activities..</param>
         /// <param name="bucketSetSeeds">Defaults to null. The closing balances to seed for bucket sets at this estimate valuation point, at most one per bucket set. While the valuation point is an estimate, each seeded bucket set&#39;s flow bucket values are its seed; finalising the valuation point stores them, and the next valuation point opens from them. A bucket set can only be seeded when the previous final valuation point has no values for it. The seed is trusted input: it is not reconciled to the share class NAVs..</param>
-        /// <param name="applyDeemedDisposals">Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. Each estimate variant carries its own selection..</param>
-        public CreateValuationPointRequest(string valuationPointCode = default(string), string variant = default(string), string name = default(string), DateTimeOffset effectiveAt = default(DateTimeOffset), DateTimeOffset? queryAsAt = default(DateTimeOffset?), Dictionary<string, Property> properties = default(Dictionary<string, Property>), bool applyClearDown = default(bool), DateTimeOffset? holdingsAsAtOverride = default(DateTimeOffset?), DateTimeOffset? valuationsAsAtOverride = default(DateTimeOffset?), bool updateInclusionDateNavAdjustments = default(bool), List<BucketSetSeedRequest> bucketSetSeeds = default(List<BucketSetSeedRequest>), List<ResourceId> applyDeemedDisposals = default(List<ResourceId>))
+        /// <param name="applyDeemedDisposals">Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. Each may carry a mode, &#39;Recalculate&#39; or &#39;Fixed&#39;; one given without a mode is &#39;Recalculate&#39;. Each estimate variant carries its own selection..</param>
+        public CreateValuationPointRequest(string valuationPointCode = default(string), string variant = default(string), string name = default(string), DateTimeOffset effectiveAt = default(DateTimeOffset), DateTimeOffset? queryAsAt = default(DateTimeOffset?), Dictionary<string, Property> properties = default(Dictionary<string, Property>), bool applyClearDown = default(bool), DateTimeOffset? holdingsAsAtOverride = default(DateTimeOffset?), DateTimeOffset? valuationsAsAtOverride = default(DateTimeOffset?), bool updateInclusionDateNavAdjustments = default(bool), List<BucketSetSeedRequest> bucketSetSeeds = default(List<BucketSetSeedRequest>), List<DeemedDisposalSelection> applyDeemedDisposals = default(List<DeemedDisposalSelection>))
         {
             // to ensure "valuationPointCode" is required (not null)
             if (valuationPointCode == null)
@@ -147,11 +147,11 @@ namespace Lusid.Sdk.Model
         public List<BucketSetSeedRequest> BucketSetSeeds { get; set; }
 
         /// <summary>
-        /// Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. Each estimate variant carries its own selection.
+        /// Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. Each may carry a mode, &#39;Recalculate&#39; or &#39;Fixed&#39;; one given without a mode is &#39;Recalculate&#39;. Each estimate variant carries its own selection.
         /// </summary>
-        /// <value>Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. Each estimate variant carries its own selection.</value>
+        /// <value>Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. Each may carry a mode, &#39;Recalculate&#39; or &#39;Fixed&#39;; one given without a mode is &#39;Recalculate&#39;. Each estimate variant carries its own selection.</value>
         [DataMember(Name = "applyDeemedDisposals", EmitDefaultValue = true)]
-        public List<ResourceId> ApplyDeemedDisposals { get; set; }
+        public List<DeemedDisposalSelection> ApplyDeemedDisposals { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

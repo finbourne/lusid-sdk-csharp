@@ -42,6 +42,7 @@ Name | Type | Description | Notes
 **DefaultedEventId** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **Defaulters** | [**List&lt;AllocationEventDefaulter&gt;**](AllocationEventDefaulter.md) | For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none. | [optional] 
 **UncoveredShortfall** | **decimal?** | For a Default event, the part of the shortfall that no line could be overcalled for, which stays with the defaulters. Zero when the overcall covers the shortfall; the whole shortfall when every line on the call defaults. | [optional] 
+**DealResets** | [**List&lt;AllocationEventDealReset&gt;**](AllocationEventDealReset.md) | For an Equalisation event, what the close moved of each commitment line&#39;s paid-in in each deal and at fund level, so that after it every line holds its share, by paid-in after the close, of each deal&#39;s total and of fund level. LUSID works these out when the event is computed; they cannot be supplied. Empty on every other event, and on an Equalisation computed before they were kept. | [optional] 
 **Links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] 
 
 ```csharp
@@ -87,6 +88,7 @@ List<AllocationEventTransferee> transferees = new List<AllocationEventTransferee
 ResourceId? defaultedEventId = new ResourceId();
 
 List<AllocationEventDefaulter> defaulters = new List<AllocationEventDefaulter>();
+List<AllocationEventDealReset> dealResets = new List<AllocationEventDealReset>();
 List<Link> links = new List<Link>();
 
 AllocationEvent allocationEventInstance = new AllocationEvent(
@@ -127,6 +129,7 @@ AllocationEvent allocationEventInstance = new AllocationEvent(
     defaultedEventId: defaultedEventId,
     defaulters: defaulters,
     uncoveredShortfall: uncoveredShortfall,
+    dealResets: dealResets,
     links: links);
 ```
 
