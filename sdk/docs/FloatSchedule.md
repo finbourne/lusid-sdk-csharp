@@ -28,7 +28,7 @@ Name | Type | Description | Notes
 **CapRate** | **decimal?** | The maximum floating rate which a cashflow can accrue. | [optional] 
 **FloorRate** | **decimal?** | The minimum floating rate which a cashflow can accrue. | [optional] 
 **ScheduleId** | **string** | Optional: identifier for the Schedule. This is only used for Schedules on FlexibleDeposit instruments where the list of Schedules  on the instrument definition can be modified by upsert of a DepositRollEvent. | [optional] 
-**CouponDayCountSource** | **string** | Optional. The day count the coupon amount is calculated on. Supported values are:  Index &#x3D; the day count of the index conventions. This is the default.  Flow &#x3D; the day count of the flow conventions, the one the accrued interest is calculated on.  The day count of the index conventions governs fixing, forward projection and compounding whichever is chosen. Available values: Index, Flow. | [optional] 
+**CouponDayCountSource** | **string** | Optional. The day count the coupon amount is calculated on. Supported values are:  Index &#x3D; the day count of the index conventions. This is the default.  Flow &#x3D; the day count of the flow conventions. The accrued interest is calculated on it too, unless the flow conventions set an accrual day count.  The day count of the index conventions governs fixing, forward projection and compounding whichever is chosen. Available values: Index, Flow. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;

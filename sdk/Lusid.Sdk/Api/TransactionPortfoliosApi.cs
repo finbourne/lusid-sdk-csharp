@@ -1911,7 +1911,7 @@ namespace Lusid.Sdk.Api
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the portfolio.</param>
         /// <param name="code">The code of the portfolio.</param>
-        /// <param name="settlementInstructionRequest">The definition of the settlement instruction.</param>
+        /// <param name="settlementInstructionRequest">The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>ResourceListOfTransactionSettlementInstruction</returns>
@@ -1926,7 +1926,7 @@ namespace Lusid.Sdk.Api
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the portfolio.</param>
         /// <param name="code">The code of the portfolio.</param>
-        /// <param name="settlementInstructionRequest">The definition of the settlement instruction.</param>
+        /// <param name="settlementInstructionRequest">The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>ApiResponse of ResourceListOfTransactionSettlementInstruction</returns>
@@ -4023,7 +4023,7 @@ namespace Lusid.Sdk.Api
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the portfolio.</param>
         /// <param name="code">The code of the portfolio.</param>
-        /// <param name="settlementInstructionRequest">The definition of the settlement instruction.</param>
+        /// <param name="settlementInstructionRequest">The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
@@ -4039,7 +4039,7 @@ namespace Lusid.Sdk.Api
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the portfolio.</param>
         /// <param name="code">The code of the portfolio.</param>
-        /// <param name="settlementInstructionRequest">The definition of the settlement instruction.</param>
+        /// <param name="settlementInstructionRequest">The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
@@ -19211,7 +19211,7 @@ namespace Lusid.Sdk.Api
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the portfolio.</param>
         /// <param name="code">The code of the portfolio.</param>
-        /// <param name="settlementInstructionRequest">The definition of the settlement instruction.</param>
+        /// <param name="settlementInstructionRequest">The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>ResourceListOfTransactionSettlementInstruction</returns>
@@ -19227,7 +19227,7 @@ namespace Lusid.Sdk.Api
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the portfolio.</param>
         /// <param name="code">The code of the portfolio.</param>
-        /// <param name="settlementInstructionRequest">The definition of the settlement instruction.</param>
+        /// <param name="settlementInstructionRequest">The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="opts">Options for this request.</param>
         /// <returns>ApiResponse of ResourceListOfTransactionSettlementInstruction</returns>
@@ -19333,7 +19333,7 @@ namespace Lusid.Sdk.Api
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the portfolio.</param>
         /// <param name="code">The code of the portfolio.</param>
-        /// <param name="settlementInstructionRequest">The definition of the settlement instruction.</param>
+        /// <param name="settlementInstructionRequest">The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>
@@ -19350,7 +19350,7 @@ namespace Lusid.Sdk.Api
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the portfolio.</param>
         /// <param name="code">The code of the portfolio.</param>
-        /// <param name="settlementInstructionRequest">The definition of the settlement instruction.</param>
+        /// <param name="settlementInstructionRequest">The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <param name="opts">Options for this request.</param>

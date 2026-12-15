@@ -61,7 +61,8 @@ namespace Lusid.Sdk.Model
         /// <param name="valuationTemplateId">valuationTemplateId.</param>
         /// <param name="chargeableGainsRegime">The chargeable gains regime the Nav Type&#39;s derived portfolio is elected into. This can be: Default or UkChargeableGains. Omit it, or supply Default, to leave the derived portfolio inheriting its parent portfolio&#39;s regime. Under UkChargeableGains, in-scope holdings in the derived portfolio are depleted under the UK chargeable gains rules regardless of the Nav Type&#39;s accounting method; it requires the Fund&#39;s base currency to be GBP. Available values: Default, UkChargeableGains..</param>
         /// <param name="cashCostReliefMethod">How this Nav Type relieves base cost when a cash position&#39;s local balance reduces towards zero. This can be: AverageCost or SettlementAmount. Omit it, or supply AverageCost, and a cash disposal releases the position&#39;s average base cost and posts the difference to the contra leg as realised FX on the settlement date. Under SettlementAmount, a cash disposal releases the base amount at which the contra leg of the same transaction is posted, so the settlement nets to nil in base currency and no realised FX is posted on the cash leg; the cash position then carries the unrecognised FX in its base cost until the deemed exposure event recognises it. It cannot be combined with calculateTradeDateToSettlementFxPnL, whether set on the Nav Type&#39;s settlement configuration or inherited from a portfolio&#39;s; a valuation point on the Nav Type fails while a transaction type in its scope turns calculateTradeDateToSettlementFxPnL on for a movement; and it can be changed on an existing Nav Type only while the Nav Type has no positions. Available values: AverageCost, SettlementAmount..</param>
-        public NavTypeDefinition(string code = default(string), string displayName = default(string), string description = default(string), ResourceId chartOfAccountsId = default(ResourceId), List<string> postingModuleCodes = default(List<string>), List<string> cleardownModuleCodes = default(List<string>), NavSettlementConfiguration settlementConfiguration = default(NavSettlementConfiguration), ResourceId valuationRecipeId = default(ResourceId), ResourceId holdingRecipeId = default(ResourceId), string accountingMethod = default(string), List<string> subHoldingKeys = default(List<string>), string amortisationMethod = default(string), AmortisationHorizon amortisationHorizon = default(AmortisationHorizon), string transactionTypeScope = default(string), string cashGainLossCalculationDate = default(string), ResourceId amortisationRuleSetId = default(ResourceId), string leaderNavTypeCode = default(string), string transactionTemplateScope = default(string), string transactionExclusionFilter = default(string), string pricingBasis = default(string), SwingPricingRule swingPricing = default(SwingPricingRule), ResourceId notionalDealingCostTableId = default(ResourceId), ResourceId valuationTemplateId = default(ResourceId), string chargeableGainsRegime = default(string), string cashCostReliefMethod = default(string))
+        /// <param name="shareClassClosureResidualAccount">The code of the account in this Nav Type&#39;s chart of accounts that a share class&#39;s residual NAV is written off into when the class is redeemed to zero units in issue with a residual within the Fund&#39;s share class closure tolerance: a fund-level P&amp;L account, so the residual is apportioned to the remaining classes like any other fund P&amp;L. System journal entry lines book the residual on it twice, under the class&#39;s key and at fund level, so the class gives it up and the fund takes it with dealing untouched; they appear in the journal entry lines and trial balance from the valuation point that wrote it off onwards. Omit it to leave such a class keeping its residual, which the valuation point reports..</param>
+        public NavTypeDefinition(string code = default(string), string displayName = default(string), string description = default(string), ResourceId chartOfAccountsId = default(ResourceId), List<string> postingModuleCodes = default(List<string>), List<string> cleardownModuleCodes = default(List<string>), NavSettlementConfiguration settlementConfiguration = default(NavSettlementConfiguration), ResourceId valuationRecipeId = default(ResourceId), ResourceId holdingRecipeId = default(ResourceId), string accountingMethod = default(string), List<string> subHoldingKeys = default(List<string>), string amortisationMethod = default(string), AmortisationHorizon amortisationHorizon = default(AmortisationHorizon), string transactionTypeScope = default(string), string cashGainLossCalculationDate = default(string), ResourceId amortisationRuleSetId = default(ResourceId), string leaderNavTypeCode = default(string), string transactionTemplateScope = default(string), string transactionExclusionFilter = default(string), string pricingBasis = default(string), SwingPricingRule swingPricing = default(SwingPricingRule), ResourceId notionalDealingCostTableId = default(ResourceId), ResourceId valuationTemplateId = default(ResourceId), string chargeableGainsRegime = default(string), string cashCostReliefMethod = default(string), string shareClassClosureResidualAccount = default(string))
         {
             // to ensure "chartOfAccountsId" is required (not null)
             if (chartOfAccountsId == null)
@@ -133,6 +134,7 @@ namespace Lusid.Sdk.Model
             this.ValuationTemplateId = valuationTemplateId;
             this.ChargeableGainsRegime = chargeableGainsRegime;
             this.CashCostReliefMethod = cashCostReliefMethod;
+            this.ShareClassClosureResidualAccount = shareClassClosureResidualAccount;
         }
 
         /// <summary>
@@ -302,6 +304,13 @@ namespace Lusid.Sdk.Model
         public string CashCostReliefMethod { get; set; }
 
         /// <summary>
+        /// The code of the account in this Nav Type&#39;s chart of accounts that a share class&#39;s residual NAV is written off into when the class is redeemed to zero units in issue with a residual within the Fund&#39;s share class closure tolerance: a fund-level P&amp;L account, so the residual is apportioned to the remaining classes like any other fund P&amp;L. System journal entry lines book the residual on it twice, under the class&#39;s key and at fund level, so the class gives it up and the fund takes it with dealing untouched; they appear in the journal entry lines and trial balance from the valuation point that wrote it off onwards. Omit it to leave such a class keeping its residual, which the valuation point reports.
+        /// </summary>
+        /// <value>The code of the account in this Nav Type&#39;s chart of accounts that a share class&#39;s residual NAV is written off into when the class is redeemed to zero units in issue with a residual within the Fund&#39;s share class closure tolerance: a fund-level P&amp;L account, so the residual is apportioned to the remaining classes like any other fund P&amp;L. System journal entry lines book the residual on it twice, under the class&#39;s key and at fund level, so the class gives it up and the fund takes it with dealing untouched; they appear in the journal entry lines and trial balance from the valuation point that wrote it off onwards. Omit it to leave such a class keeping its residual, which the valuation point reports.</value>
+        [DataMember(Name = "shareClassClosureResidualAccount", EmitDefaultValue = true)]
+        public string ShareClassClosureResidualAccount { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -334,6 +343,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  ValuationTemplateId: ").Append(ValuationTemplateId).Append("\n");
             sb.Append("  ChargeableGainsRegime: ").Append(ChargeableGainsRegime).Append("\n");
             sb.Append("  CashCostReliefMethod: ").Append(CashCostReliefMethod).Append("\n");
+            sb.Append("  ShareClassClosureResidualAccount: ").Append(ShareClassClosureResidualAccount).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -496,6 +506,11 @@ namespace Lusid.Sdk.Model
                     this.CashCostReliefMethod == input.CashCostReliefMethod ||
                     (this.CashCostReliefMethod != null &&
                     this.CashCostReliefMethod.Equals(input.CashCostReliefMethod))
+                ) && 
+                (
+                    this.ShareClassClosureResidualAccount == input.ShareClassClosureResidualAccount ||
+                    (this.ShareClassClosureResidualAccount != null &&
+                    this.ShareClassClosureResidualAccount.Equals(input.ShareClassClosureResidualAccount))
                 );
         }
 
@@ -607,6 +622,10 @@ namespace Lusid.Sdk.Model
                 if (this.CashCostReliefMethod != null)
                 {
                     hashCode = (hashCode * 59) + this.CashCostReliefMethod.GetHashCode();
+                }
+                if (this.ShareClassClosureResidualAccount != null)
+                {
+                    hashCode = (hashCode * 59) + this.ShareClassClosureResidualAccount.GetHashCode();
                 }
                 return hashCode;
             }
@@ -761,6 +780,25 @@ namespace Lusid.Sdk.Model
             if (false == regexTransactionExclusionFilter.Match(this.TransactionExclusionFilter).Success)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TransactionExclusionFilter, must match a pattern of " + regexTransactionExclusionFilter, new [] { "TransactionExclusionFilter" });
+            }
+
+            // ShareClassClosureResidualAccount (string) maxLength
+            if (this.ShareClassClosureResidualAccount != null && this.ShareClassClosureResidualAccount.Length > 64)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ShareClassClosureResidualAccount, length must be less than 64.", new [] { "ShareClassClosureResidualAccount" });
+            }
+
+            // ShareClassClosureResidualAccount (string) minLength
+            if (this.ShareClassClosureResidualAccount != null && this.ShareClassClosureResidualAccount.Length < 1)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ShareClassClosureResidualAccount, length must be greater than 1.", new [] { "ShareClassClosureResidualAccount" });
+            }
+
+            // ShareClassClosureResidualAccount (string) pattern
+            Regex regexShareClassClosureResidualAccount = new Regex(@"^[a-zA-Z0-9\-_]+$", RegexOptions.CultureInvariant);
+            if (false == regexShareClassClosureResidualAccount.Match(this.ShareClassClosureResidualAccount).Success)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ShareClassClosureResidualAccount, must match a pattern of " + regexShareClassClosureResidualAccount, new [] { "ShareClassClosureResidualAccount" });
             }
 
             yield break;

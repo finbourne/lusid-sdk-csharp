@@ -51,6 +51,7 @@ namespace Lusid.Sdk.Model
         /// <param name="taxTransparency">Whether the Fund is looked through for tax: Transparent passes its income and gains to its holders as their own, Opaque is taxed in its own right. Optional; if not set, a TaxBlocker is Opaque and a CarryVehicle or GPInterestHolder is Transparent. A fund structure requires it on every SPV and AIV member. Available values: Transparent, Opaque..</param>
         /// <param name="inceptionDate">Inception date of the Fund (required).</param>
         /// <param name="decimalPlaces">Number of decimal places for reporting.</param>
+        /// <param name="shareClassClosureTolerance">The largest residual NAV, as an absolute amount in the Fund&#39;s base currency, that a share class redeemed to zero units in issue has written off to the Fund automatically at the valuation point where it reaches zero units. The residual is compared after rounding to the base currency&#39;s minor unit, half away from zero, so a tolerance of zero still writes off a residual that rounds to nothing in that currency and keeps one of half a minor unit or more. A residual above the tolerance stays on the class and the valuation point carries a diagnostic. Cannot be negative. Optional; defaults to 10..</param>
         /// <param name="yearEndDate">yearEndDate.</param>
         /// <param name="primaryNavType">primaryNavType.</param>
         /// <param name="additionalNavTypes">The definitions for any additional NAVs on the Fund..</param>
@@ -69,7 +70,7 @@ namespace Lusid.Sdk.Model
         /// <param name="partnershipAccountingPortfolioId">partnershipAccountingPortfolioId.</param>
         /// <param name="timeZoneConventions">timeZoneConventions.</param>
         /// <param name="links">links.</param>
-        public Fund(string href = default(string), ResourceId id = default(ResourceId), string displayName = default(string), string description = default(string), string baseCurrency = default(string), string investorStructure = default(string), List<PortfolioEntityIdWithDetails> portfolioIds = default(List<PortfolioEntityIdWithDetails>), ResourceId fundConfigurationId = default(ResourceId), string shortCode = default(string), ResourceId aborId = default(ResourceId), List<InstrumentResolutionDetail> shareClassInstruments = default(List<InstrumentResolutionDetail>), string type = default(string), string taxTransparency = default(string), DateTimeOffset inceptionDate = default(DateTimeOffset), int? decimalPlaces = default(int?), DayMonth yearEndDate = default(DayMonth), NavType primaryNavType = default(NavType), List<NavType> additionalNavTypes = default(List<NavType>), Dictionary<string, Property> properties = default(Dictionary<string, Property>), bool createInstrument = default(bool), string instrumentScope = default(string), List<AllocationGroup> allocationGroups = default(List<AllocationGroup>), List<ShareClass> shareClasses = default(List<ShareClass>), FundInstrument fundInstrument = default(FundInstrument), PricingMethodology pricingMethodology = default(PricingMethodology), List<ReportingPrice> reportingPrices = default(List<ReportingPrice>), DealingEstimates dealingEstimates = default(DealingEstimates), ModelVersion varVersion = default(ModelVersion), WhtParameters whtParameters = default(WhtParameters), ResourceId valuationTemplateId = default(ResourceId), ResourceId partnershipAccountingPortfolioId = default(ResourceId), TimeZoneConventions timeZoneConventions = default(TimeZoneConventions), List<Link> links = default(List<Link>))
+        public Fund(string href = default(string), ResourceId id = default(ResourceId), string displayName = default(string), string description = default(string), string baseCurrency = default(string), string investorStructure = default(string), List<PortfolioEntityIdWithDetails> portfolioIds = default(List<PortfolioEntityIdWithDetails>), ResourceId fundConfigurationId = default(ResourceId), string shortCode = default(string), ResourceId aborId = default(ResourceId), List<InstrumentResolutionDetail> shareClassInstruments = default(List<InstrumentResolutionDetail>), string type = default(string), string taxTransparency = default(string), DateTimeOffset inceptionDate = default(DateTimeOffset), int? decimalPlaces = default(int?), decimal? shareClassClosureTolerance = default(decimal?), DayMonth yearEndDate = default(DayMonth), NavType primaryNavType = default(NavType), List<NavType> additionalNavTypes = default(List<NavType>), Dictionary<string, Property> properties = default(Dictionary<string, Property>), bool createInstrument = default(bool), string instrumentScope = default(string), List<AllocationGroup> allocationGroups = default(List<AllocationGroup>), List<ShareClass> shareClasses = default(List<ShareClass>), FundInstrument fundInstrument = default(FundInstrument), PricingMethodology pricingMethodology = default(PricingMethodology), List<ReportingPrice> reportingPrices = default(List<ReportingPrice>), DealingEstimates dealingEstimates = default(DealingEstimates), ModelVersion varVersion = default(ModelVersion), WhtParameters whtParameters = default(WhtParameters), ResourceId valuationTemplateId = default(ResourceId), ResourceId partnershipAccountingPortfolioId = default(ResourceId), TimeZoneConventions timeZoneConventions = default(TimeZoneConventions), List<Link> links = default(List<Link>))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -96,6 +97,7 @@ namespace Lusid.Sdk.Model
             this.Type = type;
             this.TaxTransparency = taxTransparency;
             this.DecimalPlaces = decimalPlaces;
+            this.ShareClassClosureTolerance = shareClassClosureTolerance;
             this.YearEndDate = yearEndDate;
             this.PrimaryNavType = primaryNavType;
             this.AdditionalNavTypes = additionalNavTypes;
@@ -217,6 +219,13 @@ namespace Lusid.Sdk.Model
         /// <value>Number of decimal places for reporting</value>
         [DataMember(Name = "decimalPlaces", EmitDefaultValue = true)]
         public int? DecimalPlaces { get; set; }
+
+        /// <summary>
+        /// The largest residual NAV, as an absolute amount in the Fund&#39;s base currency, that a share class redeemed to zero units in issue has written off to the Fund automatically at the valuation point where it reaches zero units. The residual is compared after rounding to the base currency&#39;s minor unit, half away from zero, so a tolerance of zero still writes off a residual that rounds to nothing in that currency and keeps one of half a minor unit or more. A residual above the tolerance stays on the class and the valuation point carries a diagnostic. Cannot be negative. Optional; defaults to 10.
+        /// </summary>
+        /// <value>The largest residual NAV, as an absolute amount in the Fund&#39;s base currency, that a share class redeemed to zero units in issue has written off to the Fund automatically at the valuation point where it reaches zero units. The residual is compared after rounding to the base currency&#39;s minor unit, half away from zero, so a tolerance of zero still writes off a residual that rounds to nothing in that currency and keeps one of half a minor unit or more. A residual above the tolerance stays on the class and the valuation point carries a diagnostic. Cannot be negative. Optional; defaults to 10.</value>
+        [DataMember(Name = "shareClassClosureTolerance", EmitDefaultValue = true)]
+        public decimal? ShareClassClosureTolerance { get; set; }
 
         /// <summary>
         /// Gets or Sets YearEndDate
@@ -356,6 +365,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  TaxTransparency: ").Append(TaxTransparency).Append("\n");
             sb.Append("  InceptionDate: ").Append(InceptionDate).Append("\n");
             sb.Append("  DecimalPlaces: ").Append(DecimalPlaces).Append("\n");
+            sb.Append("  ShareClassClosureTolerance: ").Append(ShareClassClosureTolerance).Append("\n");
             sb.Append("  YearEndDate: ").Append(YearEndDate).Append("\n");
             sb.Append("  PrimaryNavType: ").Append(PrimaryNavType).Append("\n");
             sb.Append("  AdditionalNavTypes: ").Append(AdditionalNavTypes).Append("\n");
@@ -485,6 +495,11 @@ namespace Lusid.Sdk.Model
                     this.DecimalPlaces == input.DecimalPlaces ||
                     (this.DecimalPlaces != null &&
                     this.DecimalPlaces.Equals(input.DecimalPlaces))
+                ) && 
+                (
+                    this.ShareClassClosureTolerance == input.ShareClassClosureTolerance ||
+                    (this.ShareClassClosureTolerance != null &&
+                    this.ShareClassClosureTolerance.Equals(input.ShareClassClosureTolerance))
                 ) && 
                 (
                     this.YearEndDate == input.YearEndDate ||
@@ -652,6 +667,10 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.DecimalPlaces.GetHashCode();
                 }
+                if (this.ShareClassClosureTolerance != null)
+                {
+                    hashCode = (hashCode * 59) + this.ShareClassClosureTolerance.GetHashCode();
+                }
                 if (this.YearEndDate != null)
                 {
                     hashCode = (hashCode * 59) + this.YearEndDate.GetHashCode();
@@ -779,6 +798,12 @@ namespace Lusid.Sdk.Model
             if (this.DecimalPlaces < (int?)0)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for DecimalPlaces, must be a value greater than or equal to 0.", new [] { "DecimalPlaces" });
+            }
+
+            // ShareClassClosureTolerance (decimal?) minimum
+            if (this.ShareClassClosureTolerance < (decimal?)0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ShareClassClosureTolerance, must be a value greater than or equal to 0.", new [] { "ShareClassClosureTolerance" });
             }
 
             // InstrumentScope (string) maxLength

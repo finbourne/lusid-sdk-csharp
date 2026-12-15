@@ -45,7 +45,9 @@ namespace Lusid.Sdk.Model
         /// <param name="miscellaneous">Not used directly by the LUSID engines but serves as a holding area for any custom derived data points that may be useful in, for example, fee calculations)..</param>
         /// <param name="previousValuationPointData">previousValuationPointData.</param>
         /// <param name="partnershipAccounting">partnershipAccounting.</param>
-        public FundValuationPointData(Dictionary<string, FundAmount> backOut = default(Dictionary<string, FundAmount>), Dictionary<string, FundAmount> dealing = default(Dictionary<string, FundAmount>), FundPnlBreakdown pnL = default(FundPnlBreakdown), decimal gav = default(decimal), Dictionary<string, FeeAccrual> fees = default(Dictionary<string, FeeAccrual>), decimal nav = default(decimal), Dictionary<string, FundAmount> miscellaneous = default(Dictionary<string, FundAmount>), PreviousFundValuationPointData previousValuationPointData = default(PreviousFundValuationPointData), PartnershipAccountingValuationPointData partnershipAccounting = default(PartnershipAccountingValuationPointData))
+        /// <param name="closureResidual">The residual NAV written off the fund&#39;s zero-unit share classes at this valuation point, in the fund currency: the sum of the classes&#39; written-off closure residuals, apportioned to the remaining classes by capital ratio as fund-level P&amp;L and recorded by system journal entry lines on the NAV type&#39;s share class closure residual account, one under each class&#39;s key and one at fund level. Zero when none was written off..</param>
+        /// <param name="unapportionedPnl">The fund-level P&amp;L no share class took, accumulated over valuation points: fund P&amp;L struck while no class held units, and a written-off residual no class remained to take (the fund&#39;s last class closed). The fund NAV carries it; the class NAVs do not..</param>
+        public FundValuationPointData(Dictionary<string, FundAmount> backOut = default(Dictionary<string, FundAmount>), Dictionary<string, FundAmount> dealing = default(Dictionary<string, FundAmount>), FundPnlBreakdown pnL = default(FundPnlBreakdown), decimal gav = default(decimal), Dictionary<string, FeeAccrual> fees = default(Dictionary<string, FeeAccrual>), decimal nav = default(decimal), Dictionary<string, FundAmount> miscellaneous = default(Dictionary<string, FundAmount>), PreviousFundValuationPointData previousValuationPointData = default(PreviousFundValuationPointData), PartnershipAccountingValuationPointData partnershipAccounting = default(PartnershipAccountingValuationPointData), decimal closureResidual = default(decimal), decimal unapportionedPnl = default(decimal))
         {
             // to ensure "backOut" is required (not null)
             if (backOut == null)
@@ -76,6 +78,8 @@ namespace Lusid.Sdk.Model
             this.Miscellaneous = miscellaneous;
             this.PreviousValuationPointData = previousValuationPointData;
             this.PartnershipAccounting = partnershipAccounting;
+            this.ClosureResidual = closureResidual;
+            this.UnapportionedPnl = unapportionedPnl;
         }
 
         /// <summary>
@@ -139,6 +143,20 @@ namespace Lusid.Sdk.Model
         public PartnershipAccountingValuationPointData PartnershipAccounting { get; set; }
 
         /// <summary>
+        /// The residual NAV written off the fund&#39;s zero-unit share classes at this valuation point, in the fund currency: the sum of the classes&#39; written-off closure residuals, apportioned to the remaining classes by capital ratio as fund-level P&amp;L and recorded by system journal entry lines on the NAV type&#39;s share class closure residual account, one under each class&#39;s key and one at fund level. Zero when none was written off.
+        /// </summary>
+        /// <value>The residual NAV written off the fund&#39;s zero-unit share classes at this valuation point, in the fund currency: the sum of the classes&#39; written-off closure residuals, apportioned to the remaining classes by capital ratio as fund-level P&amp;L and recorded by system journal entry lines on the NAV type&#39;s share class closure residual account, one under each class&#39;s key and one at fund level. Zero when none was written off.</value>
+        [DataMember(Name = "closureResidual", EmitDefaultValue = true)]
+        public decimal ClosureResidual { get; set; }
+
+        /// <summary>
+        /// The fund-level P&amp;L no share class took, accumulated over valuation points: fund P&amp;L struck while no class held units, and a written-off residual no class remained to take (the fund&#39;s last class closed). The fund NAV carries it; the class NAVs do not.
+        /// </summary>
+        /// <value>The fund-level P&amp;L no share class took, accumulated over valuation points: fund P&amp;L struck while no class held units, and a written-off residual no class remained to take (the fund&#39;s last class closed). The fund NAV carries it; the class NAVs do not.</value>
+        [DataMember(Name = "unapportionedPnl", EmitDefaultValue = true)]
+        public decimal UnapportionedPnl { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -155,6 +173,8 @@ namespace Lusid.Sdk.Model
             sb.Append("  Miscellaneous: ").Append(Miscellaneous).Append("\n");
             sb.Append("  PreviousValuationPointData: ").Append(PreviousValuationPointData).Append("\n");
             sb.Append("  PartnershipAccounting: ").Append(PartnershipAccounting).Append("\n");
+            sb.Append("  ClosureResidual: ").Append(ClosureResidual).Append("\n");
+            sb.Append("  UnapportionedPnl: ").Append(UnapportionedPnl).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -236,6 +256,14 @@ namespace Lusid.Sdk.Model
                     this.PartnershipAccounting == input.PartnershipAccounting ||
                     (this.PartnershipAccounting != null &&
                     this.PartnershipAccounting.Equals(input.PartnershipAccounting))
+                ) && 
+                (
+                    this.ClosureResidual == input.ClosureResidual ||
+                    this.ClosureResidual.Equals(input.ClosureResidual)
+                ) && 
+                (
+                    this.UnapportionedPnl == input.UnapportionedPnl ||
+                    this.UnapportionedPnl.Equals(input.UnapportionedPnl)
                 );
         }
 
@@ -278,6 +306,8 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.PartnershipAccounting.GetHashCode();
                 }
+                hashCode = (hashCode * 59) + this.ClosureResidual.GetHashCode();
+                hashCode = (hashCode * 59) + this.UnapportionedPnl.GetHashCode();
                 return hashCode;
             }
         }

@@ -6468,7 +6468,7 @@ namespace Examples
             var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<TransactionPortfoliosApi>();
             var scope = "scope_example";  // string | The scope of the portfolio.
             var code = "code_example";  // string | The code of the portfolio.
-            var settlementInstructionRequest = new List<SettlementInstructionRequest>(); // List<SettlementInstructionRequest> | The definition of the settlement instruction.
+            var settlementInstructionRequest = new List<SettlementInstructionRequest>(); // List<SettlementInstructionRequest> | The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions.
 
             try
             {
@@ -6515,7 +6515,7 @@ catch (ApiException e)
 |------|------|-------------|-------|
 | **scope** | **string** | The scope of the portfolio. |  |
 | **code** | **string** | The code of the portfolio. |  |
-| **settlementInstructionRequest** | [**List&lt;SettlementInstructionRequest&gt;**](SettlementInstructionRequest.md) | The definition of the settlement instruction. |  |
+| **settlementInstructionRequest** | [**List&lt;SettlementInstructionRequest&gt;**](SettlementInstructionRequest.md) | The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions. |  |
 
 ### Return type
 

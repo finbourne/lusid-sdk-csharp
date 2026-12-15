@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **DependencySourceFilter** | [**DependencySourceFilter**](DependencySourceFilter.md) |  | 
 **SourceSystem** | **string** | Determines from where LUSID should attempt to find the data. Optional and, if omitted, will default to \&quot;Lusid\&quot;.  This means that data will be retrieved from the Quotes store and the ComplexMarketData store.  These can be populated using the Quotes and ComplexMarketData endpoints. | [optional] 
 **FallThroughOnAccessDenied** | **bool** | When a user attempts to use a rule to access data to which they are not entitled,  the rule will fail to resolve any market data.  By default, such an access denied failure will stop any further attempts to resolve market data.  This is so that differently entitled users always receive the same market data from market data resolution,  if they have sufficient entitlements to retrieve the required data.  If set to true, then an access denied failure will not stop further market data resolution,  and resolution will continue with the next specified MarketDataKeyRule.  Optional, and defaults to false. | [optional] 
+**SpreadCurves** | [**List&lt;SpreadCurveReference&gt;**](SpreadCurveReference.md) | The stored spread curves to add to the rates curve this rule selects, in order. Valuation and risk are  then computed on the sum, for the instruments this rule applies to.  Optional. It is only valid on a rule whose key selects a rates curve, i.e. a key that starts with \&quot;Rates.\&quot;.  If given it must name at least one spread curve. A single spread curve may be of any kind. More than one  can be added together only when each is a ZeroRate spread with Continuous compounding. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -33,6 +34,7 @@ string mask = "example mask";
 DependencySourceFilter dependencySourceFilter = new DependencySourceFilter();
 string sourceSystem = "example sourceSystem";
 bool fallThroughOnAccessDenied = //"True";
+List<SpreadCurveReference> spreadCurves = new List<SpreadCurveReference>();
 
 MarketDataSpecificRule marketDataSpecificRuleInstance = new MarketDataSpecificRule(
     key: key,
@@ -46,7 +48,8 @@ MarketDataSpecificRule marketDataSpecificRuleInstance = new MarketDataSpecificRu
     mask: mask,
     dependencySourceFilter: dependencySourceFilter,
     sourceSystem: sourceSystem,
-    fallThroughOnAccessDenied: fallThroughOnAccessDenied);
+    fallThroughOnAccessDenied: fallThroughOnAccessDenied,
+    spreadCurves: spreadCurves);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

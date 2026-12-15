@@ -43,7 +43,8 @@ namespace Lusid.Sdk.Model
         /// <param name="offerPrice">The price of one unit of the share class on the offer side at a valuation point: the class&#39;s NAV with the fund&#39;s holdings marked at their ask prices. Equal to the unit price when the fund is struck on the ask. Absent when a holding&#39;s ask could not be priced..</param>
         /// <param name="bidPriceIncNdc">The bid price of one unit of the share class less the class&#39;s share of the notional dealing costs of selling the fund&#39;s holdings, at a valuation point. Absent when the NAV type has no notional dealing cost table..</param>
         /// <param name="offerPriceIncNdc">The offer price of one unit of the share class plus the class&#39;s share of the notional dealing costs of buying the fund&#39;s holdings, at a valuation point. Absent when the NAV type has no notional dealing cost table..</param>
-        public UnitisationData(decimal sharesInIssue = default(decimal), decimal? unitPrice = default(decimal?), decimal netDealingUnits = default(decimal), decimal? bidPrice = default(decimal?), decimal? offerPrice = default(decimal?), decimal? bidPriceIncNdc = default(decimal?), decimal? offerPriceIncNdc = default(decimal?))
+        /// <param name="unroundedUnitPrice">The price of one unit of the share class at a valuation point before the share class&#39;s price rounding is applied, in the share class&#39;s currency: the share class&#39;s NAV in the fund&#39;s currency, divided by the share class to fund FX rate and by the shares in issue. Absent on a valuation point stored before this figure was..</param>
+        public UnitisationData(decimal sharesInIssue = default(decimal), decimal? unitPrice = default(decimal?), decimal netDealingUnits = default(decimal), decimal? bidPrice = default(decimal?), decimal? offerPrice = default(decimal?), decimal? bidPriceIncNdc = default(decimal?), decimal? offerPriceIncNdc = default(decimal?), decimal? unroundedUnitPrice = default(decimal?))
         {
             this.SharesInIssue = sharesInIssue;
             this.NetDealingUnits = netDealingUnits;
@@ -52,6 +53,7 @@ namespace Lusid.Sdk.Model
             this.OfferPrice = offerPrice;
             this.BidPriceIncNdc = bidPriceIncNdc;
             this.OfferPriceIncNdc = offerPriceIncNdc;
+            this.UnroundedUnitPrice = unroundedUnitPrice;
         }
 
         /// <summary>
@@ -104,6 +106,13 @@ namespace Lusid.Sdk.Model
         public decimal? OfferPriceIncNdc { get; set; }
 
         /// <summary>
+        /// The price of one unit of the share class at a valuation point before the share class&#39;s price rounding is applied, in the share class&#39;s currency: the share class&#39;s NAV in the fund&#39;s currency, divided by the share class to fund FX rate and by the shares in issue. Absent on a valuation point stored before this figure was.
+        /// </summary>
+        /// <value>The price of one unit of the share class at a valuation point before the share class&#39;s price rounding is applied, in the share class&#39;s currency: the share class&#39;s NAV in the fund&#39;s currency, divided by the share class to fund FX rate and by the shares in issue. Absent on a valuation point stored before this figure was.</value>
+        [DataMember(Name = "unroundedUnitPrice", EmitDefaultValue = true)]
+        public decimal? UnroundedUnitPrice { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -118,6 +127,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  OfferPrice: ").Append(OfferPrice).Append("\n");
             sb.Append("  BidPriceIncNdc: ").Append(BidPriceIncNdc).Append("\n");
             sb.Append("  OfferPriceIncNdc: ").Append(OfferPriceIncNdc).Append("\n");
+            sb.Append("  UnroundedUnitPrice: ").Append(UnroundedUnitPrice).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -185,6 +195,11 @@ namespace Lusid.Sdk.Model
                     this.OfferPriceIncNdc == input.OfferPriceIncNdc ||
                     (this.OfferPriceIncNdc != null &&
                     this.OfferPriceIncNdc.Equals(input.OfferPriceIncNdc))
+                ) && 
+                (
+                    this.UnroundedUnitPrice == input.UnroundedUnitPrice ||
+                    (this.UnroundedUnitPrice != null &&
+                    this.UnroundedUnitPrice.Equals(input.UnroundedUnitPrice))
                 );
         }
 
@@ -218,6 +233,10 @@ namespace Lusid.Sdk.Model
                 if (this.OfferPriceIncNdc != null)
                 {
                     hashCode = (hashCode * 59) + this.OfferPriceIncNdc.GetHashCode();
+                }
+                if (this.UnroundedUnitPrice != null)
+                {
+                    hashCode = (hashCode * 59) + this.UnroundedUnitPrice.GetHashCode();
                 }
                 return hashCode;
             }

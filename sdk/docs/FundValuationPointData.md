@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **Miscellaneous** | [**Dictionary&lt;string, FundAmount&gt;**](FundAmount.md) | Not used directly by the LUSID engines but serves as a holding area for any custom derived data points that may be useful in, for example, fee calculations). | [optional] 
 **PreviousValuationPointData** | [**PreviousFundValuationPointData**](PreviousFundValuationPointData.md) |  | [optional] 
 **PartnershipAccounting** | [**PartnershipAccountingValuationPointData**](PartnershipAccountingValuationPointData.md) |  | [optional] 
+**ClosureResidual** | **decimal** | The residual NAV written off the fund&#39;s zero-unit share classes at this valuation point, in the fund currency: the sum of the classes&#39; written-off closure residuals, apportioned to the remaining classes by capital ratio as fund-level P&amp;L and recorded by system journal entry lines on the NAV type&#39;s share class closure residual account, one under each class&#39;s key and one at fund level. Zero when none was written off. | [optional] 
+**UnapportionedPnl** | **decimal** | The fund-level P&amp;L no share class took, accumulated over valuation points: fund P&amp;L struck while no class held units, and a written-off residual no class remained to take (the fund&#39;s last class closed). The fund NAV carries it; the class NAVs do not. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -29,7 +31,7 @@ Dictionary<string, FundAmount> miscellaneous = new Dictionary<string, FundAmount
 PreviousFundValuationPointData? previousValuationPointData = new PreviousFundValuationPointData();
 
 PartnershipAccountingValuationPointData? partnershipAccounting = new PartnershipAccountingValuationPointData();
-
+decimal? closureResidual = "example closureResidual";decimal? unapportionedPnl = "example unapportionedPnl";
 
 FundValuationPointData fundValuationPointDataInstance = new FundValuationPointData(
     backOut: backOut,
@@ -40,7 +42,9 @@ FundValuationPointData fundValuationPointDataInstance = new FundValuationPointDa
     nav: nav,
     miscellaneous: miscellaneous,
     previousValuationPointData: previousValuationPointData,
-    partnershipAccounting: partnershipAccounting);
+    partnershipAccounting: partnershipAccounting,
+    closureResidual: closureResidual,
+    unapportionedPnl: unapportionedPnl);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

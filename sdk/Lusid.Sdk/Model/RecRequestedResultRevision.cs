@@ -36,9 +36,10 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="RecRequestedResultRevision" /> class.
         /// </summary>
-        /// <param name="recResultId">The id of the result to flag for re-review, as carried on the result itself, e.g. &#39;Holding-break-3&#39;. Resolved within the run this result set is for. (required).</param>
+        /// <param name="recResultId">The id of the result to flag for re-review, as carried on the result itself, e.g. &#39;Holding-break-3&#39;. Resolved within the run this result set is for, or within instanceId when it is given. (required).</param>
         /// <param name="commentText">An optional per-result comment added to the result&#39;s user comments..</param>
-        public RecRequestedResultRevision(string recResultId = default(string), string commentText = default(string))
+        /// <param name="instanceId">instanceId.</param>
+        public RecRequestedResultRevision(string recResultId = default(string), string commentText = default(string), RecInstanceId instanceId = default(RecInstanceId))
         {
             // to ensure "recResultId" is required (not null)
             if (recResultId == null)
@@ -47,12 +48,13 @@ namespace Lusid.Sdk.Model
             }
             this.RecResultId = recResultId;
             this.CommentText = commentText;
+            this.InstanceId = instanceId;
         }
 
         /// <summary>
-        /// The id of the result to flag for re-review, as carried on the result itself, e.g. &#39;Holding-break-3&#39;. Resolved within the run this result set is for.
+        /// The id of the result to flag for re-review, as carried on the result itself, e.g. &#39;Holding-break-3&#39;. Resolved within the run this result set is for, or within instanceId when it is given.
         /// </summary>
-        /// <value>The id of the result to flag for re-review, as carried on the result itself, e.g. &#39;Holding-break-3&#39;. Resolved within the run this result set is for.</value>
+        /// <value>The id of the result to flag for re-review, as carried on the result itself, e.g. &#39;Holding-break-3&#39;. Resolved within the run this result set is for, or within instanceId when it is given.</value>
         [DataMember(Name = "recResultId", IsRequired = true, EmitDefaultValue = true)]
         public string RecResultId { get; set; }
 
@@ -64,6 +66,12 @@ namespace Lusid.Sdk.Model
         public string CommentText { get; set; }
 
         /// <summary>
+        /// Gets or Sets InstanceId
+        /// </summary>
+        [DataMember(Name = "instanceId", EmitDefaultValue = false)]
+        public RecInstanceId InstanceId { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -73,6 +81,7 @@ namespace Lusid.Sdk.Model
             sb.Append("class RecRequestedResultRevision {\n");
             sb.Append("  RecResultId: ").Append(RecResultId).Append("\n");
             sb.Append("  CommentText: ").Append(CommentText).Append("\n");
+            sb.Append("  InstanceId: ").Append(InstanceId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -117,6 +126,11 @@ namespace Lusid.Sdk.Model
                     this.CommentText == input.CommentText ||
                     (this.CommentText != null &&
                     this.CommentText.Equals(input.CommentText))
+                ) && 
+                (
+                    this.InstanceId == input.InstanceId ||
+                    (this.InstanceId != null &&
+                    this.InstanceId.Equals(input.InstanceId))
                 );
         }
 
@@ -136,6 +150,10 @@ namespace Lusid.Sdk.Model
                 if (this.CommentText != null)
                 {
                     hashCode = (hashCode * 59) + this.CommentText.GetHashCode();
+                }
+                if (this.InstanceId != null)
+                {
+                    hashCode = (hashCode * 59) + this.InstanceId.GetHashCode();
                 }
                 return hashCode;
             }

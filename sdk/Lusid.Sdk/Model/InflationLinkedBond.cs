@@ -62,8 +62,9 @@ namespace Lusid.Sdk.Model
         /// <param name="parPerUnit">Optional value used to scale accrued interest and coupon amounts only (not CleanPV), in addition to  currentNotional and units. If you do not set this field, the value is 1 and no amount changes.  A model that calculates the price from the cash flows, for example InflationForward, includes the scaled  coupons in the PV and thus in the CleanPV. The CleanPV exclusion applies to a quoted price..</param>
         /// <param name="timeZoneConventions">timeZoneConventions.</param>
         /// <param name="amortisationSchedule">amortisationSchedule.</param>
+        /// <param name="optionalitySchedules">Optional call and put schedules. Each schedule has an option type (Call or Put), an exercise type  (European or American) and one or more entries giving a date and a strike. The strike is a  percentage of par. A bond with a schedule reports the Call or Put feature and generates a voluntary  early redemption event for each entry.  A redemption pays the strike on the un-indexed face outstanding, multiplied by the index ratio on  the redemption date. The index ratio is floored at 1 where PrincipalProtection applies. The price is  filled in on the event once the redemption date has passed and the CPI fixing for it is available.  A price loaded on the event is the cash paid per unit and is not indexed.  The schedules do not change the valuation, yield or duration of the bond..</param>
         /// <param name="instrumentType">Available values: QuotedSecurity, InterestRateSwap, FxForward, Future, ExoticInstrument, FxOption, CreditDefaultSwap, InterestRateSwaption, Bond, EquityOption, FixedLeg, FloatingLeg, BespokeCashFlowsLeg, Unknown, TermDeposit, ContractForDifference, EquitySwap, CashPerpetual, CapFloor, CashSettled, CdsIndex, Basket, FundingLeg, FxSwap, ForwardRateAgreement, SimpleInstrument, Repo, Equity, ExchangeTradedOption, ReferenceInstrument, ComplexBond, InflationLinkedBond, InflationSwap, SimpleCashFlowLoan, TotalReturnSwap, InflationLeg, FundShareClass, FlexibleLoan, UnsettledCash, Cash, MasteredInstrument, LoanFacility, FlexibleDeposit, FlexibleRepo, ToBeAnnounced, VolatilitySwap, ToBeAnnouncedOption, CommodityForward, BondOption, CdsOption, CommodityCalendarSwap, BondForward, PreferredShare, CapitalInterest, WholeLoanFacility, StripBond. (required) (default to InstrumentTypeEnum.InflationLinkedBond).</param>
-        public InflationLinkedBond(DateTimeOffset startDate = default(DateTimeOffset), DateTimeOffset maturityDate = default(DateTimeOffset), FlowConventions flowConventions = default(FlowConventions), InflationIndexConventions inflationIndexConventions = default(InflationIndexConventions), decimal couponRate = default(decimal), Dictionary<string, string> identifiers = default(Dictionary<string, string>), decimal? baseCPI = default(decimal?), DateTimeOffset? baseCPIDate = default(DateTimeOffset?), string calculationType = default(string), int? exDividendDays = default(int?), int indexPrecision = default(int), decimal principal = default(decimal), bool principalProtection = default(bool), string stubType = default(string), DateTimeOffset? firstCouponPayDate = default(DateTimeOffset?), DateTimeOffset? secondPeriodStartDate = default(DateTimeOffset?), DateTimeOffset? penultimateCouponPayDate = default(DateTimeOffset?), DateTimeOffset? lastPeriodStartDate = default(DateTimeOffset?), List<RoundingConvention> roundingConventions = default(List<RoundingConvention>), TradingConventions tradingConventions = default(TradingConventions), decimal? originalIssuePrice = default(decimal?), decimal? parPerUnit = default(decimal?), TimeZoneConventions timeZoneConventions = default(TimeZoneConventions), StepSchedule amortisationSchedule = default(StepSchedule), InstrumentTypeEnum instrumentType = default(InstrumentTypeEnum)) : base(instrumentType)
+        public InflationLinkedBond(DateTimeOffset startDate = default(DateTimeOffset), DateTimeOffset maturityDate = default(DateTimeOffset), FlowConventions flowConventions = default(FlowConventions), InflationIndexConventions inflationIndexConventions = default(InflationIndexConventions), decimal couponRate = default(decimal), Dictionary<string, string> identifiers = default(Dictionary<string, string>), decimal? baseCPI = default(decimal?), DateTimeOffset? baseCPIDate = default(DateTimeOffset?), string calculationType = default(string), int? exDividendDays = default(int?), int indexPrecision = default(int), decimal principal = default(decimal), bool principalProtection = default(bool), string stubType = default(string), DateTimeOffset? firstCouponPayDate = default(DateTimeOffset?), DateTimeOffset? secondPeriodStartDate = default(DateTimeOffset?), DateTimeOffset? penultimateCouponPayDate = default(DateTimeOffset?), DateTimeOffset? lastPeriodStartDate = default(DateTimeOffset?), List<RoundingConvention> roundingConventions = default(List<RoundingConvention>), TradingConventions tradingConventions = default(TradingConventions), decimal? originalIssuePrice = default(decimal?), decimal? parPerUnit = default(decimal?), TimeZoneConventions timeZoneConventions = default(TimeZoneConventions), StepSchedule amortisationSchedule = default(StepSchedule), List<OptionalitySchedule> optionalitySchedules = default(List<OptionalitySchedule>), InstrumentTypeEnum instrumentType = default(InstrumentTypeEnum)) : base(instrumentType)
         {
             this.StartDate = startDate;
             this.MaturityDate = maturityDate;
@@ -99,6 +100,7 @@ namespace Lusid.Sdk.Model
             this.ParPerUnit = parPerUnit;
             this.TimeZoneConventions = timeZoneConventions;
             this.AmortisationSchedule = amortisationSchedule;
+            this.OptionalitySchedules = optionalitySchedules;
         }
 
         /// <summary>
@@ -265,6 +267,13 @@ namespace Lusid.Sdk.Model
         public StepSchedule AmortisationSchedule { get; set; }
 
         /// <summary>
+        /// Optional call and put schedules. Each schedule has an option type (Call or Put), an exercise type  (European or American) and one or more entries giving a date and a strike. The strike is a  percentage of par. A bond with a schedule reports the Call or Put feature and generates a voluntary  early redemption event for each entry.  A redemption pays the strike on the un-indexed face outstanding, multiplied by the index ratio on  the redemption date. The index ratio is floored at 1 where PrincipalProtection applies. The price is  filled in on the event once the redemption date has passed and the CPI fixing for it is available.  A price loaded on the event is the cash paid per unit and is not indexed.  The schedules do not change the valuation, yield or duration of the bond.
+        /// </summary>
+        /// <value>Optional call and put schedules. Each schedule has an option type (Call or Put), an exercise type  (European or American) and one or more entries giving a date and a strike. The strike is a  percentage of par. A bond with a schedule reports the Call or Put feature and generates a voluntary  early redemption event for each entry.  A redemption pays the strike on the un-indexed face outstanding, multiplied by the index ratio on  the redemption date. The index ratio is floored at 1 where PrincipalProtection applies. The price is  filled in on the event once the redemption date has passed and the CPI fixing for it is available.  A price loaded on the event is the cash paid per unit and is not indexed.  The schedules do not change the valuation, yield or duration of the bond.</value>
+        [DataMember(Name = "optionalitySchedules", EmitDefaultValue = true)]
+        public List<OptionalitySchedule> OptionalitySchedules { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -297,6 +306,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  ParPerUnit: ").Append(ParPerUnit).Append("\n");
             sb.Append("  TimeZoneConventions: ").Append(TimeZoneConventions).Append("\n");
             sb.Append("  AmortisationSchedule: ").Append(AmortisationSchedule).Append("\n");
+            sb.Append("  OptionalitySchedules: ").Append(OptionalitySchedules).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -449,6 +459,12 @@ namespace Lusid.Sdk.Model
                     this.AmortisationSchedule == input.AmortisationSchedule ||
                     (this.AmortisationSchedule != null &&
                     this.AmortisationSchedule.Equals(input.AmortisationSchedule))
+                ) && base.Equals(input) && 
+                (
+                    this.OptionalitySchedules == input.OptionalitySchedules ||
+                    this.OptionalitySchedules != null &&
+                    input.OptionalitySchedules != null &&
+                    this.OptionalitySchedules.SequenceEqual(input.OptionalitySchedules)
                 );
         }
 
@@ -544,6 +560,10 @@ namespace Lusid.Sdk.Model
                 if (this.AmortisationSchedule != null)
                 {
                     hashCode = (hashCode * 59) + this.AmortisationSchedule.GetHashCode();
+                }
+                if (this.OptionalitySchedules != null)
+                {
+                    hashCode = (hashCode * 59) + this.OptionalitySchedules.GetHashCode();
                 }
                 return hashCode;
             }

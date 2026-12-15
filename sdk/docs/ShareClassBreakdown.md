@@ -17,6 +17,9 @@ Name | Type | Description | Notes
 **CapitalRatio** | **decimal** | The proportion of the fund&#39;s non-class-specific P&amp;L apportioned to this share class. Sums to 1 across the fund&#39;s share classes. | 
 **PreviousShareClassBreakdown** | [**PreviousShareClassBreakdown**](PreviousShareClassBreakdown.md) |  | 
 **SeriesBreakdowns** | [**List&lt;SeriesBreakdown&gt;**](SeriesBreakdown.md) | The share class NAV split across the series within the share class, one entry per series. Empty for a share class without series. | [optional] 
+**NavInMinorUnits** | **decimal?** | The share class NAV in the minor units of the fund&#39;s currency, for display and reporting. The figures of a fund&#39;s share classes are shared so that they add up to the fund NAV. Prices, the next valuation point&#39;s opening NAV and holding funds are worked out from the NAV, which is not rounded, and never from this figure. Absent on a valuation point stored before this figure was. | [optional] 
+**Closure** | [**ShareClassClosure**](ShareClassClosure.md) |  | [optional] 
+**ApportionedClosureResidual** | [**ShareClassAmount**](ShareClassAmount.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -35,6 +38,10 @@ decimal capitalRatio = "capitalRatio";
 
 PreviousShareClassBreakdown previousShareClassBreakdown = new PreviousShareClassBreakdown();
 List<SeriesBreakdown> seriesBreakdowns = new List<SeriesBreakdown>();
+ShareClassClosure? closure = new ShareClassClosure();
+
+ShareClassAmount? apportionedClosureResidual = new ShareClassAmount();
+
 
 ShareClassBreakdown shareClassBreakdownInstance = new ShareClassBreakdown(
     backOut: backOut,
@@ -48,7 +55,10 @@ ShareClassBreakdown shareClassBreakdownInstance = new ShareClassBreakdown(
     shareClassToFundFxRate: shareClassToFundFxRate,
     capitalRatio: capitalRatio,
     previousShareClassBreakdown: previousShareClassBreakdown,
-    seriesBreakdowns: seriesBreakdowns);
+    seriesBreakdowns: seriesBreakdowns,
+    navInMinorUnits: navInMinorUnits,
+    closure: closure,
+    apportionedClosureResidual: apportionedClosureResidual);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

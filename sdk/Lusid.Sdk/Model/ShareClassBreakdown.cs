@@ -48,7 +48,10 @@ namespace Lusid.Sdk.Model
         /// <param name="capitalRatio">The proportion of the fund&#39;s non-class-specific P&amp;L apportioned to this share class. Sums to 1 across the fund&#39;s share classes. (required).</param>
         /// <param name="previousShareClassBreakdown">previousShareClassBreakdown (required).</param>
         /// <param name="seriesBreakdowns">The share class NAV split across the series within the share class, one entry per series. Empty for a share class without series..</param>
-        public ShareClassBreakdown(Dictionary<string, ShareClassAmount> backOut = default(Dictionary<string, ShareClassAmount>), ShareClassDealingBreakdown dealing = default(ShareClassDealingBreakdown), ShareClassPnlBreakdown pnL = default(ShareClassPnlBreakdown), ShareClassAmount gav = default(ShareClassAmount), Dictionary<string, FeeAccrual> fees = default(Dictionary<string, FeeAccrual>), ShareClassAmount nav = default(ShareClassAmount), UnitisationData unitisation = default(UnitisationData), Dictionary<string, ShareClassAmount> miscellaneous = default(Dictionary<string, ShareClassAmount>), decimal shareClassToFundFxRate = default(decimal), decimal capitalRatio = default(decimal), PreviousShareClassBreakdown previousShareClassBreakdown = default(PreviousShareClassBreakdown), List<SeriesBreakdown> seriesBreakdowns = default(List<SeriesBreakdown>))
+        /// <param name="navInMinorUnits">The share class NAV in the minor units of the fund&#39;s currency, for display and reporting. The figures of a fund&#39;s share classes are shared so that they add up to the fund NAV. Prices, the next valuation point&#39;s opening NAV and holding funds are worked out from the NAV, which is not rounded, and never from this figure. Absent on a valuation point stored before this figure was..</param>
+        /// <param name="closure">closure.</param>
+        /// <param name="apportionedClosureResidual">apportionedClosureResidual.</param>
+        public ShareClassBreakdown(Dictionary<string, ShareClassAmount> backOut = default(Dictionary<string, ShareClassAmount>), ShareClassDealingBreakdown dealing = default(ShareClassDealingBreakdown), ShareClassPnlBreakdown pnL = default(ShareClassPnlBreakdown), ShareClassAmount gav = default(ShareClassAmount), Dictionary<string, FeeAccrual> fees = default(Dictionary<string, FeeAccrual>), ShareClassAmount nav = default(ShareClassAmount), UnitisationData unitisation = default(UnitisationData), Dictionary<string, ShareClassAmount> miscellaneous = default(Dictionary<string, ShareClassAmount>), decimal shareClassToFundFxRate = default(decimal), decimal capitalRatio = default(decimal), PreviousShareClassBreakdown previousShareClassBreakdown = default(PreviousShareClassBreakdown), List<SeriesBreakdown> seriesBreakdowns = default(List<SeriesBreakdown>), decimal? navInMinorUnits = default(decimal?), ShareClassClosure closure = default(ShareClassClosure), ShareClassAmount apportionedClosureResidual = default(ShareClassAmount))
         {
             // to ensure "backOut" is required (not null)
             if (backOut == null)
@@ -97,6 +100,9 @@ namespace Lusid.Sdk.Model
             this.Unitisation = unitisation;
             this.Miscellaneous = miscellaneous;
             this.SeriesBreakdowns = seriesBreakdowns;
+            this.NavInMinorUnits = navInMinorUnits;
+            this.Closure = closure;
+            this.ApportionedClosureResidual = apportionedClosureResidual;
         }
 
         /// <summary>
@@ -178,6 +184,25 @@ namespace Lusid.Sdk.Model
         public List<SeriesBreakdown> SeriesBreakdowns { get; set; }
 
         /// <summary>
+        /// The share class NAV in the minor units of the fund&#39;s currency, for display and reporting. The figures of a fund&#39;s share classes are shared so that they add up to the fund NAV. Prices, the next valuation point&#39;s opening NAV and holding funds are worked out from the NAV, which is not rounded, and never from this figure. Absent on a valuation point stored before this figure was.
+        /// </summary>
+        /// <value>The share class NAV in the minor units of the fund&#39;s currency, for display and reporting. The figures of a fund&#39;s share classes are shared so that they add up to the fund NAV. Prices, the next valuation point&#39;s opening NAV and holding funds are worked out from the NAV, which is not rounded, and never from this figure. Absent on a valuation point stored before this figure was.</value>
+        [DataMember(Name = "navInMinorUnits", EmitDefaultValue = true)]
+        public decimal? NavInMinorUnits { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Closure
+        /// </summary>
+        [DataMember(Name = "closure", EmitDefaultValue = false)]
+        public ShareClassClosure Closure { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ApportionedClosureResidual
+        /// </summary>
+        [DataMember(Name = "apportionedClosureResidual", EmitDefaultValue = false)]
+        public ShareClassAmount ApportionedClosureResidual { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -197,6 +222,9 @@ namespace Lusid.Sdk.Model
             sb.Append("  CapitalRatio: ").Append(CapitalRatio).Append("\n");
             sb.Append("  PreviousShareClassBreakdown: ").Append(PreviousShareClassBreakdown).Append("\n");
             sb.Append("  SeriesBreakdowns: ").Append(SeriesBreakdowns).Append("\n");
+            sb.Append("  NavInMinorUnits: ").Append(NavInMinorUnits).Append("\n");
+            sb.Append("  Closure: ").Append(Closure).Append("\n");
+            sb.Append("  ApportionedClosureResidual: ").Append(ApportionedClosureResidual).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -293,6 +321,21 @@ namespace Lusid.Sdk.Model
                     this.SeriesBreakdowns != null &&
                     input.SeriesBreakdowns != null &&
                     this.SeriesBreakdowns.SequenceEqual(input.SeriesBreakdowns)
+                ) && 
+                (
+                    this.NavInMinorUnits == input.NavInMinorUnits ||
+                    (this.NavInMinorUnits != null &&
+                    this.NavInMinorUnits.Equals(input.NavInMinorUnits))
+                ) && 
+                (
+                    this.Closure == input.Closure ||
+                    (this.Closure != null &&
+                    this.Closure.Equals(input.Closure))
+                ) && 
+                (
+                    this.ApportionedClosureResidual == input.ApportionedClosureResidual ||
+                    (this.ApportionedClosureResidual != null &&
+                    this.ApportionedClosureResidual.Equals(input.ApportionedClosureResidual))
                 );
         }
 
@@ -346,6 +389,18 @@ namespace Lusid.Sdk.Model
                 if (this.SeriesBreakdowns != null)
                 {
                     hashCode = (hashCode * 59) + this.SeriesBreakdowns.GetHashCode();
+                }
+                if (this.NavInMinorUnits != null)
+                {
+                    hashCode = (hashCode * 59) + this.NavInMinorUnits.GetHashCode();
+                }
+                if (this.Closure != null)
+                {
+                    hashCode = (hashCode * 59) + this.Closure.GetHashCode();
+                }
+                if (this.ApportionedClosureResidual != null)
+                {
+                    hashCode = (hashCode * 59) + this.ApportionedClosureResidual.GetHashCode();
                 }
                 return hashCode;
             }

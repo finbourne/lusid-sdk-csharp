@@ -30,6 +30,7 @@ Name | Type | Description | Notes
 **ParPerUnit** | **decimal?** | Optional value used to scale accrued interest and coupon amounts only (not CleanPV), in addition to  currentNotional and units. If you do not set this field, the value is 1 and no amount changes.  A model that calculates the price from the cash flows, for example InflationForward, includes the scaled  coupons in the PV and thus in the CleanPV. The CleanPV exclusion applies to a quoted price. | [optional] 
 **TimeZoneConventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] 
 **AmortisationSchedule** | [**StepSchedule**](StepSchedule.md) |  | [optional] 
+**OptionalitySchedules** | [**List&lt;OptionalitySchedule&gt;**](OptionalitySchedule.md) | Optional call and put schedules. Each schedule has an option type (Call or Put), an exercise type  (European or American) and one or more entries giving a date and a strike. The strike is a  percentage of par. A bond with a schedule reports the Call or Put feature and generates a voluntary  early redemption event for each entry.  A redemption pays the strike on the un-indexed face outstanding, multiplied by the index ratio on  the redemption date. The index ratio is floored at 1 where PrincipalProtection applies. The price is  filled in on the event once the redemption date has passed and the CPI fixing for it is available.  A price loaded on the event is the cash paid per unit and is not indexed.  The schedules do not change the valuation, yield or duration of the bond. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -50,6 +51,7 @@ TimeZoneConventions? timeZoneConventions = new TimeZoneConventions();
 
 StepSchedule? amortisationSchedule = new StepSchedule();
 
+List<OptionalitySchedule> optionalitySchedules = new List<OptionalitySchedule>();
 
 InflationLinkedBond inflationLinkedBondInstance = new InflationLinkedBond(
     startDate: startDate,
@@ -75,7 +77,8 @@ InflationLinkedBond inflationLinkedBondInstance = new InflationLinkedBond(
     originalIssuePrice: originalIssuePrice,
     parPerUnit: parPerUnit,
     timeZoneConventions: timeZoneConventions,
-    amortisationSchedule: amortisationSchedule);
+    amortisationSchedule: amortisationSchedule,
+    optionalitySchedules: optionalitySchedules);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

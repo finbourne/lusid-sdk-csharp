@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **TaxTransparency** | **string** | Whether the Fund is looked through for tax: Transparent passes its income and gains to its holders as their own, Opaque is taxed in its own right. Optional; if not set, a TaxBlocker is Opaque and a CarryVehicle or GPInterestHolder is Transparent. A fund structure requires it on every SPV and AIV member. Available values: Transparent, Opaque. | [optional] 
 **InceptionDate** | **DateTimeOffset** | Inception date of the Fund | 
 **DecimalPlaces** | **int?** | Number of decimal places for reporting | [optional] 
+**ShareClassClosureTolerance** | **decimal?** | The largest residual NAV, as an absolute amount in the Fund&#39;s base currency, that a share class redeemed to zero units in issue has written off to the Fund automatically at the valuation point where it reaches zero units. The residual is compared after rounding to the base currency&#39;s minor unit, half away from zero, so a tolerance of zero still writes off a residual that rounds to nothing in that currency and keeps one of half a minor unit or more. A residual above the tolerance stays on the class and the valuation point carries a diagnostic. Cannot be negative. Optional; defaults to 10. | [optional] 
 **YearEndDate** | [**DayMonth**](DayMonth.md) |  | [optional] 
 **PrimaryNavType** | [**NavType**](NavType.md) |  | [optional] 
 **AdditionalNavTypes** | [**List&lt;NavType&gt;**](NavType.md) | The definitions for any additional NAVs on the Fund. | [optional] 
@@ -103,6 +104,7 @@ Fund fundInstance = new Fund(
     taxTransparency: taxTransparency,
     inceptionDate: inceptionDate,
     decimalPlaces: decimalPlaces,
+    shareClassClosureTolerance: shareClassClosureTolerance,
     yearEndDate: yearEndDate,
     primaryNavType: primaryNavType,
     additionalNavTypes: additionalNavTypes,

@@ -41,13 +41,14 @@ namespace Lusid.Sdk.Model
     [JsonSubtypes.KnownSubType(typeof(IrVolDependency), "IrVolDependency")]
     [JsonSubtypes.KnownSubType(typeof(OpaqueDependency), "OpaqueDependency")]
     [JsonSubtypes.KnownSubType(typeof(QuoteDependency), "QuoteDependency")]
+    [JsonSubtypes.KnownSubType(typeof(SpreadCurveDependency), "SpreadCurveDependency")]
     [JsonSubtypes.KnownSubType(typeof(VendorDependency), "VendorDependency")]
     public partial class EconomicDependency : IEquatable<EconomicDependency>, IValidatableObject
     {
         /// <summary>
-        /// Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency.
+        /// Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency.
         /// </summary>
-        /// <value>Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency.</value>
+        /// <value>Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency.</value>
         [JsonConverter(typeof(StringEnumConverter))]
         public enum DependencyTypeEnum
         {
@@ -133,13 +134,19 @@ namespace Lusid.Sdk.Model
             /// Enum InflationFixingDependency for value: InflationFixingDependency
             /// </summary>
             [EnumMember(Value = "InflationFixingDependency")]
-            InflationFixingDependency = 14
+            InflationFixingDependency = 14,
+
+            /// <summary>
+            /// Enum SpreadCurveDependency for value: SpreadCurveDependency
+            /// </summary>
+            [EnumMember(Value = "SpreadCurveDependency")]
+            SpreadCurveDependency = 15
         }
 
         /// <summary>
-        /// Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency.
+        /// Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency.
         /// </summary>
-        /// <value>Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency.</value>
+        /// <value>Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency.</value>
         [DataMember(Name = "dependencyType", IsRequired = true, EmitDefaultValue = true)]
         public DependencyTypeEnum DependencyType { get; set; }
         /// <summary>
@@ -150,7 +157,7 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="EconomicDependency" /> class.
         /// </summary>
-        /// <param name="dependencyType">Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency. (required).</param>
+        /// <param name="dependencyType">Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency. (required).</param>
         public EconomicDependency(DependencyTypeEnum dependencyType = default(DependencyTypeEnum))
         {
             this.DependencyType = dependencyType;

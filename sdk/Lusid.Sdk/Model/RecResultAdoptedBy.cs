@@ -23,7 +23,7 @@ using OpenAPIDateConverter = Lusid.Sdk.Client.OpenAPIDateConverter;
 namespace Lusid.Sdk.Model
 {
     /// <summary>
-    /// The later instance that has taken over the review of an open exception, and its latest run that holds it.
+    /// The later instance that has taken over the review of an open exception, and its latest run that holds it.  List an instance&#39;s adopted results by review.adoptedBy.instanceId. Test for an adopter with exists or not exists.
     /// </summary>
     [DataContract(Name = "RecResultAdoptedBy")]
     public partial class RecResultAdoptedBy : IEquatable<RecResultAdoptedBy>, IValidatableObject
@@ -37,10 +37,10 @@ namespace Lusid.Sdk.Model
         /// Initializes a new instance of the <see cref="RecResultAdoptedBy" /> class.
         /// </summary>
         /// <param name="instanceId">instanceId (required).</param>
-        /// <param name="asAtInstantiated">The asAtInstantiated of the instance that adopted the result. (required).</param>
-        /// <param name="runNumber">The latest run of the adopting instance that holds the result. (required).</param>
-        /// <param name="runAsAt">The asAt of that run. (required).</param>
-        /// <param name="carriedForwardDuration">runAsAt minus this result&#39;s own runAsAt, as an ISO 8601 duration. Added to streak.openStreak.age, it gives how long the exception has been outstanding. (required).</param>
+        /// <param name="asAtInstantiated">The asAtInstantiated of the instance that adopted the result. Filterable and sortable. A null sorts last in either direction. (required).</param>
+        /// <param name="runNumber">The latest run of the adopting instance that holds the result. Filterable and sortable. A null sorts last in either direction. (required).</param>
+        /// <param name="runAsAt">The asAt of that run. Filterable and sortable. A null sorts last in either direction. (required).</param>
+        /// <param name="carriedForwardDuration">runAsAt minus this result&#39;s own runAsAt, as an ISO 8601 duration. Added to streak.openStreak.age, it gives how long the exception has been outstanding. Filterable against ISO 8601 durations, such as gt P2D, and sortable. A null sorts last in either direction. (required).</param>
         public RecResultAdoptedBy(RecInstanceId instanceId = default(RecInstanceId), DateTimeOffset asAtInstantiated = default(DateTimeOffset), int runNumber = default(int), DateTimeOffset runAsAt = default(DateTimeOffset), string carriedForwardDuration = default(string))
         {
             // to ensure "instanceId" is required (not null)
@@ -67,30 +67,30 @@ namespace Lusid.Sdk.Model
         public RecInstanceId InstanceId { get; set; }
 
         /// <summary>
-        /// The asAtInstantiated of the instance that adopted the result.
+        /// The asAtInstantiated of the instance that adopted the result. Filterable and sortable. A null sorts last in either direction.
         /// </summary>
-        /// <value>The asAtInstantiated of the instance that adopted the result.</value>
+        /// <value>The asAtInstantiated of the instance that adopted the result. Filterable and sortable. A null sorts last in either direction.</value>
         [DataMember(Name = "asAtInstantiated", IsRequired = true, EmitDefaultValue = true)]
         public DateTimeOffset AsAtInstantiated { get; set; }
 
         /// <summary>
-        /// The latest run of the adopting instance that holds the result.
+        /// The latest run of the adopting instance that holds the result. Filterable and sortable. A null sorts last in either direction.
         /// </summary>
-        /// <value>The latest run of the adopting instance that holds the result.</value>
+        /// <value>The latest run of the adopting instance that holds the result. Filterable and sortable. A null sorts last in either direction.</value>
         [DataMember(Name = "runNumber", IsRequired = true, EmitDefaultValue = true)]
         public int RunNumber { get; set; }
 
         /// <summary>
-        /// The asAt of that run.
+        /// The asAt of that run. Filterable and sortable. A null sorts last in either direction.
         /// </summary>
-        /// <value>The asAt of that run.</value>
+        /// <value>The asAt of that run. Filterable and sortable. A null sorts last in either direction.</value>
         [DataMember(Name = "runAsAt", IsRequired = true, EmitDefaultValue = true)]
         public DateTimeOffset RunAsAt { get; set; }
 
         /// <summary>
-        /// runAsAt minus this result&#39;s own runAsAt, as an ISO 8601 duration. Added to streak.openStreak.age, it gives how long the exception has been outstanding.
+        /// runAsAt minus this result&#39;s own runAsAt, as an ISO 8601 duration. Added to streak.openStreak.age, it gives how long the exception has been outstanding. Filterable against ISO 8601 durations, such as gt P2D, and sortable. A null sorts last in either direction.
         /// </summary>
-        /// <value>runAsAt minus this result&#39;s own runAsAt, as an ISO 8601 duration. Added to streak.openStreak.age, it gives how long the exception has been outstanding.</value>
+        /// <value>runAsAt minus this result&#39;s own runAsAt, as an ISO 8601 duration. Added to streak.openStreak.age, it gives how long the exception has been outstanding. Filterable against ISO 8601 durations, such as gt P2D, and sortable. A null sorts last in either direction.</value>
         [DataMember(Name = "carriedForwardDuration", IsRequired = true, EmitDefaultValue = true)]
         public string CarriedForwardDuration { get; set; }
 

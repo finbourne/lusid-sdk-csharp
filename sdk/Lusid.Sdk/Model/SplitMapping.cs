@@ -41,7 +41,9 @@ namespace Lusid.Sdk.Model
         /// <param name="components">components (required).</param>
         /// <param name="totalRateRounding">totalRateRounding.</param>
         /// <param name="postDilutionToFund">postDilutionToFund.</param>
-        public SplitMapping(List<string> transactionClasses = default(List<string>), string bucketSet = default(string), Dictionary<string, string> components = default(Dictionary<string, string>), SplitRateRounding totalRateRounding = default(SplitRateRounding), bool? postDilutionToFund = default(bool?))
+        /// <param name="variants">variants.</param>
+        /// <param name="postRoundingToFund">postRoundingToFund.</param>
+        public SplitMapping(List<string> transactionClasses = default(List<string>), string bucketSet = default(string), Dictionary<string, string> components = default(Dictionary<string, string>), SplitRateRounding totalRateRounding = default(SplitRateRounding), bool? postDilutionToFund = default(bool?), Dictionary<string, string> variants = default(Dictionary<string, string>), bool? postRoundingToFund = default(bool?))
         {
             // to ensure "transactionClasses" is required (not null)
             if (transactionClasses == null)
@@ -63,6 +65,8 @@ namespace Lusid.Sdk.Model
             this.Components = components;
             this.TotalRateRounding = totalRateRounding;
             this.PostDilutionToFund = postDilutionToFund;
+            this.Variants = variants;
+            this.PostRoundingToFund = postRoundingToFund;
         }
 
         /// <summary>
@@ -96,6 +100,18 @@ namespace Lusid.Sdk.Model
         public bool? PostDilutionToFund { get; set; }
 
         /// <summary>
+        /// Gets or Sets Variants
+        /// </summary>
+        [DataMember(Name = "variants", EmitDefaultValue = true)]
+        public Dictionary<string, string> Variants { get; set; }
+
+        /// <summary>
+        /// Gets or Sets PostRoundingToFund
+        /// </summary>
+        [DataMember(Name = "postRoundingToFund", EmitDefaultValue = true)]
+        public bool? PostRoundingToFund { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -108,6 +124,8 @@ namespace Lusid.Sdk.Model
             sb.Append("  Components: ").Append(Components).Append("\n");
             sb.Append("  TotalRateRounding: ").Append(TotalRateRounding).Append("\n");
             sb.Append("  PostDilutionToFund: ").Append(PostDilutionToFund).Append("\n");
+            sb.Append("  Variants: ").Append(Variants).Append("\n");
+            sb.Append("  PostRoundingToFund: ").Append(PostRoundingToFund).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -169,6 +187,17 @@ namespace Lusid.Sdk.Model
                     this.PostDilutionToFund == input.PostDilutionToFund ||
                     (this.PostDilutionToFund != null &&
                     this.PostDilutionToFund.Equals(input.PostDilutionToFund))
+                ) && 
+                (
+                    this.Variants == input.Variants ||
+                    this.Variants != null &&
+                    input.Variants != null &&
+                    this.Variants.SequenceEqual(input.Variants)
+                ) && 
+                (
+                    this.PostRoundingToFund == input.PostRoundingToFund ||
+                    (this.PostRoundingToFund != null &&
+                    this.PostRoundingToFund.Equals(input.PostRoundingToFund))
                 );
         }
 
@@ -200,6 +229,14 @@ namespace Lusid.Sdk.Model
                 if (this.PostDilutionToFund != null)
                 {
                     hashCode = (hashCode * 59) + this.PostDilutionToFund.GetHashCode();
+                }
+                if (this.Variants != null)
+                {
+                    hashCode = (hashCode * 59) + this.Variants.GetHashCode();
+                }
+                if (this.PostRoundingToFund != null)
+                {
+                    hashCode = (hashCode * 59) + this.PostRoundingToFund.GetHashCode();
                 }
                 return hashCode;
             }
