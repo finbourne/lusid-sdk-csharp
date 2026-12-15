@@ -123,7 +123,13 @@ namespace Lusid.Sdk.Model
         /// Enum SpreadCurveData for value: SpreadCurveData
         /// </summary>
         [EnumMember(Value = "SpreadCurveData")]
-        SpreadCurveData = 16
+        SpreadCurveData = 16,
+
+        /// <summary>
+        /// Enum BondCurveData for value: BondCurveData
+        /// </summary>
+        [EnumMember(Value = "BondCurveData")]
+        BondCurveData = 17
     }
 
 }

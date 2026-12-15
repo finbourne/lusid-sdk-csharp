@@ -40,7 +40,8 @@ namespace Lusid.Sdk.Model
         /// <param name="points">The curve&#39;s own nodes in date order, followed by the points asked for in the order they were asked for..</param>
         /// <param name="inputDiagnostics">For a curve built from instruments: for each input instrument, the quote given and the value the built  curve gives it. Empty for a curve stored as values..</param>
         /// <param name="diagnosticsNote">Says why there are no input diagnostics, when there are none..</param>
-        public BuildComplexMarketDataResponse(string curveType = default(string), string curveFamily = default(string), DateTimeOffset baseDate = default(DateTimeOffset), string interpolation = default(string), string frontExtrapolation = default(string), string backExtrapolation = default(string), List<BuiltCurvePoint> points = default(List<BuiltCurvePoint>), List<BuiltCurveInputDiagnostic> inputDiagnostics = default(List<BuiltCurveInputDiagnostic>), string diagnosticsNote = default(string))
+        /// <param name="fitDiagnostics">fitDiagnostics.</param>
+        public BuildComplexMarketDataResponse(string curveType = default(string), string curveFamily = default(string), DateTimeOffset baseDate = default(DateTimeOffset), string interpolation = default(string), string frontExtrapolation = default(string), string backExtrapolation = default(string), List<BuiltCurvePoint> points = default(List<BuiltCurvePoint>), List<BuiltCurveInputDiagnostic> inputDiagnostics = default(List<BuiltCurveInputDiagnostic>), string diagnosticsNote = default(string), BuiltCurveFitDiagnostics fitDiagnostics = default(BuiltCurveFitDiagnostics))
         {
             this.CurveType = curveType;
             this.CurveFamily = curveFamily;
@@ -51,6 +52,7 @@ namespace Lusid.Sdk.Model
             this.Points = points;
             this.InputDiagnostics = inputDiagnostics;
             this.DiagnosticsNote = diagnosticsNote;
+            this.FitDiagnostics = fitDiagnostics;
         }
 
         /// <summary>
@@ -117,6 +119,12 @@ namespace Lusid.Sdk.Model
         public string DiagnosticsNote { get; set; }
 
         /// <summary>
+        /// Gets or Sets FitDiagnostics
+        /// </summary>
+        [DataMember(Name = "fitDiagnostics", EmitDefaultValue = false)]
+        public BuiltCurveFitDiagnostics FitDiagnostics { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -133,6 +141,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Points: ").Append(Points).Append("\n");
             sb.Append("  InputDiagnostics: ").Append(InputDiagnostics).Append("\n");
             sb.Append("  DiagnosticsNote: ").Append(DiagnosticsNote).Append("\n");
+            sb.Append("  FitDiagnostics: ").Append(FitDiagnostics).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -214,6 +223,11 @@ namespace Lusid.Sdk.Model
                     this.DiagnosticsNote == input.DiagnosticsNote ||
                     (this.DiagnosticsNote != null &&
                     this.DiagnosticsNote.Equals(input.DiagnosticsNote))
+                ) && 
+                (
+                    this.FitDiagnostics == input.FitDiagnostics ||
+                    (this.FitDiagnostics != null &&
+                    this.FitDiagnostics.Equals(input.FitDiagnostics))
                 );
         }
 
@@ -261,6 +275,10 @@ namespace Lusid.Sdk.Model
                 if (this.DiagnosticsNote != null)
                 {
                     hashCode = (hashCode * 59) + this.DiagnosticsNote.GetHashCode();
+                }
+                if (this.FitDiagnostics != null)
+                {
+                    hashCode = (hashCode * 59) + this.FitDiagnostics.GetHashCode();
                 }
                 return hashCode;
             }

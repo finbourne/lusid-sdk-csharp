@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **Points** | [**List&lt;BuiltCurvePoint&gt;**](BuiltCurvePoint.md) | The curve&#39;s own nodes in date order, followed by the points asked for in the order they were asked for. | [optional] 
 **InputDiagnostics** | [**List&lt;BuiltCurveInputDiagnostic&gt;**](BuiltCurveInputDiagnostic.md) | For a curve built from instruments: for each input instrument, the quote given and the value the built  curve gives it. Empty for a curve stored as values. | [optional] 
 **DiagnosticsNote** | **string** | Says why there are no input diagnostics, when there are none. | [optional] 
+**FitDiagnostics** | [**BuiltCurveFitDiagnostics**](BuiltCurveFitDiagnostics.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -27,6 +28,8 @@ string backExtrapolation = "example backExtrapolation";
 List<BuiltCurvePoint> points = new List<BuiltCurvePoint>();
 List<BuiltCurveInputDiagnostic> inputDiagnostics = new List<BuiltCurveInputDiagnostic>();
 string diagnosticsNote = "example diagnosticsNote";
+BuiltCurveFitDiagnostics? fitDiagnostics = new BuiltCurveFitDiagnostics();
+
 
 BuildComplexMarketDataResponse buildComplexMarketDataResponseInstance = new BuildComplexMarketDataResponse(
     curveType: curveType,
@@ -37,7 +40,8 @@ BuildComplexMarketDataResponse buildComplexMarketDataResponseInstance = new Buil
     backExtrapolation: backExtrapolation,
     points: points,
     inputDiagnostics: inputDiagnostics,
-    diagnosticsNote: diagnosticsNote);
+    diagnosticsNote: diagnosticsNote,
+    fitDiagnostics: fitDiagnostics);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)
