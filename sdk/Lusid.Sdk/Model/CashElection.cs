@@ -45,7 +45,8 @@ namespace Lusid.Sdk.Model
         /// <param name="dividendCurrency">The payment currency for this CashElection. (required).</param>
         /// <param name="paymentDate">Optional option-level payment date. When set, it takes precedence over the event-level payment date; when omitted, the event-level payment date applies..</param>
         /// <param name="rateBreakdown">Optional tax-characterised payout lines for this election (CashDividendEvent only). When absent or empty, the election produces a single standard payment..</param>
-        public CashElection(string electionKey = default(string), decimal? exchangeRate = default(decimal?), decimal? dividendRate = default(decimal?), bool isChosen = default(bool), bool isDeclared = default(bool), bool isDefault = default(bool), string dividendCurrency = default(string), DateTimeOffset? paymentDate = default(DateTimeOffset?), List<RateBreakdownComponent> rateBreakdown = default(List<RateBreakdownComponent>))
+        /// <param name="instalments">Optional instalments for this election (CashDividendEvent only). Each pays its part of the dividend rate on its own payment date, as its own transaction. The instalment rates must sum to the election&#39;s dividendRate, the event&#39;s paymentDate must be the latest instalment paymentDate, and at least one instalment must be dated. An instalment without a paymentDate books nothing until the date is added. When absent or empty, the election pays once on its payment date. Not combined with rateBreakdown or with an election-level paymentDate..</param>
+        public CashElection(string electionKey = default(string), decimal? exchangeRate = default(decimal?), decimal? dividendRate = default(decimal?), bool isChosen = default(bool), bool isDeclared = default(bool), bool isDefault = default(bool), string dividendCurrency = default(string), DateTimeOffset? paymentDate = default(DateTimeOffset?), List<RateBreakdownComponent> rateBreakdown = default(List<RateBreakdownComponent>), List<CashDividendInstalment> instalments = default(List<CashDividendInstalment>))
         {
             // to ensure "electionKey" is required (not null)
             if (electionKey == null)
@@ -66,6 +67,7 @@ namespace Lusid.Sdk.Model
             this.IsDefault = isDefault;
             this.PaymentDate = paymentDate;
             this.RateBreakdown = rateBreakdown;
+            this.Instalments = instalments;
         }
 
         /// <summary>
@@ -132,6 +134,13 @@ namespace Lusid.Sdk.Model
         public List<RateBreakdownComponent> RateBreakdown { get; set; }
 
         /// <summary>
+        /// Optional instalments for this election (CashDividendEvent only). Each pays its part of the dividend rate on its own payment date, as its own transaction. The instalment rates must sum to the election&#39;s dividendRate, the event&#39;s paymentDate must be the latest instalment paymentDate, and at least one instalment must be dated. An instalment without a paymentDate books nothing until the date is added. When absent or empty, the election pays once on its payment date. Not combined with rateBreakdown or with an election-level paymentDate.
+        /// </summary>
+        /// <value>Optional instalments for this election (CashDividendEvent only). Each pays its part of the dividend rate on its own payment date, as its own transaction. The instalment rates must sum to the election&#39;s dividendRate, the event&#39;s paymentDate must be the latest instalment paymentDate, and at least one instalment must be dated. An instalment without a paymentDate books nothing until the date is added. When absent or empty, the election pays once on its payment date. Not combined with rateBreakdown or with an election-level paymentDate.</value>
+        [DataMember(Name = "instalments", EmitDefaultValue = true)]
+        public List<CashDividendInstalment> Instalments { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -148,6 +157,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  DividendCurrency: ").Append(DividendCurrency).Append("\n");
             sb.Append("  PaymentDate: ").Append(PaymentDate).Append("\n");
             sb.Append("  RateBreakdown: ").Append(RateBreakdown).Append("\n");
+            sb.Append("  Instalments: ").Append(Instalments).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -225,6 +235,12 @@ namespace Lusid.Sdk.Model
                     this.RateBreakdown != null &&
                     input.RateBreakdown != null &&
                     this.RateBreakdown.SequenceEqual(input.RateBreakdown)
+                ) && 
+                (
+                    this.Instalments == input.Instalments ||
+                    this.Instalments != null &&
+                    input.Instalments != null &&
+                    this.Instalments.SequenceEqual(input.Instalments)
                 );
         }
 
@@ -263,6 +279,10 @@ namespace Lusid.Sdk.Model
                 if (this.RateBreakdown != null)
                 {
                     hashCode = (hashCode * 59) + this.RateBreakdown.GetHashCode();
+                }
+                if (this.Instalments != null)
+                {
+                    hashCode = (hashCode * 59) + this.Instalments.GetHashCode();
                 }
                 return hashCode;
             }

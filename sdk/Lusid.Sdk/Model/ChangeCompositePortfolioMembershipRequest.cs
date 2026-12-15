@@ -37,8 +37,9 @@ namespace Lusid.Sdk.Model
         /// Initializes a new instance of the <see cref="ChangeCompositePortfolioMembershipRequest" /> class.
         /// </summary>
         /// <param name="portfolioId">portfolioId (required).</param>
-        /// <param name="fromDate">The effective date from which the constituent contributes to the composite portfolio. Defaults to the constituent&#39;s creation date, and must not be later than it, because a constituent contributes its whole history..</param>
-        public ChangeCompositePortfolioMembershipRequest(ResourceId portfolioId = default(ResourceId), DateTimeOffset? fromDate = default(DateTimeOffset?))
+        /// <param name="fromDate">The effective date from which the constituent is a member of the composite portfolio. Defaults to the constituent&#39;s creation date. A date later than the constituent&#39;s creation date is accepted only when the constituent has every sub-holding key of the composite portfolio. The date must not be earlier than the end of an earlier membership of the same constituent. Must not be supplied together with ToDate..</param>
+        /// <param name="toDate">The effective date at which the constituent&#39;s open membership of the composite portfolio ends. When supplied, FromDate must not be supplied. The constituent is a member up to but not including this date, which must be later than the date the membership starts and later than the creation date of the composite portfolio. An end is accepted only when the constituent has every sub-holding key of the composite portfolio. When not supplied, the constituent is added..</param>
+        public ChangeCompositePortfolioMembershipRequest(ResourceId portfolioId = default(ResourceId), DateTimeOffset? fromDate = default(DateTimeOffset?), DateTimeOffset? toDate = default(DateTimeOffset?))
         {
             // to ensure "portfolioId" is required (not null)
             if (portfolioId == null)
@@ -47,6 +48,7 @@ namespace Lusid.Sdk.Model
             }
             this.PortfolioId = portfolioId;
             this.FromDate = fromDate;
+            this.ToDate = toDate;
         }
 
         /// <summary>
@@ -56,11 +58,18 @@ namespace Lusid.Sdk.Model
         public ResourceId PortfolioId { get; set; }
 
         /// <summary>
-        /// The effective date from which the constituent contributes to the composite portfolio. Defaults to the constituent&#39;s creation date, and must not be later than it, because a constituent contributes its whole history.
+        /// The effective date from which the constituent is a member of the composite portfolio. Defaults to the constituent&#39;s creation date. A date later than the constituent&#39;s creation date is accepted only when the constituent has every sub-holding key of the composite portfolio. The date must not be earlier than the end of an earlier membership of the same constituent. Must not be supplied together with ToDate.
         /// </summary>
-        /// <value>The effective date from which the constituent contributes to the composite portfolio. Defaults to the constituent&#39;s creation date, and must not be later than it, because a constituent contributes its whole history.</value>
+        /// <value>The effective date from which the constituent is a member of the composite portfolio. Defaults to the constituent&#39;s creation date. A date later than the constituent&#39;s creation date is accepted only when the constituent has every sub-holding key of the composite portfolio. The date must not be earlier than the end of an earlier membership of the same constituent. Must not be supplied together with ToDate.</value>
         [DataMember(Name = "fromDate", EmitDefaultValue = true)]
         public DateTimeOffset? FromDate { get; set; }
+
+        /// <summary>
+        /// The effective date at which the constituent&#39;s open membership of the composite portfolio ends. When supplied, FromDate must not be supplied. The constituent is a member up to but not including this date, which must be later than the date the membership starts and later than the creation date of the composite portfolio. An end is accepted only when the constituent has every sub-holding key of the composite portfolio. When not supplied, the constituent is added.
+        /// </summary>
+        /// <value>The effective date at which the constituent&#39;s open membership of the composite portfolio ends. When supplied, FromDate must not be supplied. The constituent is a member up to but not including this date, which must be later than the date the membership starts and later than the creation date of the composite portfolio. An end is accepted only when the constituent has every sub-holding key of the composite portfolio. When not supplied, the constituent is added.</value>
+        [DataMember(Name = "toDate", EmitDefaultValue = true)]
+        public DateTimeOffset? ToDate { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -72,6 +81,7 @@ namespace Lusid.Sdk.Model
             sb.Append("class ChangeCompositePortfolioMembershipRequest {\n");
             sb.Append("  PortfolioId: ").Append(PortfolioId).Append("\n");
             sb.Append("  FromDate: ").Append(FromDate).Append("\n");
+            sb.Append("  ToDate: ").Append(ToDate).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -116,6 +126,11 @@ namespace Lusid.Sdk.Model
                     this.FromDate == input.FromDate ||
                     (this.FromDate != null &&
                     this.FromDate.Equals(input.FromDate))
+                ) && 
+                (
+                    this.ToDate == input.ToDate ||
+                    (this.ToDate != null &&
+                    this.ToDate.Equals(input.ToDate))
                 );
         }
 
@@ -135,6 +150,10 @@ namespace Lusid.Sdk.Model
                 if (this.FromDate != null)
                 {
                     hashCode = (hashCode * 59) + this.FromDate.GetHashCode();
+                }
+                if (this.ToDate != null)
+                {
+                    hashCode = (hashCode * 59) + this.ToDate.GetHashCode();
                 }
                 return hashCode;
             }

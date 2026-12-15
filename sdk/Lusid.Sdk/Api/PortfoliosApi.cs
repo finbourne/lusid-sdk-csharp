@@ -32,6 +32,33 @@ namespace Lusid.Sdk.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// [EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements
+        /// </summary>
+        /// <remarks>
+        /// Create or update holding entitlements across many portfolios in one request. Each item names its portfolio and carries one entitlement. A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing. An item that fails validation, or that names a portfolio that does not exist or that the caller cannot write to, fails on its own, and the response lists it with the reason. All the other items are written together or not at all: if the write fails, including because another request changed one of the portfolios at the same time, the request fails and no entitlement is stored. Note: it is important to check the response body for failures, as any failure of an item still returns a 200 status code. A request of more than 2000 entitlements, or naming more than 500 portfolios, is refused as a whole. An entitlement equal to the stored one is not written again, so the same request can be sent again.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="requestBody">The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller&#39;s choosing.</param>
+        /// <param name="portfolioEffectiveAt">The effective date at which the portfolios will be resolved. Defaults to current time if not specified. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>HoldingEntitlementsResponse</returns>
+        HoldingEntitlementsResponse BatchUpsertHoldingEntitlements(Dictionary<string, PortfolioHoldingEntitlementRequest> requestBody, DateTimeOrCutLabel? portfolioEffectiveAt = default(DateTimeOrCutLabel?), int operationIndex = 0, ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements
+        /// </summary>
+        /// <remarks>
+        /// Create or update holding entitlements across many portfolios in one request. Each item names its portfolio and carries one entitlement. A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing. An item that fails validation, or that names a portfolio that does not exist or that the caller cannot write to, fails on its own, and the response lists it with the reason. All the other items are written together or not at all: if the write fails, including because another request changed one of the portfolios at the same time, the request fails and no entitlement is stored. Note: it is important to check the response body for failures, as any failure of an item still returns a 200 status code. A request of more than 2000 entitlements, or naming more than 500 portfolios, is refused as a whole. An entitlement equal to the stored one is not written again, so the same request can be sent again.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="requestBody">The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller&#39;s choosing.</param>
+        /// <param name="portfolioEffectiveAt">The effective date at which the portfolios will be resolved. Defaults to current time if not specified. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of HoldingEntitlementsResponse</returns>
+        Lusid.Sdk.Client.ApiResponse<HoldingEntitlementsResponse> BatchUpsertHoldingEntitlementsWithHttpInfo(Dictionary<string, PortfolioHoldingEntitlementRequest> requestBody, DateTimeOrCutLabel? portfolioEffectiveAt = default(DateTimeOrCutLabel?), int operationIndex = 0, ConfigurationOptions? opts = null);
+        /// <summary>
         /// [EARLY ACCESS] BatchUpsertPortfolioAccessMetadata: Upsert multiple Portfolio Access Metadata Rules to multiple Portfolios
         /// </summary>
         /// <remarks>
@@ -1173,7 +1200,7 @@ namespace Lusid.Sdk.Api
         /// [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements
         /// </summary>
         /// <remarks>
-        /// Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.
+        /// Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.  A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing.
         /// </remarks>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the portfolio.</param>
@@ -1190,7 +1217,7 @@ namespace Lusid.Sdk.Api
         /// [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements
         /// </summary>
         /// <remarks>
-        /// Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.
+        /// Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.  A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing.
         /// </remarks>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the portfolio.</param>
@@ -1341,6 +1368,35 @@ namespace Lusid.Sdk.Api
     public interface IPortfoliosApiAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// [EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements
+        /// </summary>
+        /// <remarks>
+        /// Create or update holding entitlements across many portfolios in one request. Each item names its portfolio and carries one entitlement. A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing. An item that fails validation, or that names a portfolio that does not exist or that the caller cannot write to, fails on its own, and the response lists it with the reason. All the other items are written together or not at all: if the write fails, including because another request changed one of the portfolios at the same time, the request fails and no entitlement is stored. Note: it is important to check the response body for failures, as any failure of an item still returns a 200 status code. A request of more than 2000 entitlements, or naming more than 500 portfolios, is refused as a whole. An entitlement equal to the stored one is not written again, so the same request can be sent again.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="requestBody">The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller&#39;s choosing.</param>
+        /// <param name="portfolioEffectiveAt">The effective date at which the portfolios will be resolved. Defaults to current time if not specified. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of HoldingEntitlementsResponse</returns>
+        System.Threading.Tasks.Task<HoldingEntitlementsResponse> BatchUpsertHoldingEntitlementsAsync(Dictionary<string, PortfolioHoldingEntitlementRequest> requestBody, DateTimeOrCutLabel? portfolioEffectiveAt = default(DateTimeOrCutLabel?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements
+        /// </summary>
+        /// <remarks>
+        /// Create or update holding entitlements across many portfolios in one request. Each item names its portfolio and carries one entitlement. A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing. An item that fails validation, or that names a portfolio that does not exist or that the caller cannot write to, fails on its own, and the response lists it with the reason. All the other items are written together or not at all: if the write fails, including because another request changed one of the portfolios at the same time, the request fails and no entitlement is stored. Note: it is important to check the response body for failures, as any failure of an item still returns a 200 status code. A request of more than 2000 entitlements, or naming more than 500 portfolios, is refused as a whole. An entitlement equal to the stored one is not written again, so the same request can be sent again.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="requestBody">The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller&#39;s choosing.</param>
+        /// <param name="portfolioEffectiveAt">The effective date at which the portfolios will be resolved. Defaults to current time if not specified. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (HoldingEntitlementsResponse)</returns>
+        System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<HoldingEntitlementsResponse>> BatchUpsertHoldingEntitlementsWithHttpInfoAsync(Dictionary<string, PortfolioHoldingEntitlementRequest> requestBody, DateTimeOrCutLabel? portfolioEffectiveAt = default(DateTimeOrCutLabel?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
         /// [EARLY ACCESS] BatchUpsertPortfolioAccessMetadata: Upsert multiple Portfolio Access Metadata Rules to multiple Portfolios
         /// </summary>
@@ -2547,7 +2603,7 @@ namespace Lusid.Sdk.Api
         /// [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements
         /// </summary>
         /// <remarks>
-        /// Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.
+        /// Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.  A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing.
         /// </remarks>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the portfolio.</param>
@@ -2565,7 +2621,7 @@ namespace Lusid.Sdk.Api
         /// [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements
         /// </summary>
         /// <remarks>
-        /// Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.
+        /// Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.  A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing.
         /// </remarks>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the portfolio.</param>
@@ -2837,6 +2893,231 @@ namespace Lusid.Sdk.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
+        }
+
+        /// <summary>
+        /// [EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements Create or update holding entitlements across many portfolios in one request. Each item names its portfolio and carries one entitlement. A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing. An item that fails validation, or that names a portfolio that does not exist or that the caller cannot write to, fails on its own, and the response lists it with the reason. All the other items are written together or not at all: if the write fails, including because another request changed one of the portfolios at the same time, the request fails and no entitlement is stored. Note: it is important to check the response body for failures, as any failure of an item still returns a 200 status code. A request of more than 2000 entitlements, or naming more than 500 portfolios, is refused as a whole. An entitlement equal to the stored one is not written again, so the same request can be sent again.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="requestBody">The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller&#39;s choosing.</param>
+        /// <param name="portfolioEffectiveAt">The effective date at which the portfolios will be resolved. Defaults to current time if not specified. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>HoldingEntitlementsResponse</returns>
+        public HoldingEntitlementsResponse BatchUpsertHoldingEntitlements(Dictionary<string, PortfolioHoldingEntitlementRequest> requestBody, DateTimeOrCutLabel? portfolioEffectiveAt = default(DateTimeOrCutLabel?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            Lusid.Sdk.Client.ApiResponse<HoldingEntitlementsResponse> localVarResponse = BatchUpsertHoldingEntitlementsWithHttpInfo(requestBody, portfolioEffectiveAt, opts: opts);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements Create or update holding entitlements across many portfolios in one request. Each item names its portfolio and carries one entitlement. A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing. An item that fails validation, or that names a portfolio that does not exist or that the caller cannot write to, fails on its own, and the response lists it with the reason. All the other items are written together or not at all: if the write fails, including because another request changed one of the portfolios at the same time, the request fails and no entitlement is stored. Note: it is important to check the response body for failures, as any failure of an item still returns a 200 status code. A request of more than 2000 entitlements, or naming more than 500 portfolios, is refused as a whole. An entitlement equal to the stored one is not written again, so the same request can be sent again.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="requestBody">The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller&#39;s choosing.</param>
+        /// <param name="portfolioEffectiveAt">The effective date at which the portfolios will be resolved. Defaults to current time if not specified. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of HoldingEntitlementsResponse</returns>
+        public Lusid.Sdk.Client.ApiResponse<HoldingEntitlementsResponse> BatchUpsertHoldingEntitlementsWithHttpInfo(Dictionary<string, PortfolioHoldingEntitlementRequest> requestBody, DateTimeOrCutLabel? portfolioEffectiveAt = default(DateTimeOrCutLabel?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'requestBody' is set
+            if (requestBody == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'requestBody' when calling PortfoliosApi->BatchUpsertHoldingEntitlements");
+            }
+
+            Lusid.Sdk.Client.RequestOptions localVarRequestOptions = new Lusid.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+                "application/json-patch+json",
+                "application/json",
+                "text/json",
+                "application/*+json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Lusid.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Lusid.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            if (portfolioEffectiveAt != null)
+            {
+
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "portfolioEffectiveAt", portfolioEffectiveAt));
+            }
+            localVarRequestOptions.Data = requestBody;
+
+            localVarRequestOptions.Operation = "PortfoliosApi.BatchUpsertHoldingEntitlements";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<HoldingEntitlementsResponse>("/api/portfolios/holdingentitlements/$batchUpsert", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BatchUpsertHoldingEntitlements", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements Create or update holding entitlements across many portfolios in one request. Each item names its portfolio and carries one entitlement. A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing. An item that fails validation, or that names a portfolio that does not exist or that the caller cannot write to, fails on its own, and the response lists it with the reason. All the other items are written together or not at all: if the write fails, including because another request changed one of the portfolios at the same time, the request fails and no entitlement is stored. Note: it is important to check the response body for failures, as any failure of an item still returns a 200 status code. A request of more than 2000 entitlements, or naming more than 500 portfolios, is refused as a whole. An entitlement equal to the stored one is not written again, so the same request can be sent again.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="requestBody">The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller&#39;s choosing.</param>
+        /// <param name="portfolioEffectiveAt">The effective date at which the portfolios will be resolved. Defaults to current time if not specified. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of HoldingEntitlementsResponse</returns>
+        public async System.Threading.Tasks.Task<HoldingEntitlementsResponse> BatchUpsertHoldingEntitlementsAsync(Dictionary<string, PortfolioHoldingEntitlementRequest> requestBody, DateTimeOrCutLabel? portfolioEffectiveAt = default(DateTimeOrCutLabel?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            Lusid.Sdk.Client.ApiResponse<HoldingEntitlementsResponse> localVarResponse = await BatchUpsertHoldingEntitlementsWithHttpInfoAsync(requestBody, portfolioEffectiveAt, operationIndex, cancellationToken, opts).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements Create or update holding entitlements across many portfolios in one request. Each item names its portfolio and carries one entitlement. A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing. An item that fails validation, or that names a portfolio that does not exist or that the caller cannot write to, fails on its own, and the response lists it with the reason. All the other items are written together or not at all: if the write fails, including because another request changed one of the portfolios at the same time, the request fails and no entitlement is stored. Note: it is important to check the response body for failures, as any failure of an item still returns a 200 status code. A request of more than 2000 entitlements, or naming more than 500 portfolios, is refused as a whole. An entitlement equal to the stored one is not written again, so the same request can be sent again.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="requestBody">The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller&#39;s choosing.</param>
+        /// <param name="portfolioEffectiveAt">The effective date at which the portfolios will be resolved. Defaults to current time if not specified. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (HoldingEntitlementsResponse)</returns>
+        public async System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<HoldingEntitlementsResponse>> BatchUpsertHoldingEntitlementsWithHttpInfoAsync(Dictionary<string, PortfolioHoldingEntitlementRequest> requestBody, DateTimeOrCutLabel? portfolioEffectiveAt = default(DateTimeOrCutLabel?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'requestBody' is set
+            if (requestBody == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'requestBody' when calling PortfoliosApi->BatchUpsertHoldingEntitlements");
+            }
+
+
+            Lusid.Sdk.Client.RequestOptions localVarRequestOptions = new Lusid.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+                "application/json-patch+json", 
+                "application/json", 
+                "text/json", 
+                "application/*+json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Lusid.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Lusid.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            if (portfolioEffectiveAt != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "portfolioEffectiveAt", portfolioEffectiveAt));
+            }
+            localVarRequestOptions.Data = requestBody;
+
+            localVarRequestOptions.Operation = "PortfoliosApi.BatchUpsertHoldingEntitlements";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.PostAsync<HoldingEntitlementsResponse>("/api/portfolios/holdingentitlements/$batchUpsert", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BatchUpsertHoldingEntitlements", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
         }
 
         /// <summary>
@@ -11877,7 +12158,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.
+        /// [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.  A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the portfolio.</param>
@@ -11895,7 +12176,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.
+        /// [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.  A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the portfolio.</param>
@@ -12015,7 +12296,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.
+        /// [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.  A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the portfolio.</param>
@@ -12034,7 +12315,7 @@ namespace Lusid.Sdk.Api
         }
 
         /// <summary>
-        /// [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.
+        /// [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.  A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing.
         /// </summary>
         /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scope">The scope of the portfolio.</param>

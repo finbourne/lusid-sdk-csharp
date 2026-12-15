@@ -37,7 +37,7 @@ namespace Lusid.Sdk.Model
         /// Initializes a new instance of the <see cref="HoldingEntitlementRequest" /> class.
         /// </summary>
         /// <param name="holdingEntitlementId">The unique identifier of the entitlement within the portfolio. It is included in the identifiers of the transactions the entitlement produces and must not contain &#39;-&#39; (required).</param>
-        /// <param name="holdingId">The id of the holding the entitlement is for, as the holdings endpoints report it (required).</param>
+        /// <param name="holdingId">The id of the holding the entitlement is for, as the holdings endpoints report it. Give either this or the Currency and SubHoldingKeys of the holding, and not both. LUSID does not check that the portfolio has the holding: an entitlement for an id that names no holding is stored and books nothing.</param>
         /// <param name="instrumentScope">The scope of the holding&#39;s instrument (required).</param>
         /// <param name="instrumentId">The LUSID instrument identifier of the holding&#39;s instrument (required).</param>
         /// <param name="exDate">The date the entitlement is booked at. Must be in UTC (required).</param>
@@ -53,7 +53,9 @@ namespace Lusid.Sdk.Model
         /// <param name="capitalAdjustmentSpread">How a return of capital and income reclassified as capital are spread across the parent&#39;s tax lots. ByCost spreads by each lot&#39;s cost, and ByUnits by each lot&#39;s units. The default is ByCost. Available values: ByCost, ByUnits..</param>
         /// <param name="transactionProperties">The transaction properties to set on every transaction the entitlement books, at most 100. Each must be in the Transaction domain. A value given here replaces the value the transaction template gives for the same property, and a leg&#39;s value replaces it on the transactions of that leg. A property that is a sub-holding key of the portfolio cannot be given.</param>
         /// <param name="legs">The child positions and cash movements the corporate action produces for this holding, at most 100. May be empty where the entitlement only adjusts the parent&#39;s cost.</param>
-        public HoldingEntitlementRequest(string holdingEntitlementId = default(string), long holdingId = default(long), string instrumentScope = default(string), string instrumentId = default(string), DateTimeOffset exDate = default(DateTimeOffset), DateTimeOffset paymentDate = default(DateTimeOffset), DateTimeOffset? announcementDate = default(DateTimeOffset?), DateTimeOffset? recordDate = default(DateTimeOffset?), string description = default(string), decimal? parentUnitsRetained = default(decimal?), decimal? parentUnitsDelivered = default(decimal?), decimal? parentCostAdjustment = default(decimal?), string parentLotSelection = default(string), string childLotTreatment = default(string), string capitalAdjustmentSpread = default(string), Dictionary<string, PerpetualProperty> transactionProperties = default(Dictionary<string, PerpetualProperty>), List<EntitlementLegRequest> legs = default(List<EntitlementLegRequest>))
+        /// <param name="subHoldingKeys">The value of each sub-holding key of the portfolio for the holding the entitlement is for, identified by a key in the format {domain}/{scope}/{code}, for example &#39;Transaction/strategies/quantsignal&#39;, in the same form as the sub-holding keys of a holding adjustment. A value must be given for every sub-holding key of the portfolio and for no other property; for a portfolio with no sub-holding keys, give none. The value must be a label or a number, written as the transactions of the holding state it. A holding whose transactions leave a sub-holding key unset cannot be named this way. Not allowed with a HoldingId. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing.</param>
+        /// <param name="currency">The currency of the holding the entitlement is for, as an upper case ISO 4217 code such as USD. Required where no HoldingId is given, and not allowed with one. Together with the instrument and the SubHoldingKeys it names the holding. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing.</param>
+        public HoldingEntitlementRequest(string holdingEntitlementId = default(string), long? holdingId = default(long?), string instrumentScope = default(string), string instrumentId = default(string), DateTimeOffset exDate = default(DateTimeOffset), DateTimeOffset paymentDate = default(DateTimeOffset), DateTimeOffset? announcementDate = default(DateTimeOffset?), DateTimeOffset? recordDate = default(DateTimeOffset?), string description = default(string), decimal? parentUnitsRetained = default(decimal?), decimal? parentUnitsDelivered = default(decimal?), decimal? parentCostAdjustment = default(decimal?), string parentLotSelection = default(string), string childLotTreatment = default(string), string capitalAdjustmentSpread = default(string), Dictionary<string, PerpetualProperty> transactionProperties = default(Dictionary<string, PerpetualProperty>), List<EntitlementLegRequest> legs = default(List<EntitlementLegRequest>), Dictionary<string, PerpetualProperty> subHoldingKeys = default(Dictionary<string, PerpetualProperty>), string currency = default(string))
         {
             // to ensure "holdingEntitlementId" is required (not null)
             if (holdingEntitlementId == null)
@@ -61,7 +63,6 @@ namespace Lusid.Sdk.Model
                 throw new ArgumentNullException("holdingEntitlementId is a required property for HoldingEntitlementRequest and cannot be null");
             }
             this.HoldingEntitlementId = holdingEntitlementId;
-            this.HoldingId = holdingId;
             // to ensure "instrumentScope" is required (not null)
             if (instrumentScope == null)
             {
@@ -76,6 +77,7 @@ namespace Lusid.Sdk.Model
             this.InstrumentId = instrumentId;
             this.ExDate = exDate;
             this.PaymentDate = paymentDate;
+            this.HoldingId = holdingId;
             this.AnnouncementDate = announcementDate;
             this.RecordDate = recordDate;
             this.Description = description;
@@ -87,6 +89,8 @@ namespace Lusid.Sdk.Model
             this.CapitalAdjustmentSpread = capitalAdjustmentSpread;
             this.TransactionProperties = transactionProperties;
             this.Legs = legs;
+            this.SubHoldingKeys = subHoldingKeys;
+            this.Currency = currency;
         }
 
         /// <summary>
@@ -97,11 +101,11 @@ namespace Lusid.Sdk.Model
         public string HoldingEntitlementId { get; set; }
 
         /// <summary>
-        /// The id of the holding the entitlement is for, as the holdings endpoints report it
+        /// The id of the holding the entitlement is for, as the holdings endpoints report it. Give either this or the Currency and SubHoldingKeys of the holding, and not both. LUSID does not check that the portfolio has the holding: an entitlement for an id that names no holding is stored and books nothing
         /// </summary>
-        /// <value>The id of the holding the entitlement is for, as the holdings endpoints report it</value>
-        [DataMember(Name = "holdingId", IsRequired = true, EmitDefaultValue = true)]
-        public long HoldingId { get; set; }
+        /// <value>The id of the holding the entitlement is for, as the holdings endpoints report it. Give either this or the Currency and SubHoldingKeys of the holding, and not both. LUSID does not check that the portfolio has the holding: an entitlement for an id that names no holding is stored and books nothing</value>
+        [DataMember(Name = "holdingId", EmitDefaultValue = true)]
+        public long? HoldingId { get; set; }
 
         /// <summary>
         /// The scope of the holding&#39;s instrument
@@ -209,6 +213,20 @@ namespace Lusid.Sdk.Model
         public List<EntitlementLegRequest> Legs { get; set; }
 
         /// <summary>
+        /// The value of each sub-holding key of the portfolio for the holding the entitlement is for, identified by a key in the format {domain}/{scope}/{code}, for example &#39;Transaction/strategies/quantsignal&#39;, in the same form as the sub-holding keys of a holding adjustment. A value must be given for every sub-holding key of the portfolio and for no other property; for a portfolio with no sub-holding keys, give none. The value must be a label or a number, written as the transactions of the holding state it. A holding whose transactions leave a sub-holding key unset cannot be named this way. Not allowed with a HoldingId. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing
+        /// </summary>
+        /// <value>The value of each sub-holding key of the portfolio for the holding the entitlement is for, identified by a key in the format {domain}/{scope}/{code}, for example &#39;Transaction/strategies/quantsignal&#39;, in the same form as the sub-holding keys of a holding adjustment. A value must be given for every sub-holding key of the portfolio and for no other property; for a portfolio with no sub-holding keys, give none. The value must be a label or a number, written as the transactions of the holding state it. A holding whose transactions leave a sub-holding key unset cannot be named this way. Not allowed with a HoldingId. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing</value>
+        [DataMember(Name = "subHoldingKeys", EmitDefaultValue = true)]
+        public Dictionary<string, PerpetualProperty> SubHoldingKeys { get; set; }
+
+        /// <summary>
+        /// The currency of the holding the entitlement is for, as an upper case ISO 4217 code such as USD. Required where no HoldingId is given, and not allowed with one. Together with the instrument and the SubHoldingKeys it names the holding. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing
+        /// </summary>
+        /// <value>The currency of the holding the entitlement is for, as an upper case ISO 4217 code such as USD. Required where no HoldingId is given, and not allowed with one. Together with the instrument and the SubHoldingKeys it names the holding. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing</value>
+        [DataMember(Name = "currency", EmitDefaultValue = true)]
+        public string Currency { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -233,6 +251,8 @@ namespace Lusid.Sdk.Model
             sb.Append("  CapitalAdjustmentSpread: ").Append(CapitalAdjustmentSpread).Append("\n");
             sb.Append("  TransactionProperties: ").Append(TransactionProperties).Append("\n");
             sb.Append("  Legs: ").Append(Legs).Append("\n");
+            sb.Append("  SubHoldingKeys: ").Append(SubHoldingKeys).Append("\n");
+            sb.Append("  Currency: ").Append(Currency).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -275,7 +295,8 @@ namespace Lusid.Sdk.Model
                 ) && 
                 (
                     this.HoldingId == input.HoldingId ||
-                    this.HoldingId.Equals(input.HoldingId)
+                    (this.HoldingId != null &&
+                    this.HoldingId.Equals(input.HoldingId))
                 ) && 
                 (
                     this.InstrumentScope == input.InstrumentScope ||
@@ -353,6 +374,17 @@ namespace Lusid.Sdk.Model
                     this.Legs != null &&
                     input.Legs != null &&
                     this.Legs.SequenceEqual(input.Legs)
+                ) && 
+                (
+                    this.SubHoldingKeys == input.SubHoldingKeys ||
+                    this.SubHoldingKeys != null &&
+                    input.SubHoldingKeys != null &&
+                    this.SubHoldingKeys.SequenceEqual(input.SubHoldingKeys)
+                ) && 
+                (
+                    this.Currency == input.Currency ||
+                    (this.Currency != null &&
+                    this.Currency.Equals(input.Currency))
                 );
         }
 
@@ -369,7 +401,10 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.HoldingEntitlementId.GetHashCode();
                 }
-                hashCode = (hashCode * 59) + this.HoldingId.GetHashCode();
+                if (this.HoldingId != null)
+                {
+                    hashCode = (hashCode * 59) + this.HoldingId.GetHashCode();
+                }
                 if (this.InstrumentScope != null)
                 {
                     hashCode = (hashCode * 59) + this.InstrumentScope.GetHashCode();
@@ -429,6 +464,14 @@ namespace Lusid.Sdk.Model
                 if (this.Legs != null)
                 {
                     hashCode = (hashCode * 59) + this.Legs.GetHashCode();
+                }
+                if (this.SubHoldingKeys != null)
+                {
+                    hashCode = (hashCode * 59) + this.SubHoldingKeys.GetHashCode();
+                }
+                if (this.Currency != null)
+                {
+                    hashCode = (hashCode * 59) + this.Currency.GetHashCode();
                 }
                 return hashCode;
             }

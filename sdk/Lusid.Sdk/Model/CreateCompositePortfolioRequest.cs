@@ -39,8 +39,8 @@ namespace Lusid.Sdk.Model
         /// <param name="displayName">The name of the composite portfolio. (required).</param>
         /// <param name="description">A description for the composite portfolio..</param>
         /// <param name="code">The code of the composite portfolio. Together with the scope this uniquely identifies the composite portfolio. (required).</param>
-        /// <param name="constituents">The portfolios that the composite portfolio composes. At least one is required. Each constituent contributes its whole history. (required).</param>
-        /// <param name="created">The original creation date. Defaults to the earliest creation date of the constituents if not specified, because the composite portfolio cannot exist before the first of the portfolios it composes. A constituent created later contributes from its own creation date..</param>
+        /// <param name="constituents">The portfolios that the composite portfolio composes. At least one is required. (required).</param>
+        /// <param name="created">The original creation date. Defaults to the earliest creation date of the constituents if not specified, because the composite portfolio cannot exist before the first of the portfolios it composes. A constituent created later contributes from its own creation date unless its membership starts later..</param>
         /// <param name="enablementDate">The effective datetime from which instrument events and corporate actions are generated and applied to the composite portfolio. Transactions contribute to holdings, valuations and other computed results from the portfolio&#39;s creation date whatever the enablement date. Defaults to the portfolio&#39;s creation date if not specified..</param>
         /// <param name="baseCurrency">The base currency of the composite portfolio. Every constituent must have the same base currency. (required).</param>
         /// <param name="accountingMethod">Determines the accounting treatment given to the composite portfolio&#39;s tax lots. Default value: AverageCost. Available values: Default, AverageCost, FirstInFirstOut, LastInFirstOut, HighestCostFirst, LowestCostFirst, ProRateByUnits, ProRateByCost, ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut, LongTermHighestCostFirst, LongTermHighestCostFirstPortfolioCurrency, HighestCostFirstPortfolioCurrency, LowestCostFirstPortfolioCurrency, MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency..</param>
@@ -120,16 +120,16 @@ namespace Lusid.Sdk.Model
         public string Code { get; set; }
 
         /// <summary>
-        /// The portfolios that the composite portfolio composes. At least one is required. Each constituent contributes its whole history.
+        /// The portfolios that the composite portfolio composes. At least one is required.
         /// </summary>
-        /// <value>The portfolios that the composite portfolio composes. At least one is required. Each constituent contributes its whole history.</value>
+        /// <value>The portfolios that the composite portfolio composes. At least one is required.</value>
         [DataMember(Name = "constituents", IsRequired = true, EmitDefaultValue = true)]
         public List<CompositePortfolioConstituentRequest> Constituents { get; set; }
 
         /// <summary>
-        /// The original creation date. Defaults to the earliest creation date of the constituents if not specified, because the composite portfolio cannot exist before the first of the portfolios it composes. A constituent created later contributes from its own creation date.
+        /// The original creation date. Defaults to the earliest creation date of the constituents if not specified, because the composite portfolio cannot exist before the first of the portfolios it composes. A constituent created later contributes from its own creation date unless its membership starts later.
         /// </summary>
-        /// <value>The original creation date. Defaults to the earliest creation date of the constituents if not specified, because the composite portfolio cannot exist before the first of the portfolios it composes. A constituent created later contributes from its own creation date.</value>
+        /// <value>The original creation date. Defaults to the earliest creation date of the constituents if not specified, because the composite portfolio cannot exist before the first of the portfolios it composes. A constituent created later contributes from its own creation date unless its membership starts later.</value>
         [DataMember(Name = "created", EmitDefaultValue = true)]
         public DateTimeOffset? Created { get; set; }
 

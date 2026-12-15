@@ -6,7 +6,7 @@ The request to create or update a holding entitlement.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **HoldingEntitlementId** | **string** | The unique identifier of the entitlement within the portfolio. It is included in the identifiers of the transactions the entitlement produces and must not contain &#39;-&#39; | 
-**HoldingId** | **long** | The id of the holding the entitlement is for, as the holdings endpoints report it | 
+**HoldingId** | **long?** | The id of the holding the entitlement is for, as the holdings endpoints report it. Give either this or the Currency and SubHoldingKeys of the holding, and not both. LUSID does not check that the portfolio has the holding: an entitlement for an id that names no holding is stored and books nothing | [optional] 
 **InstrumentScope** | **string** | The scope of the holding&#39;s instrument | 
 **InstrumentId** | **string** | The LUSID instrument identifier of the holding&#39;s instrument | 
 **ExDate** | **DateTimeOffset** | The date the entitlement is booked at. Must be in UTC | 
@@ -22,6 +22,8 @@ Name | Type | Description | Notes
 **CapitalAdjustmentSpread** | **string** | How a return of capital and income reclassified as capital are spread across the parent&#39;s tax lots. ByCost spreads by each lot&#39;s cost, and ByUnits by each lot&#39;s units. The default is ByCost. Available values: ByCost, ByUnits. | [optional] 
 **TransactionProperties** | [**Dictionary&lt;string, PerpetualProperty&gt;**](PerpetualProperty.md) | The transaction properties to set on every transaction the entitlement books, at most 100. Each must be in the Transaction domain. A value given here replaces the value the transaction template gives for the same property, and a leg&#39;s value replaces it on the transactions of that leg. A property that is a sub-holding key of the portfolio cannot be given | [optional] 
 **Legs** | [**List&lt;EntitlementLegRequest&gt;**](EntitlementLegRequest.md) | The child positions and cash movements the corporate action produces for this holding, at most 100. May be empty where the entitlement only adjusts the parent&#39;s cost | [optional] 
+**SubHoldingKeys** | [**Dictionary&lt;string, PerpetualProperty&gt;**](PerpetualProperty.md) | The value of each sub-holding key of the portfolio for the holding the entitlement is for, identified by a key in the format {domain}/{scope}/{code}, for example &#39;Transaction/strategies/quantsignal&#39;, in the same form as the sub-holding keys of a holding adjustment. A value must be given for every sub-holding key of the portfolio and for no other property; for a portfolio with no sub-holding keys, give none. The value must be a label or a number, written as the transactions of the holding state it. A holding whose transactions leave a sub-holding key unset cannot be named this way. Not allowed with a HoldingId. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing | [optional] 
+**Currency** | **string** | The currency of the holding the entitlement is for, as an upper case ISO 4217 code such as USD. Required where no HoldingId is given, and not allowed with one. Together with the instrument and the SubHoldingKeys it names the holding. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -36,6 +38,8 @@ string childLotTreatment = "example childLotTreatment";
 string capitalAdjustmentSpread = "example capitalAdjustmentSpread";
 Dictionary<string, PerpetualProperty> transactionProperties = new Dictionary<string, PerpetualProperty>();
 List<EntitlementLegRequest> legs = new List<EntitlementLegRequest>();
+Dictionary<string, PerpetualProperty> subHoldingKeys = new Dictionary<string, PerpetualProperty>();
+string currency = "example currency";
 
 HoldingEntitlementRequest holdingEntitlementRequestInstance = new HoldingEntitlementRequest(
     holdingEntitlementId: holdingEntitlementId,
@@ -54,7 +58,9 @@ HoldingEntitlementRequest holdingEntitlementRequestInstance = new HoldingEntitle
     childLotTreatment: childLotTreatment,
     capitalAdjustmentSpread: capitalAdjustmentSpread,
     transactionProperties: transactionProperties,
-    legs: legs);
+    legs: legs,
+    subHoldingKeys: subHoldingKeys,
+    currency: currency);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)
