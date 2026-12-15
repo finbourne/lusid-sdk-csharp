@@ -53,8 +53,9 @@ namespace Lusid.Sdk.Model
         /// <param name="bucketSetSeeds">The bucket set seeds set on the Valuation Point, when the request resolved to the Valuation Point itself. Null when it has none..</param>
         /// <param name="partnerInterestShares">How each partner interest (LP, GP or carry) this fund holds in a partnership-enabled fund structure member flowed when the valuation point was struck: from the member&#39;s booked partner allocation to the holder&#39;s line, from a dry run of it while the member has not booked, at a provisional share of committed capital while the member cannot be allocated, or at the sharing percentage the fund structure edge declares. Absent when the fund holds none..</param>
         /// <param name="applyDeemedDisposals">The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none..</param>
+        /// <param name="nextPeriodApportionment">nextPeriodApportionment.</param>
         /// <param name="links">links.</param>
-        public ValuationPointDataResponse(string href = default(string), string type = default(string), string status = default(string), FundDetails fundDetails = default(FundDetails), FundValuationPointData fundValuationPointData = default(FundValuationPointData), List<ShareClassData> shareClassData = default(List<ShareClassData>), string valuationPointCode = default(string), string previousValuationPointCode = default(string), List<ApportionmentBreakdown> apportionmentResults = default(List<ApportionmentBreakdown>), List<BucketSetResult> bucketSetResults = default(List<BucketSetResult>), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo), bool isBackfilled = default(bool), bool applyClearDown = default(bool), List<ValuationPointDiagnostic> diagnostics = default(List<ValuationPointDiagnostic>), List<BucketSetSeed> bucketSetSeeds = default(List<BucketSetSeed>), List<PartnerInterestShare> partnerInterestShares = default(List<PartnerInterestShare>), List<DeemedDisposalSelection> applyDeemedDisposals = default(List<DeemedDisposalSelection>), List<Link> links = default(List<Link>))
+        public ValuationPointDataResponse(string href = default(string), string type = default(string), string status = default(string), FundDetails fundDetails = default(FundDetails), FundValuationPointData fundValuationPointData = default(FundValuationPointData), List<ShareClassData> shareClassData = default(List<ShareClassData>), string valuationPointCode = default(string), string previousValuationPointCode = default(string), List<ApportionmentBreakdown> apportionmentResults = default(List<ApportionmentBreakdown>), List<BucketSetResult> bucketSetResults = default(List<BucketSetResult>), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo), bool isBackfilled = default(bool), bool applyClearDown = default(bool), List<ValuationPointDiagnostic> diagnostics = default(List<ValuationPointDiagnostic>), List<BucketSetSeed> bucketSetSeeds = default(List<BucketSetSeed>), List<PartnerInterestShare> partnerInterestShares = default(List<PartnerInterestShare>), List<DeemedDisposalSelection> applyDeemedDisposals = default(List<DeemedDisposalSelection>), NextPeriodApportionment nextPeriodApportionment = default(NextPeriodApportionment), List<Link> links = default(List<Link>))
         {
             // to ensure "type" is required (not null)
             if (type == null)
@@ -98,6 +99,7 @@ namespace Lusid.Sdk.Model
             this.BucketSetSeeds = bucketSetSeeds;
             this.PartnerInterestShares = partnerInterestShares;
             this.ApplyDeemedDisposals = applyDeemedDisposals;
+            this.NextPeriodApportionment = nextPeriodApportionment;
             this.Links = links;
         }
 
@@ -218,6 +220,12 @@ namespace Lusid.Sdk.Model
         public List<DeemedDisposalSelection> ApplyDeemedDisposals { get; set; }
 
         /// <summary>
+        /// Gets or Sets NextPeriodApportionment
+        /// </summary>
+        [DataMember(Name = "nextPeriodApportionment", EmitDefaultValue = false)]
+        public NextPeriodApportionment NextPeriodApportionment { get; set; }
+
+        /// <summary>
         /// Gets or Sets Links
         /// </summary>
         [DataMember(Name = "links", EmitDefaultValue = true)]
@@ -248,6 +256,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  BucketSetSeeds: ").Append(BucketSetSeeds).Append("\n");
             sb.Append("  PartnerInterestShares: ").Append(PartnerInterestShares).Append("\n");
             sb.Append("  ApplyDeemedDisposals: ").Append(ApplyDeemedDisposals).Append("\n");
+            sb.Append("  NextPeriodApportionment: ").Append(NextPeriodApportionment).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -375,6 +384,11 @@ namespace Lusid.Sdk.Model
                     this.ApplyDeemedDisposals.SequenceEqual(input.ApplyDeemedDisposals)
                 ) && 
                 (
+                    this.NextPeriodApportionment == input.NextPeriodApportionment ||
+                    (this.NextPeriodApportionment != null &&
+                    this.NextPeriodApportionment.Equals(input.NextPeriodApportionment))
+                ) && 
+                (
                     this.Links == input.Links ||
                     this.Links != null &&
                     input.Links != null &&
@@ -452,6 +466,10 @@ namespace Lusid.Sdk.Model
                 if (this.ApplyDeemedDisposals != null)
                 {
                     hashCode = (hashCode * 59) + this.ApplyDeemedDisposals.GetHashCode();
+                }
+                if (this.NextPeriodApportionment != null)
+                {
+                    hashCode = (hashCode * 59) + this.NextPeriodApportionment.GetHashCode();
                 }
                 if (this.Links != null)
                 {

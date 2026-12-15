@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **VarVersion** | [**ModelVersion**](ModelVersion.md) |  | [optional] 
 **ProblemCode** | **string** | Why the settlement instruction was not applied. Set only when the status is Invalid, Orphan or Rejected. | [optional] 
 **ApplyTolerance** | **bool** | Whether the portfolio&#39;s settlement tolerance may be applied to this instruction. Defaults to true. | [optional] 
+**ToleranceOutcome** | [**SettlementToleranceOutcome**](SettlementToleranceOutcome.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -47,6 +48,8 @@ ModelVersion? varVersion = new ModelVersion();
 
 string problemCode = "example problemCode";
 bool applyTolerance = //"True";
+SettlementToleranceOutcome? toleranceOutcome = new SettlementToleranceOutcome();
+
 
 TransactionSettlementInstruction transactionSettlementInstructionInstance = new TransactionSettlementInstruction(
     settlementInstructionId: settlementInstructionId,
@@ -67,7 +70,8 @@ TransactionSettlementInstruction transactionSettlementInstructionInstance = new 
     properties: properties,
     varVersion: varVersion,
     problemCode: problemCode,
-    applyTolerance: applyTolerance);
+    applyTolerance: applyTolerance,
+    toleranceOutcome: toleranceOutcome);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

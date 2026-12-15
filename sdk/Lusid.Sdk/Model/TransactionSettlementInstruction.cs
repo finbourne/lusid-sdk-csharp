@@ -55,7 +55,8 @@ namespace Lusid.Sdk.Model
         /// <param name="varVersion">varVersion.</param>
         /// <param name="problemCode">Why the settlement instruction was not applied. Set only when the status is Invalid, Orphan or Rejected..</param>
         /// <param name="applyTolerance">Whether the portfolio&#39;s settlement tolerance may be applied to this instruction. Defaults to true..</param>
-        public TransactionSettlementInstruction(string settlementInstructionId = default(string), string instructionType = default(string), DateTimeOffset actualSettlementDate = default(DateTimeOffset), decimal units = default(decimal), string transactionId = default(string), string settlementCategory = default(string), string lusidInstrumentId = default(string), DateTimeOffset? contractualSettlementDate = default(DateTimeOffset?), Dictionary<string, PerpetualProperty> subHoldingKeyOverrides = default(Dictionary<string, PerpetualProperty>), ResourceId custodianAccountOverride = default(ResourceId), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), string status = default(string), decimal? instructionToPortfolioRate = default(decimal?), SettlementInLieu settlementInLieu = default(SettlementInLieu), bool isActive = default(bool), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), ModelVersion varVersion = default(ModelVersion), string problemCode = default(string), bool applyTolerance = default(bool))
+        /// <param name="toleranceOutcome">toleranceOutcome.</param>
+        public TransactionSettlementInstruction(string settlementInstructionId = default(string), string instructionType = default(string), DateTimeOffset actualSettlementDate = default(DateTimeOffset), decimal units = default(decimal), string transactionId = default(string), string settlementCategory = default(string), string lusidInstrumentId = default(string), DateTimeOffset? contractualSettlementDate = default(DateTimeOffset?), Dictionary<string, PerpetualProperty> subHoldingKeyOverrides = default(Dictionary<string, PerpetualProperty>), ResourceId custodianAccountOverride = default(ResourceId), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), string status = default(string), decimal? instructionToPortfolioRate = default(decimal?), SettlementInLieu settlementInLieu = default(SettlementInLieu), bool isActive = default(bool), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), ModelVersion varVersion = default(ModelVersion), string problemCode = default(string), bool applyTolerance = default(bool), SettlementToleranceOutcome toleranceOutcome = default(SettlementToleranceOutcome))
         {
             // to ensure "settlementInstructionId" is required (not null)
             if (settlementInstructionId == null)
@@ -106,6 +107,7 @@ namespace Lusid.Sdk.Model
             this.VarVersion = varVersion;
             this.ProblemCode = problemCode;
             this.ApplyTolerance = applyTolerance;
+            this.ToleranceOutcome = toleranceOutcome;
         }
 
         /// <summary>
@@ -239,6 +241,12 @@ namespace Lusid.Sdk.Model
         public bool ApplyTolerance { get; set; }
 
         /// <summary>
+        /// Gets or Sets ToleranceOutcome
+        /// </summary>
+        [DataMember(Name = "toleranceOutcome", EmitDefaultValue = false)]
+        public SettlementToleranceOutcome ToleranceOutcome { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -265,6 +273,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
             sb.Append("  ProblemCode: ").Append(ProblemCode).Append("\n");
             sb.Append("  ApplyTolerance: ").Append(ApplyTolerance).Append("\n");
+            sb.Append("  ToleranceOutcome: ").Append(ToleranceOutcome).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -394,6 +403,11 @@ namespace Lusid.Sdk.Model
                 (
                     this.ApplyTolerance == input.ApplyTolerance ||
                     this.ApplyTolerance.Equals(input.ApplyTolerance)
+                ) && 
+                (
+                    this.ToleranceOutcome == input.ToleranceOutcome ||
+                    (this.ToleranceOutcome != null &&
+                    this.ToleranceOutcome.Equals(input.ToleranceOutcome))
                 );
         }
 
@@ -473,6 +487,10 @@ namespace Lusid.Sdk.Model
                     hashCode = (hashCode * 59) + this.ProblemCode.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.ApplyTolerance.GetHashCode();
+                if (this.ToleranceOutcome != null)
+                {
+                    hashCode = (hashCode * 59) + this.ToleranceOutcome.GetHashCode();
+                }
                 return hashCode;
             }
         }
