@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **PropagateUntil** | **DateTimeOffset?** | The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction. | [optional] 
 **Propagated** | **bool** | Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable. | 
 **AdoptedBy** | [**RecResultAdoptedBy**](RecResultAdoptedBy.md) |  | [optional] 
+**CloseStreak** | **bool** | Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. | 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -24,6 +25,7 @@ RecResultDecisionGroup? decisionGroup = new RecResultDecisionGroup();
 bool propagated = //"True";
 RecResultAdoptedBy? adoptedBy = new RecResultAdoptedBy();
 
+bool closeStreak = //"True";
 
 RecResultReview recResultReviewInstance = new RecResultReview(
     status: status,
@@ -32,7 +34,8 @@ RecResultReview recResultReviewInstance = new RecResultReview(
     asAtDecided: asAtDecided,
     propagateUntil: propagateUntil,
     propagated: propagated,
-    adoptedBy: adoptedBy);
+    adoptedBy: adoptedBy,
+    closeStreak: closeStreak);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

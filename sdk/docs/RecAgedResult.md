@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **AsAtFirstSeen** | **DateTimeOffset** | The runAsAt of the run in which the result first appeared in its instance, the run numbered firstRunSeen. Written once: re-runs leave it unchanged. | 
 **DatesReconciled** | [**RecDatesReconciled**](RecDatesReconciled.md) |  | 
 **ExceptionStatus** | **string** | The result&#39;s exception status as at the stamp: Open or Closed. Available values: Open, Closed. | 
-**ClosureType** | **string** | The result&#39;s exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched. | [optional] 
+**ClosureType** | **string** | The result&#39;s exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched, ClosedBySuccessor. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;

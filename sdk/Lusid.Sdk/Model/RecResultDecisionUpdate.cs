@@ -35,12 +35,14 @@ namespace Lusid.Sdk.Model
         /// <param name="affirm">Whether to affirm an existing decision (e.g. after revisions were requested)..</param>
         /// <param name="coreRulesExcused">The ruleNames of the core rules excused by a ForceMatch. Identical on every group member; non-null only for ForceMatch..</param>
         /// <param name="propagateUntil">A date-time or cut label up to which the decision propagates to later instances. Exclusive: an instance instantiated on it does not receive the decision. Allowed with any decision value, not with affirm or without a value. Must be later than the asAtInstantiated of the result&#39;s instance. Identical on every member of a group decision. Recording a decision again replaces it; omitting it leaves none..</param>
-        public RecResultDecisionUpdate(string value = default(string), bool affirm = default(bool), List<string> coreRulesExcused = default(List<string>), DateTimeOrCutLabel propagateUntil = default(DateTimeOrCutLabel))
+        /// <param name="closeStreak">Close the open earlier members of the target&#39;s streak as ClosedBySuccessor too. Allowed only with value Accept or ForceMatch. Defaults to false. Recording the decision again reopens the members it closed. Affirming closes any member that has become eligible since..</param>
+        public RecResultDecisionUpdate(string value = default(string), bool affirm = default(bool), List<string> coreRulesExcused = default(List<string>), DateTimeOrCutLabel propagateUntil = default(DateTimeOrCutLabel), bool? closeStreak = default(bool?))
         {
             this.Value = value;
             this.Affirm = affirm;
             this.CoreRulesExcused = coreRulesExcused;
             this.PropagateUntil = propagateUntil;
+            this.CloseStreak = closeStreak;
         }
 
         /// <summary>
@@ -72,6 +74,13 @@ namespace Lusid.Sdk.Model
         public DateTimeOrCutLabel PropagateUntil { get; set; }
 
         /// <summary>
+        /// Close the open earlier members of the target&#39;s streak as ClosedBySuccessor too. Allowed only with value Accept or ForceMatch. Defaults to false. Recording the decision again reopens the members it closed. Affirming closes any member that has become eligible since.
+        /// </summary>
+        /// <value>Close the open earlier members of the target&#39;s streak as ClosedBySuccessor too. Allowed only with value Accept or ForceMatch. Defaults to false. Recording the decision again reopens the members it closed. Affirming closes any member that has become eligible since.</value>
+        [DataMember(Name = "closeStreak", EmitDefaultValue = true)]
+        public bool? CloseStreak { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -83,6 +92,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Affirm: ").Append(Affirm).Append("\n");
             sb.Append("  CoreRulesExcused: ").Append(CoreRulesExcused).Append("\n");
             sb.Append("  PropagateUntil: ").Append(PropagateUntil).Append("\n");
+            sb.Append("  CloseStreak: ").Append(CloseStreak).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -137,6 +147,11 @@ namespace Lusid.Sdk.Model
                     this.PropagateUntil == input.PropagateUntil ||
                     (this.PropagateUntil != null &&
                     this.PropagateUntil.Equals(input.PropagateUntil))
+                ) && 
+                (
+                    this.CloseStreak == input.CloseStreak ||
+                    (this.CloseStreak != null &&
+                    this.CloseStreak.Equals(input.CloseStreak))
                 );
         }
 
@@ -161,6 +176,10 @@ namespace Lusid.Sdk.Model
                 if (this.PropagateUntil != null)
                 {
                     hashCode = (hashCode * 59) + this.PropagateUntil.GetHashCode();
+                }
+                if (this.CloseStreak != null)
+                {
+                    hashCode = (hashCode * 59) + this.CloseStreak.GetHashCode();
                 }
                 return hashCode;
             }

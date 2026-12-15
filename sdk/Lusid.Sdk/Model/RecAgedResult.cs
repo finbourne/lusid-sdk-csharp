@@ -44,7 +44,7 @@ namespace Lusid.Sdk.Model
         /// <param name="asAtFirstSeen">The runAsAt of the run in which the result first appeared in its instance, the run numbered firstRunSeen. Written once: re-runs leave it unchanged. (required).</param>
         /// <param name="datesReconciled">datesReconciled (required).</param>
         /// <param name="exceptionStatus">The result&#39;s exception status as at the stamp: Open or Closed. Available values: Open, Closed. (required).</param>
-        /// <param name="closureType">The result&#39;s exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched..</param>
+        /// <param name="closureType">The result&#39;s exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched, ClosedBySuccessor..</param>
         public RecAgedResult(string id = default(string), RecInstanceId instanceId = default(RecInstanceId), int runNumber = default(int), DateTimeOffset runAsAt = default(DateTimeOffset), int firstRunSeen = default(int), DateTimeOffset asAtFirstSeen = default(DateTimeOffset), RecDatesReconciled datesReconciled = default(RecDatesReconciled), string exceptionStatus = default(string), string closureType = default(string))
         {
             // to ensure "id" is required (not null)
@@ -133,9 +133,9 @@ namespace Lusid.Sdk.Model
         public string ExceptionStatus { get; set; }
 
         /// <summary>
-        /// The result&#39;s exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched.
+        /// The result&#39;s exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched, ClosedBySuccessor.
         /// </summary>
-        /// <value>The result&#39;s exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched.</value>
+        /// <value>The result&#39;s exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched, ClosedBySuccessor.</value>
         [DataMember(Name = "closureType", EmitDefaultValue = true)]
         public string ClosureType { get; set; }
 
