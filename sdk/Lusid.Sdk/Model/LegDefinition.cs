@@ -55,7 +55,8 @@ namespace Lusid.Sdk.Model
         /// <param name="intermediateNotionalExchange">Indicates whether there are intermediate notional exchanges..</param>
         /// <param name="initialExchangeAmount">The amount exchanged at the start of the leg, when NotionalExchangeType is Initial or Both.  Defaults to the notional. Coupons accrue on the notional regardless. Must be non-negative, and cannot be  set together with an FxLinkedNotionalSchedule..</param>
         /// <param name="finalExchangeAmount">The amount exchanged at maturity, when NotionalExchangeType is Final or Both.  Defaults to the notional. Coupons accrue on the notional regardless. Must be non-negative, and cannot be  set together with an FxLinkedNotionalSchedule..</param>
-        public LegDefinition(FlowConventionName conventionName = default(FlowConventionName), FlowConventions conventions = default(FlowConventions), IndexConvention indexConvention = default(IndexConvention), FlowConventionName indexConventionName = default(FlowConventionName), string notionalExchangeType = default(string), string payReceive = default(string), decimal rateOrSpread = default(decimal), string resetConvention = default(string), string stubType = default(string), Compounding compounding = default(Compounding), StepSchedule amortisation = default(StepSchedule), DateTimeOffset? firstRegularPaymentDate = default(DateTimeOffset?), string firstCouponType = default(string), DateTimeOffset? lastRegularPaymentDate = default(DateTimeOffset?), string lastCouponType = default(string), FxLinkedNotionalSchedule fxLinkedNotionalSchedule = default(FxLinkedNotionalSchedule), bool? intermediateNotionalExchange = default(bool?), decimal? initialExchangeAmount = default(decimal?), decimal? finalExchangeAmount = default(decimal?))
+        /// <param name="zeroCoupon">Marks a leg that accrues nothing and pays all its interest in one payment at maturity. A fixed zero-coupon  leg pays notional x ((1 + rateOrSpread)^t - 1), where t is the year fraction of the leg&#39;s accrual period  under its day count convention. A floating zero-coupon leg&#39;s cash flow is unchanged. Defaults to false.  Requires explicit conventions (not a conventionName) with paymentFrequency 1T and a day count other than OneOne,  no amortisation, FX-linked notional schedule, intermediate notional exchange or cash-flow overrides, and  firstCouponType and lastCouponType other than Full. Accepted only on the legs of an InterestRateSwap  and on a FixedLeg or FloatingLeg booked on its own..</param>
+        public LegDefinition(FlowConventionName conventionName = default(FlowConventionName), FlowConventions conventions = default(FlowConventions), IndexConvention indexConvention = default(IndexConvention), FlowConventionName indexConventionName = default(FlowConventionName), string notionalExchangeType = default(string), string payReceive = default(string), decimal rateOrSpread = default(decimal), string resetConvention = default(string), string stubType = default(string), Compounding compounding = default(Compounding), StepSchedule amortisation = default(StepSchedule), DateTimeOffset? firstRegularPaymentDate = default(DateTimeOffset?), string firstCouponType = default(string), DateTimeOffset? lastRegularPaymentDate = default(DateTimeOffset?), string lastCouponType = default(string), FxLinkedNotionalSchedule fxLinkedNotionalSchedule = default(FxLinkedNotionalSchedule), bool? intermediateNotionalExchange = default(bool?), decimal? initialExchangeAmount = default(decimal?), decimal? finalExchangeAmount = default(decimal?), bool? zeroCoupon = default(bool?))
         {
             // to ensure "notionalExchangeType" is required (not null)
             if (notionalExchangeType == null)
@@ -91,6 +92,7 @@ namespace Lusid.Sdk.Model
             this.IntermediateNotionalExchange = intermediateNotionalExchange;
             this.InitialExchangeAmount = initialExchangeAmount;
             this.FinalExchangeAmount = finalExchangeAmount;
+            this.ZeroCoupon = zeroCoupon;
         }
 
         /// <summary>
@@ -220,6 +222,13 @@ namespace Lusid.Sdk.Model
         public decimal? FinalExchangeAmount { get; set; }
 
         /// <summary>
+        /// Marks a leg that accrues nothing and pays all its interest in one payment at maturity. A fixed zero-coupon  leg pays notional x ((1 + rateOrSpread)^t - 1), where t is the year fraction of the leg&#39;s accrual period  under its day count convention. A floating zero-coupon leg&#39;s cash flow is unchanged. Defaults to false.  Requires explicit conventions (not a conventionName) with paymentFrequency 1T and a day count other than OneOne,  no amortisation, FX-linked notional schedule, intermediate notional exchange or cash-flow overrides, and  firstCouponType and lastCouponType other than Full. Accepted only on the legs of an InterestRateSwap  and on a FixedLeg or FloatingLeg booked on its own.
+        /// </summary>
+        /// <value>Marks a leg that accrues nothing and pays all its interest in one payment at maturity. A fixed zero-coupon  leg pays notional x ((1 + rateOrSpread)^t - 1), where t is the year fraction of the leg&#39;s accrual period  under its day count convention. A floating zero-coupon leg&#39;s cash flow is unchanged. Defaults to false.  Requires explicit conventions (not a conventionName) with paymentFrequency 1T and a day count other than OneOne,  no amortisation, FX-linked notional schedule, intermediate notional exchange or cash-flow overrides, and  firstCouponType and lastCouponType other than Full. Accepted only on the legs of an InterestRateSwap  and on a FixedLeg or FloatingLeg booked on its own.</value>
+        [DataMember(Name = "zeroCoupon", EmitDefaultValue = true)]
+        public bool? ZeroCoupon { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -246,6 +255,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  IntermediateNotionalExchange: ").Append(IntermediateNotionalExchange).Append("\n");
             sb.Append("  InitialExchangeAmount: ").Append(InitialExchangeAmount).Append("\n");
             sb.Append("  FinalExchangeAmount: ").Append(FinalExchangeAmount).Append("\n");
+            sb.Append("  ZeroCoupon: ").Append(ZeroCoupon).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -374,6 +384,11 @@ namespace Lusid.Sdk.Model
                     this.FinalExchangeAmount == input.FinalExchangeAmount ||
                     (this.FinalExchangeAmount != null &&
                     this.FinalExchangeAmount.Equals(input.FinalExchangeAmount))
+                ) && 
+                (
+                    this.ZeroCoupon == input.ZeroCoupon ||
+                    (this.ZeroCoupon != null &&
+                    this.ZeroCoupon.Equals(input.ZeroCoupon))
                 );
         }
 
@@ -458,6 +473,10 @@ namespace Lusid.Sdk.Model
                 if (this.FinalExchangeAmount != null)
                 {
                     hashCode = (hashCode * 59) + this.FinalExchangeAmount.GetHashCode();
+                }
+                if (this.ZeroCoupon != null)
+                {
+                    hashCode = (hashCode * 59) + this.ZeroCoupon.GetHashCode();
                 }
                 return hashCode;
             }

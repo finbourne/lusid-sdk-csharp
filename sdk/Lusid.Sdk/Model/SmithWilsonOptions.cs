@@ -36,7 +36,7 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="SmithWilsonOptions" /> class.
         /// </summary>
-        /// <param name="ultimateForwardRate">The ultimate forward rate, annually compounded, as a decimal: 0.033 is 3.3%. (required).</param>
+        /// <param name="ultimateForwardRate">The long-run rate the curve converges to, annually compounded, as a decimal: 0.033 is 3.3%.  On a rates curve it is the long-run nominal forward rate. On an inflation curve it is the long-run  inflation rate. It is never a real rate. (required).</param>
         /// <param name="lastLiquidPoint">The maturity up to which the curve itself is used, as a tenor of at least one year, for example 20Y.  It must not be after the last cash flow of the bonds the curve is fitted to.  For more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid) (required).</param>
         /// <param name="convergenceSpeed">The convergence speed. Give this or &#x60;convergencePoint&#x60;, not both..</param>
         /// <param name="convergencePoint">The maturity by which the forward rate is within one basis point of the ultimate forward rate, as a tenor  after the last liquid point, for example 60Y. The convergence speed used is then the smallest, not below 0.05,  that achieves it. Give this or &#x60;convergenceSpeed&#x60;, not both..</param>
@@ -54,9 +54,9 @@ namespace Lusid.Sdk.Model
         }
 
         /// <summary>
-        /// The ultimate forward rate, annually compounded, as a decimal: 0.033 is 3.3%.
+        /// The long-run rate the curve converges to, annually compounded, as a decimal: 0.033 is 3.3%.  On a rates curve it is the long-run nominal forward rate. On an inflation curve it is the long-run  inflation rate. It is never a real rate.
         /// </summary>
-        /// <value>The ultimate forward rate, annually compounded, as a decimal: 0.033 is 3.3%.</value>
+        /// <value>The long-run rate the curve converges to, annually compounded, as a decimal: 0.033 is 3.3%.  On a rates curve it is the long-run nominal forward rate. On an inflation curve it is the long-run  inflation rate. It is never a real rate.</value>
         [DataMember(Name = "ultimateForwardRate", IsRequired = true, EmitDefaultValue = true)]
         public decimal UltimateForwardRate { get; set; }
 

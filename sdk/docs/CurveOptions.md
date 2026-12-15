@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **BackExtrapolationType** | **string** | What type of extrapolation is used to build the curve.    Imagine that the curve is facing the observer(you), then the \&quot;back\&quot; direction is the furthest point on the curve onward.  example: 30Y tenor to infinity    Default value: Flat. Available values: None, Flat, Linear, SmithWilson. | [optional] 
 **InterpolationType** | **string** | What type of interpolation is used to build the curve. Default value: LinearOnRates. Available values: LinearOnRates, LinearOnLogOfRates, LinearOnDiscountFactors, LinearOnLogDiscountFactors, PiecewiseLinearForward, MonotoneConvex, LinearOnLogProbability. | [optional] 
 **OriginAnchor** | **string** | How the curve builder anchors the origin of a bootstrapped curve, i.e. the value the curve  carries in front of its shortest calibration instrument. Default value: ZeroRate, the  historical anchor, under which existing curves are unchanged. Available values: ZeroRate, FirstInstrumentRate. | [optional] 
+**SmithWilson** | [**SmithWilsonOptions**](SmithWilsonOptions.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -21,13 +22,16 @@ string frontExtrapolationType = "example frontExtrapolationType";
 string backExtrapolationType = "example backExtrapolationType";
 string interpolationType = "example interpolationType";
 string originAnchor = "example originAnchor";
+SmithWilsonOptions? smithWilson = new SmithWilsonOptions();
+
 
 CurveOptions curveOptionsInstance = new CurveOptions(
     dayCountConvention: dayCountConvention,
     frontExtrapolationType: frontExtrapolationType,
     backExtrapolationType: backExtrapolationType,
     interpolationType: interpolationType,
-    originAnchor: originAnchor);
+    originAnchor: originAnchor,
+    smithWilson: smithWilson);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

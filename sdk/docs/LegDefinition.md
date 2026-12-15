@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **IntermediateNotionalExchange** | **bool?** | Indicates whether there are intermediate notional exchanges. | [optional] 
 **InitialExchangeAmount** | **decimal?** | The amount exchanged at the start of the leg, when NotionalExchangeType is Initial or Both.  Defaults to the notional. Coupons accrue on the notional regardless. Must be non-negative, and cannot be  set together with an FxLinkedNotionalSchedule. | [optional] 
 **FinalExchangeAmount** | **decimal?** | The amount exchanged at maturity, when NotionalExchangeType is Final or Both.  Defaults to the notional. Coupons accrue on the notional regardless. Must be non-negative, and cannot be  set together with an FxLinkedNotionalSchedule. | [optional] 
+**ZeroCoupon** | **bool?** | Marks a leg that accrues nothing and pays all its interest in one payment at maturity. A fixed zero-coupon  leg pays notional x ((1 + rateOrSpread)^t - 1), where t is the year fraction of the leg&#39;s accrual period  under its day count convention. A floating zero-coupon leg&#39;s cash flow is unchanged. Defaults to false.  Requires explicit conventions (not a conventionName) with paymentFrequency 1T and a day count other than OneOne,  no amortisation, FX-linked notional schedule, intermediate notional exchange or cash-flow overrides, and  firstCouponType and lastCouponType other than Full. Accepted only on the legs of an InterestRateSwap  and on a FixedLeg or FloatingLeg booked on its own. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -51,6 +52,7 @@ string lastCouponType = "example lastCouponType";
 FxLinkedNotionalSchedule? fxLinkedNotionalSchedule = new FxLinkedNotionalSchedule();
 
 bool? intermediateNotionalExchange = //"True";
+bool? zeroCoupon = //"True";
 
 LegDefinition legDefinitionInstance = new LegDefinition(
     conventionName: conventionName,
@@ -71,7 +73,8 @@ LegDefinition legDefinitionInstance = new LegDefinition(
     fxLinkedNotionalSchedule: fxLinkedNotionalSchedule,
     intermediateNotionalExchange: intermediateNotionalExchange,
     initialExchangeAmount: initialExchangeAmount,
-    finalExchangeAmount: finalExchangeAmount);
+    finalExchangeAmount: finalExchangeAmount,
+    zeroCoupon: zeroCoupon);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

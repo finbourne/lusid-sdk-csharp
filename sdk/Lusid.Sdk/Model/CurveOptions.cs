@@ -43,14 +43,16 @@ namespace Lusid.Sdk.Model
         /// <param name="backExtrapolationType">What type of extrapolation is used to build the curve.    Imagine that the curve is facing the observer(you), then the \&quot;back\&quot; direction is the furthest point on the curve onward.  example: 30Y tenor to infinity    Default value: Flat. Available values: None, Flat, Linear, SmithWilson..</param>
         /// <param name="interpolationType">What type of interpolation is used to build the curve. Default value: LinearOnRates. Available values: LinearOnRates, LinearOnLogOfRates, LinearOnDiscountFactors, LinearOnLogDiscountFactors, PiecewiseLinearForward, MonotoneConvex, LinearOnLogProbability..</param>
         /// <param name="originAnchor">How the curve builder anchors the origin of a bootstrapped curve, i.e. the value the curve  carries in front of its shortest calibration instrument. Default value: ZeroRate, the  historical anchor, under which existing curves are unchanged. Available values: ZeroRate, FirstInstrumentRate..</param>
+        /// <param name="smithWilson">smithWilson.</param>
         /// <param name="marketDataOptionsType">Available values: CurveOptions, VolCubeOptions, BondCurveOptions. Available values: CurveOptions, VolCubeOptions, BondCurveOptions. (required) (default to MarketDataOptionsTypeEnum.CurveOptions).</param>
-        public CurveOptions(string dayCountConvention = default(string), string frontExtrapolationType = default(string), string backExtrapolationType = default(string), string interpolationType = default(string), string originAnchor = default(string), MarketDataOptionsTypeEnum marketDataOptionsType = default(MarketDataOptionsTypeEnum)) : base(marketDataOptionsType)
+        public CurveOptions(string dayCountConvention = default(string), string frontExtrapolationType = default(string), string backExtrapolationType = default(string), string interpolationType = default(string), string originAnchor = default(string), SmithWilsonOptions smithWilson = default(SmithWilsonOptions), MarketDataOptionsTypeEnum marketDataOptionsType = default(MarketDataOptionsTypeEnum)) : base(marketDataOptionsType)
         {
             this.DayCountConvention = dayCountConvention;
             this.FrontExtrapolationType = frontExtrapolationType;
             this.BackExtrapolationType = backExtrapolationType;
             this.InterpolationType = interpolationType;
             this.OriginAnchor = originAnchor;
+            this.SmithWilson = smithWilson;
         }
 
         /// <summary>
@@ -89,6 +91,12 @@ namespace Lusid.Sdk.Model
         public string OriginAnchor { get; set; }
 
         /// <summary>
+        /// Gets or Sets SmithWilson
+        /// </summary>
+        [DataMember(Name = "smithWilson", EmitDefaultValue = false)]
+        public SmithWilsonOptions SmithWilson { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -102,6 +110,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  BackExtrapolationType: ").Append(BackExtrapolationType).Append("\n");
             sb.Append("  InterpolationType: ").Append(InterpolationType).Append("\n");
             sb.Append("  OriginAnchor: ").Append(OriginAnchor).Append("\n");
+            sb.Append("  SmithWilson: ").Append(SmithWilson).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -161,6 +170,11 @@ namespace Lusid.Sdk.Model
                     this.OriginAnchor == input.OriginAnchor ||
                     (this.OriginAnchor != null &&
                     this.OriginAnchor.Equals(input.OriginAnchor))
+                ) && base.Equals(input) && 
+                (
+                    this.SmithWilson == input.SmithWilson ||
+                    (this.SmithWilson != null &&
+                    this.SmithWilson.Equals(input.SmithWilson))
                 );
         }
 
@@ -192,6 +206,10 @@ namespace Lusid.Sdk.Model
                 if (this.OriginAnchor != null)
                 {
                     hashCode = (hashCode * 59) + this.OriginAnchor.GetHashCode();
+                }
+                if (this.SmithWilson != null)
+                {
+                    hashCode = (hashCode * 59) + this.SmithWilson.GetHashCode();
                 }
                 return hashCode;
             }
