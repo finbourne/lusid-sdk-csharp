@@ -213,7 +213,8 @@ namespace Lusid.Sdk.Model
         /// <param name="sourceSystem">Determines from where LUSID should attempt to find the data. Optional and, if omitted, will default to \&quot;Lusid\&quot;.  This means that data will be retrieved from the Quotes store and the ComplexMarketData store.  These can be populated using the Quotes and ComplexMarketData endpoints..</param>
         /// <param name="fallThroughOnAccessDenied">When a user attempts to use a rule to access data to which they are not entitled,  the rule will fail to resolve any market data.  By default, such an access denied failure will stop any further attempts to resolve market data.  This is so that differently entitled users always receive the same market data from market data resolution,  if they have sufficient entitlements to retrieve the required data.  If set to true, then an access denied failure will not stop further market data resolution,  and resolution will continue with the next specified MarketDataKeyRule.  Optional, and defaults to false..</param>
         /// <param name="spreadCurves">The stored spread curves to add to the rates curve this rule selects, in order. Valuation and risk are  then computed on the sum, for the instruments this rule applies to.  Optional. It is only valid on a rule whose key selects a rates curve, i.e. a key that starts with \&quot;Rates.\&quot;.  If given it must name at least one spread curve. A single spread curve may be of any kind. More than one  can be added together only when each is a ZeroRate spread with Continuous compounding..</param>
-        public MarketDataSpecificRule(string key = default(string), string supplier = default(string), string dataScope = default(string), QuoteTypeEnum quoteType = default(QuoteTypeEnum), string field = default(string), string quoteInterval = default(string), DateTimeOffset? asAt = default(DateTimeOffset?), string priceSource = default(string), string mask = default(string), DependencySourceFilter dependencySourceFilter = default(DependencySourceFilter), string sourceSystem = default(string), bool fallThroughOnAccessDenied = default(bool), List<SpreadCurveReference> spreadCurves = default(List<SpreadCurveReference>))
+        /// <param name="quoteMetadataFilters">Optional filters on quote metadata, at most 5. When given, the rule uses the latest quote in its quote interval only  if that quote passes every filter; otherwise the rule has found no quote and the next rule is tried.  A quote with no value for a filtered field does not pass. A field that is not declared in the Quote market data  field configuration fails the rule for every dependency it would serve, and the next rule is tried.  Only valid on a rule whose Key starts with \&quot;Quote.\&quot; and whose SourceSystem is \&quot;Lusid\&quot;.  When the recipe sets Market.Options.DefaultScope, the default rule LUSID adds behind the recipe&#39;s rules carries  no filters, so it can serve a quote that a filtered rule on the same series rejected. Leave DefaultScope unset  in a recipe that must never use a quote that does not pass..</param>
+        public MarketDataSpecificRule(string key = default(string), string supplier = default(string), string dataScope = default(string), QuoteTypeEnum quoteType = default(QuoteTypeEnum), string field = default(string), string quoteInterval = default(string), DateTimeOffset? asAt = default(DateTimeOffset?), string priceSource = default(string), string mask = default(string), DependencySourceFilter dependencySourceFilter = default(DependencySourceFilter), string sourceSystem = default(string), bool fallThroughOnAccessDenied = default(bool), List<SpreadCurveReference> spreadCurves = default(List<SpreadCurveReference>), List<QuoteMetadataFilter> quoteMetadataFilters = default(List<QuoteMetadataFilter>))
         {
             // to ensure "key" is required (not null)
             if (key == null)
@@ -253,6 +254,7 @@ namespace Lusid.Sdk.Model
             this.SourceSystem = sourceSystem;
             this.FallThroughOnAccessDenied = fallThroughOnAccessDenied;
             this.SpreadCurves = spreadCurves;
+            this.QuoteMetadataFilters = quoteMetadataFilters;
         }
 
         /// <summary>
@@ -339,6 +341,13 @@ namespace Lusid.Sdk.Model
         public List<SpreadCurveReference> SpreadCurves { get; set; }
 
         /// <summary>
+        /// Optional filters on quote metadata, at most 5. When given, the rule uses the latest quote in its quote interval only  if that quote passes every filter; otherwise the rule has found no quote and the next rule is tried.  A quote with no value for a filtered field does not pass. A field that is not declared in the Quote market data  field configuration fails the rule for every dependency it would serve, and the next rule is tried.  Only valid on a rule whose Key starts with \&quot;Quote.\&quot; and whose SourceSystem is \&quot;Lusid\&quot;.  When the recipe sets Market.Options.DefaultScope, the default rule LUSID adds behind the recipe&#39;s rules carries  no filters, so it can serve a quote that a filtered rule on the same series rejected. Leave DefaultScope unset  in a recipe that must never use a quote that does not pass.
+        /// </summary>
+        /// <value>Optional filters on quote metadata, at most 5. When given, the rule uses the latest quote in its quote interval only  if that quote passes every filter; otherwise the rule has found no quote and the next rule is tried.  A quote with no value for a filtered field does not pass. A field that is not declared in the Quote market data  field configuration fails the rule for every dependency it would serve, and the next rule is tried.  Only valid on a rule whose Key starts with \&quot;Quote.\&quot; and whose SourceSystem is \&quot;Lusid\&quot;.  When the recipe sets Market.Options.DefaultScope, the default rule LUSID adds behind the recipe&#39;s rules carries  no filters, so it can serve a quote that a filtered rule on the same series rejected. Leave DefaultScope unset  in a recipe that must never use a quote that does not pass.</value>
+        [DataMember(Name = "quoteMetadataFilters", EmitDefaultValue = true)]
+        public List<QuoteMetadataFilter> QuoteMetadataFilters { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -359,6 +368,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  SourceSystem: ").Append(SourceSystem).Append("\n");
             sb.Append("  FallThroughOnAccessDenied: ").Append(FallThroughOnAccessDenied).Append("\n");
             sb.Append("  SpreadCurves: ").Append(SpreadCurves).Append("\n");
+            sb.Append("  QuoteMetadataFilters: ").Append(QuoteMetadataFilters).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -457,6 +467,12 @@ namespace Lusid.Sdk.Model
                     this.SpreadCurves != null &&
                     input.SpreadCurves != null &&
                     this.SpreadCurves.SequenceEqual(input.SpreadCurves)
+                ) && 
+                (
+                    this.QuoteMetadataFilters == input.QuoteMetadataFilters ||
+                    this.QuoteMetadataFilters != null &&
+                    input.QuoteMetadataFilters != null &&
+                    this.QuoteMetadataFilters.SequenceEqual(input.QuoteMetadataFilters)
                 );
         }
 
@@ -514,6 +530,10 @@ namespace Lusid.Sdk.Model
                 if (this.SpreadCurves != null)
                 {
                     hashCode = (hashCode * 59) + this.SpreadCurves.GetHashCode();
+                }
+                if (this.QuoteMetadataFilters != null)
+                {
+                    hashCode = (hashCode * 59) + this.QuoteMetadataFilters.GetHashCode();
                 }
                 return hashCode;
             }

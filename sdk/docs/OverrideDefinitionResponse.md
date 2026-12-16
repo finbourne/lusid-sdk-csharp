@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **CounterpartyId** | **string** | The identifier for the counterparty of the replacement transaction. | [optional] 
 **Source** | **string** | The source of the replacement transaction. | [optional] 
 **CustodianAccountId** | [**ResourceId**](ResourceId.md) |  | [optional] 
+**CashCustodianAccountId** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **PrecedesEvent** | **bool?** | True when this replacement&#39;s trade date is earlier than the target instrument event&#39;s current effective date, which orphans the entry it belongs to. | [optional] 
 
 ```csharp
@@ -40,6 +41,8 @@ string counterpartyId = "example counterpartyId";
 string source = "example source";
 ResourceId? custodianAccountId = new ResourceId();
 
+ResourceId? cashCustodianAccountId = new ResourceId();
+
 bool? precedesEvent = //"True";
 
 OverrideDefinitionResponse overrideDefinitionResponseInstance = new OverrideDefinitionResponse(
@@ -57,6 +60,7 @@ OverrideDefinitionResponse overrideDefinitionResponseInstance = new OverrideDefi
     counterpartyId: counterpartyId,
     source: source,
     custodianAccountId: custodianAccountId,
+    cashCustodianAccountId: cashCustodianAccountId,
     precedesEvent: precedesEvent);
 ```
 

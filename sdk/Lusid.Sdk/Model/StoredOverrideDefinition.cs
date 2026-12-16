@@ -45,7 +45,8 @@ namespace Lusid.Sdk.Model
         /// <param name="counterpartyId">The identifier for the counterparty of the replacement transaction..</param>
         /// <param name="source">The source of the replacement transaction..</param>
         /// <param name="custodianAccountId">custodianAccountId.</param>
-        public StoredOverrideDefinition(string transactionId = default(string), string type = default(string), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), DateTimeOrCutLabel tradeDate = default(DateTimeOrCutLabel), DateTimeOrCutLabel settlementDate = default(DateTimeOrCutLabel), decimal units = default(decimal), TransactionPrice tradePrice = default(TransactionPrice), CurrencyAndAmount totalConsideration = default(CurrencyAndAmount), decimal? exchangeRate = default(decimal?), string tradeCurrency = default(string), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), string counterpartyId = default(string), string source = default(string), ResourceId custodianAccountId = default(ResourceId))
+        /// <param name="cashCustodianAccountId">cashCustodianAccountId.</param>
+        public StoredOverrideDefinition(string transactionId = default(string), string type = default(string), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), DateTimeOrCutLabel tradeDate = default(DateTimeOrCutLabel), DateTimeOrCutLabel settlementDate = default(DateTimeOrCutLabel), decimal units = default(decimal), TransactionPrice tradePrice = default(TransactionPrice), CurrencyAndAmount totalConsideration = default(CurrencyAndAmount), decimal? exchangeRate = default(decimal?), string tradeCurrency = default(string), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), string counterpartyId = default(string), string source = default(string), ResourceId custodianAccountId = default(ResourceId), ResourceId cashCustodianAccountId = default(ResourceId))
         {
             this.TransactionId = transactionId;
             this.Type = type;
@@ -61,6 +62,7 @@ namespace Lusid.Sdk.Model
             this.CounterpartyId = counterpartyId;
             this.Source = source;
             this.CustodianAccountId = custodianAccountId;
+            this.CashCustodianAccountId = cashCustodianAccountId;
         }
 
         /// <summary>
@@ -159,6 +161,12 @@ namespace Lusid.Sdk.Model
         public ResourceId CustodianAccountId { get; set; }
 
         /// <summary>
+        /// Gets or Sets CashCustodianAccountId
+        /// </summary>
+        [DataMember(Name = "cashCustodianAccountId", EmitDefaultValue = false)]
+        public ResourceId CashCustodianAccountId { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -180,6 +188,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  CounterpartyId: ").Append(CounterpartyId).Append("\n");
             sb.Append("  Source: ").Append(Source).Append("\n");
             sb.Append("  CustodianAccountId: ").Append(CustodianAccountId).Append("\n");
+            sb.Append("  CashCustodianAccountId: ").Append(CashCustodianAccountId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -285,6 +294,11 @@ namespace Lusid.Sdk.Model
                     this.CustodianAccountId == input.CustodianAccountId ||
                     (this.CustodianAccountId != null &&
                     this.CustodianAccountId.Equals(input.CustodianAccountId))
+                ) && 
+                (
+                    this.CashCustodianAccountId == input.CashCustodianAccountId ||
+                    (this.CashCustodianAccountId != null &&
+                    this.CashCustodianAccountId.Equals(input.CashCustodianAccountId))
                 );
         }
 
@@ -349,6 +363,10 @@ namespace Lusid.Sdk.Model
                 if (this.CustodianAccountId != null)
                 {
                     hashCode = (hashCode * 59) + this.CustodianAccountId.GetHashCode();
+                }
+                if (this.CashCustodianAccountId != null)
+                {
+                    hashCode = (hashCode * 59) + this.CashCustodianAccountId.GetHashCode();
                 }
                 return hashCode;
             }

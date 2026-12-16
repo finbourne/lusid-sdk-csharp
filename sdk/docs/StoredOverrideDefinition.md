@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **CounterpartyId** | **string** | The identifier for the counterparty of the replacement transaction. | [optional] 
 **Source** | **string** | The source of the replacement transaction. | [optional] 
 **CustodianAccountId** | [**ResourceId**](ResourceId.md) |  | [optional] 
+**CashCustodianAccountId** | [**ResourceId**](ResourceId.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -39,6 +40,8 @@ string counterpartyId = "example counterpartyId";
 string source = "example source";
 ResourceId? custodianAccountId = new ResourceId();
 
+ResourceId? cashCustodianAccountId = new ResourceId();
+
 
 StoredOverrideDefinition storedOverrideDefinitionInstance = new StoredOverrideDefinition(
     transactionId: transactionId,
@@ -54,7 +57,8 @@ StoredOverrideDefinition storedOverrideDefinitionInstance = new StoredOverrideDe
     properties: properties,
     counterpartyId: counterpartyId,
     source: source,
-    custodianAccountId: custodianAccountId);
+    custodianAccountId: custodianAccountId,
+    cashCustodianAccountId: cashCustodianAccountId);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)
