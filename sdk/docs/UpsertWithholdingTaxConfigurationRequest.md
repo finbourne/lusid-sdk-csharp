@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **ClaimDeadlineDataset** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **DefaultReviewTeam** | **string** | The team that owns a new withholding tax reclaim review. Optional. A team is a label of at most 64 characters. It starts with a letter or a digit, and after that it has only letters, digits, single spaces and the characters &amp; . _ - ( ). A letter or a digit can carry combining marks, such as an accent written as a separate mark. A name cannot end with a space, and characters above U+FFFF are not accepted. | [optional] 
 **OtherReviewTeams** | **List&lt;string&gt;** | The other teams that a withholding tax reclaim review can be assigned to. Optional, and at most 50. Each name keeps the rules of the default review team&#39;s name. They need a default review team, and no team may appear twice across the two, whatever the case of its letters or the form of its accents. | [optional] 
+**DeMinimisCutOffDataset** | [**ResourceId**](ResourceId.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -24,6 +25,8 @@ ResourceId? claimDeadlineDataset = new ResourceId();
 
 string defaultReviewTeam = "example defaultReviewTeam";
 List<string> otherReviewTeams = new List<string>();
+ResourceId? deMinimisCutOffDataset = new ResourceId();
+
 
 UpsertWithholdingTaxConfigurationRequest upsertWithholdingTaxConfigurationRequestInstance = new UpsertWithholdingTaxConfigurationRequest(
     anomalyDataset: anomalyDataset,
@@ -32,7 +35,8 @@ UpsertWithholdingTaxConfigurationRequest upsertWithholdingTaxConfigurationReques
     valueSources: valueSources,
     claimDeadlineDataset: claimDeadlineDataset,
     defaultReviewTeam: defaultReviewTeam,
-    otherReviewTeams: otherReviewTeams);
+    otherReviewTeams: otherReviewTeams,
+    deMinimisCutOffDataset: deMinimisCutOffDataset);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

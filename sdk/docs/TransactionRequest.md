@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Type** | **string** | The type of the transaction, for example &#39;Buy&#39; or &#39;Sell&#39;. The transaction type must have been pre-configured using the System Configuration API. If not, this operation will succeed but you are not able to calculate holdings for the portfolio that include this transaction. | 
 **InstrumentIdentifiers** | **Dictionary&lt;string, string&gt;** | A set of instrument identifiers that can resolve the transaction to a unique instrument. | 
 **TransactionDate** | [**DateTimeOrCutLabel**](DateTimeOrCutLabel.md) | The date of the transaction. | 
-**SettlementDate** | [**DateTimeOrCutLabel**](DateTimeOrCutLabel.md) | The settlement date of the transaction. | 
+**SettlementDate** | [**DateTimeOrCutLabel**](DateTimeOrCutLabel.md) | The settlement date of the transaction. Required, except on PreviewTransaction, which calculates a missing settlement date from the instrument&#39;s settlement cycle when the transaction type has a Txn:SettlementDate calculation. | [optional] 
 **Units** | **decimal** | The number of units of the transacted instrument. | 
 **TransactionPrice** | [**TransactionPrice**](TransactionPrice.md) |  | [optional] 
 **TotalConsideration** | [**CurrencyAndAmount**](CurrencyAndAmount.md) |  | 
@@ -33,7 +33,7 @@ string transactionId = "transactionId";
 string type = "type";
 Dictionary<string, string> instrumentIdentifiers = new Dictionary<string, string>();
 DateTimeOrCutLabel transactionDate = "transactionDate";
-DateTimeOrCutLabel settlementDate = "settlementDate";decimal units = "units";
+DateTimeOrCutLabel settlementDate = "example settlementDate";decimal units = "units";
 
 TransactionPrice? transactionPrice = new TransactionPrice();
 

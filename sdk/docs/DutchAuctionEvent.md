@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **RecordDate** | **DateTimeOffset?** | The record date of the event. Optional and not required by AMI-SeCo for DTCH  (the event is instruction-driven via QINS, not record-date-driven). | [optional] 
 **AnnouncementDate** | **DateTimeOffset?** | Public announcement date of the auction. Optional. | [optional] 
 **TargetQuantity** | **decimal?** | Total quantity of securities sought by the issuer or acquirer. Optional. | [optional] 
-**ProrationRate** | **decimal** | Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1]. | 
+**ProrationRate** | **decimal** | Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1]. Defaults to 1. | [optional] [default to 1D]
 **NewInstrument** | [**NewInstrument**](NewInstrument.md) |  | [optional] 
 **FractionalUnitsCashPrice** | **decimal?** | Cash-in-lieu price per fractional unit on the SECU and CASE paths.  Null indicates round-down disposition of fractional remainders.  Distinct from the CASE path&#39;s main cash settlement (which lives on CashAndSecurityOfferElection). | [optional] 
 **FractionalUnitsCashCurrency** | **string** | Currency of the cash-in-lieu paid on fractional remainders on the SECU and CASE paths.  Required when FractionalUnitsCashPrice is non-null. | [optional] 
@@ -42,8 +42,7 @@ List<SecurityOfferElection> securityOfferElections = new List<SecurityOfferElect
 List<CashAndSecurityOfferElection> cashAndSecurityOfferElections = new List<CashAndSecurityOfferElection>();
 List<LapseElection> lapseElections = new List<LapseElection>();
 List<MixedLotConstituentsElection> mixedLotConstituentsElections = new List<MixedLotConstituentsElection>();
-List<UnknownProceedsElection> unknownProceedsElections = new List<UnknownProceedsElection>();decimal prorationRate = "prorationRate";
-
+List<UnknownProceedsElection> unknownProceedsElections = new List<UnknownProceedsElection>();decimal? prorationRate = "example prorationRate";
 NewInstrument? newInstrument = new NewInstrument();
 
 string fractionalUnitsCashCurrency = "example fractionalUnitsCashCurrency";

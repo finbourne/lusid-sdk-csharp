@@ -43,8 +43,9 @@ namespace Lusid.Sdk.Model
         /// <param name="propagateUntil">The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction..</param>
         /// <param name="propagated">Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable. (required).</param>
         /// <param name="adoptedBy">adoptedBy.</param>
-        /// <param name="closeStreak">Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. (required).</param>
-        public RecResultReview(string status = default(string), string decision = default(string), RecResultDecisionGroup decisionGroup = default(RecResultDecisionGroup), DateTimeOffset? asAtDecided = default(DateTimeOffset?), DateTimeOffset? propagateUntil = default(DateTimeOffset?), bool propagated = default(bool), RecResultAdoptedBy adoptedBy = default(RecResultAdoptedBy), bool closeStreak = default(bool))
+        /// <param name="closeStreak">Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. Filterable and sortable. (required).</param>
+        /// <param name="reviewingInstance">reviewingInstance (required).</param>
+        public RecResultReview(string status = default(string), string decision = default(string), RecResultDecisionGroup decisionGroup = default(RecResultDecisionGroup), DateTimeOffset? asAtDecided = default(DateTimeOffset?), DateTimeOffset? propagateUntil = default(DateTimeOffset?), bool propagated = default(bool), RecResultAdoptedBy adoptedBy = default(RecResultAdoptedBy), bool closeStreak = default(bool), RecResultReviewingInstance reviewingInstance = default(RecResultReviewingInstance))
         {
             // to ensure "status" is required (not null)
             if (status == null)
@@ -54,6 +55,12 @@ namespace Lusid.Sdk.Model
             this.Status = status;
             this.Propagated = propagated;
             this.CloseStreak = closeStreak;
+            // to ensure "reviewingInstance" is required (not null)
+            if (reviewingInstance == null)
+            {
+                throw new ArgumentNullException("reviewingInstance is a required property for RecResultReview and cannot be null");
+            }
+            this.ReviewingInstance = reviewingInstance;
             this.Decision = decision;
             this.DecisionGroup = decisionGroup;
             this.AsAtDecided = asAtDecided;
@@ -109,11 +116,17 @@ namespace Lusid.Sdk.Model
         public RecResultAdoptedBy AdoptedBy { get; set; }
 
         /// <summary>
-        /// Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision.
+        /// Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. Filterable and sortable.
         /// </summary>
-        /// <value>Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision.</value>
+        /// <value>Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. Filterable and sortable.</value>
         [DataMember(Name = "closeStreak", IsRequired = true, EmitDefaultValue = true)]
         public bool CloseStreak { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ReviewingInstance
+        /// </summary>
+        [DataMember(Name = "reviewingInstance", IsRequired = true, EmitDefaultValue = true)]
+        public RecResultReviewingInstance ReviewingInstance { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -131,6 +144,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Propagated: ").Append(Propagated).Append("\n");
             sb.Append("  AdoptedBy: ").Append(AdoptedBy).Append("\n");
             sb.Append("  CloseStreak: ").Append(CloseStreak).Append("\n");
+            sb.Append("  ReviewingInstance: ").Append(ReviewingInstance).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -203,6 +217,11 @@ namespace Lusid.Sdk.Model
                 (
                     this.CloseStreak == input.CloseStreak ||
                     this.CloseStreak.Equals(input.CloseStreak)
+                ) && 
+                (
+                    this.ReviewingInstance == input.ReviewingInstance ||
+                    (this.ReviewingInstance != null &&
+                    this.ReviewingInstance.Equals(input.ReviewingInstance))
                 );
         }
 
@@ -241,6 +260,10 @@ namespace Lusid.Sdk.Model
                     hashCode = (hashCode * 59) + this.AdoptedBy.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.CloseStreak.GetHashCode();
+                if (this.ReviewingInstance != null)
+                {
+                    hashCode = (hashCode * 59) + this.ReviewingInstance.GetHashCode();
+                }
                 return hashCode;
             }
         }

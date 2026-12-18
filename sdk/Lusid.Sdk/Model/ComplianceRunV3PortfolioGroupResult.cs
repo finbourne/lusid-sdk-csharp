@@ -37,7 +37,8 @@ namespace Lusid.Sdk.Model
         /// <param name="orderIds">orderIds.</param>
         /// <param name="missingData">missingData.</param>
         /// <param name="missingDataCount">missingDataCount.</param>
-        public ComplianceRunV3PortfolioGroupResult(string groupKey = default(string), string outcome = default(string), string description = default(string), List<ResourceId> orderIds = default(List<ResourceId>), List<ComplianceRunV3MissingDataItem> missingData = default(List<ComplianceRunV3MissingDataItem>), int missingDataCount = default(int))
+        /// <param name="breachedLimitLevels">breachedLimitLevels.</param>
+        public ComplianceRunV3PortfolioGroupResult(string groupKey = default(string), string outcome = default(string), string description = default(string), List<ResourceId> orderIds = default(List<ResourceId>), List<ComplianceRunV3MissingDataItem> missingData = default(List<ComplianceRunV3MissingDataItem>), int missingDataCount = default(int), List<string> breachedLimitLevels = default(List<string>))
         {
             this.GroupKey = groupKey;
             this.Outcome = outcome;
@@ -45,6 +46,7 @@ namespace Lusid.Sdk.Model
             this.OrderIds = orderIds;
             this.MissingData = missingData;
             this.MissingDataCount = missingDataCount;
+            this.BreachedLimitLevels = breachedLimitLevels;
         }
 
         /// <summary>
@@ -85,6 +87,12 @@ namespace Lusid.Sdk.Model
         public int MissingDataCount { get; set; }
 
         /// <summary>
+        /// Gets or Sets BreachedLimitLevels
+        /// </summary>
+        [DataMember(Name = "breachedLimitLevels", EmitDefaultValue = true)]
+        public List<string> BreachedLimitLevels { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -98,6 +106,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  OrderIds: ").Append(OrderIds).Append("\n");
             sb.Append("  MissingData: ").Append(MissingData).Append("\n");
             sb.Append("  MissingDataCount: ").Append(MissingDataCount).Append("\n");
+            sb.Append("  BreachedLimitLevels: ").Append(BreachedLimitLevels).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -163,6 +172,12 @@ namespace Lusid.Sdk.Model
                 (
                     this.MissingDataCount == input.MissingDataCount ||
                     this.MissingDataCount.Equals(input.MissingDataCount)
+                ) && 
+                (
+                    this.BreachedLimitLevels == input.BreachedLimitLevels ||
+                    this.BreachedLimitLevels != null &&
+                    input.BreachedLimitLevels != null &&
+                    this.BreachedLimitLevels.SequenceEqual(input.BreachedLimitLevels)
                 );
         }
 
@@ -196,6 +211,10 @@ namespace Lusid.Sdk.Model
                     hashCode = (hashCode * 59) + this.MissingData.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.MissingDataCount.GetHashCode();
+                if (this.BreachedLimitLevels != null)
+                {
+                    hashCode = (hashCode * 59) + this.BreachedLimitLevels.GetHashCode();
+                }
                 return hashCode;
             }
         }

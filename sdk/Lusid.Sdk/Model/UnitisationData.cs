@@ -37,13 +37,13 @@ namespace Lusid.Sdk.Model
         /// Initializes a new instance of the <see cref="UnitisationData" /> class.
         /// </summary>
         /// <param name="sharesInIssue">The number of shares in issue at a valuation point. (required).</param>
-        /// <param name="unitPrice">The price of one unit of the share class at a valuation point. May be absent: a share class with no units in issue has no unit price..</param>
+        /// <param name="unitPrice">The price of one unit of the share class at a valuation point. Absent when the share class has no units in issue..</param>
         /// <param name="netDealingUnits">The net dealing in units for the share class at a valuation point. This could be the sum of negative redemptions (in units) and positive subscriptions (in units). (required).</param>
         /// <param name="bidPrice">The price of one unit of the share class on the bid side at a valuation point: the class&#39;s NAV with the fund&#39;s holdings marked at their bid prices. Equal to the unit price when the fund is struck on the bid. Absent when a holding&#39;s bid could not be priced..</param>
         /// <param name="offerPrice">The price of one unit of the share class on the offer side at a valuation point: the class&#39;s NAV with the fund&#39;s holdings marked at their ask prices. Equal to the unit price when the fund is struck on the ask. Absent when a holding&#39;s ask could not be priced..</param>
         /// <param name="bidPriceIncNdc">The bid price of one unit of the share class less the class&#39;s share of the notional dealing costs of selling the fund&#39;s holdings, at a valuation point. Absent when the NAV type has no notional dealing cost table..</param>
         /// <param name="offerPriceIncNdc">The offer price of one unit of the share class plus the class&#39;s share of the notional dealing costs of buying the fund&#39;s holdings, at a valuation point. Absent when the NAV type has no notional dealing cost table..</param>
-        /// <param name="unroundedUnitPrice">The price of one unit of the share class at a valuation point before the share class&#39;s price rounding is applied, in the share class&#39;s currency: the share class&#39;s NAV in the fund&#39;s currency, divided by the share class to fund FX rate and by the shares in issue. Absent on a valuation point stored before this figure was..</param>
+        /// <param name="unroundedUnitPrice">The price of one unit of the share class at a valuation point before the share class&#39;s price rounding is applied, in the share class&#39;s currency: the share class&#39;s NAV in the fund&#39;s currency, divided by the share class to fund FX rate and by the shares in issue. Absent when the share class has no units in issue, and on a valuation point stored before this figure was..</param>
         public UnitisationData(decimal sharesInIssue = default(decimal), decimal? unitPrice = default(decimal?), decimal netDealingUnits = default(decimal), decimal? bidPrice = default(decimal?), decimal? offerPrice = default(decimal?), decimal? bidPriceIncNdc = default(decimal?), decimal? offerPriceIncNdc = default(decimal?), decimal? unroundedUnitPrice = default(decimal?))
         {
             this.SharesInIssue = sharesInIssue;
@@ -64,9 +64,9 @@ namespace Lusid.Sdk.Model
         public decimal SharesInIssue { get; set; }
 
         /// <summary>
-        /// The price of one unit of the share class at a valuation point. May be absent: a share class with no units in issue has no unit price.
+        /// The price of one unit of the share class at a valuation point. Absent when the share class has no units in issue.
         /// </summary>
-        /// <value>The price of one unit of the share class at a valuation point. May be absent: a share class with no units in issue has no unit price.</value>
+        /// <value>The price of one unit of the share class at a valuation point. Absent when the share class has no units in issue.</value>
         [DataMember(Name = "unitPrice", EmitDefaultValue = true)]
         public decimal? UnitPrice { get; set; }
 
@@ -106,9 +106,9 @@ namespace Lusid.Sdk.Model
         public decimal? OfferPriceIncNdc { get; set; }
 
         /// <summary>
-        /// The price of one unit of the share class at a valuation point before the share class&#39;s price rounding is applied, in the share class&#39;s currency: the share class&#39;s NAV in the fund&#39;s currency, divided by the share class to fund FX rate and by the shares in issue. Absent on a valuation point stored before this figure was.
+        /// The price of one unit of the share class at a valuation point before the share class&#39;s price rounding is applied, in the share class&#39;s currency: the share class&#39;s NAV in the fund&#39;s currency, divided by the share class to fund FX rate and by the shares in issue. Absent when the share class has no units in issue, and on a valuation point stored before this figure was.
         /// </summary>
-        /// <value>The price of one unit of the share class at a valuation point before the share class&#39;s price rounding is applied, in the share class&#39;s currency: the share class&#39;s NAV in the fund&#39;s currency, divided by the share class to fund FX rate and by the shares in issue. Absent on a valuation point stored before this figure was.</value>
+        /// <value>The price of one unit of the share class at a valuation point before the share class&#39;s price rounding is applied, in the share class&#39;s currency: the share class&#39;s NAV in the fund&#39;s currency, divided by the share class to fund FX rate and by the shares in issue. Absent when the share class has no units in issue, and on a valuation point stored before this figure was.</value>
         [DataMember(Name = "unroundedUnitPrice", EmitDefaultValue = true)]
         public decimal? UnroundedUnitPrice { get; set; }
 

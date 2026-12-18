@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **PortfolioId** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **Group** | **string** |  | [optional] 
 **Type** | **string** | Available values: Warning, Failure. | [optional] 
+**BreachedLimitLevels** | **List&lt;string&gt;** |  | [optional] 
 **Status** | **string** | Available values: Open, Resolved, Closed. | [optional] 
 **EffectiveAt** | **DateTimeOffset** |  | [optional] 
 **AsAt** | **DateTimeOffset** |  | [optional] 
@@ -35,6 +36,7 @@ ResourceId? portfolioId = new ResourceId();
 
 string group = "example group";
 string type = "example type";
+List<string> breachedLimitLevels = new List<string>();
 string status = "example status";
 List<ComplianceBreachV3RunResponse> runs = new List<ComplianceBreachV3RunResponse>();
 string closeReason = "example closeReason";
@@ -53,6 +55,7 @@ ComplianceBreachV3Response complianceBreachV3ResponseInstance = new ComplianceBr
     portfolioId: portfolioId,
     group: group,
     type: type,
+    breachedLimitLevels: breachedLimitLevels,
     status: status,
     effectiveAt: effectiveAt,
     asAt: asAt,

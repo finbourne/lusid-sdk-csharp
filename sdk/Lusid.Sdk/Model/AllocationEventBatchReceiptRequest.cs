@@ -23,38 +23,36 @@ using OpenAPIDateConverter = Lusid.Sdk.Client.OpenAPIDateConverter;
 namespace Lusid.Sdk.Model
 {
     /// <summary>
-    /// A check bound value paired with whether a value landing exactly on it satisfies the check.
+    /// The request used to record cash received from several investors against one booked capital call.
     /// </summary>
-    [DataContract(Name = "ComplianceRuleV3DecimalBound")]
-    public partial class ComplianceRuleV3DecimalBound : IEquatable<ComplianceRuleV3DecimalBound>, IValidatableObject
+    [DataContract(Name = "AllocationEventBatchReceiptRequest")]
+    public partial class AllocationEventBatchReceiptRequest : IEquatable<AllocationEventBatchReceiptRequest>, IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComplianceRuleV3DecimalBound" /> class.
+        /// Initializes a new instance of the <see cref="AllocationEventBatchReceiptRequest" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected ComplianceRuleV3DecimalBound() { }
+        protected AllocationEventBatchReceiptRequest() { }
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComplianceRuleV3DecimalBound" /> class.
+        /// Initializes a new instance of the <see cref="AllocationEventBatchReceiptRequest" /> class.
         /// </summary>
-        /// <param name="value">value (required).</param>
-        /// <param name="inclusive">inclusive (required).</param>
-        public ComplianceRuleV3DecimalBound(decimal value = default(decimal), bool inclusive = default(bool))
+        /// <param name="receipts">The receipts to record, between 1 and 500. Each carries a reference, and each is from a different investor record. (required).</param>
+        public AllocationEventBatchReceiptRequest(List<AllocationEventReceiptRequest> receipts = default(List<AllocationEventReceiptRequest>))
         {
-            this.Value = value;
-            this.Inclusive = inclusive;
+            // to ensure "receipts" is required (not null)
+            if (receipts == null)
+            {
+                throw new ArgumentNullException("receipts is a required property for AllocationEventBatchReceiptRequest and cannot be null");
+            }
+            this.Receipts = receipts;
         }
 
         /// <summary>
-        /// Gets or Sets Value
+        /// The receipts to record, between 1 and 500. Each carries a reference, and each is from a different investor record.
         /// </summary>
-        [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
-        public decimal Value { get; set; }
-
-        /// <summary>
-        /// Gets or Sets Inclusive
-        /// </summary>
-        [DataMember(Name = "inclusive", IsRequired = true, EmitDefaultValue = true)]
-        public bool Inclusive { get; set; }
+        /// <value>The receipts to record, between 1 and 500. Each carries a reference, and each is from a different investor record.</value>
+        [DataMember(Name = "receipts", IsRequired = true, EmitDefaultValue = true)]
+        public List<AllocationEventReceiptRequest> Receipts { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -63,9 +61,8 @@ namespace Lusid.Sdk.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class ComplianceRuleV3DecimalBound {\n");
-            sb.Append("  Value: ").Append(Value).Append("\n");
-            sb.Append("  Inclusive: ").Append(Inclusive).Append("\n");
+            sb.Append("class AllocationEventBatchReceiptRequest {\n");
+            sb.Append("  Receipts: ").Append(Receipts).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -86,15 +83,15 @@ namespace Lusid.Sdk.Model
         /// <returns>Boolean</returns>
         public override bool Equals(object input)
         {
-            return this.Equals(input as ComplianceRuleV3DecimalBound);
+            return this.Equals(input as AllocationEventBatchReceiptRequest);
         }
 
         /// <summary>
-        /// Returns true if ComplianceRuleV3DecimalBound instances are equal
+        /// Returns true if AllocationEventBatchReceiptRequest instances are equal
         /// </summary>
-        /// <param name="input">Instance of ComplianceRuleV3DecimalBound to be compared</param>
+        /// <param name="input">Instance of AllocationEventBatchReceiptRequest to be compared</param>
         /// <returns>Boolean</returns>
-        public bool Equals(ComplianceRuleV3DecimalBound input)
+        public bool Equals(AllocationEventBatchReceiptRequest input)
         {
             if (input == null)
             {
@@ -102,12 +99,10 @@ namespace Lusid.Sdk.Model
             }
             return 
                 (
-                    this.Value == input.Value ||
-                    this.Value.Equals(input.Value)
-                ) && 
-                (
-                    this.Inclusive == input.Inclusive ||
-                    this.Inclusive.Equals(input.Inclusive)
+                    this.Receipts == input.Receipts ||
+                    this.Receipts != null &&
+                    input.Receipts != null &&
+                    this.Receipts.SequenceEqual(input.Receipts)
                 );
         }
 
@@ -120,8 +115,10 @@ namespace Lusid.Sdk.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-                hashCode = (hashCode * 59) + this.Value.GetHashCode();
-                hashCode = (hashCode * 59) + this.Inclusive.GetHashCode();
+                if (this.Receipts != null)
+                {
+                    hashCode = (hashCode * 59) + this.Receipts.GetHashCode();
+                }
                 return hashCode;
             }
         }

@@ -18,6 +18,7 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 | [**GetComplianceRuleResult**](ComplianceApi.md#getcomplianceruleresult) | **GET** /api/compliance/runs/summary/{runScope}/{runCode}/{ruleScope}/{ruleCode} | [EARLY ACCESS] GetComplianceRuleResult: Get detailed results for a specific rule within a compliance run. |
 | [**GetComplianceRuleV3**](ComplianceApi.md#getcompliancerulev3) | **GET** /api/compliance/v3/rules/{scope}/{code} | [EXPERIMENTAL] GetComplianceRuleV3: [EXPERIMENTAL] Get a V3 compliance rule. |
 | [**GetComplianceRunV3**](ComplianceApi.md#getcompliancerunv3) | **GET** /api/compliance/v3/runs/{scope}/{code} | [EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run. |
+| [**GetComplianceRunV3RuleBreakdown**](ComplianceApi.md#getcompliancerunv3rulebreakdown) | **GET** /api/compliance/v3/runs/{runScope}/{runCode}/portfolioresults/{portfolioScope}/{portfolioCode}/rules/{ruleScope}/{ruleCode}/breakdown | [EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run. |
 | [**GetComplianceTemplate**](ComplianceApi.md#getcompliancetemplate) | **GET** /api/compliance/templates/{scope}/{code} | [EARLY ACCESS] GetComplianceTemplate: Get the requested compliance template. |
 | [**GetComplianceV3PortfolioAssignment**](ComplianceApi.md#getcompliancev3portfolioassignment) | **GET** /api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode} | [EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio. |
 | [**GetDecoratedComplianceRunSummary**](ComplianceApi.md#getdecoratedcompliancerunsummary) | **GET** /api/compliance/runs/summary/{scope}/{code}/$decorate | [EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run. |
@@ -1672,6 +1673,133 @@ catch (ApiException e)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The saved V3 compliance run. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
+<a id="getcompliancerunv3rulebreakdown"></a>
+# **GetComplianceRunV3RuleBreakdown**
+> ComplianceRunV3RuleBreakdown GetComplianceRunV3RuleBreakdown (string runScope, string runCode, string portfolioScope, string portfolioCode, string ruleScope, string ruleCode, string? groupKey = null, bool? includeExcluded = null)
+
+[EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run.
+
+Use this endpoint to see what one rule did for one portfolio in a run: each group with its value, its limits and  the items in it, what each item contributed, and each item the rule left out and why. Every group and item has a  plain-English sentence explaining it. Supply groupKey to see one group only, and includeExcluded=false to leave  out the excluded items. A run saved before breakdowns were recorded, or a portfolio that errored, has no  breakdown. The caller must be entitled to read the portfolio, its result, the rule and the properties the rule read.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using Lusid.Sdk.Api;
+using Lusid.Sdk.Client;
+using Lusid.Sdk.Extensions;
+using Lusid.Sdk.Model;
+using Newtonsoft.Json;
+
+namespace Examples
+{
+    public static class Program
+    {
+        public static void Main()
+        {
+            var secretsFilename = "secrets.json";
+            var path = Path.Combine(Directory.GetCurrentDirectory(), secretsFilename);
+            // Replace with the relevant values
+            File.WriteAllText(
+                path, 
+                @"{
+                    ""api"": {
+                        ""tokenUrl"": ""<your-token-url>"",
+                        ""lusidUrl"": ""https://<your-domain>.lusid.com/api"",
+                        ""username"": ""<your-username>"",
+                        ""password"": ""<your-password>"",
+                        ""clientId"": ""<your-client-id>"",
+                        ""clientSecret"": ""<your-client-secret>""
+                    }
+                }");
+
+            // uncomment the below to use configuration overrides
+            // var opts = new ConfigurationOptions();
+            // opts.TimeoutMs = 30_000;
+
+            // uncomment the below to use an api factory with overrides
+            // var apiInstance = ApiFactoryBuilder.Build(secretsFilename, opts: opts).Api<ComplianceApi>();
+
+            var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<ComplianceApi>();
+            var runScope = "runScope_example";  // string | The run's scope.
+            var runCode = "runCode_example";  // string | The run's code.
+            var portfolioScope = "portfolioScope_example";  // string | The portfolio's scope.
+            var portfolioCode = "portfolioCode_example";  // string | The portfolio's code.
+            var ruleScope = "ruleScope_example";  // string | The rule's scope.
+            var ruleCode = "ruleCode_example";  // string | The rule's code.
+            var groupKey = "groupKey_example";  // string? | Optional. Only this group, as the portfolio result's groupKey names it. Excluded items are then left out. (optional) 
+            var includeExcluded = true;  // bool? | Optional. Whether to include the items the rule left out. Default: true. (optional) 
+
+            try
+            {
+                // uncomment the below to set overrides at the request level
+                // ComplianceRunV3RuleBreakdown result = apiInstance.GetComplianceRunV3RuleBreakdown(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded, opts: opts);
+
+                // [EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run.
+                ComplianceRunV3RuleBreakdown result = apiInstance.GetComplianceRunV3RuleBreakdown(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded);
+                Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+            }
+            catch (ApiException e)
+            {
+                Console.WriteLine("Exception when calling ComplianceApi.GetComplianceRunV3RuleBreakdown: " + e.Message);
+                Console.WriteLine("Status Code: " + e.ErrorCode);
+                Console.WriteLine(e.StackTrace);
+            }
+        }
+    }
+}
+```
+#### Using the GetComplianceRunV3RuleBreakdownWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // [EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run.
+    ApiResponse<ComplianceRunV3RuleBreakdown> response = apiInstance.GetComplianceRunV3RuleBreakdownWithHttpInfo(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded);
+    Console.WriteLine("Status Code: " + response.StatusCode);
+    Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+    Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+}
+catch (ApiException e)
+{
+    Console.WriteLine("Exception when calling ComplianceApi.GetComplianceRunV3RuleBreakdownWithHttpInfo: " + e.Message);
+    Console.WriteLine("Status Code: " + e.ErrorCode);
+    Console.WriteLine(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **runScope** | **string** | The run&#39;s scope. |  |
+| **runCode** | **string** | The run&#39;s code. |  |
+| **portfolioScope** | **string** | The portfolio&#39;s scope. |  |
+| **portfolioCode** | **string** | The portfolio&#39;s code. |  |
+| **ruleScope** | **string** | The rule&#39;s scope. |  |
+| **ruleCode** | **string** | The rule&#39;s code. |  |
+| **groupKey** | **string?** | Optional. Only this group, as the portfolio result&#39;s groupKey names it. Excluded items are then left out. | [optional]  |
+| **includeExcluded** | **bool?** | Optional. Whether to include the items the rule left out. Default: true. | [optional]  |
+
+### Return type
+
+[**ComplianceRunV3RuleBreakdown**](ComplianceRunV3RuleBreakdown.md)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The breakdown of the rule for the portfolio in the run. |  -  |
 | **400** | The details of the input related failure |  -  |
 | **0** | Error response |  -  |
 

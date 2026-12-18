@@ -13,6 +13,10 @@ Name | Type | Description | Notes
 **ReasonCode** | **string** | The reason code of a write-off or of a confirmation of held cash. Null for a receipt. | [optional] 
 **PaidCurrency** | **string** | The currency of the cash paid, for a receipt in another currency than the claim currency. Null otherwise. | [optional] 
 **PaidAmount** | **decimal?** | The cash paid, in the paid currency, for a receipt in another currency than the claim currency. Null otherwise. | [optional] 
+**CustodianAccountId** | [**ResourceId**](ResourceId.md) |  | [optional] 
+**AppliedAmount** | **decimal?** | The amount of the instruction that LUSID applied to the claim, in the claim currency, with the sign of the claim amount. A receipt applies in full: what the claim cannot take of it is held, and is also in the held amount. A write-off applies no more than the claim owed, and a confirmation of held cash no more than the claim held. An instruction that names more than one claim shows on each claim the amount that LUSID applied to that claim. Zero when the instruction is not Applied. Null when LUSID has no record of the amount, or shared a receipt between a claim owed to the portfolio and a claim that it owes. | [optional] 
+**HeldAmount** | **decimal?** | The part of the applied amount that the claim holds beyond its amount, in the claim currency: the part of a receipt for more than the claim owed. The applied amount less the held amount is what a receipt settled of the claim. A confirmation of held cash takes cash that is already in the held amount of a receipt, and does not lower it. Zero when the claim holds none of it. Null when LUSID has no record of the amount, or shared a receipt between a claim owed to the portfolio and a claim that it owes. | [optional] 
+**Parts** | [**List&lt;WithholdingTaxClaimInstructionPart&gt;**](WithholdingTaxClaimInstructionPart.md) | The applied and the held amount of the instruction on each part of the claim. A part on which the instruction has neither amount has no entry. Empty when the applied amount and the held amount are zero or null. | 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -24,6 +28,9 @@ string status = "status";
 string problemCode = "example problemCode";
 string reasonCode = "example reasonCode";
 string paidCurrency = "example paidCurrency";
+ResourceId? custodianAccountId = new ResourceId();
+
+List<WithholdingTaxClaimInstructionPart> parts = new List<WithholdingTaxClaimInstructionPart>();
 
 WithholdingTaxClaimInstruction withholdingTaxClaimInstructionInstance = new WithholdingTaxClaimInstruction(
     instructionId: instructionId,
@@ -34,7 +41,11 @@ WithholdingTaxClaimInstruction withholdingTaxClaimInstructionInstance = new With
     problemCode: problemCode,
     reasonCode: reasonCode,
     paidCurrency: paidCurrency,
-    paidAmount: paidAmount);
+    paidAmount: paidAmount,
+    custodianAccountId: custodianAccountId,
+    appliedAmount: appliedAmount,
+    heldAmount: heldAmount,
+    parts: parts);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

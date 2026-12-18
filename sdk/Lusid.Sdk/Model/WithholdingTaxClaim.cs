@@ -59,11 +59,14 @@ namespace Lusid.Sdk.Model
         /// <param name="taxMarket">The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none, or when it read different ones for the dividends of the claim..</param>
         /// <param name="deadline">The last day on which the claim is in time, at midnight UTC: the claim is in time for the whole of that UTC day. It comes from the claim deadline dataset of the withholding tax configuration of the portfolio, or of its fund when the portfolio has no withholding tax parameters of its own. Null when that configuration names no claim deadline dataset, or when no deadline applies to the claim..</param>
         /// <param name="noDeadlineReason">Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, NoTaxMarket when the claim has no tax market, or TaxMarketsDiffer when its dividends read different tax markets. The parts of a claim owe money together. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket, TaxMarketsDiffer..</param>
-        /// <param name="flags">The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp..</param>
+        /// <param name="flags">The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off or a receipt. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp..</param>
         /// <param name="parts">The parts of the claim: one for each dividend of the claim and each sub-holding key that the dividend booked a reclaim leg under. A claim has at least one part. (required).</param>
         /// <param name="futureBookings">The receipts, write-offs and confirmations of held cash that are booked on the claim for a datetime after the effective datetime of the list, in date order. The list shows what is booked: the amounts and the status of the claim do not count them, and a booking is not shared over the parts. A booking that names an event shows on each claim of the event that it can settle, with its whole amount, so one booking can show on more than one claim. Empty when the claim has none. (required).</param>
-        /// <param name="instructions">The receipts, write-offs and confirmations of held cash that name the claim, dated up to the effective datetime of the list, in date order. Each one shows what LUSID did with it. Empty when the claim has none. (required).</param>
-        public WithholdingTaxClaim(string claimId = default(string), ResourceId portfolioId = default(ResourceId), ResourceId fundId = default(ResourceId), string lusidInstrumentId = default(string), ResourceId custodianAccountId = default(ResourceId), string currency = default(string), decimal claimAmount = default(decimal), string baseCurrency = default(string), decimal? baseAmountAtCreation = default(decimal?), decimal? baseOutstandingAtCreation = default(decimal?), DateTimeOffset tradeDate = default(DateTimeOffset), DateTimeOffset payDate = default(DateTimeOffset), string status = default(string), decimal received = default(decimal), decimal writtenOff = default(decimal), decimal outstanding = default(decimal), int ageInDays = default(int), List<string> instructionIds = default(List<string>), decimal held = default(decimal), decimal windfall = default(decimal), string taxMarket = default(string), DateTimeOffset? deadline = default(DateTimeOffset?), string noDeadlineReason = default(string), List<string> flags = default(List<string>), List<WithholdingTaxClaimPart> parts = default(List<WithholdingTaxClaimPart>), List<WithholdingTaxClaimFutureBooking> futureBookings = default(List<WithholdingTaxClaimFutureBooking>), List<WithholdingTaxClaimInstruction> instructions = default(List<WithholdingTaxClaimInstruction>))
+        /// <param name="instructions">The receipts, write-offs and confirmations of held cash that LUSID applied to the claim, and those that name the claim and that LUSID applied to no claim, dated up to the effective datetime of the list, in date order. Each one shows what LUSID did with it. Empty when the claim has none. (required).</param>
+        /// <param name="correctedUpBy">The amount by which a correction raised the claim after a write-off or a receipt that covers all its parts, in the claim currency: the claim amount now, less the claim amount that LUSID recorded on that booking. The booking with the latest settlement date decides, so a later booking that records the corrected claim clears it. It shows while the claim owes money and owes no more than that rise. For a claim of one part it is the amount of the part. It has no value when no such booking shows a rise..</param>
+        /// <param name="overreceivedBy">The part of the held cash of the claim that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount that LUSID recorded on a receipt that covers all its parts, up to the held cash. For a claim of one part it is the amount of the part. It has no value when no correction caused held cash..</param>
+        /// <param name="yearEnd">yearEnd.</param>
+        public WithholdingTaxClaim(string claimId = default(string), ResourceId portfolioId = default(ResourceId), ResourceId fundId = default(ResourceId), string lusidInstrumentId = default(string), ResourceId custodianAccountId = default(ResourceId), string currency = default(string), decimal claimAmount = default(decimal), string baseCurrency = default(string), decimal? baseAmountAtCreation = default(decimal?), decimal? baseOutstandingAtCreation = default(decimal?), DateTimeOffset tradeDate = default(DateTimeOffset), DateTimeOffset payDate = default(DateTimeOffset), string status = default(string), decimal received = default(decimal), decimal writtenOff = default(decimal), decimal outstanding = default(decimal), int ageInDays = default(int), List<string> instructionIds = default(List<string>), decimal held = default(decimal), decimal windfall = default(decimal), string taxMarket = default(string), DateTimeOffset? deadline = default(DateTimeOffset?), string noDeadlineReason = default(string), List<string> flags = default(List<string>), List<WithholdingTaxClaimPart> parts = default(List<WithholdingTaxClaimPart>), List<WithholdingTaxClaimFutureBooking> futureBookings = default(List<WithholdingTaxClaimFutureBooking>), List<WithholdingTaxClaimInstruction> instructions = default(List<WithholdingTaxClaimInstruction>), decimal? correctedUpBy = default(decimal?), decimal? overreceivedBy = default(decimal?), WithholdingTaxClaimYearEnd yearEnd = default(WithholdingTaxClaimYearEnd))
         {
             // to ensure "claimId" is required (not null)
             if (claimId == null)
@@ -142,6 +145,9 @@ namespace Lusid.Sdk.Model
             this.Deadline = deadline;
             this.NoDeadlineReason = noDeadlineReason;
             this.Flags = flags;
+            this.CorrectedUpBy = correctedUpBy;
+            this.OverreceivedBy = overreceivedBy;
+            this.YearEnd = yearEnd;
         }
 
         /// <summary>
@@ -303,9 +309,9 @@ namespace Lusid.Sdk.Model
         public string NoDeadlineReason { get; set; }
 
         /// <summary>
-        /// The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.
+        /// The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off or a receipt. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.
         /// </summary>
-        /// <value>The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.</value>
+        /// <value>The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off or a receipt. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.</value>
         [DataMember(Name = "flags", EmitDefaultValue = true)]
         public List<string> Flags { get; set; }
 
@@ -324,11 +330,31 @@ namespace Lusid.Sdk.Model
         public List<WithholdingTaxClaimFutureBooking> FutureBookings { get; set; }
 
         /// <summary>
-        /// The receipts, write-offs and confirmations of held cash that name the claim, dated up to the effective datetime of the list, in date order. Each one shows what LUSID did with it. Empty when the claim has none.
+        /// The receipts, write-offs and confirmations of held cash that LUSID applied to the claim, and those that name the claim and that LUSID applied to no claim, dated up to the effective datetime of the list, in date order. Each one shows what LUSID did with it. Empty when the claim has none.
         /// </summary>
-        /// <value>The receipts, write-offs and confirmations of held cash that name the claim, dated up to the effective datetime of the list, in date order. Each one shows what LUSID did with it. Empty when the claim has none.</value>
+        /// <value>The receipts, write-offs and confirmations of held cash that LUSID applied to the claim, and those that name the claim and that LUSID applied to no claim, dated up to the effective datetime of the list, in date order. Each one shows what LUSID did with it. Empty when the claim has none.</value>
         [DataMember(Name = "instructions", IsRequired = true, EmitDefaultValue = true)]
         public List<WithholdingTaxClaimInstruction> Instructions { get; set; }
+
+        /// <summary>
+        /// The amount by which a correction raised the claim after a write-off or a receipt that covers all its parts, in the claim currency: the claim amount now, less the claim amount that LUSID recorded on that booking. The booking with the latest settlement date decides, so a later booking that records the corrected claim clears it. It shows while the claim owes money and owes no more than that rise. For a claim of one part it is the amount of the part. It has no value when no such booking shows a rise.
+        /// </summary>
+        /// <value>The amount by which a correction raised the claim after a write-off or a receipt that covers all its parts, in the claim currency: the claim amount now, less the claim amount that LUSID recorded on that booking. The booking with the latest settlement date decides, so a later booking that records the corrected claim clears it. It shows while the claim owes money and owes no more than that rise. For a claim of one part it is the amount of the part. It has no value when no such booking shows a rise.</value>
+        [DataMember(Name = "correctedUpBy", EmitDefaultValue = true)]
+        public decimal? CorrectedUpBy { get; set; }
+
+        /// <summary>
+        /// The part of the held cash of the claim that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount that LUSID recorded on a receipt that covers all its parts, up to the held cash. For a claim of one part it is the amount of the part. It has no value when no correction caused held cash.
+        /// </summary>
+        /// <value>The part of the held cash of the claim that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount that LUSID recorded on a receipt that covers all its parts, up to the held cash. For a claim of one part it is the amount of the part. It has no value when no correction caused held cash.</value>
+        [DataMember(Name = "overreceivedBy", EmitDefaultValue = true)]
+        public decimal? OverreceivedBy { get; set; }
+
+        /// <summary>
+        /// Gets or Sets YearEnd
+        /// </summary>
+        [DataMember(Name = "yearEnd", EmitDefaultValue = false)]
+        public WithholdingTaxClaimYearEnd YearEnd { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -365,6 +391,9 @@ namespace Lusid.Sdk.Model
             sb.Append("  Parts: ").Append(Parts).Append("\n");
             sb.Append("  FutureBookings: ").Append(FutureBookings).Append("\n");
             sb.Append("  Instructions: ").Append(Instructions).Append("\n");
+            sb.Append("  CorrectedUpBy: ").Append(CorrectedUpBy).Append("\n");
+            sb.Append("  OverreceivedBy: ").Append(OverreceivedBy).Append("\n");
+            sb.Append("  YearEnd: ").Append(YearEnd).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -532,6 +561,21 @@ namespace Lusid.Sdk.Model
                     this.Instructions != null &&
                     input.Instructions != null &&
                     this.Instructions.SequenceEqual(input.Instructions)
+                ) && 
+                (
+                    this.CorrectedUpBy == input.CorrectedUpBy ||
+                    (this.CorrectedUpBy != null &&
+                    this.CorrectedUpBy.Equals(input.CorrectedUpBy))
+                ) && 
+                (
+                    this.OverreceivedBy == input.OverreceivedBy ||
+                    (this.OverreceivedBy != null &&
+                    this.OverreceivedBy.Equals(input.OverreceivedBy))
+                ) && 
+                (
+                    this.YearEnd == input.YearEnd ||
+                    (this.YearEnd != null &&
+                    this.YearEnd.Equals(input.YearEnd))
                 );
         }
 
@@ -630,6 +674,18 @@ namespace Lusid.Sdk.Model
                 if (this.Instructions != null)
                 {
                     hashCode = (hashCode * 59) + this.Instructions.GetHashCode();
+                }
+                if (this.CorrectedUpBy != null)
+                {
+                    hashCode = (hashCode * 59) + this.CorrectedUpBy.GetHashCode();
+                }
+                if (this.OverreceivedBy != null)
+                {
+                    hashCode = (hashCode * 59) + this.OverreceivedBy.GetHashCode();
+                }
+                if (this.YearEnd != null)
+                {
+                    hashCode = (hashCode * 59) + this.YearEnd.GetHashCode();
                 }
                 return hashCode;
             }

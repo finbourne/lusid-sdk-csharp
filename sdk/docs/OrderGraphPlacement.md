@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **Allocated** | [**OrderGraphPlacementAllocationSynopsis**](OrderGraphPlacementAllocationSynopsis.md) |  | 
 **DerivedState** | **string** | A simple description of the overall state of a placement. | 
 **CalculatedAveragePrice** | **decimal?** | Average price realised on executions for a given placement | [optional] 
+**DerivedStateExplanations** | **List&lt;string&gt;** | Why the placement&#39;s derived state is Inconsistent. Null when it is not. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -24,6 +25,7 @@ OrderGraphPlacementPlacementSynopsis placed = new OrderGraphPlacementPlacementSy
 OrderGraphPlacementExecutionSynopsis executed = new OrderGraphPlacementExecutionSynopsis();
 OrderGraphPlacementAllocationSynopsis allocated = new OrderGraphPlacementAllocationSynopsis();
 string derivedState = "derivedState";
+List<string> derivedStateExplanations = new List<string>();
 
 OrderGraphPlacement orderGraphPlacementInstance = new OrderGraphPlacement(
     placement: placement,
@@ -33,7 +35,8 @@ OrderGraphPlacement orderGraphPlacementInstance = new OrderGraphPlacement(
     executed: executed,
     allocated: allocated,
     derivedState: derivedState,
-    calculatedAveragePrice: calculatedAveragePrice);
+    calculatedAveragePrice: calculatedAveragePrice,
+    derivedStateExplanations: derivedStateExplanations);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

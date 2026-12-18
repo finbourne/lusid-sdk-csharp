@@ -46,9 +46,9 @@ namespace Lusid.Sdk.Model
         /// <param name="writtenOff">The amount written off on the part, in the claim currency. (required).</param>
         /// <param name="outstanding">The amount that the part still owes, in the claim currency. (required).</param>
         /// <param name="instructionIds">The ids of the settlement instructions that settled or wrote off the part, in settlement date order. (required).</param>
-        /// <param name="correctedUpBy">The amount by which a correction raised the part after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the part still owes..</param>
+        /// <param name="correctedUpBy">The amount by which a correction raised the part after a write-off or a receipt that states the claim amount at booking, in the claim currency. The booking with the latest settlement date decides, so a later booking that records the corrected claim clears it. A later booking on the whole claim clears it too. Null when no such booking shows a rise that the part still owes. A booking that covers several parts of the claim shows on the claim, not on a part..</param>
         /// <param name="held">The cash that the part holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none..</param>
-        /// <param name="overreceivedBy">The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the part is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash..</param>
+        /// <param name="overreceivedBy">The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the part is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash. A booking that covers several parts of the claim shows on the claim, not on a part..</param>
         /// <param name="windfall">The held cash of the part that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed..</param>
         public WithholdingTaxClaimPart(string dividendTransactionId = default(string), Dictionary<string, PerpetualProperty> subHoldingKeys = default(Dictionary<string, PerpetualProperty>), decimal claimAmount = default(decimal), decimal? baseAmountAtCreation = default(decimal?), decimal? baseOutstandingAtCreation = default(decimal?), string status = default(string), decimal received = default(decimal), decimal writtenOff = default(decimal), decimal outstanding = default(decimal), List<string> instructionIds = default(List<string>), decimal? correctedUpBy = default(decimal?), decimal held = default(decimal), decimal? overreceivedBy = default(decimal?), decimal windfall = default(decimal))
         {
@@ -154,9 +154,9 @@ namespace Lusid.Sdk.Model
         public List<string> InstructionIds { get; set; }
 
         /// <summary>
-        /// The amount by which a correction raised the part after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the part still owes.
+        /// The amount by which a correction raised the part after a write-off or a receipt that states the claim amount at booking, in the claim currency. The booking with the latest settlement date decides, so a later booking that records the corrected claim clears it. A later booking on the whole claim clears it too. Null when no such booking shows a rise that the part still owes. A booking that covers several parts of the claim shows on the claim, not on a part.
         /// </summary>
-        /// <value>The amount by which a correction raised the part after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the part still owes.</value>
+        /// <value>The amount by which a correction raised the part after a write-off or a receipt that states the claim amount at booking, in the claim currency. The booking with the latest settlement date decides, so a later booking that records the corrected claim clears it. A later booking on the whole claim clears it too. Null when no such booking shows a rise that the part still owes. A booking that covers several parts of the claim shows on the claim, not on a part.</value>
         [DataMember(Name = "correctedUpBy", EmitDefaultValue = true)]
         public decimal? CorrectedUpBy { get; set; }
 
@@ -168,9 +168,9 @@ namespace Lusid.Sdk.Model
         public decimal Held { get; set; }
 
         /// <summary>
-        /// The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the part is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash.
+        /// The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the part is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash. A booking that covers several parts of the claim shows on the claim, not on a part.
         /// </summary>
-        /// <value>The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the part is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash.</value>
+        /// <value>The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the part is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash. A booking that covers several parts of the claim shows on the claim, not on a part.</value>
         [DataMember(Name = "overreceivedBy", EmitDefaultValue = true)]
         public decimal? OverreceivedBy { get; set; }
 

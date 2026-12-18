@@ -36,6 +36,7 @@ namespace Lusid.Sdk.Model
         /// <param name="portfolioId">portfolioId.</param>
         /// <param name="group">group.</param>
         /// <param name="type">Available values: Warning, Failure..</param>
+        /// <param name="breachedLimitLevels">breachedLimitLevels.</param>
         /// <param name="status">Available values: Open, Resolved, Closed..</param>
         /// <param name="effectiveAt">effectiveAt.</param>
         /// <param name="asAt">asAt.</param>
@@ -48,13 +49,14 @@ namespace Lusid.Sdk.Model
         /// <param name="properties">properties.</param>
         /// <param name="varVersion">varVersion.</param>
         /// <param name="links">links.</param>
-        public ComplianceBreachV3Response(ResourceId id = default(ResourceId), ResourceId ruleId = default(ResourceId), ResourceId portfolioId = default(ResourceId), string group = default(string), string type = default(string), string status = default(string), DateTimeOffset effectiveAt = default(DateTimeOffset), DateTimeOffset asAt = default(DateTimeOffset), List<ComplianceBreachV3RunResponse> runs = default(List<ComplianceBreachV3RunResponse>), DateTimeOffset? closedAt = default(DateTimeOffset?), string closeReason = default(string), string description = default(string), ResourceId workflowTaskDefinitionId = default(ResourceId), string workflowTaskId = default(string), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), ModelVersion varVersion = default(ModelVersion), List<Link> links = default(List<Link>))
+        public ComplianceBreachV3Response(ResourceId id = default(ResourceId), ResourceId ruleId = default(ResourceId), ResourceId portfolioId = default(ResourceId), string group = default(string), string type = default(string), List<string> breachedLimitLevels = default(List<string>), string status = default(string), DateTimeOffset effectiveAt = default(DateTimeOffset), DateTimeOffset asAt = default(DateTimeOffset), List<ComplianceBreachV3RunResponse> runs = default(List<ComplianceBreachV3RunResponse>), DateTimeOffset? closedAt = default(DateTimeOffset?), string closeReason = default(string), string description = default(string), ResourceId workflowTaskDefinitionId = default(ResourceId), string workflowTaskId = default(string), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), ModelVersion varVersion = default(ModelVersion), List<Link> links = default(List<Link>))
         {
             this.Id = id;
             this.RuleId = ruleId;
             this.PortfolioId = portfolioId;
             this.Group = group;
             this.Type = type;
+            this.BreachedLimitLevels = breachedLimitLevels;
             this.Status = status;
             this.EffectiveAt = effectiveAt;
             this.AsAt = asAt;
@@ -99,6 +101,12 @@ namespace Lusid.Sdk.Model
         /// <value>Available values: Warning, Failure.</value>
         [DataMember(Name = "type", EmitDefaultValue = true)]
         public string Type { get; set; }
+
+        /// <summary>
+        /// Gets or Sets BreachedLimitLevels
+        /// </summary>
+        [DataMember(Name = "breachedLimitLevels", EmitDefaultValue = true)]
+        public List<string> BreachedLimitLevels { get; set; }
 
         /// <summary>
         /// Available values: Open, Resolved, Closed.
@@ -186,6 +194,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  PortfolioId: ").Append(PortfolioId).Append("\n");
             sb.Append("  Group: ").Append(Group).Append("\n");
             sb.Append("  Type: ").Append(Type).Append("\n");
+            sb.Append("  BreachedLimitLevels: ").Append(BreachedLimitLevels).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  EffectiveAt: ").Append(EffectiveAt).Append("\n");
             sb.Append("  AsAt: ").Append(AsAt).Append("\n");
@@ -257,6 +266,12 @@ namespace Lusid.Sdk.Model
                     this.Type == input.Type ||
                     (this.Type != null &&
                     this.Type.Equals(input.Type))
+                ) && 
+                (
+                    this.BreachedLimitLevels == input.BreachedLimitLevels ||
+                    this.BreachedLimitLevels != null &&
+                    input.BreachedLimitLevels != null &&
+                    this.BreachedLimitLevels.SequenceEqual(input.BreachedLimitLevels)
                 ) && 
                 (
                     this.Status == input.Status ||
@@ -351,6 +366,10 @@ namespace Lusid.Sdk.Model
                 if (this.Type != null)
                 {
                     hashCode = (hashCode * 59) + this.Type.GetHashCode();
+                }
+                if (this.BreachedLimitLevels != null)
+                {
+                    hashCode = (hashCode * 59) + this.BreachedLimitLevels.GetHashCode();
                 }
                 if (this.Status != null)
                 {

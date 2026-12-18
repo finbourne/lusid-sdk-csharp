@@ -41,7 +41,7 @@ namespace Lusid.Sdk.Model
         /// <param name="asAtClosed">The asAt of the transaction that closed the exception. Non-null only when status is Closed..</param>
         /// <param name="asAtClosureInvalidated">First-failure bookmark: the asAt at which a judgement closure&#39;s validity condition first failed against the latest run&#39;s data. The closure stays until a reviewer clears the decision, which dissolves the group. The run sets the review status to Required. You cannot affirm the decision while the condition fails..</param>
         /// <param name="instanceNextAbsent">instanceNextAbsent.</param>
-        /// <param name="streakClosed">True while this result closes at least one earlier member of its streak as ClosedBySuccessor. (required).</param>
+        /// <param name="streakClosed">True while this result closes at least one earlier member of its streak as ClosedBySuccessor. Filterable and sortable. (required).</param>
         /// <param name="closedBy">closedBy.</param>
         public RecResultException(string status = default(string), string closureType = default(string), DateTimeOffset? asAtClosed = default(DateTimeOffset?), DateTimeOffset? asAtClosureInvalidated = default(DateTimeOffset?), RecInstanceNextAbsent instanceNextAbsent = default(RecInstanceNextAbsent), bool streakClosed = default(bool), RecAgedResult closedBy = default(RecAgedResult))
         {
@@ -94,9 +94,9 @@ namespace Lusid.Sdk.Model
         public RecInstanceNextAbsent InstanceNextAbsent { get; set; }
 
         /// <summary>
-        /// True while this result closes at least one earlier member of its streak as ClosedBySuccessor.
+        /// True while this result closes at least one earlier member of its streak as ClosedBySuccessor. Filterable and sortable.
         /// </summary>
-        /// <value>True while this result closes at least one earlier member of its streak as ClosedBySuccessor.</value>
+        /// <value>True while this result closes at least one earlier member of its streak as ClosedBySuccessor. Filterable and sortable.</value>
         [DataMember(Name = "streakClosed", IsRequired = true, EmitDefaultValue = true)]
         public bool StreakClosed { get; set; }
 

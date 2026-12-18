@@ -38,7 +38,7 @@ namespace Lusid.Sdk.Model
         /// </summary>
         /// <param name="instanceId">instanceId (required).</param>
         /// <param name="recType">The rec type whose results this item targets (e.g. Holding). Available values: Holding, CashHolding, Valuation, InputTransaction, OutputTransaction, SettlementActivity, External, Instrument, LegalEntity, Portfolio, CustomEntity, Person. (required).</param>
-        /// <param name="recResultIds">The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more. (required).</param>
+        /// <param name="recResultIds">The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more. A decision on a result that a later instance has adopted is refused here; name it in adoptedResults of an item for that instance. (required).</param>
         /// <param name="adoptedResults">Results of earlier instances that this item&#39;s instance has adopted, decided in this instance&#39;s result set. Optional. Each must have review.adoptedBy naming this item&#39;s instance and be of this item&#39;s rec type. FixAtSource, FixAsGroup and propagateUntil are refused on them..</param>
         /// <param name="decision">decision.</param>
         /// <param name="assignedUser">assignedUser.</param>
@@ -87,9 +87,9 @@ namespace Lusid.Sdk.Model
         public string RecType { get; set; }
 
         /// <summary>
-        /// The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more.
+        /// The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more. A decision on a result that a later instance has adopted is refused here; name it in adoptedResults of an item for that instance.
         /// </summary>
-        /// <value>The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more.</value>
+        /// <value>The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more. A decision on a result that a later instance has adopted is refused here; name it in adoptedResults of an item for that instance.</value>
         [DataMember(Name = "recResultIds", IsRequired = true, EmitDefaultValue = true)]
         public List<string> RecResultIds { get; set; }
 

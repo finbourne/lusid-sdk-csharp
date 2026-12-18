@@ -12,7 +12,8 @@ Name | Type | Description | Notes
 **PropagateUntil** | **DateTimeOffset?** | The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction. | [optional] 
 **Propagated** | **bool** | Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable. | 
 **AdoptedBy** | [**RecResultAdoptedBy**](RecResultAdoptedBy.md) |  | [optional] 
-**CloseStreak** | **bool** | Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. | 
+**CloseStreak** | **bool** | Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. Filterable and sortable. | 
+**ReviewingInstance** | [**RecResultReviewingInstance**](RecResultReviewingInstance.md) |  | 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -26,6 +27,7 @@ bool propagated = //"True";
 RecResultAdoptedBy? adoptedBy = new RecResultAdoptedBy();
 
 bool closeStreak = //"True";
+RecResultReviewingInstance reviewingInstance = new RecResultReviewingInstance();
 
 RecResultReview recResultReviewInstance = new RecResultReview(
     status: status,
@@ -35,7 +37,8 @@ RecResultReview recResultReviewInstance = new RecResultReview(
     propagateUntil: propagateUntil,
     propagated: propagated,
     adoptedBy: adoptedBy,
-    closeStreak: closeStreak);
+    closeStreak: closeStreak,
+    reviewingInstance: reviewingInstance);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

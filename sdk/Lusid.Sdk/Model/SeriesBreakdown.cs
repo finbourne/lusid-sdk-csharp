@@ -39,7 +39,7 @@ namespace Lusid.Sdk.Model
         /// <param name="seriesIdentifier">The identifier of the series within its share class. (required).</param>
         /// <param name="units">The units in issue in the series at the valuation point. (required).</param>
         /// <param name="nav">The series&#39; share of the share class NAV, in the fund currency. (required).</param>
-        /// <param name="navPerUnit">The series NAV per unit in the share class currency, rounded as the share class unit price is. May be absent: a series with no units in issue has no NAV per unit..</param>
+        /// <param name="navPerUnit">The series NAV per unit in the share class currency, rounded as the share class unit price is. Absent when the series or its share class has no units in issue..</param>
         /// <param name="capitalRatio">The series&#39; opening NAV as a proportion of the share class&#39;s opening NAV. Zero for a series with no units; sums to 1 across the series that hold units. (required).</param>
         /// <param name="pnl">The P&amp;L apportioned to the series in the period: its NAV less its opening NAV. (required).</param>
         /// <param name="previousNav">The series NAV at the previous valuation point, in the fund currency. (required).</param>
@@ -81,9 +81,9 @@ namespace Lusid.Sdk.Model
         public decimal Nav { get; set; }
 
         /// <summary>
-        /// The series NAV per unit in the share class currency, rounded as the share class unit price is. May be absent: a series with no units in issue has no NAV per unit.
+        /// The series NAV per unit in the share class currency, rounded as the share class unit price is. Absent when the series or its share class has no units in issue.
         /// </summary>
-        /// <value>The series NAV per unit in the share class currency, rounded as the share class unit price is. May be absent: a series with no units in issue has no NAV per unit.</value>
+        /// <value>The series NAV per unit in the share class currency, rounded as the share class unit price is. Absent when the series or its share class has no units in issue.</value>
         [DataMember(Name = "navPerUnit", EmitDefaultValue = true)]
         public decimal? NavPerUnit { get; set; }
 

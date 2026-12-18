@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **InstrumentIdentifiers** | **List&lt;string&gt;** | The instrument identifiers each published change carries, as Instrument/default/{type} property keys, for  example Instrument/default/ClientInternal. Each must name an instrument identifier type. At most 5. | [optional] 
 **ReportCurrency** | **string** | The currency the report-currency values are given in, as a three-letter ISO code stored upper-case. Required  when addressKeys names any key other than the quantity, cost, current face, notional cost, variation margin  and currency keys: Holding/Units, Holding/SettledUnits, Holding/Cost/Dom, Holding/Cost/Pfolio,  Holding/CurrentFace, Holding/NotionalCost, Holding/VariationMargin, Holding/VariationMarginInPortfolioCcy,  Holding/HoldingType, Holding/DomCcy and Holding/PortfolioCcy. Not valid for a transactions subscription. | [optional] 
 **TransactionProperties** | **List&lt;string&gt;** | The property keys each published transaction carries, as for propertyKeys on the transactions API, for example  Transaction/MyScope/Broker or Instrument/MyScope/Sector. Each must be defined, in the Transaction, Instrument,  Leg or Portfolio domain, and readable by the caller; a derived property is supported. Each transaction  carries these keys as well as its stored properties and the system properties, each key once. At most 20.  Only valid for a transactions subscription. | [optional] 
+**PeriodNotificationsTimelineId** | [**ResourceId**](ResourceId.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -41,6 +42,8 @@ string subscriptionType = "subscriptionType";
 List<string> instrumentIdentifiers = new List<string>();
 string reportCurrency = "example reportCurrency";
 List<string> transactionProperties = new List<string>();
+ResourceId? periodNotificationsTimelineId = new ResourceId();
+
 
 SubscriptionDefinition subscriptionDefinitionInstance = new SubscriptionDefinition(
     scope: scope,
@@ -59,7 +62,8 @@ SubscriptionDefinition subscriptionDefinitionInstance = new SubscriptionDefiniti
     effectiveForwardDays: effectiveForwardDays,
     instrumentIdentifiers: instrumentIdentifiers,
     reportCurrency: reportCurrency,
-    transactionProperties: transactionProperties);
+    transactionProperties: transactionProperties,
+    periodNotificationsTimelineId: periodNotificationsTimelineId);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

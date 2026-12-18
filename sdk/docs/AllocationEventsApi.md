@@ -4,6 +4,7 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
+| [**BatchReceiveAllocationEvent**](AllocationEventsApi.md#batchreceiveallocationevent) | **POST** /api/allocationevents/{scope}/{code}/receipts/$batch | [EARLY ACCESS] BatchReceiveAllocationEvent: Record several receipts against an Allocation Event. |
 | [**BookAllocationEvent**](AllocationEventsApi.md#bookallocationevent) | **POST** /api/allocationevents/{scope}/{code}/book | [EARLY ACCESS] BookAllocationEvent: Book an Allocation Event. |
 | [**CreateAllocationEvent**](AllocationEventsApi.md#createallocationevent) | **POST** /api/allocationevents/{scope} | [EARLY ACCESS] CreateAllocationEvent: Create an Allocation Event. |
 | [**DeleteAllocationEvent**](AllocationEventsApi.md#deleteallocationevent) | **DELETE** /api/allocationevents/{scope}/{code} | [EARLY ACCESS] DeleteAllocationEvent: Delete an Allocation Event. |
@@ -20,6 +21,125 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 | [**ReverseAllocationEvent**](AllocationEventsApi.md#reverseallocationevent) | **POST** /api/allocationevents/{scope}/{code}/reverse | [EARLY ACCESS] ReverseAllocationEvent: Reverse an Allocation Event. |
 | [**UnbookAllocationEvent**](AllocationEventsApi.md#unbookallocationevent) | **POST** /api/allocationevents/{scope}/{code}/unbook | [EARLY ACCESS] UnbookAllocationEvent: Unbook an Allocation Event. |
 | [**UpsertAllocationEvent**](AllocationEventsApi.md#upsertallocationevent) | **PUT** /api/allocationevents/{scope}/{code} | [EARLY ACCESS] UpsertAllocationEvent: Upsert an Allocation Event. |
+
+<a id="batchreceiveallocationevent"></a>
+# **BatchReceiveAllocationEvent**
+> AllocationEvent BatchReceiveAllocationEvent (string scope, string code, AllocationEventBatchReceiptRequest allocationEventBatchReceiptRequest, DateTimeOrCutLabel? effectiveAt = null)
+
+[EARLY ACCESS] BatchReceiveAllocationEvent: Record several receipts against an Allocation Event.
+
+Record cash received from several investors against one booked capital call, in one request. Each receipt is  judged as a receipt sent on its own is. Each carries a reference and is from a different investor record.  The receipts are all judged before any is recorded. They are then recorded a register and a receipt date at  a time, so where a later write is refused the receipts recorded before it stand and the rest are not  recorded. The same request sent again, under the same references, records what is left and records nothing  twice. A receipt that cures a defaulted receivable is refused here and is sent on its own.                Three answers can follow a write, and after each of them the same request is sent again, under the same  references. A 400 named ReceiptsOfOneRequestRecordedInPart says how many receipts are recorded, each whole,  and that the rest are not recorded at all. A 400 named ReceiptRecordedPostingsMissing says the receipts of  one register and date are recorded and their fund-side postings were not all written. A 409 named  AllocationEventWrittenSinceReadSendAgain says another request wrote the Allocation Event after this one read  it: the receipts of this request written before that stand, and no other is recorded. Every other refusal  is given before anything is written.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using Lusid.Sdk.Api;
+using Lusid.Sdk.Client;
+using Lusid.Sdk.Extensions;
+using Lusid.Sdk.Model;
+using Newtonsoft.Json;
+
+namespace Examples
+{
+    public static class Program
+    {
+        public static void Main()
+        {
+            var secretsFilename = "secrets.json";
+            var path = Path.Combine(Directory.GetCurrentDirectory(), secretsFilename);
+            // Replace with the relevant values
+            File.WriteAllText(
+                path, 
+                @"{
+                    ""api"": {
+                        ""tokenUrl"": ""<your-token-url>"",
+                        ""lusidUrl"": ""https://<your-domain>.lusid.com/api"",
+                        ""username"": ""<your-username>"",
+                        ""password"": ""<your-password>"",
+                        ""clientId"": ""<your-client-id>"",
+                        ""clientSecret"": ""<your-client-secret>""
+                    }
+                }");
+
+            // uncomment the below to use configuration overrides
+            // var opts = new ConfigurationOptions();
+            // opts.TimeoutMs = 30_000;
+
+            // uncomment the below to use an api factory with overrides
+            // var apiInstance = ApiFactoryBuilder.Build(secretsFilename, opts: opts).Api<AllocationEventsApi>();
+
+            var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<AllocationEventsApi>();
+            var scope = "scope_example";  // string | The scope of the Allocation Event.
+            var code = "code_example";  // string | The code of the Allocation Event. Together with the scope this uniquely identifies the Allocation Event.
+            var allocationEventBatchReceiptRequest = new AllocationEventBatchReceiptRequest(); // AllocationEventBatchReceiptRequest | The receipts: the investor, amount, date and reference of each.
+            var effectiveAt = "effectiveAt_example";  // DateTimeOrCutLabel? | The effective datetime or cut label at which to read the Allocation Event receiving cash. The receipts are recorded on the version in force at that time, from that version's own effective date; the receipt postings are dated by the request. Defaults to the current LUSID system datetime if not specified. (optional) 
+
+            try
+            {
+                // uncomment the below to set overrides at the request level
+                // AllocationEvent result = apiInstance.BatchReceiveAllocationEvent(scope, code, allocationEventBatchReceiptRequest, effectiveAt, opts: opts);
+
+                // [EARLY ACCESS] BatchReceiveAllocationEvent: Record several receipts against an Allocation Event.
+                AllocationEvent result = apiInstance.BatchReceiveAllocationEvent(scope, code, allocationEventBatchReceiptRequest, effectiveAt);
+                Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+            }
+            catch (ApiException e)
+            {
+                Console.WriteLine("Exception when calling AllocationEventsApi.BatchReceiveAllocationEvent: " + e.Message);
+                Console.WriteLine("Status Code: " + e.ErrorCode);
+                Console.WriteLine(e.StackTrace);
+            }
+        }
+    }
+}
+```
+#### Using the BatchReceiveAllocationEventWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // [EARLY ACCESS] BatchReceiveAllocationEvent: Record several receipts against an Allocation Event.
+    ApiResponse<AllocationEvent> response = apiInstance.BatchReceiveAllocationEventWithHttpInfo(scope, code, allocationEventBatchReceiptRequest, effectiveAt);
+    Console.WriteLine("Status Code: " + response.StatusCode);
+    Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+    Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+}
+catch (ApiException e)
+{
+    Console.WriteLine("Exception when calling AllocationEventsApi.BatchReceiveAllocationEventWithHttpInfo: " + e.Message);
+    Console.WriteLine("Status Code: " + e.ErrorCode);
+    Console.WriteLine(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **scope** | **string** | The scope of the Allocation Event. |  |
+| **code** | **string** | The code of the Allocation Event. Together with the scope this uniquely identifies the Allocation Event. |  |
+| **allocationEventBatchReceiptRequest** | [**AllocationEventBatchReceiptRequest**](AllocationEventBatchReceiptRequest.md) | The receipts: the investor, amount, date and reference of each. |  |
+| **effectiveAt** | **DateTimeOrCutLabel?** | The effective datetime or cut label at which to read the Allocation Event receiving cash. The receipts are recorded on the version in force at that time, from that version&#39;s own effective date; the receipt postings are dated by the request. Defaults to the current LUSID system datetime if not specified. | [optional]  |
+
+### Return type
+
+[**AllocationEvent**](AllocationEvent.md)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Allocation Event with the receipts recorded. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
 
 <a id="bookallocationevent"></a>
 # **BookAllocationEvent**

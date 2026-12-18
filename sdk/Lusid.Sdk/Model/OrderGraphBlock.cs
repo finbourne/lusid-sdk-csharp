@@ -47,7 +47,8 @@ namespace Lusid.Sdk.Model
         /// <param name="derivedApprovalState">The overall approval state of a block, derived from approval of the block&#39;s orders. Available values: Pending, Rejected, Approved, Placed. (required).</param>
         /// <param name="derivedDirection">The overall direction of a block, derived from its orders&#39; transaction types: 1 the block increases the position (longer), -1 it decreases it (shorter), 0 its orders net flat, null when no direction could be resolved (including unsolicited blocks)..</param>
         /// <param name="latestActivityDate">The most recent AsAt at which the block, or any of its orders, placements, executions or allocations, was modified..</param>
-        public OrderGraphBlock(Block block = default(Block), OrderGraphBlockOrderSynopsis ordered = default(OrderGraphBlockOrderSynopsis), OrderGraphBlockPlacementSynopsis placed = default(OrderGraphBlockPlacementSynopsis), OrderGraphBlockExecutionSynopsis executed = default(OrderGraphBlockExecutionSynopsis), OrderGraphBlockAllocationSynopsis allocated = default(OrderGraphBlockAllocationSynopsis), OrderGraphBlockTransactionSynopsis booked = default(OrderGraphBlockTransactionSynopsis), string derivedState = default(string), string derivedComplianceState = default(string), string derivedApprovalState = default(string), int? derivedDirection = default(int?), DateTimeOffset latestActivityDate = default(DateTimeOffset))
+        /// <param name="derivedStateExplanations">Why the block&#39;s derived state is Inconsistent. Null when it is not..</param>
+        public OrderGraphBlock(Block block = default(Block), OrderGraphBlockOrderSynopsis ordered = default(OrderGraphBlockOrderSynopsis), OrderGraphBlockPlacementSynopsis placed = default(OrderGraphBlockPlacementSynopsis), OrderGraphBlockExecutionSynopsis executed = default(OrderGraphBlockExecutionSynopsis), OrderGraphBlockAllocationSynopsis allocated = default(OrderGraphBlockAllocationSynopsis), OrderGraphBlockTransactionSynopsis booked = default(OrderGraphBlockTransactionSynopsis), string derivedState = default(string), string derivedComplianceState = default(string), string derivedApprovalState = default(string), int? derivedDirection = default(int?), DateTimeOffset latestActivityDate = default(DateTimeOffset), List<string> derivedStateExplanations = default(List<string>))
         {
             // to ensure "block" is required (not null)
             if (block == null)
@@ -105,6 +106,7 @@ namespace Lusid.Sdk.Model
             this.DerivedApprovalState = derivedApprovalState;
             this.DerivedDirection = derivedDirection;
             this.LatestActivityDate = latestActivityDate;
+            this.DerivedStateExplanations = derivedStateExplanations;
         }
 
         /// <summary>
@@ -179,6 +181,13 @@ namespace Lusid.Sdk.Model
         public DateTimeOffset LatestActivityDate { get; set; }
 
         /// <summary>
+        /// Why the block&#39;s derived state is Inconsistent. Null when it is not.
+        /// </summary>
+        /// <value>Why the block&#39;s derived state is Inconsistent. Null when it is not.</value>
+        [DataMember(Name = "derivedStateExplanations", EmitDefaultValue = true)]
+        public List<string> DerivedStateExplanations { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -197,6 +206,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  DerivedApprovalState: ").Append(DerivedApprovalState).Append("\n");
             sb.Append("  DerivedDirection: ").Append(DerivedDirection).Append("\n");
             sb.Append("  LatestActivityDate: ").Append(LatestActivityDate).Append("\n");
+            sb.Append("  DerivedStateExplanations: ").Append(DerivedStateExplanations).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -286,6 +296,12 @@ namespace Lusid.Sdk.Model
                     this.LatestActivityDate == input.LatestActivityDate ||
                     (this.LatestActivityDate != null &&
                     this.LatestActivityDate.Equals(input.LatestActivityDate))
+                ) && 
+                (
+                    this.DerivedStateExplanations == input.DerivedStateExplanations ||
+                    this.DerivedStateExplanations != null &&
+                    input.DerivedStateExplanations != null &&
+                    this.DerivedStateExplanations.SequenceEqual(input.DerivedStateExplanations)
                 );
         }
 
@@ -341,6 +357,10 @@ namespace Lusid.Sdk.Model
                 if (this.LatestActivityDate != null)
                 {
                     hashCode = (hashCode * 59) + this.LatestActivityDate.GetHashCode();
+                }
+                if (this.DerivedStateExplanations != null)
+                {
+                    hashCode = (hashCode * 59) + this.DerivedStateExplanations.GetHashCode();
                 }
                 return hashCode;
             }

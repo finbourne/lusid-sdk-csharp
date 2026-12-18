@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **GroupBy** | **List&lt;string&gt;** |  | [optional] 
 **Measure** | [**ComplianceRuleV3Measure**](ComplianceRuleV3Measure.md) |  | 
-**Check** | [**ComplianceRuleV3Check**](ComplianceRuleV3Check.md) |  | 
+**Check** | [**ComplianceRuleV3ComputedFilterCheck**](ComplianceRuleV3ComputedFilterCheck.md) |  | 
 **SelectOutsideBounds** | **bool** |  | [optional] 
 
 ```csharp
@@ -16,7 +16,7 @@ using System;
 
 List<string> groupBy = new List<string>();
 ComplianceRuleV3Measure measure = new ComplianceRuleV3Measure();
-ComplianceRuleV3Check check = new ComplianceRuleV3Check();
+ComplianceRuleV3ComputedFilterCheck check = new ComplianceRuleV3ComputedFilterCheck();
 bool selectOutsideBounds = //"True";
 
 ComplianceRuleV3ComputedFilter complianceRuleV3ComputedFilterInstance = new ComplianceRuleV3ComputedFilter(

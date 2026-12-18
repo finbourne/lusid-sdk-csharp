@@ -40,7 +40,7 @@ namespace Lusid.Sdk.Model
         /// <param name="measure">measure (required).</param>
         /// <param name="check">check (required).</param>
         /// <param name="selectOutsideBounds">selectOutsideBounds.</param>
-        public ComplianceRuleV3ComputedFilter(List<string> groupBy = default(List<string>), ComplianceRuleV3Measure measure = default(ComplianceRuleV3Measure), ComplianceRuleV3Check check = default(ComplianceRuleV3Check), bool selectOutsideBounds = default(bool))
+        public ComplianceRuleV3ComputedFilter(List<string> groupBy = default(List<string>), ComplianceRuleV3Measure measure = default(ComplianceRuleV3Measure), ComplianceRuleV3ComputedFilterCheck check = default(ComplianceRuleV3ComputedFilterCheck), bool selectOutsideBounds = default(bool))
         {
             // to ensure "measure" is required (not null)
             if (measure == null)
@@ -74,7 +74,7 @@ namespace Lusid.Sdk.Model
         /// Gets or Sets Check
         /// </summary>
         [DataMember(Name = "check", IsRequired = true, EmitDefaultValue = true)]
-        public ComplianceRuleV3Check Check { get; set; }
+        public ComplianceRuleV3ComputedFilterCheck Check { get; set; }
 
         /// <summary>
         /// Gets or Sets SelectOutsideBounds

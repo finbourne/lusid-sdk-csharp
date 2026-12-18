@@ -47,7 +47,7 @@ namespace Lusid.Sdk.Model
         /// <param name="properties">A set of properties for the Fund Configuration..</param>
         /// <param name="varVersion">varVersion.</param>
         /// <param name="bucketSets">The ordered set of component bucket set definitions for this fund configuration. Each bucket set defines how JE lines are grouped into buckets at VP finalisation. A change is refused while a Fee of a Fund that uses this fund configuration reads a bucket the change would remove, or would have it read from another bucket set..</param>
-        /// <param name="apportionmentBucketSet">The code of the bucket set definition within this fund configuration that is designated as the apportionment bucket set. Must reference a BucketSetDefinition code within the BucketSets collection..</param>
+        /// <param name="apportionmentBucketSet">The code of the bucket set definition within this fund configuration that is designated as the apportionment bucket set. Must reference a BucketSetDefinition code within the BucketSets collection. Required when the fund configuration has bucket sets..</param>
         /// <param name="apportionmentMethodProperty">apportionmentMethodProperty.</param>
         /// <param name="partnershipAccounting">partnershipAccounting.</param>
         /// <param name="fundTerms">fundTerms.</param>
@@ -159,9 +159,9 @@ namespace Lusid.Sdk.Model
         public List<BucketSetDefinition> BucketSets { get; set; }
 
         /// <summary>
-        /// The code of the bucket set definition within this fund configuration that is designated as the apportionment bucket set. Must reference a BucketSetDefinition code within the BucketSets collection.
+        /// The code of the bucket set definition within this fund configuration that is designated as the apportionment bucket set. Must reference a BucketSetDefinition code within the BucketSets collection. Required when the fund configuration has bucket sets.
         /// </summary>
-        /// <value>The code of the bucket set definition within this fund configuration that is designated as the apportionment bucket set. Must reference a BucketSetDefinition code within the BucketSets collection.</value>
+        /// <value>The code of the bucket set definition within this fund configuration that is designated as the apportionment bucket set. Must reference a BucketSetDefinition code within the BucketSets collection. Required when the fund configuration has bucket sets.</value>
         [DataMember(Name = "apportionmentBucketSet", EmitDefaultValue = true)]
         public string ApportionmentBucketSet { get; set; }
 

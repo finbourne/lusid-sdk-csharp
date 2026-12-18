@@ -27,10 +27,13 @@ Name | Type | Description | Notes
 **TaxMarket** | **string** | The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none, or when it read different ones for the dividends of the claim. | [optional] 
 **Deadline** | **DateTimeOffset?** | The last day on which the claim is in time, at midnight UTC: the claim is in time for the whole of that UTC day. It comes from the claim deadline dataset of the withholding tax configuration of the portfolio, or of its fund when the portfolio has no withholding tax parameters of its own. Null when that configuration names no claim deadline dataset, or when no deadline applies to the claim. | [optional] 
 **NoDeadlineReason** | **string** | Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, NoTaxMarket when the claim has no tax market, or TaxMarketsDiffer when its dividends read different tax markets. The parts of a claim owe money together. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket, TaxMarketsDiffer. | [optional] 
-**Flags** | **List&lt;string&gt;** | The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp. | [optional] 
+**Flags** | **List&lt;string&gt;** | The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off or a receipt. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp. | [optional] 
 **Parts** | [**List&lt;WithholdingTaxClaimPart&gt;**](WithholdingTaxClaimPart.md) | The parts of the claim: one for each dividend of the claim and each sub-holding key that the dividend booked a reclaim leg under. A claim has at least one part. | 
 **FutureBookings** | [**List&lt;WithholdingTaxClaimFutureBooking&gt;**](WithholdingTaxClaimFutureBooking.md) | The receipts, write-offs and confirmations of held cash that are booked on the claim for a datetime after the effective datetime of the list, in date order. The list shows what is booked: the amounts and the status of the claim do not count them, and a booking is not shared over the parts. A booking that names an event shows on each claim of the event that it can settle, with its whole amount, so one booking can show on more than one claim. Empty when the claim has none. | 
-**Instructions** | [**List&lt;WithholdingTaxClaimInstruction&gt;**](WithholdingTaxClaimInstruction.md) | The receipts, write-offs and confirmations of held cash that name the claim, dated up to the effective datetime of the list, in date order. Each one shows what LUSID did with it. Empty when the claim has none. | 
+**Instructions** | [**List&lt;WithholdingTaxClaimInstruction&gt;**](WithholdingTaxClaimInstruction.md) | The receipts, write-offs and confirmations of held cash that LUSID applied to the claim, and those that name the claim and that LUSID applied to no claim, dated up to the effective datetime of the list, in date order. Each one shows what LUSID did with it. Empty when the claim has none. | 
+**CorrectedUpBy** | **decimal?** | The amount by which a correction raised the claim after a write-off or a receipt that covers all its parts, in the claim currency: the claim amount now, less the claim amount that LUSID recorded on that booking. The booking with the latest settlement date decides, so a later booking that records the corrected claim clears it. It shows while the claim owes money and owes no more than that rise. For a claim of one part it is the amount of the part. It has no value when no such booking shows a rise. | [optional] 
+**OverreceivedBy** | **decimal?** | The part of the held cash of the claim that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount that LUSID recorded on a receipt that covers all its parts, up to the held cash. For a claim of one part it is the amount of the part. It has no value when no correction caused held cash. | [optional] 
+**YearEnd** | [**WithholdingTaxClaimYearEnd**](WithholdingTaxClaimYearEnd.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -57,6 +60,8 @@ List<string> flags = new List<string>();
 List<WithholdingTaxClaimPart> parts = new List<WithholdingTaxClaimPart>();
 List<WithholdingTaxClaimFutureBooking> futureBookings = new List<WithholdingTaxClaimFutureBooking>();
 List<WithholdingTaxClaimInstruction> instructions = new List<WithholdingTaxClaimInstruction>();
+WithholdingTaxClaimYearEnd? yearEnd = new WithholdingTaxClaimYearEnd();
+
 
 WithholdingTaxClaim withholdingTaxClaimInstance = new WithholdingTaxClaim(
     claimId: claimId,
@@ -85,7 +90,10 @@ WithholdingTaxClaim withholdingTaxClaimInstance = new WithholdingTaxClaim(
     flags: flags,
     parts: parts,
     futureBookings: futureBookings,
-    instructions: instructions);
+    instructions: instructions,
+    correctedUpBy: correctedUpBy,
+    overreceivedBy: overreceivedBy,
+    yearEnd: yearEnd);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

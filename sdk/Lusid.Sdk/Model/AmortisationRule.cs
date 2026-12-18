@@ -41,7 +41,11 @@ namespace Lusid.Sdk.Model
         /// <param name="filter">The filter for this rule. (required).</param>
         /// <param name="amortisationMethod">The filter for this rule. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate. (required).</param>
         /// <param name="horizon">horizon.</param>
-        public AmortisationRule(string name = default(string), string description = default(string), string filter = default(string), string amortisationMethod = default(string), AmortisationHorizon horizon = default(AmortisationHorizon))
+        /// <param name="amortisationStartOffsetDays">The number of calendar days after a tax lot&#39;s settlement date that its amortisation starts, for the holdings this rule applies to. For example, 1 starts amortisation on the day after settlement. It can only be set with an amortisation method that starts from the settlement date (StraightLineSettlementDate or EffectiveYieldSettlementDate), and defaults to 0 if not specified. Only the start moves: a sale still amortises up to its own settlement date. The offset applies to tax lots opened while the rule applies..</param>
+        /// <param name="premiumAmortisationMethod">The amortisation method for the tax lots this rule applies to that are held at a premium (cost per unit above par), in place of the amortisation method, which then applies to the rest. A lot bought at par counts with the rest. If not supplied, every tax lot uses the amortisation method. The two methods must both start from the trade date or both start from the settlement date, unless one of them is NoAmortisation. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate..</param>
+        /// <param name="applyDeMinimisTest">Whether each tax lot opened while this rule applies is tested for a de minimis market discount. A lot bought below par has a de minimis discount where the discount is smaller than the de minimis rate, times the par, times the complete years from the lot&#39;s purchase to the bond&#39;s maturity. Such a lot is treated as having no discount and does not amortise for as long as it is held. The years are counted from the trade date, or from the settlement date under an amortisation method that starts from the settlement date, and a part year is ignored. The test is made once, when the lot is opened, and its result is returned by the valuation key Holding/Diagnostics/Amortisation/DeMinimisStatus. A lot pooled under the average cost accounting method is tested again each time a purchase is added to it. The test is made on bonds and complex bonds with no original issue discount; a lot of a bond issued at a discount is not tested and amortises as usual. Defaults to false if not specified. It can only be set with an amortisation method other than NoAmortisation..</param>
+        /// <param name="deMinimisRate">The rate of the de minimis test, as a share of par for each complete year to maturity. For example, 0.0025 is a quarter of one per cent a year. It can only be set where applyDeMinimisTest is true, when it defaults to 0.0025 if not specified, and must be between 0 and 0.01..</param>
+        public AmortisationRule(string name = default(string), string description = default(string), string filter = default(string), string amortisationMethod = default(string), AmortisationHorizon horizon = default(AmortisationHorizon), int? amortisationStartOffsetDays = default(int?), string premiumAmortisationMethod = default(string), bool? applyDeMinimisTest = default(bool?), decimal? deMinimisRate = default(decimal?))
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -63,6 +67,10 @@ namespace Lusid.Sdk.Model
             this.AmortisationMethod = amortisationMethod;
             this.Description = description;
             this.Horizon = horizon;
+            this.AmortisationStartOffsetDays = amortisationStartOffsetDays;
+            this.PremiumAmortisationMethod = premiumAmortisationMethod;
+            this.ApplyDeMinimisTest = applyDeMinimisTest;
+            this.DeMinimisRate = deMinimisRate;
         }
 
         /// <summary>
@@ -100,6 +108,34 @@ namespace Lusid.Sdk.Model
         public AmortisationHorizon Horizon { get; set; }
 
         /// <summary>
+        /// The number of calendar days after a tax lot&#39;s settlement date that its amortisation starts, for the holdings this rule applies to. For example, 1 starts amortisation on the day after settlement. It can only be set with an amortisation method that starts from the settlement date (StraightLineSettlementDate or EffectiveYieldSettlementDate), and defaults to 0 if not specified. Only the start moves: a sale still amortises up to its own settlement date. The offset applies to tax lots opened while the rule applies.
+        /// </summary>
+        /// <value>The number of calendar days after a tax lot&#39;s settlement date that its amortisation starts, for the holdings this rule applies to. For example, 1 starts amortisation on the day after settlement. It can only be set with an amortisation method that starts from the settlement date (StraightLineSettlementDate or EffectiveYieldSettlementDate), and defaults to 0 if not specified. Only the start moves: a sale still amortises up to its own settlement date. The offset applies to tax lots opened while the rule applies.</value>
+        [DataMember(Name = "amortisationStartOffsetDays", EmitDefaultValue = true)]
+        public int? AmortisationStartOffsetDays { get; set; }
+
+        /// <summary>
+        /// The amortisation method for the tax lots this rule applies to that are held at a premium (cost per unit above par), in place of the amortisation method, which then applies to the rest. A lot bought at par counts with the rest. If not supplied, every tax lot uses the amortisation method. The two methods must both start from the trade date or both start from the settlement date, unless one of them is NoAmortisation. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate.
+        /// </summary>
+        /// <value>The amortisation method for the tax lots this rule applies to that are held at a premium (cost per unit above par), in place of the amortisation method, which then applies to the rest. A lot bought at par counts with the rest. If not supplied, every tax lot uses the amortisation method. The two methods must both start from the trade date or both start from the settlement date, unless one of them is NoAmortisation. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate.</value>
+        [DataMember(Name = "premiumAmortisationMethod", EmitDefaultValue = true)]
+        public string PremiumAmortisationMethod { get; set; }
+
+        /// <summary>
+        /// Whether each tax lot opened while this rule applies is tested for a de minimis market discount. A lot bought below par has a de minimis discount where the discount is smaller than the de minimis rate, times the par, times the complete years from the lot&#39;s purchase to the bond&#39;s maturity. Such a lot is treated as having no discount and does not amortise for as long as it is held. The years are counted from the trade date, or from the settlement date under an amortisation method that starts from the settlement date, and a part year is ignored. The test is made once, when the lot is opened, and its result is returned by the valuation key Holding/Diagnostics/Amortisation/DeMinimisStatus. A lot pooled under the average cost accounting method is tested again each time a purchase is added to it. The test is made on bonds and complex bonds with no original issue discount; a lot of a bond issued at a discount is not tested and amortises as usual. Defaults to false if not specified. It can only be set with an amortisation method other than NoAmortisation.
+        /// </summary>
+        /// <value>Whether each tax lot opened while this rule applies is tested for a de minimis market discount. A lot bought below par has a de minimis discount where the discount is smaller than the de minimis rate, times the par, times the complete years from the lot&#39;s purchase to the bond&#39;s maturity. Such a lot is treated as having no discount and does not amortise for as long as it is held. The years are counted from the trade date, or from the settlement date under an amortisation method that starts from the settlement date, and a part year is ignored. The test is made once, when the lot is opened, and its result is returned by the valuation key Holding/Diagnostics/Amortisation/DeMinimisStatus. A lot pooled under the average cost accounting method is tested again each time a purchase is added to it. The test is made on bonds and complex bonds with no original issue discount; a lot of a bond issued at a discount is not tested and amortises as usual. Defaults to false if not specified. It can only be set with an amortisation method other than NoAmortisation.</value>
+        [DataMember(Name = "applyDeMinimisTest", EmitDefaultValue = true)]
+        public bool? ApplyDeMinimisTest { get; set; }
+
+        /// <summary>
+        /// The rate of the de minimis test, as a share of par for each complete year to maturity. For example, 0.0025 is a quarter of one per cent a year. It can only be set where applyDeMinimisTest is true, when it defaults to 0.0025 if not specified, and must be between 0 and 0.01.
+        /// </summary>
+        /// <value>The rate of the de minimis test, as a share of par for each complete year to maturity. For example, 0.0025 is a quarter of one per cent a year. It can only be set where applyDeMinimisTest is true, when it defaults to 0.0025 if not specified, and must be between 0 and 0.01.</value>
+        [DataMember(Name = "deMinimisRate", EmitDefaultValue = true)]
+        public decimal? DeMinimisRate { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -112,6 +148,10 @@ namespace Lusid.Sdk.Model
             sb.Append("  Filter: ").Append(Filter).Append("\n");
             sb.Append("  AmortisationMethod: ").Append(AmortisationMethod).Append("\n");
             sb.Append("  Horizon: ").Append(Horizon).Append("\n");
+            sb.Append("  AmortisationStartOffsetDays: ").Append(AmortisationStartOffsetDays).Append("\n");
+            sb.Append("  PremiumAmortisationMethod: ").Append(PremiumAmortisationMethod).Append("\n");
+            sb.Append("  ApplyDeMinimisTest: ").Append(ApplyDeMinimisTest).Append("\n");
+            sb.Append("  DeMinimisRate: ").Append(DeMinimisRate).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -171,6 +211,26 @@ namespace Lusid.Sdk.Model
                     this.Horizon == input.Horizon ||
                     (this.Horizon != null &&
                     this.Horizon.Equals(input.Horizon))
+                ) && 
+                (
+                    this.AmortisationStartOffsetDays == input.AmortisationStartOffsetDays ||
+                    (this.AmortisationStartOffsetDays != null &&
+                    this.AmortisationStartOffsetDays.Equals(input.AmortisationStartOffsetDays))
+                ) && 
+                (
+                    this.PremiumAmortisationMethod == input.PremiumAmortisationMethod ||
+                    (this.PremiumAmortisationMethod != null &&
+                    this.PremiumAmortisationMethod.Equals(input.PremiumAmortisationMethod))
+                ) && 
+                (
+                    this.ApplyDeMinimisTest == input.ApplyDeMinimisTest ||
+                    (this.ApplyDeMinimisTest != null &&
+                    this.ApplyDeMinimisTest.Equals(input.ApplyDeMinimisTest))
+                ) && 
+                (
+                    this.DeMinimisRate == input.DeMinimisRate ||
+                    (this.DeMinimisRate != null &&
+                    this.DeMinimisRate.Equals(input.DeMinimisRate))
                 );
         }
 
@@ -202,6 +262,22 @@ namespace Lusid.Sdk.Model
                 if (this.Horizon != null)
                 {
                     hashCode = (hashCode * 59) + this.Horizon.GetHashCode();
+                }
+                if (this.AmortisationStartOffsetDays != null)
+                {
+                    hashCode = (hashCode * 59) + this.AmortisationStartOffsetDays.GetHashCode();
+                }
+                if (this.PremiumAmortisationMethod != null)
+                {
+                    hashCode = (hashCode * 59) + this.PremiumAmortisationMethod.GetHashCode();
+                }
+                if (this.ApplyDeMinimisTest != null)
+                {
+                    hashCode = (hashCode * 59) + this.ApplyDeMinimisTest.GetHashCode();
+                }
+                if (this.DeMinimisRate != null)
+                {
+                    hashCode = (hashCode * 59) + this.DeMinimisRate.GetHashCode();
                 }
                 return hashCode;
             }
@@ -275,6 +351,18 @@ namespace Lusid.Sdk.Model
             if (this.AmortisationMethod != null && this.AmortisationMethod.Length < 1)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for AmortisationMethod, length must be greater than 1.", new [] { "AmortisationMethod" });
+            }
+
+            // AmortisationStartOffsetDays (int?) maximum
+            if (this.AmortisationStartOffsetDays > (int?)30)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for AmortisationStartOffsetDays, must be a value less than or equal to 30.", new [] { "AmortisationStartOffsetDays" });
+            }
+
+            // AmortisationStartOffsetDays (int?) minimum
+            if (this.AmortisationStartOffsetDays < (int?)0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for AmortisationStartOffsetDays, must be a value greater than or equal to 0.", new [] { "AmortisationStartOffsetDays" });
             }
 
             yield break;

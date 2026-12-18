@@ -44,7 +44,8 @@ namespace Lusid.Sdk.Model
         /// <param name="allocated">allocated (required).</param>
         /// <param name="derivedState">A simple description of the overall state of a placement. (required).</param>
         /// <param name="calculatedAveragePrice">Average price realised on executions for a given placement.</param>
-        public OrderGraphPlacement(Placement placement = default(Placement), ResourceId blockId = default(ResourceId), OrderGraphPlacementOrderSynopsis ordered = default(OrderGraphPlacementOrderSynopsis), OrderGraphPlacementPlacementSynopsis placed = default(OrderGraphPlacementPlacementSynopsis), OrderGraphPlacementExecutionSynopsis executed = default(OrderGraphPlacementExecutionSynopsis), OrderGraphPlacementAllocationSynopsis allocated = default(OrderGraphPlacementAllocationSynopsis), string derivedState = default(string), decimal? calculatedAveragePrice = default(decimal?))
+        /// <param name="derivedStateExplanations">Why the placement&#39;s derived state is Inconsistent. Null when it is not..</param>
+        public OrderGraphPlacement(Placement placement = default(Placement), ResourceId blockId = default(ResourceId), OrderGraphPlacementOrderSynopsis ordered = default(OrderGraphPlacementOrderSynopsis), OrderGraphPlacementPlacementSynopsis placed = default(OrderGraphPlacementPlacementSynopsis), OrderGraphPlacementExecutionSynopsis executed = default(OrderGraphPlacementExecutionSynopsis), OrderGraphPlacementAllocationSynopsis allocated = default(OrderGraphPlacementAllocationSynopsis), string derivedState = default(string), decimal? calculatedAveragePrice = default(decimal?), List<string> derivedStateExplanations = default(List<string>))
         {
             // to ensure "placement" is required (not null)
             if (placement == null)
@@ -89,6 +90,7 @@ namespace Lusid.Sdk.Model
             }
             this.DerivedState = derivedState;
             this.CalculatedAveragePrice = calculatedAveragePrice;
+            this.DerivedStateExplanations = derivedStateExplanations;
         }
 
         /// <summary>
@@ -142,6 +144,13 @@ namespace Lusid.Sdk.Model
         public decimal? CalculatedAveragePrice { get; set; }
 
         /// <summary>
+        /// Why the placement&#39;s derived state is Inconsistent. Null when it is not.
+        /// </summary>
+        /// <value>Why the placement&#39;s derived state is Inconsistent. Null when it is not.</value>
+        [DataMember(Name = "derivedStateExplanations", EmitDefaultValue = true)]
+        public List<string> DerivedStateExplanations { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -157,6 +166,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Allocated: ").Append(Allocated).Append("\n");
             sb.Append("  DerivedState: ").Append(DerivedState).Append("\n");
             sb.Append("  CalculatedAveragePrice: ").Append(CalculatedAveragePrice).Append("\n");
+            sb.Append("  DerivedStateExplanations: ").Append(DerivedStateExplanations).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -231,6 +241,12 @@ namespace Lusid.Sdk.Model
                     this.CalculatedAveragePrice == input.CalculatedAveragePrice ||
                     (this.CalculatedAveragePrice != null &&
                     this.CalculatedAveragePrice.Equals(input.CalculatedAveragePrice))
+                ) && 
+                (
+                    this.DerivedStateExplanations == input.DerivedStateExplanations ||
+                    this.DerivedStateExplanations != null &&
+                    input.DerivedStateExplanations != null &&
+                    this.DerivedStateExplanations.SequenceEqual(input.DerivedStateExplanations)
                 );
         }
 
@@ -274,6 +290,10 @@ namespace Lusid.Sdk.Model
                 if (this.CalculatedAveragePrice != null)
                 {
                     hashCode = (hashCode * 59) + this.CalculatedAveragePrice.GetHashCode();
+                }
+                if (this.DerivedStateExplanations != null)
+                {
+                    hashCode = (hashCode * 59) + this.DerivedStateExplanations.GetHashCode();
                 }
                 return hashCode;
             }

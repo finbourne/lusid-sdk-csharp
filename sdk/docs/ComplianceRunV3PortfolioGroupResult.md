@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **OrderIds** | [**List&lt;ResourceId&gt;**](ResourceId.md) |  | [optional] 
 **MissingData** | [**List&lt;ComplianceRunV3MissingDataItem&gt;**](ComplianceRunV3MissingDataItem.md) |  | [optional] 
 **MissingDataCount** | **int** |  | [optional] 
+**BreachedLimitLevels** | **List&lt;string&gt;** |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -21,6 +22,7 @@ string outcome = "example outcome";
 string description = "example description";
 List<ResourceId> orderIds = new List<ResourceId>();
 List<ComplianceRunV3MissingDataItem> missingData = new List<ComplianceRunV3MissingDataItem>();
+List<string> breachedLimitLevels = new List<string>();
 
 ComplianceRunV3PortfolioGroupResult complianceRunV3PortfolioGroupResultInstance = new ComplianceRunV3PortfolioGroupResult(
     groupKey: groupKey,
@@ -28,7 +30,8 @@ ComplianceRunV3PortfolioGroupResult complianceRunV3PortfolioGroupResultInstance 
     description: description,
     orderIds: orderIds,
     missingData: missingData,
-    missingDataCount: missingDataCount);
+    missingDataCount: missingDataCount,
+    breachedLimitLevels: breachedLimitLevels);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

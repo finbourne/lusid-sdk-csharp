@@ -23,7 +23,7 @@ using OpenAPIDateConverter = Lusid.Sdk.Client.OpenAPIDateConverter;
 namespace Lusid.Sdk.Model
 {
     /// <summary>
-    /// A rec result of a different rec type in the same rec instance whose items share an identifier with this  result&#39;s items, and the keys that established the link. Links are symmetric: the linked result carries one back.
+    /// A rec result of a different rec type whose items share an identifier with this result&#39;s items, the keys that  established the link, and the instance whose run established it. Links are symmetric: the linked result carries  one back with the same linkedInInstance.
     /// </summary>
     [DataContract(Name = "RecLinkedResult")]
     public partial class RecLinkedResult : IEquatable<RecLinkedResult>, IValidatableObject
@@ -36,10 +36,12 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="RecLinkedResult" /> class.
         /// </summary>
-        /// <param name="id">The id of the linked result, as carried in that result&#39;s own id field, e.g. &#39;CashHolding-break-3&#39;. Unique within the instance. (required).</param>
+        /// <param name="id">The id of the linked result, as carried in that result&#39;s own id field, e.g. &#39;CashHolding-break-3&#39;. Unique within the linked result&#39;s own instance. (required).</param>
         /// <param name="recType">The rec type of the linked result. Always differs from this result&#39;s rec type. Available values: Holding, CashHolding, Valuation, InputTransaction, OutputTransaction, SettlementActivity, External, Instrument, LegalEntity, Portfolio, CustomEntity, Person. (required).</param>
         /// <param name="linkedBy">linkedBy (required).</param>
-        public RecLinkedResult(string id = default(string), string recType = default(string), RecLinkedBy linkedBy = default(RecLinkedBy))
+        /// <param name="instance">instance (required).</param>
+        /// <param name="linkedInInstance">linkedInInstance (required).</param>
+        public RecLinkedResult(string id = default(string), string recType = default(string), RecLinkedBy linkedBy = default(RecLinkedBy), RecLinkedResultInstance instance = default(RecLinkedResultInstance), RecInstanceId linkedInInstance = default(RecInstanceId))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -59,12 +61,24 @@ namespace Lusid.Sdk.Model
                 throw new ArgumentNullException("linkedBy is a required property for RecLinkedResult and cannot be null");
             }
             this.LinkedBy = linkedBy;
+            // to ensure "instance" is required (not null)
+            if (instance == null)
+            {
+                throw new ArgumentNullException("instance is a required property for RecLinkedResult and cannot be null");
+            }
+            this.Instance = instance;
+            // to ensure "linkedInInstance" is required (not null)
+            if (linkedInInstance == null)
+            {
+                throw new ArgumentNullException("linkedInInstance is a required property for RecLinkedResult and cannot be null");
+            }
+            this.LinkedInInstance = linkedInInstance;
         }
 
         /// <summary>
-        /// The id of the linked result, as carried in that result&#39;s own id field, e.g. &#39;CashHolding-break-3&#39;. Unique within the instance.
+        /// The id of the linked result, as carried in that result&#39;s own id field, e.g. &#39;CashHolding-break-3&#39;. Unique within the linked result&#39;s own instance.
         /// </summary>
-        /// <value>The id of the linked result, as carried in that result&#39;s own id field, e.g. &#39;CashHolding-break-3&#39;. Unique within the instance.</value>
+        /// <value>The id of the linked result, as carried in that result&#39;s own id field, e.g. &#39;CashHolding-break-3&#39;. Unique within the linked result&#39;s own instance.</value>
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
         public string Id { get; set; }
 
@@ -82,6 +96,18 @@ namespace Lusid.Sdk.Model
         public RecLinkedBy LinkedBy { get; set; }
 
         /// <summary>
+        /// Gets or Sets Instance
+        /// </summary>
+        [DataMember(Name = "instance", IsRequired = true, EmitDefaultValue = true)]
+        public RecLinkedResultInstance Instance { get; set; }
+
+        /// <summary>
+        /// Gets or Sets LinkedInInstance
+        /// </summary>
+        [DataMember(Name = "linkedInInstance", IsRequired = true, EmitDefaultValue = true)]
+        public RecInstanceId LinkedInInstance { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -92,6 +118,8 @@ namespace Lusid.Sdk.Model
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  RecType: ").Append(RecType).Append("\n");
             sb.Append("  LinkedBy: ").Append(LinkedBy).Append("\n");
+            sb.Append("  Instance: ").Append(Instance).Append("\n");
+            sb.Append("  LinkedInInstance: ").Append(LinkedInInstance).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -141,6 +169,16 @@ namespace Lusid.Sdk.Model
                     this.LinkedBy == input.LinkedBy ||
                     (this.LinkedBy != null &&
                     this.LinkedBy.Equals(input.LinkedBy))
+                ) && 
+                (
+                    this.Instance == input.Instance ||
+                    (this.Instance != null &&
+                    this.Instance.Equals(input.Instance))
+                ) && 
+                (
+                    this.LinkedInInstance == input.LinkedInInstance ||
+                    (this.LinkedInInstance != null &&
+                    this.LinkedInInstance.Equals(input.LinkedInInstance))
                 );
         }
 
@@ -164,6 +202,14 @@ namespace Lusid.Sdk.Model
                 if (this.LinkedBy != null)
                 {
                     hashCode = (hashCode * 59) + this.LinkedBy.GetHashCode();
+                }
+                if (this.Instance != null)
+                {
+                    hashCode = (hashCode * 59) + this.Instance.GetHashCode();
+                }
+                if (this.LinkedInInstance != null)
+                {
+                    hashCode = (hashCode * 59) + this.LinkedInInstance.GetHashCode();
                 }
                 return hashCode;
             }

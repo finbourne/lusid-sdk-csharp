@@ -23,7 +23,7 @@ using OpenAPIDateConverter = Lusid.Sdk.Client.OpenAPIDateConverter;
 namespace Lusid.Sdk.Model
 {
     /// <summary>
-    /// A single bound of a check: a hard limit that must hold, plus an optional soft limit that raises a  warning without failing the rule.
+    /// A single bound of a check: at most one failure limit (hard or soft) and at most one warning limit (hard or soft),  and at least one limit. Breaching a failure limit fails the group and breaching only a warning limit warns it.  Hard and soft do not change the outcome: they tag the breach.
     /// </summary>
     [DataContract(Name = "ComplianceRuleV3CheckBound")]
     public partial class ComplianceRuleV3CheckBound : IEquatable<ComplianceRuleV3CheckBound>, IValidatableObject
@@ -31,43 +31,41 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ComplianceRuleV3CheckBound" /> class.
         /// </summary>
-        [JsonConstructorAttribute]
-        protected ComplianceRuleV3CheckBound() { }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ComplianceRuleV3CheckBound" /> class.
-        /// </summary>
-        /// <param name="hard">hard (required).</param>
-        /// <param name="soft">soft.</param>
-        /// <param name="hardProperty">hardProperty.</param>
-        public ComplianceRuleV3CheckBound(ComplianceRuleV3DecimalBound hard = default(ComplianceRuleV3DecimalBound), ComplianceRuleV3DecimalBound soft = default(ComplianceRuleV3DecimalBound), string hardProperty = default(string))
+        /// <param name="hardFailure">hardFailure.</param>
+        /// <param name="softFailure">softFailure.</param>
+        /// <param name="hardWarning">hardWarning.</param>
+        /// <param name="softWarning">softWarning.</param>
+        public ComplianceRuleV3CheckBound(ComplianceRuleV3CheckLimit hardFailure = default(ComplianceRuleV3CheckLimit), ComplianceRuleV3CheckLimit softFailure = default(ComplianceRuleV3CheckLimit), ComplianceRuleV3CheckLimit hardWarning = default(ComplianceRuleV3CheckLimit), ComplianceRuleV3CheckLimit softWarning = default(ComplianceRuleV3CheckLimit))
         {
-            // to ensure "hard" is required (not null)
-            if (hard == null)
-            {
-                throw new ArgumentNullException("hard is a required property for ComplianceRuleV3CheckBound and cannot be null");
-            }
-            this.Hard = hard;
-            this.Soft = soft;
-            this.HardProperty = hardProperty;
+            this.HardFailure = hardFailure;
+            this.SoftFailure = softFailure;
+            this.HardWarning = hardWarning;
+            this.SoftWarning = softWarning;
         }
 
         /// <summary>
-        /// Gets or Sets Hard
+        /// Gets or Sets HardFailure
         /// </summary>
-        [DataMember(Name = "hard", IsRequired = true, EmitDefaultValue = true)]
-        public ComplianceRuleV3DecimalBound Hard { get; set; }
+        [DataMember(Name = "hardFailure", EmitDefaultValue = false)]
+        public ComplianceRuleV3CheckLimit HardFailure { get; set; }
 
         /// <summary>
-        /// Gets or Sets Soft
+        /// Gets or Sets SoftFailure
         /// </summary>
-        [DataMember(Name = "soft", EmitDefaultValue = false)]
-        public ComplianceRuleV3DecimalBound Soft { get; set; }
+        [DataMember(Name = "softFailure", EmitDefaultValue = false)]
+        public ComplianceRuleV3CheckLimit SoftFailure { get; set; }
 
         /// <summary>
-        /// Gets or Sets HardProperty
+        /// Gets or Sets HardWarning
         /// </summary>
-        [DataMember(Name = "hardProperty", EmitDefaultValue = true)]
-        public string HardProperty { get; set; }
+        [DataMember(Name = "hardWarning", EmitDefaultValue = false)]
+        public ComplianceRuleV3CheckLimit HardWarning { get; set; }
+
+        /// <summary>
+        /// Gets or Sets SoftWarning
+        /// </summary>
+        [DataMember(Name = "softWarning", EmitDefaultValue = false)]
+        public ComplianceRuleV3CheckLimit SoftWarning { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -77,9 +75,10 @@ namespace Lusid.Sdk.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ComplianceRuleV3CheckBound {\n");
-            sb.Append("  Hard: ").Append(Hard).Append("\n");
-            sb.Append("  Soft: ").Append(Soft).Append("\n");
-            sb.Append("  HardProperty: ").Append(HardProperty).Append("\n");
+            sb.Append("  HardFailure: ").Append(HardFailure).Append("\n");
+            sb.Append("  SoftFailure: ").Append(SoftFailure).Append("\n");
+            sb.Append("  HardWarning: ").Append(HardWarning).Append("\n");
+            sb.Append("  SoftWarning: ").Append(SoftWarning).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -116,19 +115,24 @@ namespace Lusid.Sdk.Model
             }
             return 
                 (
-                    this.Hard == input.Hard ||
-                    (this.Hard != null &&
-                    this.Hard.Equals(input.Hard))
+                    this.HardFailure == input.HardFailure ||
+                    (this.HardFailure != null &&
+                    this.HardFailure.Equals(input.HardFailure))
                 ) && 
                 (
-                    this.Soft == input.Soft ||
-                    (this.Soft != null &&
-                    this.Soft.Equals(input.Soft))
+                    this.SoftFailure == input.SoftFailure ||
+                    (this.SoftFailure != null &&
+                    this.SoftFailure.Equals(input.SoftFailure))
                 ) && 
                 (
-                    this.HardProperty == input.HardProperty ||
-                    (this.HardProperty != null &&
-                    this.HardProperty.Equals(input.HardProperty))
+                    this.HardWarning == input.HardWarning ||
+                    (this.HardWarning != null &&
+                    this.HardWarning.Equals(input.HardWarning))
+                ) && 
+                (
+                    this.SoftWarning == input.SoftWarning ||
+                    (this.SoftWarning != null &&
+                    this.SoftWarning.Equals(input.SoftWarning))
                 );
         }
 
@@ -141,17 +145,21 @@ namespace Lusid.Sdk.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
-                if (this.Hard != null)
+                if (this.HardFailure != null)
                 {
-                    hashCode = (hashCode * 59) + this.Hard.GetHashCode();
+                    hashCode = (hashCode * 59) + this.HardFailure.GetHashCode();
                 }
-                if (this.Soft != null)
+                if (this.SoftFailure != null)
                 {
-                    hashCode = (hashCode * 59) + this.Soft.GetHashCode();
+                    hashCode = (hashCode * 59) + this.SoftFailure.GetHashCode();
                 }
-                if (this.HardProperty != null)
+                if (this.HardWarning != null)
                 {
-                    hashCode = (hashCode * 59) + this.HardProperty.GetHashCode();
+                    hashCode = (hashCode * 59) + this.HardWarning.GetHashCode();
+                }
+                if (this.SoftWarning != null)
+                {
+                    hashCode = (hashCode * 59) + this.SoftWarning.GetHashCode();
                 }
                 return hashCode;
             }
@@ -164,18 +172,6 @@ namespace Lusid.Sdk.Model
         /// <returns>Validation Result</returns>
         IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // HardProperty (string) maxLength
-            if (this.HardProperty != null && this.HardProperty.Length > 256)
-            {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for HardProperty, length must be less than 256.", new [] { "HardProperty" });
-            }
-
-            // HardProperty (string) minLength
-            if (this.HardProperty != null && this.HardProperty.Length < 1)
-            {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for HardProperty, length must be greater than 1.", new [] { "HardProperty" });
-            }
-
             yield break;
         }
     }

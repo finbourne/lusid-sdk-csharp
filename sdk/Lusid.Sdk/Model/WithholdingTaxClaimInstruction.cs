@@ -45,7 +45,11 @@ namespace Lusid.Sdk.Model
         /// <param name="reasonCode">The reason code of a write-off or of a confirmation of held cash. Null for a receipt..</param>
         /// <param name="paidCurrency">The currency of the cash paid, for a receipt in another currency than the claim currency. Null otherwise..</param>
         /// <param name="paidAmount">The cash paid, in the paid currency, for a receipt in another currency than the claim currency. Null otherwise..</param>
-        public WithholdingTaxClaimInstruction(string instructionId = default(string), string kind = default(string), decimal? amount = default(decimal?), DateTimeOffset date = default(DateTimeOffset), string status = default(string), string problemCode = default(string), string reasonCode = default(string), string paidCurrency = default(string), decimal? paidAmount = default(decimal?))
+        /// <param name="custodianAccountId">custodianAccountId.</param>
+        /// <param name="appliedAmount">The amount of the instruction that LUSID applied to the claim, in the claim currency, with the sign of the claim amount. A receipt applies in full: what the claim cannot take of it is held, and is also in the held amount. A write-off applies no more than the claim owed, and a confirmation of held cash no more than the claim held. An instruction that names more than one claim shows on each claim the amount that LUSID applied to that claim. Zero when the instruction is not Applied. Null when LUSID has no record of the amount, or shared a receipt between a claim owed to the portfolio and a claim that it owes..</param>
+        /// <param name="heldAmount">The part of the applied amount that the claim holds beyond its amount, in the claim currency: the part of a receipt for more than the claim owed. The applied amount less the held amount is what a receipt settled of the claim. A confirmation of held cash takes cash that is already in the held amount of a receipt, and does not lower it. Zero when the claim holds none of it. Null when LUSID has no record of the amount, or shared a receipt between a claim owed to the portfolio and a claim that it owes..</param>
+        /// <param name="parts">The applied and the held amount of the instruction on each part of the claim. A part on which the instruction has neither amount has no entry. Empty when the applied amount and the held amount are zero or null. (required).</param>
+        public WithholdingTaxClaimInstruction(string instructionId = default(string), string kind = default(string), decimal? amount = default(decimal?), DateTimeOffset date = default(DateTimeOffset), string status = default(string), string problemCode = default(string), string reasonCode = default(string), string paidCurrency = default(string), decimal? paidAmount = default(decimal?), ResourceId custodianAccountId = default(ResourceId), decimal? appliedAmount = default(decimal?), decimal? heldAmount = default(decimal?), List<WithholdingTaxClaimInstructionPart> parts = default(List<WithholdingTaxClaimInstructionPart>))
         {
             // to ensure "instructionId" is required (not null)
             if (instructionId == null)
@@ -66,11 +70,20 @@ namespace Lusid.Sdk.Model
                 throw new ArgumentNullException("status is a required property for WithholdingTaxClaimInstruction and cannot be null");
             }
             this.Status = status;
+            // to ensure "parts" is required (not null)
+            if (parts == null)
+            {
+                throw new ArgumentNullException("parts is a required property for WithholdingTaxClaimInstruction and cannot be null");
+            }
+            this.Parts = parts;
             this.Amount = amount;
             this.ProblemCode = problemCode;
             this.ReasonCode = reasonCode;
             this.PaidCurrency = paidCurrency;
             this.PaidAmount = paidAmount;
+            this.CustodianAccountId = custodianAccountId;
+            this.AppliedAmount = appliedAmount;
+            this.HeldAmount = heldAmount;
         }
 
         /// <summary>
@@ -137,6 +150,33 @@ namespace Lusid.Sdk.Model
         public decimal? PaidAmount { get; set; }
 
         /// <summary>
+        /// Gets or Sets CustodianAccountId
+        /// </summary>
+        [DataMember(Name = "custodianAccountId", EmitDefaultValue = false)]
+        public ResourceId CustodianAccountId { get; set; }
+
+        /// <summary>
+        /// The amount of the instruction that LUSID applied to the claim, in the claim currency, with the sign of the claim amount. A receipt applies in full: what the claim cannot take of it is held, and is also in the held amount. A write-off applies no more than the claim owed, and a confirmation of held cash no more than the claim held. An instruction that names more than one claim shows on each claim the amount that LUSID applied to that claim. Zero when the instruction is not Applied. Null when LUSID has no record of the amount, or shared a receipt between a claim owed to the portfolio and a claim that it owes.
+        /// </summary>
+        /// <value>The amount of the instruction that LUSID applied to the claim, in the claim currency, with the sign of the claim amount. A receipt applies in full: what the claim cannot take of it is held, and is also in the held amount. A write-off applies no more than the claim owed, and a confirmation of held cash no more than the claim held. An instruction that names more than one claim shows on each claim the amount that LUSID applied to that claim. Zero when the instruction is not Applied. Null when LUSID has no record of the amount, or shared a receipt between a claim owed to the portfolio and a claim that it owes.</value>
+        [DataMember(Name = "appliedAmount", EmitDefaultValue = true)]
+        public decimal? AppliedAmount { get; set; }
+
+        /// <summary>
+        /// The part of the applied amount that the claim holds beyond its amount, in the claim currency: the part of a receipt for more than the claim owed. The applied amount less the held amount is what a receipt settled of the claim. A confirmation of held cash takes cash that is already in the held amount of a receipt, and does not lower it. Zero when the claim holds none of it. Null when LUSID has no record of the amount, or shared a receipt between a claim owed to the portfolio and a claim that it owes.
+        /// </summary>
+        /// <value>The part of the applied amount that the claim holds beyond its amount, in the claim currency: the part of a receipt for more than the claim owed. The applied amount less the held amount is what a receipt settled of the claim. A confirmation of held cash takes cash that is already in the held amount of a receipt, and does not lower it. Zero when the claim holds none of it. Null when LUSID has no record of the amount, or shared a receipt between a claim owed to the portfolio and a claim that it owes.</value>
+        [DataMember(Name = "heldAmount", EmitDefaultValue = true)]
+        public decimal? HeldAmount { get; set; }
+
+        /// <summary>
+        /// The applied and the held amount of the instruction on each part of the claim. A part on which the instruction has neither amount has no entry. Empty when the applied amount and the held amount are zero or null.
+        /// </summary>
+        /// <value>The applied and the held amount of the instruction on each part of the claim. A part on which the instruction has neither amount has no entry. Empty when the applied amount and the held amount are zero or null.</value>
+        [DataMember(Name = "parts", IsRequired = true, EmitDefaultValue = true)]
+        public List<WithholdingTaxClaimInstructionPart> Parts { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -153,6 +193,10 @@ namespace Lusid.Sdk.Model
             sb.Append("  ReasonCode: ").Append(ReasonCode).Append("\n");
             sb.Append("  PaidCurrency: ").Append(PaidCurrency).Append("\n");
             sb.Append("  PaidAmount: ").Append(PaidAmount).Append("\n");
+            sb.Append("  CustodianAccountId: ").Append(CustodianAccountId).Append("\n");
+            sb.Append("  AppliedAmount: ").Append(AppliedAmount).Append("\n");
+            sb.Append("  HeldAmount: ").Append(HeldAmount).Append("\n");
+            sb.Append("  Parts: ").Append(Parts).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -232,6 +276,27 @@ namespace Lusid.Sdk.Model
                     this.PaidAmount == input.PaidAmount ||
                     (this.PaidAmount != null &&
                     this.PaidAmount.Equals(input.PaidAmount))
+                ) && 
+                (
+                    this.CustodianAccountId == input.CustodianAccountId ||
+                    (this.CustodianAccountId != null &&
+                    this.CustodianAccountId.Equals(input.CustodianAccountId))
+                ) && 
+                (
+                    this.AppliedAmount == input.AppliedAmount ||
+                    (this.AppliedAmount != null &&
+                    this.AppliedAmount.Equals(input.AppliedAmount))
+                ) && 
+                (
+                    this.HeldAmount == input.HeldAmount ||
+                    (this.HeldAmount != null &&
+                    this.HeldAmount.Equals(input.HeldAmount))
+                ) && 
+                (
+                    this.Parts == input.Parts ||
+                    this.Parts != null &&
+                    input.Parts != null &&
+                    this.Parts.SequenceEqual(input.Parts)
                 );
         }
 
@@ -279,6 +344,22 @@ namespace Lusid.Sdk.Model
                 if (this.PaidAmount != null)
                 {
                     hashCode = (hashCode * 59) + this.PaidAmount.GetHashCode();
+                }
+                if (this.CustodianAccountId != null)
+                {
+                    hashCode = (hashCode * 59) + this.CustodianAccountId.GetHashCode();
+                }
+                if (this.AppliedAmount != null)
+                {
+                    hashCode = (hashCode * 59) + this.AppliedAmount.GetHashCode();
+                }
+                if (this.HeldAmount != null)
+                {
+                    hashCode = (hashCode * 59) + this.HeldAmount.GetHashCode();
+                }
+                if (this.Parts != null)
+                {
+                    hashCode = (hashCode * 59) + this.Parts.GetHashCode();
                 }
                 return hashCode;
             }

@@ -23,7 +23,7 @@ using OpenAPIDateConverter = Lusid.Sdk.Client.OpenAPIDateConverter;
 namespace Lusid.Sdk.Model
 {
     /// <summary>
-    /// The redemption a bond&#39;s cost is amortised towards, chosen per tax lot by whether the lot is held at a premium  (cost per unit above par) or a discount. Each value is one of Maturity, NextCall, NextPut or YieldToWorst and  defaults to Maturity. NextCall strikes a lot to its next call where the call price is below the lot&#39;s carrying  value, else to maturity until that call passes, so a discount lot is never struck to a call at or above par.  NextPut strikes to the next put at its price. YieldToWorst strikes to whichever call or the maturity gives the  lowest yield from the lot&#39;s cost.
+    /// The redemption a bond&#39;s cost is amortised towards, chosen per tax lot by whether the lot is held at a premium  (cost per unit above par) or a discount. Each value is one of Maturity, NextCall, NextPut, YieldToWorst, YieldToBest or WeightedAverageLife and  defaults to Maturity. NextCall strikes a lot to its next call where the call price is below the lot&#39;s carrying  value, else to maturity until that call passes, so a discount lot is never struck to a call at or above par.  NextPut strikes to the next put at its price. YieldToWorst strikes to whichever call or the maturity gives the  lowest yield from the lot&#39;s cost, and YieldToBest to whichever gives the highest. WeightedAverageLife strikes a  bond that repays its principal in instalments to the date that principal is repaid on average, at par.
     /// </summary>
     [DataContract(Name = "AmortisationHorizon")]
     public partial class AmortisationHorizon : IEquatable<AmortisationHorizon>, IValidatableObject
@@ -31,8 +31,8 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AmortisationHorizon" /> class.
         /// </summary>
-        /// <param name="premium">Available values: Maturity, NextCall, NextPut, YieldToWorst..</param>
-        /// <param name="discount">Available values: Maturity, NextCall, NextPut, YieldToWorst..</param>
+        /// <param name="premium">Available values: Maturity, NextCall, NextPut, YieldToWorst, YieldToBest, WeightedAverageLife..</param>
+        /// <param name="discount">Available values: Maturity, NextCall, NextPut, YieldToWorst, YieldToBest, WeightedAverageLife..</param>
         public AmortisationHorizon(string premium = default(string), string discount = default(string))
         {
             this.Premium = premium;
@@ -40,16 +40,16 @@ namespace Lusid.Sdk.Model
         }
 
         /// <summary>
-        /// Available values: Maturity, NextCall, NextPut, YieldToWorst.
+        /// Available values: Maturity, NextCall, NextPut, YieldToWorst, YieldToBest, WeightedAverageLife.
         /// </summary>
-        /// <value>Available values: Maturity, NextCall, NextPut, YieldToWorst.</value>
+        /// <value>Available values: Maturity, NextCall, NextPut, YieldToWorst, YieldToBest, WeightedAverageLife.</value>
         [DataMember(Name = "premium", EmitDefaultValue = true)]
         public string Premium { get; set; }
 
         /// <summary>
-        /// Available values: Maturity, NextCall, NextPut, YieldToWorst.
+        /// Available values: Maturity, NextCall, NextPut, YieldToWorst, YieldToBest, WeightedAverageLife.
         /// </summary>
-        /// <value>Available values: Maturity, NextCall, NextPut, YieldToWorst.</value>
+        /// <value>Available values: Maturity, NextCall, NextPut, YieldToWorst, YieldToBest, WeightedAverageLife.</value>
         [DataMember(Name = "discount", EmitDefaultValue = true)]
         public string Discount { get; set; }
 

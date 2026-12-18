@@ -59,7 +59,7 @@ namespace Lusid.Sdk.Model
         /// <param name="aggregateRules">The aggregate matching rules and their measured values. (required).</param>
         /// <param name="supplementalAttributes">Additional attribute values carried on the result for context. Do not contribute to matching or the result id. (required).</param>
         /// <param name="items">items (required).</param>
-        /// <param name="linkedResults">Results of other rec types in the same rec instance run whose items share an identifier with this result&#39;s items. Only exceptions link, and only to exceptions; symmetric. Set by the linking pass once every rec type of the run has completed, so empty until then. (required).</param>
+        /// <param name="linkedResults">Results of other rec types whose items share an identifier with this result&#39;s items, established by the linking pass of the instance named in linkedInInstance over that instance&#39;s own results and the open exceptions it had adopted from earlier instances. Only exceptions link, and only to exceptions; symmetric. The same pair may appear once per instance that linked it. Set at the end of each run, so empty until then. (required).</param>
         /// <param name="comments">User-authored comments attached to the result. Carried forward across runs. (required).</param>
         /// <param name="streak">streak.</param>
         /// <param name="properties">Properties in the RecResult domain. Filterable and sortable. Always includes the properties the matching ruleset populates, with a null value where the result holds none yet..</param>
@@ -347,9 +347,9 @@ namespace Lusid.Sdk.Model
         public RecResultItemDetails Items { get; set; }
 
         /// <summary>
-        /// Results of other rec types in the same rec instance run whose items share an identifier with this result&#39;s items. Only exceptions link, and only to exceptions; symmetric. Set by the linking pass once every rec type of the run has completed, so empty until then.
+        /// Results of other rec types whose items share an identifier with this result&#39;s items, established by the linking pass of the instance named in linkedInInstance over that instance&#39;s own results and the open exceptions it had adopted from earlier instances. Only exceptions link, and only to exceptions; symmetric. The same pair may appear once per instance that linked it. Set at the end of each run, so empty until then.
         /// </summary>
-        /// <value>Results of other rec types in the same rec instance run whose items share an identifier with this result&#39;s items. Only exceptions link, and only to exceptions; symmetric. Set by the linking pass once every rec type of the run has completed, so empty until then.</value>
+        /// <value>Results of other rec types whose items share an identifier with this result&#39;s items, established by the linking pass of the instance named in linkedInInstance over that instance&#39;s own results and the open exceptions it had adopted from earlier instances. Only exceptions link, and only to exceptions; symmetric. The same pair may appear once per instance that linked it. Set at the end of each run, so empty until then.</value>
         [DataMember(Name = "linkedResults", IsRequired = true, EmitDefaultValue = true)]
         public List<RecLinkedResult> LinkedResults { get; set; }
 

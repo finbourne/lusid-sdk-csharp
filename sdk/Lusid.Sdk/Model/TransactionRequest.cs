@@ -40,7 +40,7 @@ namespace Lusid.Sdk.Model
         /// <param name="type">The type of the transaction, for example &#39;Buy&#39; or &#39;Sell&#39;. The transaction type must have been pre-configured using the System Configuration API. If not, this operation will succeed but you are not able to calculate holdings for the portfolio that include this transaction. (required).</param>
         /// <param name="instrumentIdentifiers">A set of instrument identifiers that can resolve the transaction to a unique instrument. (required).</param>
         /// <param name="transactionDate">The date of the transaction. (required).</param>
-        /// <param name="settlementDate">The settlement date of the transaction. (required).</param>
+        /// <param name="settlementDate">The settlement date of the transaction. Required, except on PreviewTransaction, which calculates a missing settlement date from the instrument&#39;s settlement cycle when the transaction type has a Txn:SettlementDate calculation..</param>
         /// <param name="units">The number of units of the transacted instrument. (required).</param>
         /// <param name="transactionPrice">transactionPrice.</param>
         /// <param name="totalConsideration">totalConsideration (required).</param>
@@ -82,12 +82,6 @@ namespace Lusid.Sdk.Model
                 throw new ArgumentNullException("transactionDate is a required property for TransactionRequest and cannot be null");
             }
             this.TransactionDate = transactionDate;
-            // to ensure "settlementDate" is required (not null)
-            if (settlementDate == null)
-            {
-                throw new ArgumentNullException("settlementDate is a required property for TransactionRequest and cannot be null");
-            }
-            this.SettlementDate = settlementDate;
             this.Units = units;
             // to ensure "totalConsideration" is required (not null)
             if (totalConsideration == null)
@@ -95,6 +89,7 @@ namespace Lusid.Sdk.Model
                 throw new ArgumentNullException("totalConsideration is a required property for TransactionRequest and cannot be null");
             }
             this.TotalConsideration = totalConsideration;
+            this.SettlementDate = settlementDate;
             this.TransactionPrice = transactionPrice;
             this.ExchangeRate = exchangeRate;
             this.TransactionCurrency = transactionCurrency;
@@ -139,10 +134,10 @@ namespace Lusid.Sdk.Model
         public DateTimeOrCutLabel TransactionDate { get; set; }
 
         /// <summary>
-        /// The settlement date of the transaction.
+        /// The settlement date of the transaction. Required, except on PreviewTransaction, which calculates a missing settlement date from the instrument&#39;s settlement cycle when the transaction type has a Txn:SettlementDate calculation.
         /// </summary>
-        /// <value>The settlement date of the transaction.</value>
-        [DataMember(Name = "settlementDate", IsRequired = true, EmitDefaultValue = true)]
+        /// <value>The settlement date of the transaction. Required, except on PreviewTransaction, which calculates a missing settlement date from the instrument&#39;s settlement cycle when the transaction type has a Txn:SettlementDate calculation.</value>
+        [DataMember(Name = "settlementDate", EmitDefaultValue = true)]
         public DateTimeOrCutLabel SettlementDate { get; set; }
 
         /// <summary>
@@ -525,12 +520,6 @@ namespace Lusid.Sdk.Model
             if (this.TransactionDate != null && this.TransactionDate.Length < 1)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TransactionDate, length must be greater than 1.", new [] { "TransactionDate" });
-            }
-
-            // SettlementDate (DateTimeOrCutLabel) minLength
-            if (this.SettlementDate != null && this.SettlementDate.Length < 1)
-            {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for SettlementDate, length must be greater than 1.", new [] { "SettlementDate" });
             }
 
             // TransactionGroupId (string) maxLength

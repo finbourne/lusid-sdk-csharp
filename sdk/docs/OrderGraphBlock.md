@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **DerivedApprovalState** | **string** | The overall approval state of a block, derived from approval of the block&#39;s orders. Available values: Pending, Rejected, Approved, Placed. | 
 **DerivedDirection** | **int?** | The overall direction of a block, derived from its orders&#39; transaction types: 1 the block increases the position (longer), -1 it decreases it (shorter), 0 its orders net flat, null when no direction could be resolved (including unsolicited blocks). | [optional] 
 **LatestActivityDate** | **DateTimeOffset** | The most recent AsAt at which the block, or any of its orders, placements, executions or allocations, was modified. | [optional] 
+**DerivedStateExplanations** | **List&lt;string&gt;** | Why the block&#39;s derived state is Inconsistent. Null when it is not. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -29,6 +30,7 @@ OrderGraphBlockTransactionSynopsis booked = new OrderGraphBlockTransactionSynops
 string derivedState = "derivedState";
 string derivedComplianceState = "derivedComplianceState";
 string derivedApprovalState = "derivedApprovalState";
+List<string> derivedStateExplanations = new List<string>();
 
 OrderGraphBlock orderGraphBlockInstance = new OrderGraphBlock(
     block: block,
@@ -41,7 +43,8 @@ OrderGraphBlock orderGraphBlockInstance = new OrderGraphBlock(
     derivedComplianceState: derivedComplianceState,
     derivedApprovalState: derivedApprovalState,
     derivedDirection: derivedDirection,
-    latestActivityDate: latestActivityDate);
+    latestActivityDate: latestActivityDate,
+    derivedStateExplanations: derivedStateExplanations);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

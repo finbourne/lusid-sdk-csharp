@@ -176,7 +176,13 @@ namespace Lusid.Sdk.Model
         /// Enum ConstantPrepaymentRate for value: ConstantPrepaymentRate
         /// </summary>
         [EnumMember(Value = "ConstantPrepaymentRate")]
-        ConstantPrepaymentRate = 25
+        ConstantPrepaymentRate = 25,
+
+        /// <summary>
+        /// Enum InterestPaid for value: InterestPaid
+        /// </summary>
+        [EnumMember(Value = "InterestPaid")]
+        InterestPaid = 26
     }
 
 }

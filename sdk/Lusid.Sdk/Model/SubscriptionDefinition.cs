@@ -53,7 +53,8 @@ namespace Lusid.Sdk.Model
         /// <param name="instrumentIdentifiers">The instrument identifiers each published change carries, as Instrument/default/{type} property keys, for  example Instrument/default/ClientInternal. Each must name an instrument identifier type. At most 5..</param>
         /// <param name="reportCurrency">The currency the report-currency values are given in, as a three-letter ISO code stored upper-case. Required  when addressKeys names any key other than the quantity, cost, current face, notional cost, variation margin  and currency keys: Holding/Units, Holding/SettledUnits, Holding/Cost/Dom, Holding/Cost/Pfolio,  Holding/CurrentFace, Holding/NotionalCost, Holding/VariationMargin, Holding/VariationMarginInPortfolioCcy,  Holding/HoldingType, Holding/DomCcy and Holding/PortfolioCcy. Not valid for a transactions subscription..</param>
         /// <param name="transactionProperties">The property keys each published transaction carries, as for propertyKeys on the transactions API, for example  Transaction/MyScope/Broker or Instrument/MyScope/Sector. Each must be defined, in the Transaction, Instrument,  Leg or Portfolio domain, and readable by the caller; a derived property is supported. Each transaction  carries these keys as well as its stored properties and the system properties, each key once. At most 20.  Only valid for a transactions subscription..</param>
-        public SubscriptionDefinition(string scope = default(string), string code = default(string), string displayName = default(string), string description = default(string), ResourceId portfolioId = default(ResourceId), ResourceId timelineId = default(ResourceId), string timelineProperty = default(string), string portfolioFilter = default(string), List<string> addressKeys = default(List<string>), bool byTaxLots = default(bool), string subscriptionType = default(string), DateTimeOffset? startEffectiveAt = default(DateTimeOffset?), DateTimeOffset? endEffectiveAt = default(DateTimeOffset?), int? effectiveForwardDays = default(int?), List<string> instrumentIdentifiers = default(List<string>), string reportCurrency = default(string), List<string> transactionProperties = default(List<string>))
+        /// <param name="periodNotificationsTimelineId">periodNotificationsTimelineId.</param>
+        public SubscriptionDefinition(string scope = default(string), string code = default(string), string displayName = default(string), string description = default(string), ResourceId portfolioId = default(ResourceId), ResourceId timelineId = default(ResourceId), string timelineProperty = default(string), string portfolioFilter = default(string), List<string> addressKeys = default(List<string>), bool byTaxLots = default(bool), string subscriptionType = default(string), DateTimeOffset? startEffectiveAt = default(DateTimeOffset?), DateTimeOffset? endEffectiveAt = default(DateTimeOffset?), int? effectiveForwardDays = default(int?), List<string> instrumentIdentifiers = default(List<string>), string reportCurrency = default(string), List<string> transactionProperties = default(List<string>), ResourceId periodNotificationsTimelineId = default(ResourceId))
         {
             // to ensure "scope" is required (not null)
             if (scope == null)
@@ -92,6 +93,7 @@ namespace Lusid.Sdk.Model
             this.InstrumentIdentifiers = instrumentIdentifiers;
             this.ReportCurrency = reportCurrency;
             this.TransactionProperties = transactionProperties;
+            this.PeriodNotificationsTimelineId = periodNotificationsTimelineId;
         }
 
         /// <summary>
@@ -206,6 +208,12 @@ namespace Lusid.Sdk.Model
         public List<string> TransactionProperties { get; set; }
 
         /// <summary>
+        /// Gets or Sets PeriodNotificationsTimelineId
+        /// </summary>
+        [DataMember(Name = "periodNotificationsTimelineId", EmitDefaultValue = false)]
+        public ResourceId PeriodNotificationsTimelineId { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -230,6 +238,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  InstrumentIdentifiers: ").Append(InstrumentIdentifiers).Append("\n");
             sb.Append("  ReportCurrency: ").Append(ReportCurrency).Append("\n");
             sb.Append("  TransactionProperties: ").Append(TransactionProperties).Append("\n");
+            sb.Append("  PeriodNotificationsTimelineId: ").Append(PeriodNotificationsTimelineId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -351,6 +360,11 @@ namespace Lusid.Sdk.Model
                     this.TransactionProperties != null &&
                     input.TransactionProperties != null &&
                     this.TransactionProperties.SequenceEqual(input.TransactionProperties)
+                ) && 
+                (
+                    this.PeriodNotificationsTimelineId == input.PeriodNotificationsTimelineId ||
+                    (this.PeriodNotificationsTimelineId != null &&
+                    this.PeriodNotificationsTimelineId.Equals(input.PeriodNotificationsTimelineId))
                 );
         }
 
@@ -427,6 +441,10 @@ namespace Lusid.Sdk.Model
                 if (this.TransactionProperties != null)
                 {
                     hashCode = (hashCode * 59) + this.TransactionProperties.GetHashCode();
+                }
+                if (this.PeriodNotificationsTimelineId != null)
+                {
+                    hashCode = (hashCode * 59) + this.PeriodNotificationsTimelineId.GetHashCode();
                 }
                 return hashCode;
             }

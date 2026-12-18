@@ -33,10 +33,12 @@ namespace Lusid.Sdk.Model
         /// </summary>
         /// <param name="processingGroupId">The internal identifier of the Processing Group, which does not change while the group exists and is not reused by a group deleted and created again with the same scope and code. Runs and history are keyed on it..</param>
         /// <param name="values">The NAV points in the window, in order, each with the members due at it..</param>
-        public ProcessingGroupNavPoints(string processingGroupId = default(string), List<ProcessingGroupNavPoint> values = default(List<ProcessingGroupNavPoint>))
+        /// <param name="runsFrom">The instant the Processing Group runs from: when it was created, or when its schedule, time zone, date exceptions, extra NAV points, member overrides, fund list, list exception filter, workflow or run-as user last changed. A scheduled run starts no NAV point before it. The read still returns earlier NAV points, which can be started by hand..</param>
+        public ProcessingGroupNavPoints(string processingGroupId = default(string), List<ProcessingGroupNavPoint> values = default(List<ProcessingGroupNavPoint>), DateTimeOffset? runsFrom = default(DateTimeOffset?))
         {
             this.ProcessingGroupId = processingGroupId;
             this.Values = values;
+            this.RunsFrom = runsFrom;
         }
 
         /// <summary>
@@ -54,6 +56,13 @@ namespace Lusid.Sdk.Model
         public List<ProcessingGroupNavPoint> Values { get; set; }
 
         /// <summary>
+        /// The instant the Processing Group runs from: when it was created, or when its schedule, time zone, date exceptions, extra NAV points, member overrides, fund list, list exception filter, workflow or run-as user last changed. A scheduled run starts no NAV point before it. The read still returns earlier NAV points, which can be started by hand.
+        /// </summary>
+        /// <value>The instant the Processing Group runs from: when it was created, or when its schedule, time zone, date exceptions, extra NAV points, member overrides, fund list, list exception filter, workflow or run-as user last changed. A scheduled run starts no NAV point before it. The read still returns earlier NAV points, which can be started by hand.</value>
+        [DataMember(Name = "runsFrom", EmitDefaultValue = true)]
+        public DateTimeOffset? RunsFrom { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -63,6 +72,7 @@ namespace Lusid.Sdk.Model
             sb.Append("class ProcessingGroupNavPoints {\n");
             sb.Append("  ProcessingGroupId: ").Append(ProcessingGroupId).Append("\n");
             sb.Append("  Values: ").Append(Values).Append("\n");
+            sb.Append("  RunsFrom: ").Append(RunsFrom).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -108,6 +118,11 @@ namespace Lusid.Sdk.Model
                     this.Values != null &&
                     input.Values != null &&
                     this.Values.SequenceEqual(input.Values)
+                ) && 
+                (
+                    this.RunsFrom == input.RunsFrom ||
+                    (this.RunsFrom != null &&
+                    this.RunsFrom.Equals(input.RunsFrom))
                 );
         }
 
@@ -127,6 +142,10 @@ namespace Lusid.Sdk.Model
                 if (this.Values != null)
                 {
                     hashCode = (hashCode * 59) + this.Values.GetHashCode();
+                }
+                if (this.RunsFrom != null)
+                {
+                    hashCode = (hashCode * 59) + this.RunsFrom.GetHashCode();
                 }
                 return hashCode;
             }

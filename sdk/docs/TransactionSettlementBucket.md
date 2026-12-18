@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **Movements** | [**List&lt;TransactionSettlementMovement&gt;**](TransactionSettlementMovement.md) | The movements for the settlement bucket. | [optional] 
 **CustodianAccountId** | [**ResourceId**](ResourceId.md) |  | [optional] 
 **ToleranceDifferenceUnits** | **decimal** | Where an instruction within the portfolio&#39;s settlement tolerance closed the bucket, the cash that moved less the amount owed: negative for a shortfall on a receivable, positive for a shortfall on a payable. Otherwise zero. | [optional] 
+**ToleranceInForce** | [**SettlementToleranceInForce**](SettlementToleranceInForce.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -32,6 +33,8 @@ List<TransactionSettlementInstruction> settlementInstructions = new List<Transac
 List<TransactionSettlementMovement> movements = new List<TransactionSettlementMovement>();
 ResourceId? custodianAccountId = new ResourceId();
 decimal? toleranceDifferenceUnits = "example toleranceDifferenceUnits";
+SettlementToleranceInForce? toleranceInForce = new SettlementToleranceInForce();
+
 
 TransactionSettlementBucket transactionSettlementBucketInstance = new TransactionSettlementBucket(
     settlementCategory: settlementCategory,
@@ -47,7 +50,8 @@ TransactionSettlementBucket transactionSettlementBucketInstance = new Transactio
     settlementInstructions: settlementInstructions,
     movements: movements,
     custodianAccountId: custodianAccountId,
-    toleranceDifferenceUnits: toleranceDifferenceUnits);
+    toleranceDifferenceUnits: toleranceDifferenceUnits,
+    toleranceInForce: toleranceInForce);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

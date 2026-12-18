@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **IndexConventionName** | [**FlowConventionName**](FlowConventionName.md) |  | [optional] 
 **AdditionalPayments** | [**List&lt;AdditionalPayment&gt;**](AdditionalPayment.md) | Optional additional payments at a given date e.g. to level off an uneven swap.  The dates must be distinct and either all payments are Pay or all payments are Receive. | [optional] 
 **TimeZoneConventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] 
+**TradingConventions** | [**TradingConventions**](TradingConventions.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -44,6 +45,8 @@ FlowConventionName? indexConventionName = new FlowConventionName();
 List<AdditionalPayment> additionalPayments = new List<AdditionalPayment>();
 TimeZoneConventions? timeZoneConventions = new TimeZoneConventions();
 
+TradingConventions? tradingConventions = new TradingConventions();
+
 
 CdsIndex cdsIndexInstance = new CdsIndex(
     startDate: startDate,
@@ -59,7 +62,8 @@ CdsIndex cdsIndexInstance = new CdsIndex(
     indexConvention: indexConvention,
     indexConventionName: indexConventionName,
     additionalPayments: additionalPayments,
-    timeZoneConventions: timeZoneConventions);
+    timeZoneConventions: timeZoneConventions,
+    tradingConventions: tradingConventions);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

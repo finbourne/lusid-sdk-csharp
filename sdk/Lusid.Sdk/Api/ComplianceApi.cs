@@ -432,6 +432,45 @@ namespace Lusid.Sdk.Api
         /// <returns>ApiResponse of ComplianceRunV3Info</returns>
         Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Info> GetComplianceRunV3WithHttpInfo(string scope, string code, DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, ConfigurationOptions? opts = null);
         /// <summary>
+        /// [EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run.
+        /// </summary>
+        /// <remarks>
+        /// Use this endpoint to see what one rule did for one portfolio in a run: each group with its value, its limits and  the items in it, what each item contributed, and each item the rule left out and why. Every group and item has a  plain-English sentence explaining it. Supply groupKey to see one group only, and includeExcluded&#x3D;false to leave  out the excluded items. A run saved before breakdowns were recorded, or a portfolio that errored, has no  breakdown. The caller must be entitled to read the portfolio, its result, the rule and the properties the rule read.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runScope">The run&#39;s scope.</param>
+        /// <param name="runCode">The run&#39;s code.</param>
+        /// <param name="portfolioScope">The portfolio&#39;s scope.</param>
+        /// <param name="portfolioCode">The portfolio&#39;s code.</param>
+        /// <param name="ruleScope">The rule&#39;s scope.</param>
+        /// <param name="ruleCode">The rule&#39;s code.</param>
+        /// <param name="groupKey">Optional. Only this group, as the portfolio result&#39;s groupKey names it. Excluded items are then left out. (optional)</param>
+        /// <param name="includeExcluded">Optional. Whether to include the items the rule left out. Default: true. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ComplianceRunV3RuleBreakdown</returns>
+        ComplianceRunV3RuleBreakdown GetComplianceRunV3RuleBreakdown(string runScope, string runCode, string portfolioScope, string portfolioCode, string ruleScope, string ruleCode, string? groupKey = default(string?), bool? includeExcluded = default(bool?), int operationIndex = 0, ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run.
+        /// </summary>
+        /// <remarks>
+        /// Use this endpoint to see what one rule did for one portfolio in a run: each group with its value, its limits and  the items in it, what each item contributed, and each item the rule left out and why. Every group and item has a  plain-English sentence explaining it. Supply groupKey to see one group only, and includeExcluded&#x3D;false to leave  out the excluded items. A run saved before breakdowns were recorded, or a portfolio that errored, has no  breakdown. The caller must be entitled to read the portfolio, its result, the rule and the properties the rule read.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runScope">The run&#39;s scope.</param>
+        /// <param name="runCode">The run&#39;s code.</param>
+        /// <param name="portfolioScope">The portfolio&#39;s scope.</param>
+        /// <param name="portfolioCode">The portfolio&#39;s code.</param>
+        /// <param name="ruleScope">The rule&#39;s scope.</param>
+        /// <param name="ruleCode">The rule&#39;s code.</param>
+        /// <param name="groupKey">Optional. Only this group, as the portfolio result&#39;s groupKey names it. Excluded items are then left out. (optional)</param>
+        /// <param name="includeExcluded">Optional. Whether to include the items the rule left out. Default: true. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of ComplianceRunV3RuleBreakdown</returns>
+        Lusid.Sdk.Client.ApiResponse<ComplianceRunV3RuleBreakdown> GetComplianceRunV3RuleBreakdownWithHttpInfo(string runScope, string runCode, string portfolioScope, string portfolioCode, string ruleScope, string ruleCode, string? groupKey = default(string?), bool? includeExcluded = default(bool?), int operationIndex = 0, ConfigurationOptions? opts = null);
+        /// <summary>
         /// [EARLY ACCESS] GetComplianceTemplate: Get the requested compliance template.
         /// </summary>
         /// <remarks>
@@ -1644,6 +1683,47 @@ namespace Lusid.Sdk.Api
         /// <param name="opts">Options for this request.</param>
         /// <returns>Task of ApiResponse (ComplianceRunV3Info)</returns>
         System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<ComplianceRunV3Info>> GetComplianceRunV3WithHttpInfoAsync(string scope, string code, DateTimeOffset? asAt = default(DateTimeOffset?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+        /// <summary>
+        /// [EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run.
+        /// </summary>
+        /// <remarks>
+        /// Use this endpoint to see what one rule did for one portfolio in a run: each group with its value, its limits and  the items in it, what each item contributed, and each item the rule left out and why. Every group and item has a  plain-English sentence explaining it. Supply groupKey to see one group only, and includeExcluded&#x3D;false to leave  out the excluded items. A run saved before breakdowns were recorded, or a portfolio that errored, has no  breakdown. The caller must be entitled to read the portfolio, its result, the rule and the properties the rule read.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runScope">The run&#39;s scope.</param>
+        /// <param name="runCode">The run&#39;s code.</param>
+        /// <param name="portfolioScope">The portfolio&#39;s scope.</param>
+        /// <param name="portfolioCode">The portfolio&#39;s code.</param>
+        /// <param name="ruleScope">The rule&#39;s scope.</param>
+        /// <param name="ruleCode">The rule&#39;s code.</param>
+        /// <param name="groupKey">Optional. Only this group, as the portfolio result&#39;s groupKey names it. Excluded items are then left out. (optional)</param>
+        /// <param name="includeExcluded">Optional. Whether to include the items the rule left out. Default: true. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ComplianceRunV3RuleBreakdown</returns>
+        System.Threading.Tasks.Task<ComplianceRunV3RuleBreakdown> GetComplianceRunV3RuleBreakdownAsync(string runScope, string runCode, string portfolioScope, string portfolioCode, string ruleScope, string ruleCode, string? groupKey = default(string?), bool? includeExcluded = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run.
+        /// </summary>
+        /// <remarks>
+        /// Use this endpoint to see what one rule did for one portfolio in a run: each group with its value, its limits and  the items in it, what each item contributed, and each item the rule left out and why. Every group and item has a  plain-English sentence explaining it. Supply groupKey to see one group only, and includeExcluded&#x3D;false to leave  out the excluded items. A run saved before breakdowns were recorded, or a portfolio that errored, has no  breakdown. The caller must be entitled to read the portfolio, its result, the rule and the properties the rule read.
+        /// </remarks>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runScope">The run&#39;s scope.</param>
+        /// <param name="runCode">The run&#39;s code.</param>
+        /// <param name="portfolioScope">The portfolio&#39;s scope.</param>
+        /// <param name="portfolioCode">The portfolio&#39;s code.</param>
+        /// <param name="ruleScope">The rule&#39;s scope.</param>
+        /// <param name="ruleCode">The rule&#39;s code.</param>
+        /// <param name="groupKey">Optional. Only this group, as the portfolio result&#39;s groupKey names it. Excluded items are then left out. (optional)</param>
+        /// <param name="includeExcluded">Optional. Whether to include the items the rule left out. Default: true. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (ComplianceRunV3RuleBreakdown)</returns>
+        System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<ComplianceRunV3RuleBreakdown>> GetComplianceRunV3RuleBreakdownWithHttpInfoAsync(string runScope, string runCode, string portfolioScope, string portfolioCode, string ruleScope, string ruleCode, string? groupKey = default(string?), bool? includeExcluded = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null);
         /// <summary>
         /// [EARLY ACCESS] GetComplianceTemplate: Get the requested compliance template.
         /// </summary>
@@ -5868,6 +5948,326 @@ namespace Lusid.Sdk.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetComplianceRunV3", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run. Use this endpoint to see what one rule did for one portfolio in a run: each group with its value, its limits and  the items in it, what each item contributed, and each item the rule left out and why. Every group and item has a  plain-English sentence explaining it. Supply groupKey to see one group only, and includeExcluded&#x3D;false to leave  out the excluded items. A run saved before breakdowns were recorded, or a portfolio that errored, has no  breakdown. The caller must be entitled to read the portfolio, its result, the rule and the properties the rule read.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runScope">The run&#39;s scope.</param>
+        /// <param name="runCode">The run&#39;s code.</param>
+        /// <param name="portfolioScope">The portfolio&#39;s scope.</param>
+        /// <param name="portfolioCode">The portfolio&#39;s code.</param>
+        /// <param name="ruleScope">The rule&#39;s scope.</param>
+        /// <param name="ruleCode">The rule&#39;s code.</param>
+        /// <param name="groupKey">Optional. Only this group, as the portfolio result&#39;s groupKey names it. Excluded items are then left out. (optional)</param>
+        /// <param name="includeExcluded">Optional. Whether to include the items the rule left out. Default: true. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ComplianceRunV3RuleBreakdown</returns>
+        public ComplianceRunV3RuleBreakdown GetComplianceRunV3RuleBreakdown(string runScope, string runCode, string portfolioScope, string portfolioCode, string ruleScope, string ruleCode, string? groupKey = default(string?), bool? includeExcluded = default(bool?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            Lusid.Sdk.Client.ApiResponse<ComplianceRunV3RuleBreakdown> localVarResponse = GetComplianceRunV3RuleBreakdownWithHttpInfo(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded, opts: opts);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run. Use this endpoint to see what one rule did for one portfolio in a run: each group with its value, its limits and  the items in it, what each item contributed, and each item the rule left out and why. Every group and item has a  plain-English sentence explaining it. Supply groupKey to see one group only, and includeExcluded&#x3D;false to leave  out the excluded items. A run saved before breakdowns were recorded, or a portfolio that errored, has no  breakdown. The caller must be entitled to read the portfolio, its result, the rule and the properties the rule read.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runScope">The run&#39;s scope.</param>
+        /// <param name="runCode">The run&#39;s code.</param>
+        /// <param name="portfolioScope">The portfolio&#39;s scope.</param>
+        /// <param name="portfolioCode">The portfolio&#39;s code.</param>
+        /// <param name="ruleScope">The rule&#39;s scope.</param>
+        /// <param name="ruleCode">The rule&#39;s code.</param>
+        /// <param name="groupKey">Optional. Only this group, as the portfolio result&#39;s groupKey names it. Excluded items are then left out. (optional)</param>
+        /// <param name="includeExcluded">Optional. Whether to include the items the rule left out. Default: true. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>ApiResponse of ComplianceRunV3RuleBreakdown</returns>
+        public Lusid.Sdk.Client.ApiResponse<ComplianceRunV3RuleBreakdown> GetComplianceRunV3RuleBreakdownWithHttpInfo(string runScope, string runCode, string portfolioScope, string portfolioCode, string ruleScope, string ruleCode, string? groupKey = default(string?), bool? includeExcluded = default(bool?), int operationIndex = 0, ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'runScope' is set
+            if (runScope == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'runScope' when calling ComplianceApi->GetComplianceRunV3RuleBreakdown");
+            }
+
+            // verify the required parameter 'runCode' is set
+            if (runCode == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'runCode' when calling ComplianceApi->GetComplianceRunV3RuleBreakdown");
+            }
+
+            // verify the required parameter 'portfolioScope' is set
+            if (portfolioScope == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'portfolioScope' when calling ComplianceApi->GetComplianceRunV3RuleBreakdown");
+            }
+
+            // verify the required parameter 'portfolioCode' is set
+            if (portfolioCode == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'portfolioCode' when calling ComplianceApi->GetComplianceRunV3RuleBreakdown");
+            }
+
+            // verify the required parameter 'ruleScope' is set
+            if (ruleScope == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'ruleScope' when calling ComplianceApi->GetComplianceRunV3RuleBreakdown");
+            }
+
+            // verify the required parameter 'ruleCode' is set
+            if (ruleCode == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'ruleCode' when calling ComplianceApi->GetComplianceRunV3RuleBreakdown");
+            }
+
+            Lusid.Sdk.Client.RequestOptions localVarRequestOptions = new Lusid.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Lusid.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Lusid.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("runScope", Lusid.Sdk.Client.ClientUtils.ParameterToString(runScope)); // path parameter
+            localVarRequestOptions.PathParameters.Add("runCode", Lusid.Sdk.Client.ClientUtils.ParameterToString(runCode)); // path parameter
+            localVarRequestOptions.PathParameters.Add("portfolioScope", Lusid.Sdk.Client.ClientUtils.ParameterToString(portfolioScope)); // path parameter
+            localVarRequestOptions.PathParameters.Add("portfolioCode", Lusid.Sdk.Client.ClientUtils.ParameterToString(portfolioCode)); // path parameter
+            localVarRequestOptions.PathParameters.Add("ruleScope", Lusid.Sdk.Client.ClientUtils.ParameterToString(ruleScope)); // path parameter
+            localVarRequestOptions.PathParameters.Add("ruleCode", Lusid.Sdk.Client.ClientUtils.ParameterToString(ruleCode)); // path parameter
+            if (groupKey != null)
+            {
+
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "groupKey", groupKey));
+            }
+            if (includeExcluded != null)
+            {
+
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "includeExcluded", includeExcluded));
+            }
+
+            localVarRequestOptions.Operation = "ComplianceApi.GetComplianceRunV3RuleBreakdown";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<ComplianceRunV3RuleBreakdown>("/api/compliance/v3/runs/{runScope}/{runCode}/portfolioresults/{portfolioScope}/{portfolioCode}/rules/{ruleScope}/{ruleCode}/breakdown", localVarRequestOptions, this.Configuration);
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetComplianceRunV3RuleBreakdown", localVarResponse);
+                if (_exception != null)
+                {
+                    throw _exception;
+                }
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run. Use this endpoint to see what one rule did for one portfolio in a run: each group with its value, its limits and  the items in it, what each item contributed, and each item the rule left out and why. Every group and item has a  plain-English sentence explaining it. Supply groupKey to see one group only, and includeExcluded&#x3D;false to leave  out the excluded items. A run saved before breakdowns were recorded, or a portfolio that errored, has no  breakdown. The caller must be entitled to read the portfolio, its result, the rule and the properties the rule read.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runScope">The run&#39;s scope.</param>
+        /// <param name="runCode">The run&#39;s code.</param>
+        /// <param name="portfolioScope">The portfolio&#39;s scope.</param>
+        /// <param name="portfolioCode">The portfolio&#39;s code.</param>
+        /// <param name="ruleScope">The rule&#39;s scope.</param>
+        /// <param name="ruleCode">The rule&#39;s code.</param>
+        /// <param name="groupKey">Optional. Only this group, as the portfolio result&#39;s groupKey names it. Excluded items are then left out. (optional)</param>
+        /// <param name="includeExcluded">Optional. Whether to include the items the rule left out. Default: true. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ComplianceRunV3RuleBreakdown</returns>
+        public async System.Threading.Tasks.Task<ComplianceRunV3RuleBreakdown> GetComplianceRunV3RuleBreakdownAsync(string runScope, string runCode, string portfolioScope, string portfolioCode, string ruleScope, string ruleCode, string? groupKey = default(string?), bool? includeExcluded = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            Lusid.Sdk.Client.ApiResponse<ComplianceRunV3RuleBreakdown> localVarResponse = await GetComplianceRunV3RuleBreakdownWithHttpInfoAsync(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded, operationIndex, cancellationToken, opts).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// [EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run. Use this endpoint to see what one rule did for one portfolio in a run: each group with its value, its limits and  the items in it, what each item contributed, and each item the rule left out and why. Every group and item has a  plain-English sentence explaining it. Supply groupKey to see one group only, and includeExcluded&#x3D;false to leave  out the excluded items. A run saved before breakdowns were recorded, or a portfolio that errored, has no  breakdown. The caller must be entitled to read the portfolio, its result, the rule and the properties the rule read.
+        /// </summary>
+        /// <exception cref="Lusid.Sdk.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="runScope">The run&#39;s scope.</param>
+        /// <param name="runCode">The run&#39;s code.</param>
+        /// <param name="portfolioScope">The portfolio&#39;s scope.</param>
+        /// <param name="portfolioCode">The portfolio&#39;s code.</param>
+        /// <param name="ruleScope">The rule&#39;s scope.</param>
+        /// <param name="ruleCode">The rule&#39;s code.</param>
+        /// <param name="groupKey">Optional. Only this group, as the portfolio result&#39;s groupKey names it. Excluded items are then left out. (optional)</param>
+        /// <param name="includeExcluded">Optional. Whether to include the items the rule left out. Default: true. (optional)</param>
+        /// <param name="operationIndex">Index associated with the operation.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <param name="opts">Options for this request.</param>
+        /// <returns>Task of ApiResponse (ComplianceRunV3RuleBreakdown)</returns>
+        public async System.Threading.Tasks.Task<Lusid.Sdk.Client.ApiResponse<ComplianceRunV3RuleBreakdown>> GetComplianceRunV3RuleBreakdownWithHttpInfoAsync(string runScope, string runCode, string portfolioScope, string portfolioCode, string ruleScope, string ruleCode, string? groupKey = default(string?), bool? includeExcluded = default(bool?), int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken), ConfigurationOptions? opts = null)
+        {
+            // verify the required parameter 'runScope' is set
+            if (runScope == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'runScope' when calling ComplianceApi->GetComplianceRunV3RuleBreakdown");
+            }
+
+            // verify the required parameter 'runCode' is set
+            if (runCode == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'runCode' when calling ComplianceApi->GetComplianceRunV3RuleBreakdown");
+            }
+
+            // verify the required parameter 'portfolioScope' is set
+            if (portfolioScope == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'portfolioScope' when calling ComplianceApi->GetComplianceRunV3RuleBreakdown");
+            }
+
+            // verify the required parameter 'portfolioCode' is set
+            if (portfolioCode == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'portfolioCode' when calling ComplianceApi->GetComplianceRunV3RuleBreakdown");
+            }
+
+            // verify the required parameter 'ruleScope' is set
+            if (ruleScope == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'ruleScope' when calling ComplianceApi->GetComplianceRunV3RuleBreakdown");
+            }
+
+            // verify the required parameter 'ruleCode' is set
+            if (ruleCode == null)
+            {
+                throw new Lusid.Sdk.Client.ApiException(400, "Missing required parameter 'ruleCode' when calling ComplianceApi->GetComplianceRunV3RuleBreakdown");
+            }
+
+
+            Lusid.Sdk.Client.RequestOptions localVarRequestOptions = new Lusid.Sdk.Client.RequestOptions();
+
+            if (opts is { TimeoutMs: not null })
+            {
+                localVarRequestOptions.TimeoutMs = opts.TimeoutMs.Value;
+            }
+            
+            if (opts is { RateLimitRetries: not null })
+            {
+                localVarRequestOptions.RateLimitRetries = opts.RateLimitRetries.Value;
+            }
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "text/plain",
+                "application/json",
+                "text/json"
+            };
+
+            var localVarContentType = Lusid.Sdk.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+            }
+
+            var localVarAccept = Lusid.Sdk.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+            }
+
+            localVarRequestOptions.PathParameters.Add("runScope", Lusid.Sdk.Client.ClientUtils.ParameterToString(runScope)); // path parameter
+            localVarRequestOptions.PathParameters.Add("runCode", Lusid.Sdk.Client.ClientUtils.ParameterToString(runCode)); // path parameter
+            localVarRequestOptions.PathParameters.Add("portfolioScope", Lusid.Sdk.Client.ClientUtils.ParameterToString(portfolioScope)); // path parameter
+            localVarRequestOptions.PathParameters.Add("portfolioCode", Lusid.Sdk.Client.ClientUtils.ParameterToString(portfolioCode)); // path parameter
+            localVarRequestOptions.PathParameters.Add("ruleScope", Lusid.Sdk.Client.ClientUtils.ParameterToString(ruleScope)); // path parameter
+            localVarRequestOptions.PathParameters.Add("ruleCode", Lusid.Sdk.Client.ClientUtils.ParameterToString(ruleCode)); // path parameter
+            if (groupKey != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "groupKey", groupKey));
+            }
+            if (includeExcluded != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Lusid.Sdk.Client.ClientUtils.ParameterToMultiMap("", "includeExcluded", includeExcluded));
+            }
+
+            localVarRequestOptions.Operation = "ComplianceApi.GetComplianceRunV3RuleBreakdown";
+            localVarRequestOptions.OperationIndex = operationIndex;
+
+            // authentication (oauth2) required
+            // oauth required
+            if (!localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                if (!string.IsNullOrEmpty(this.Configuration.AccessToken))
+                {
+                    localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+                }
+                else if (!string.IsNullOrEmpty(this.Configuration.OAuthTokenUrl) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientId) &&
+                         !string.IsNullOrEmpty(this.Configuration.OAuthClientSecret) &&
+                         this.Configuration.OAuthFlow != null)
+                {
+                    localVarRequestOptions.OAuth = true;
+                }
+            }
+
+            // make the HTTP request
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ComplianceRunV3RuleBreakdown>("/api/compliance/v3/runs/{runScope}/{runCode}/portfolioresults/{portfolioScope}/{portfolioCode}/rules/{ruleScope}/{ruleCode}/breakdown", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetComplianceRunV3RuleBreakdown", localVarResponse);
                 if (_exception != null)
                 {
                     throw _exception;
