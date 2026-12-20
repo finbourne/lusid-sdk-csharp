@@ -142,11 +142,14 @@ namespace Lusid.Sdk.Model
         /// <param name="custodianEntries">Set of of Custodian Entries associated with the transaction..</param>
         /// <param name="resolvedCustodianAccounts">Set of Custodian Accounts resolved from each movement on the Transaction..</param>
         /// <param name="unresolvedCustodianAccounts">Set of Custodian Entries on the Transaction that no movement was booked against, i.e. those which did not match a movement&#39;s account type and selector..</param>
+        /// <param name="unresolvedCustodianAccountTypes">The account type and account selector of each movement on the Transaction that has an account type and resolved no Custodian Account. Such a movement is booked under no Custodian Account..</param>
         /// <param name="isExcluded">Whether the transaction was excluded from the portfolio&#39;s holdings by the portfolio&#39;s transaction exclusion filter..</param>
         /// <param name="entityLinks">Links to the entities that manage this transaction..</param>
         /// <param name="sourcePortfolioId">sourcePortfolioId.</param>
         /// <param name="settledToPortfolioRate">The exchange rate between the settlement and portfolio currency, on the trade date and unrounded. It is the rate LUSID applies to a transaction type side whose rate is SettledToPortfolioRate, and so can convert any settlement currency amount to the portfolio currency. It is the effective transaction to portfolio rate divided by the exchange rate, and is null when either is zero. Read only..</param>
-        public OutputTransaction(string transactionId = default(string), string type = default(string), string description = default(string), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), string instrumentScope = default(string), string instrumentUid = default(string), DateTimeOffset transactionDate = default(DateTimeOffset), DateTimeOffset settlementDate = default(DateTimeOffset), decimal units = default(decimal), decimal transactionAmount = default(decimal), TransactionPrice transactionPrice = default(TransactionPrice), CurrencyAndAmount totalConsideration = default(CurrencyAndAmount), decimal exchangeRate = default(decimal), decimal? transactionToPortfolioRate = default(decimal?), string transactionCurrency = default(string), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), string counterpartyId = default(string), string source = default(string), TransactionStatusEnum ?transactionStatus = default(TransactionStatusEnum?), DateTimeOffset entryDateTime = default(DateTimeOffset), DateTimeOffset? cancelDateTime = default(DateTimeOffset?), List<RealisedGainLoss> realisedGainLoss = default(List<RealisedGainLoss>), List<long> holdingIds = default(List<long>), string sourceType = default(string), string sourceInstrumentEventId = default(string), string sourceHoldingEntitlementId = default(string), CustodianAccount custodianAccount = default(CustodianAccount), string transactionGroupId = default(string), TransactionTypeDetails resolvedTransactionTypeDetails = default(TransactionTypeDetails), decimal grossTransactionAmount = default(decimal), OtcConfirmation otcConfirmation = default(OtcConfirmation), ResourceId orderId = default(ResourceId), ResourceId allocationId = default(ResourceId), DateTimeOffset? accountingDate = default(DateTimeOffset?), List<Economics> economics = default(List<Economics>), DataModelMembership dataModelMembership = default(DataModelMembership), int? sequence = default(int?), int? sequencePriority = default(int?), TransactionSettlementSummary settlementSummary = default(TransactionSettlementSummary), ModelVersion varVersion = default(ModelVersion), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo), List<CustodianEntry> custodianEntries = default(List<CustodianEntry>), List<ResolvedCustodianAccount> resolvedCustodianAccounts = default(List<ResolvedCustodianAccount>), List<CustodianEntry> unresolvedCustodianAccounts = default(List<CustodianEntry>), bool isExcluded = default(bool), List<TransactionEntityLink> entityLinks = default(List<TransactionEntityLink>), ResourceId sourcePortfolioId = default(ResourceId), decimal? settledToPortfolioRate = default(decimal?))
+        /// <param name="amortisationRecognition">amortisationRecognition.</param>
+        /// <param name="amortisationTakeOnTrueUp">amortisationTakeOnTrueUp.</param>
+        public OutputTransaction(string transactionId = default(string), string type = default(string), string description = default(string), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), string instrumentScope = default(string), string instrumentUid = default(string), DateTimeOffset transactionDate = default(DateTimeOffset), DateTimeOffset settlementDate = default(DateTimeOffset), decimal units = default(decimal), decimal transactionAmount = default(decimal), TransactionPrice transactionPrice = default(TransactionPrice), CurrencyAndAmount totalConsideration = default(CurrencyAndAmount), decimal exchangeRate = default(decimal), decimal? transactionToPortfolioRate = default(decimal?), string transactionCurrency = default(string), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), string counterpartyId = default(string), string source = default(string), TransactionStatusEnum ?transactionStatus = default(TransactionStatusEnum?), DateTimeOffset entryDateTime = default(DateTimeOffset), DateTimeOffset? cancelDateTime = default(DateTimeOffset?), List<RealisedGainLoss> realisedGainLoss = default(List<RealisedGainLoss>), List<long> holdingIds = default(List<long>), string sourceType = default(string), string sourceInstrumentEventId = default(string), string sourceHoldingEntitlementId = default(string), CustodianAccount custodianAccount = default(CustodianAccount), string transactionGroupId = default(string), TransactionTypeDetails resolvedTransactionTypeDetails = default(TransactionTypeDetails), decimal grossTransactionAmount = default(decimal), OtcConfirmation otcConfirmation = default(OtcConfirmation), ResourceId orderId = default(ResourceId), ResourceId allocationId = default(ResourceId), DateTimeOffset? accountingDate = default(DateTimeOffset?), List<Economics> economics = default(List<Economics>), DataModelMembership dataModelMembership = default(DataModelMembership), int? sequence = default(int?), int? sequencePriority = default(int?), TransactionSettlementSummary settlementSummary = default(TransactionSettlementSummary), ModelVersion varVersion = default(ModelVersion), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo), List<CustodianEntry> custodianEntries = default(List<CustodianEntry>), List<ResolvedCustodianAccount> resolvedCustodianAccounts = default(List<ResolvedCustodianAccount>), List<CustodianEntry> unresolvedCustodianAccounts = default(List<CustodianEntry>), List<UnresolvedCustodianAccountType> unresolvedCustodianAccountTypes = default(List<UnresolvedCustodianAccountType>), bool isExcluded = default(bool), List<TransactionEntityLink> entityLinks = default(List<TransactionEntityLink>), ResourceId sourcePortfolioId = default(ResourceId), decimal? settledToPortfolioRate = default(decimal?), AmortisationRecognition amortisationRecognition = default(AmortisationRecognition), AmortisationTakeOnTrueUp amortisationTakeOnTrueUp = default(AmortisationTakeOnTrueUp))
         {
             // to ensure "transactionId" is required (not null)
             if (transactionId == null)
@@ -207,10 +210,13 @@ namespace Lusid.Sdk.Model
             this.CustodianEntries = custodianEntries;
             this.ResolvedCustodianAccounts = resolvedCustodianAccounts;
             this.UnresolvedCustodianAccounts = unresolvedCustodianAccounts;
+            this.UnresolvedCustodianAccountTypes = unresolvedCustodianAccountTypes;
             this.IsExcluded = isExcluded;
             this.EntityLinks = entityLinks;
             this.SourcePortfolioId = sourcePortfolioId;
             this.SettledToPortfolioRate = settledToPortfolioRate;
+            this.AmortisationRecognition = amortisationRecognition;
+            this.AmortisationTakeOnTrueUp = amortisationTakeOnTrueUp;
         }
 
         /// <summary>
@@ -504,6 +510,13 @@ namespace Lusid.Sdk.Model
         public List<CustodianEntry> UnresolvedCustodianAccounts { get; set; }
 
         /// <summary>
+        /// The account type and account selector of each movement on the Transaction that has an account type and resolved no Custodian Account. Such a movement is booked under no Custodian Account.
+        /// </summary>
+        /// <value>The account type and account selector of each movement on the Transaction that has an account type and resolved no Custodian Account. Such a movement is booked under no Custodian Account.</value>
+        [DataMember(Name = "unresolvedCustodianAccountTypes", EmitDefaultValue = true)]
+        public List<UnresolvedCustodianAccountType> UnresolvedCustodianAccountTypes { get; set; }
+
+        /// <summary>
         /// Whether the transaction was excluded from the portfolio&#39;s holdings by the portfolio&#39;s transaction exclusion filter.
         /// </summary>
         /// <value>Whether the transaction was excluded from the portfolio&#39;s holdings by the portfolio&#39;s transaction exclusion filter.</value>
@@ -529,6 +542,18 @@ namespace Lusid.Sdk.Model
         /// <value>The exchange rate between the settlement and portfolio currency, on the trade date and unrounded. It is the rate LUSID applies to a transaction type side whose rate is SettledToPortfolioRate, and so can convert any settlement currency amount to the portfolio currency. It is the effective transaction to portfolio rate divided by the exchange rate, and is null when either is zero. Read only.</value>
         [DataMember(Name = "settledToPortfolioRate", EmitDefaultValue = true)]
         public decimal? SettledToPortfolioRate { get; set; }
+
+        /// <summary>
+        /// Gets or Sets AmortisationRecognition
+        /// </summary>
+        [DataMember(Name = "amortisationRecognition", EmitDefaultValue = false)]
+        public AmortisationRecognition AmortisationRecognition { get; set; }
+
+        /// <summary>
+        /// Gets or Sets AmortisationTakeOnTrueUp
+        /// </summary>
+        [DataMember(Name = "amortisationTakeOnTrueUp", EmitDefaultValue = false)]
+        public AmortisationTakeOnTrueUp AmortisationTakeOnTrueUp { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -582,10 +607,13 @@ namespace Lusid.Sdk.Model
             sb.Append("  CustodianEntries: ").Append(CustodianEntries).Append("\n");
             sb.Append("  ResolvedCustodianAccounts: ").Append(ResolvedCustodianAccounts).Append("\n");
             sb.Append("  UnresolvedCustodianAccounts: ").Append(UnresolvedCustodianAccounts).Append("\n");
+            sb.Append("  UnresolvedCustodianAccountTypes: ").Append(UnresolvedCustodianAccountTypes).Append("\n");
             sb.Append("  IsExcluded: ").Append(IsExcluded).Append("\n");
             sb.Append("  EntityLinks: ").Append(EntityLinks).Append("\n");
             sb.Append("  SourcePortfolioId: ").Append(SourcePortfolioId).Append("\n");
             sb.Append("  SettledToPortfolioRate: ").Append(SettledToPortfolioRate).Append("\n");
+            sb.Append("  AmortisationRecognition: ").Append(AmortisationRecognition).Append("\n");
+            sb.Append("  AmortisationTakeOnTrueUp: ").Append(AmortisationTakeOnTrueUp).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -845,6 +873,12 @@ namespace Lusid.Sdk.Model
                     this.UnresolvedCustodianAccounts.SequenceEqual(input.UnresolvedCustodianAccounts)
                 ) && 
                 (
+                    this.UnresolvedCustodianAccountTypes == input.UnresolvedCustodianAccountTypes ||
+                    this.UnresolvedCustodianAccountTypes != null &&
+                    input.UnresolvedCustodianAccountTypes != null &&
+                    this.UnresolvedCustodianAccountTypes.SequenceEqual(input.UnresolvedCustodianAccountTypes)
+                ) && 
+                (
                     this.IsExcluded == input.IsExcluded ||
                     this.IsExcluded.Equals(input.IsExcluded)
                 ) && 
@@ -863,6 +897,16 @@ namespace Lusid.Sdk.Model
                     this.SettledToPortfolioRate == input.SettledToPortfolioRate ||
                     (this.SettledToPortfolioRate != null &&
                     this.SettledToPortfolioRate.Equals(input.SettledToPortfolioRate))
+                ) && 
+                (
+                    this.AmortisationRecognition == input.AmortisationRecognition ||
+                    (this.AmortisationRecognition != null &&
+                    this.AmortisationRecognition.Equals(input.AmortisationRecognition))
+                ) && 
+                (
+                    this.AmortisationTakeOnTrueUp == input.AmortisationTakeOnTrueUp ||
+                    (this.AmortisationTakeOnTrueUp != null &&
+                    this.AmortisationTakeOnTrueUp.Equals(input.AmortisationTakeOnTrueUp))
                 );
         }
 
@@ -1036,6 +1080,10 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.UnresolvedCustodianAccounts.GetHashCode();
                 }
+                if (this.UnresolvedCustodianAccountTypes != null)
+                {
+                    hashCode = (hashCode * 59) + this.UnresolvedCustodianAccountTypes.GetHashCode();
+                }
                 hashCode = (hashCode * 59) + this.IsExcluded.GetHashCode();
                 if (this.EntityLinks != null)
                 {
@@ -1048,6 +1096,14 @@ namespace Lusid.Sdk.Model
                 if (this.SettledToPortfolioRate != null)
                 {
                     hashCode = (hashCode * 59) + this.SettledToPortfolioRate.GetHashCode();
+                }
+                if (this.AmortisationRecognition != null)
+                {
+                    hashCode = (hashCode * 59) + this.AmortisationRecognition.GetHashCode();
+                }
+                if (this.AmortisationTakeOnTrueUp != null)
+                {
+                    hashCode = (hashCode * 59) + this.AmortisationTakeOnTrueUp.GetHashCode();
                 }
                 return hashCode;
             }

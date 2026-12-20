@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **TimelineScope** | **string** |  | [optional] 
 **TimelineCode** | **string** |  | [optional] 
 **ClosedPeriodId** | **string** |  | [optional] 
+**SortBy** | **List&lt;string&gt;** |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -29,6 +30,7 @@ List<string> transactionPropertyKeys = new List<string>();
 string timelineScope = "example timelineScope";
 string timelineCode = "example timelineCode";
 string closedPeriodId = "example closedPeriodId";
+List<string> sortBy = new List<string>();
 
 SettlementInstructionQuery settlementInstructionQueryInstance = new SettlementInstructionQuery(
     asAt: asAt,
@@ -41,7 +43,8 @@ SettlementInstructionQuery settlementInstructionQueryInstance = new SettlementIn
     transactionPropertyKeys: transactionPropertyKeys,
     timelineScope: timelineScope,
     timelineCode: timelineCode,
-    closedPeriodId: closedPeriodId);
+    closedPeriodId: closedPeriodId,
+    sortBy: sortBy);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

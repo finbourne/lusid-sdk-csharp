@@ -36,16 +36,17 @@ namespace Lusid.Sdk.Model
         /// <param name="status">The workflow status of the return. Available values: Draft, Prepared, Reviewed, SignedOff, Final. Available values: Draft, Prepared, Reviewed, SignedOff, Final..</param>
         /// <param name="steps">The workflow history of the return in the order the steps were taken..</param>
         /// <param name="lineA">Chargeable gains and allowable losses on actual disposals in the period..</param>
-        /// <param name="lineATotal">The total of line A, in whole pounds..</param>
+        /// <param name="lineATotal">The total of line A, in pounds..</param>
         /// <param name="vintages">The deemed-disposal vintages, one per period, that feed line D..</param>
         /// <param name="instalments">The instalments of earlier vintages that fall into the period..</param>
-        /// <param name="lineDTotal">The total of line D, in whole pounds..</param>
+        /// <param name="lineDTotal">The total of line D, in pounds..</param>
         /// <param name="loanRelationships">The loan relationship and derivative holdings that make up line LR. Empty for a fund..</param>
-        /// <param name="lineLRTotal">The total of line LR, in whole pounds. Zero for a fund..</param>
+        /// <param name="lineLRTotal">The total of line LR, in pounds. Zero for a fund..</param>
         /// <param name="outside">The holdings excluded from the return, with the reason..</param>
         /// <param name="summary">Memo rows such as the tax at the applicable rate and the minimum-profits trade profit..</param>
         /// <param name="syncBreakOpen">True when the tax records are out of sync with the ledger and the return cannot advance past Reviewed..</param>
-        public TaxReturnResponse(ResourceId fundId = default(ResourceId), TaxAccountingPeriod period = default(TaxAccountingPeriod), string status = default(string), List<TaxReturnWorkflowStep> steps = default(List<TaxReturnWorkflowStep>), List<TaxReturnDisposalRow> lineA = default(List<TaxReturnDisposalRow>), decimal lineATotal = default(decimal), List<TaxReturnVintage> vintages = default(List<TaxReturnVintage>), List<TaxReturnSpreadInstalment> instalments = default(List<TaxReturnSpreadInstalment>), decimal lineDTotal = default(decimal), List<TaxReturnLoanRelationshipRow> loanRelationships = default(List<TaxReturnLoanRelationshipRow>), decimal lineLRTotal = default(decimal), List<TaxReturnExcludedRow> outside = default(List<TaxReturnExcludedRow>), List<TaxReturnMemoRow> summary = default(List<TaxReturnMemoRow>), bool syncBreakOpen = default(bool))
+        /// <param name="priorPeriodLines">One line for each earlier period whose Final return now differs from the one filed, because a transaction was booked into that period afterwards. The filed return stands and the difference is carried here. The lines are included in the chargeable gains and tax of the summary..</param>
+        public TaxReturnResponse(ResourceId fundId = default(ResourceId), TaxAccountingPeriod period = default(TaxAccountingPeriod), string status = default(string), List<TaxReturnWorkflowStep> steps = default(List<TaxReturnWorkflowStep>), List<TaxReturnDisposalRow> lineA = default(List<TaxReturnDisposalRow>), decimal lineATotal = default(decimal), List<TaxReturnVintage> vintages = default(List<TaxReturnVintage>), List<TaxReturnSpreadInstalment> instalments = default(List<TaxReturnSpreadInstalment>), decimal lineDTotal = default(decimal), List<TaxReturnLoanRelationshipRow> loanRelationships = default(List<TaxReturnLoanRelationshipRow>), decimal lineLRTotal = default(decimal), List<TaxReturnExcludedRow> outside = default(List<TaxReturnExcludedRow>), List<TaxReturnMemoRow> summary = default(List<TaxReturnMemoRow>), bool syncBreakOpen = default(bool), List<TaxReturnPriorPeriodLine> priorPeriodLines = default(List<TaxReturnPriorPeriodLine>))
         {
             this.FundId = fundId;
             this.Period = period;
@@ -61,6 +62,7 @@ namespace Lusid.Sdk.Model
             this.Outside = outside;
             this.Summary = summary;
             this.SyncBreakOpen = syncBreakOpen;
+            this.PriorPeriodLines = priorPeriodLines;
         }
 
         /// <summary>
@@ -97,9 +99,9 @@ namespace Lusid.Sdk.Model
         public List<TaxReturnDisposalRow> LineA { get; set; }
 
         /// <summary>
-        /// The total of line A, in whole pounds.
+        /// The total of line A, in pounds.
         /// </summary>
-        /// <value>The total of line A, in whole pounds.</value>
+        /// <value>The total of line A, in pounds.</value>
         [DataMember(Name = "lineATotal", EmitDefaultValue = true)]
         public decimal LineATotal { get; set; }
 
@@ -118,9 +120,9 @@ namespace Lusid.Sdk.Model
         public List<TaxReturnSpreadInstalment> Instalments { get; set; }
 
         /// <summary>
-        /// The total of line D, in whole pounds.
+        /// The total of line D, in pounds.
         /// </summary>
-        /// <value>The total of line D, in whole pounds.</value>
+        /// <value>The total of line D, in pounds.</value>
         [DataMember(Name = "lineDTotal", EmitDefaultValue = true)]
         public decimal LineDTotal { get; set; }
 
@@ -132,9 +134,9 @@ namespace Lusid.Sdk.Model
         public List<TaxReturnLoanRelationshipRow> LoanRelationships { get; set; }
 
         /// <summary>
-        /// The total of line LR, in whole pounds. Zero for a fund.
+        /// The total of line LR, in pounds. Zero for a fund.
         /// </summary>
-        /// <value>The total of line LR, in whole pounds. Zero for a fund.</value>
+        /// <value>The total of line LR, in pounds. Zero for a fund.</value>
         [DataMember(Name = "lineLRTotal", EmitDefaultValue = true)]
         public decimal LineLRTotal { get; set; }
 
@@ -160,6 +162,13 @@ namespace Lusid.Sdk.Model
         public bool SyncBreakOpen { get; set; }
 
         /// <summary>
+        /// One line for each earlier period whose Final return now differs from the one filed, because a transaction was booked into that period afterwards. The filed return stands and the difference is carried here. The lines are included in the chargeable gains and tax of the summary.
+        /// </summary>
+        /// <value>One line for each earlier period whose Final return now differs from the one filed, because a transaction was booked into that period afterwards. The filed return stands and the difference is carried here. The lines are included in the chargeable gains and tax of the summary.</value>
+        [DataMember(Name = "priorPeriodLines", EmitDefaultValue = true)]
+        public List<TaxReturnPriorPeriodLine> PriorPeriodLines { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -181,6 +190,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Outside: ").Append(Outside).Append("\n");
             sb.Append("  Summary: ").Append(Summary).Append("\n");
             sb.Append("  SyncBreakOpen: ").Append(SyncBreakOpen).Append("\n");
+            sb.Append("  PriorPeriodLines: ").Append(PriorPeriodLines).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -288,6 +298,12 @@ namespace Lusid.Sdk.Model
                 (
                     this.SyncBreakOpen == input.SyncBreakOpen ||
                     this.SyncBreakOpen.Equals(input.SyncBreakOpen)
+                ) && 
+                (
+                    this.PriorPeriodLines == input.PriorPeriodLines ||
+                    this.PriorPeriodLines != null &&
+                    input.PriorPeriodLines != null &&
+                    this.PriorPeriodLines.SequenceEqual(input.PriorPeriodLines)
                 );
         }
 
@@ -344,6 +360,10 @@ namespace Lusid.Sdk.Model
                     hashCode = (hashCode * 59) + this.Summary.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.SyncBreakOpen.GetHashCode();
+                if (this.PriorPeriodLines != null)
+                {
+                    hashCode = (hashCode * 59) + this.PriorPeriodLines.GetHashCode();
+                }
                 return hashCode;
             }
         }
