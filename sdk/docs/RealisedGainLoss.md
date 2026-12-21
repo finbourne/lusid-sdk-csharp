@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **Properties** | [**Dictionary&lt;string, PerpetualProperty&gt;**](PerpetualProperty.md) | The sub-holding key properties of the holding this record was realised against, identifying the allocation slice it belongs to. | [optional] 
 **ChargeableGains** | [**RealisedGainLossChargeableGains**](RealisedGainLossChargeableGains.md) |  | [optional] 
 **Recognition** | [**RealisedGainLossRecognition**](RealisedGainLossRecognition.md) |  | [optional] 
+**WashSale** | [**RealisedGainLossWashSale**](RealisedGainLossWashSale.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -50,6 +51,8 @@ RealisedGainLossChargeableGains? chargeableGains = new RealisedGainLossChargeabl
 
 RealisedGainLossRecognition? recognition = new RealisedGainLossRecognition();
 
+RealisedGainLossWashSale? washSale = new RealisedGainLossWashSale();
+
 
 RealisedGainLoss realisedGainLossInstance = new RealisedGainLoss(
     instrumentScope: instrumentScope,
@@ -70,7 +73,8 @@ RealisedGainLoss realisedGainLossInstance = new RealisedGainLoss(
     transactionType: transactionType,
     properties: properties,
     chargeableGains: chargeableGains,
-    recognition: recognition);
+    recognition: recognition,
+    washSale: washSale);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

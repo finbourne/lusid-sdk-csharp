@@ -31,6 +31,7 @@ Name | Type | Description | Notes
 **CustodianAccount** | [**CustodianAccount**](CustodianAccount.md) |  | [optional] 
 **VariationMarginAccrued** | [**CurrencyAndAmount**](CurrencyAndAmount.md) |  | [optional] 
 **VariationMarginAccruedPortfolioCcy** | [**CurrencyAndAmount**](CurrencyAndAmount.md) |  | [optional] 
+**WashSale** | [**PortfolioHoldingWashSale**](PortfolioHoldingWashSale.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -68,6 +69,8 @@ CurrencyAndAmount? variationMarginAccrued = new CurrencyAndAmount();
 
 CurrencyAndAmount? variationMarginAccruedPortfolioCcy = new CurrencyAndAmount();
 
+PortfolioHoldingWashSale? washSale = new PortfolioHoldingWashSale();
+
 
 PortfolioHolding portfolioHoldingInstance = new PortfolioHolding(
     instrumentScope: instrumentScope,
@@ -95,7 +98,8 @@ PortfolioHolding portfolioHoldingInstance = new PortfolioHolding(
     overdueUnits: overdueUnits,
     custodianAccount: custodianAccount,
     variationMarginAccrued: variationMarginAccrued,
-    variationMarginAccruedPortfolioCcy: variationMarginAccruedPortfolioCcy);
+    variationMarginAccruedPortfolioCcy: variationMarginAccruedPortfolioCcy,
+    washSale: washSale);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

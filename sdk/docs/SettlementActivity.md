@@ -24,6 +24,8 @@ Name | Type | Description | Notes
 **DaysOverdue** | **decimal?** | The number of days the activity is overdue, calculated as the activity date minus the contractual settlement date. Zero for settled activity. | [optional] 
 **Transaction** | [**OutputTransaction**](OutputTransaction.md) |  | [optional] 
 **SettlementInstruction** | [**TransactionSettlementInstruction**](TransactionSettlementInstruction.md) |  | [optional] 
+**ActivityStatus** | **string** | The status of the settlement on a fund&#39;s valuation point report, which follows the settlement and not the transaction: Active, ActiveReversal, ActiveTrueUp, Amended or Cancelled. Populated only on that report. Available values: Active, ActiveReversal, ActiveTrueUp, Amended, Cancelled. | [optional] 
+**CustodianAccount** | [**CustodianAccount**](CustodianAccount.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -49,6 +51,9 @@ OutputTransaction? transaction = new OutputTransaction();
 
 TransactionSettlementInstruction? settlementInstruction = new TransactionSettlementInstruction();
 
+string activityStatus = "example activityStatus";
+CustodianAccount? custodianAccount = new CustodianAccount();
+
 
 SettlementActivity settlementActivityInstance = new SettlementActivity(
     activityId: activityId,
@@ -70,7 +75,9 @@ SettlementActivity settlementActivityInstance = new SettlementActivity(
     direction: direction,
     daysOverdue: daysOverdue,
     transaction: transaction,
-    settlementInstruction: settlementInstruction);
+    settlementInstruction: settlementInstruction,
+    activityStatus: activityStatus,
+    custodianAccount: custodianAccount);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

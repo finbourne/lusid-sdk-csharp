@@ -56,7 +56,9 @@ namespace Lusid.Sdk.Model
         /// <param name="daysOverdue">The number of days the activity is overdue, calculated as the activity date minus the contractual settlement date. Zero for settled activity..</param>
         /// <param name="transaction">transaction.</param>
         /// <param name="settlementInstruction">settlementInstruction.</param>
-        public SettlementActivity(string activityId = default(string), ResourceId portfolioId = default(ResourceId), string activityType = default(string), string activityBasis = default(string), DateTimeOffset activityDate = default(DateTimeOffset), string settlementCategory = default(string), string transactionId = default(string), string settlementInstructionId = default(string), List<long> holdingIds = default(List<long>), string lusidInstrumentId = default(string), string instrumentScope = default(string), DateTimeOffset contractualSettlementDate = default(DateTimeOffset), ResourceId custodianAccountId = default(ResourceId), string custodianAccountNumber = default(string), string custodianAccountName = default(string), decimal units = default(decimal), string direction = default(string), decimal? daysOverdue = default(decimal?), OutputTransaction transaction = default(OutputTransaction), TransactionSettlementInstruction settlementInstruction = default(TransactionSettlementInstruction))
+        /// <param name="activityStatus">The status of the settlement on a fund&#39;s valuation point report, which follows the settlement and not the transaction: Active, ActiveReversal, ActiveTrueUp, Amended or Cancelled. Populated only on that report. Available values: Active, ActiveReversal, ActiveTrueUp, Amended, Cancelled..</param>
+        /// <param name="custodianAccount">custodianAccount.</param>
+        public SettlementActivity(string activityId = default(string), ResourceId portfolioId = default(ResourceId), string activityType = default(string), string activityBasis = default(string), DateTimeOffset activityDate = default(DateTimeOffset), string settlementCategory = default(string), string transactionId = default(string), string settlementInstructionId = default(string), List<long> holdingIds = default(List<long>), string lusidInstrumentId = default(string), string instrumentScope = default(string), DateTimeOffset contractualSettlementDate = default(DateTimeOffset), ResourceId custodianAccountId = default(ResourceId), string custodianAccountNumber = default(string), string custodianAccountName = default(string), decimal units = default(decimal), string direction = default(string), decimal? daysOverdue = default(decimal?), OutputTransaction transaction = default(OutputTransaction), TransactionSettlementInstruction settlementInstruction = default(TransactionSettlementInstruction), string activityStatus = default(string), CustodianAccount custodianAccount = default(CustodianAccount))
         {
             // to ensure "activityId" is required (not null)
             if (activityId == null)
@@ -118,6 +120,8 @@ namespace Lusid.Sdk.Model
             this.DaysOverdue = daysOverdue;
             this.Transaction = transaction;
             this.SettlementInstruction = settlementInstruction;
+            this.ActivityStatus = activityStatus;
+            this.CustodianAccount = custodianAccount;
         }
 
         /// <summary>
@@ -257,6 +261,19 @@ namespace Lusid.Sdk.Model
         public TransactionSettlementInstruction SettlementInstruction { get; set; }
 
         /// <summary>
+        /// The status of the settlement on a fund&#39;s valuation point report, which follows the settlement and not the transaction: Active, ActiveReversal, ActiveTrueUp, Amended or Cancelled. Populated only on that report. Available values: Active, ActiveReversal, ActiveTrueUp, Amended, Cancelled.
+        /// </summary>
+        /// <value>The status of the settlement on a fund&#39;s valuation point report, which follows the settlement and not the transaction: Active, ActiveReversal, ActiveTrueUp, Amended or Cancelled. Populated only on that report. Available values: Active, ActiveReversal, ActiveTrueUp, Amended, Cancelled.</value>
+        [DataMember(Name = "activityStatus", EmitDefaultValue = true)]
+        public string ActivityStatus { get; set; }
+
+        /// <summary>
+        /// Gets or Sets CustodianAccount
+        /// </summary>
+        [DataMember(Name = "custodianAccount", EmitDefaultValue = false)]
+        public CustodianAccount CustodianAccount { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -284,6 +301,8 @@ namespace Lusid.Sdk.Model
             sb.Append("  DaysOverdue: ").Append(DaysOverdue).Append("\n");
             sb.Append("  Transaction: ").Append(Transaction).Append("\n");
             sb.Append("  SettlementInstruction: ").Append(SettlementInstruction).Append("\n");
+            sb.Append("  ActivityStatus: ").Append(ActivityStatus).Append("\n");
+            sb.Append("  CustodianAccount: ").Append(CustodianAccount).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -418,6 +437,16 @@ namespace Lusid.Sdk.Model
                     this.SettlementInstruction == input.SettlementInstruction ||
                     (this.SettlementInstruction != null &&
                     this.SettlementInstruction.Equals(input.SettlementInstruction))
+                ) && 
+                (
+                    this.ActivityStatus == input.ActivityStatus ||
+                    (this.ActivityStatus != null &&
+                    this.ActivityStatus.Equals(input.ActivityStatus))
+                ) && 
+                (
+                    this.CustodianAccount == input.CustodianAccount ||
+                    (this.CustodianAccount != null &&
+                    this.CustodianAccount.Equals(input.CustodianAccount))
                 );
         }
 
@@ -506,6 +535,14 @@ namespace Lusid.Sdk.Model
                 if (this.SettlementInstruction != null)
                 {
                     hashCode = (hashCode * 59) + this.SettlementInstruction.GetHashCode();
+                }
+                if (this.ActivityStatus != null)
+                {
+                    hashCode = (hashCode * 59) + this.ActivityStatus.GetHashCode();
+                }
+                if (this.CustodianAccount != null)
+                {
+                    hashCode = (hashCode * 59) + this.CustodianAccount.GetHashCode();
                 }
                 return hashCode;
             }
