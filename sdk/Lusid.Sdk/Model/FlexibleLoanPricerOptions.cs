@@ -43,14 +43,16 @@ namespace Lusid.Sdk.Model
         /// <param name="excludeIncomeFromPV">Read by a TotalReturnSwap whose asset leg has a ResetSchedule and whose underlying pays interest or coupons. If set to true the swap&#39;s PV leaves out the underlying&#39;s interest and coupon payments and adds the interest accrued on them to the valuation date instead, so CleanPV is the price return and PV is CleanPV + Accrued..</param>
         /// <param name="fundingLegAccruedOnly">Read by a TotalReturnSwap. If set to true the funding leg&#39;s PV is the interest it has accrued to the valuation date, in place of the coupons it has still to earn, so the swap carries no funding interest not yet earned: PV is the asset leg&#39;s PV plus the funding accrued, and CleanPV is PV less Accrued. A coupon already earned but not yet paid and a notional exchange keep the value they have with the option off. Under a funding notional reset the accrued is the re-struck one; an end-of-day valuation on a reset day whose reset is not yet stored re-strikes on the spot in its place, so the figure moves once that reset is stored. Supported by the price-return pricer (asset leg with a ResetSchedule) and by BondLookupPricer and FlexibleLoanPricer; refused for a swap without a ResetSchedule under ConstantTimeValueOfMoney or Discounting..</param>
         /// <param name="applyUnderlyingPriceScaleFactor">Read by a TotalReturnSwap whose asset leg has a ResetSchedule and whose asset is a FlexibleLoan. If set to true every price the swap reads for the loan (the spot, the stored resets, the cash flows and the events) that has no scale factor of its own on the quote is divided by the loan&#39;s TradingConventions PriceScaleFactor, whatever the UseInstrumentScaleFactorAsDefault pricing option. The swap&#39;s InitialPrice is then in the scaled units..</param>
+        /// <param name="priceAssetWithItsOwnModel">Read by a TotalReturnSwap whose asset leg has a ResetSchedule and whose asset is a Bond, ComplexBond or InflationLinkedBond. If set to true the swap&#39;s spot is the asset&#39;s own clean price per 100 of face, exactly as a holding of the asset is valued under the same recipe: the asset is priced by BondLookupPricer under the recipe&#39;s model rule for it, from the quote that rule reads under the identifiers a holding of the asset is keyed by, with the quote&#39;s scale factor, the instrument&#39;s price scale factor where the recipe says so, and an InflationLinkedBond&#39;s index ratio at the valuation date. The swap&#39;s own quote of the asset is then not read. Where the recipe&#39;s rule for the asset has SpreadAnchoredRisk the spot is the anchored price, so Risk/Rates, Risk/Credit and Risk/Inflation carry the asset leg&#39;s risk, discounted to the reset payment, as well as the funding leg&#39;s. The PV method is unchanged: the spot is held flat to the reset. A recipe whose rule for the asset is not BondLookupPricer fails the valuation. Off by default..</param>
         /// <param name="modelOptionsType">Available values: Invalid, OpaqueModelOptions, EmptyModelOptions, IndexModelOptions, FxForwardModelOptions, FundingLegModelOptions, EquityModelOptions, CdsModelOptions, FlexibleLoanPricerOptions, HullWhiteModelOptions, BondLookupModelOptions, BondForwardModelOptions, SimpleModelOptions, StripBondModelOptions. (required) (default to ModelOptionsTypeEnum.FlexibleLoanPricerOptions).</param>
-        public FlexibleLoanPricerOptions(bool setCleanPVToZero = default(bool), bool? usePriceQuoteForCleanPV = default(bool?), bool? excludeIncomeFromPV = default(bool?), bool? fundingLegAccruedOnly = default(bool?), bool? applyUnderlyingPriceScaleFactor = default(bool?), ModelOptionsTypeEnum modelOptionsType = default(ModelOptionsTypeEnum)) : base(modelOptionsType)
+        public FlexibleLoanPricerOptions(bool setCleanPVToZero = default(bool), bool? usePriceQuoteForCleanPV = default(bool?), bool? excludeIncomeFromPV = default(bool?), bool? fundingLegAccruedOnly = default(bool?), bool? applyUnderlyingPriceScaleFactor = default(bool?), bool? priceAssetWithItsOwnModel = default(bool?), ModelOptionsTypeEnum modelOptionsType = default(ModelOptionsTypeEnum)) : base(modelOptionsType)
         {
             this.SetCleanPVToZero = setCleanPVToZero;
             this.UsePriceQuoteForCleanPV = usePriceQuoteForCleanPV;
             this.ExcludeIncomeFromPV = excludeIncomeFromPV;
             this.FundingLegAccruedOnly = fundingLegAccruedOnly;
             this.ApplyUnderlyingPriceScaleFactor = applyUnderlyingPriceScaleFactor;
+            this.PriceAssetWithItsOwnModel = priceAssetWithItsOwnModel;
         }
 
         /// <summary>
@@ -89,6 +91,13 @@ namespace Lusid.Sdk.Model
         public bool? ApplyUnderlyingPriceScaleFactor { get; set; }
 
         /// <summary>
+        /// Read by a TotalReturnSwap whose asset leg has a ResetSchedule and whose asset is a Bond, ComplexBond or InflationLinkedBond. If set to true the swap&#39;s spot is the asset&#39;s own clean price per 100 of face, exactly as a holding of the asset is valued under the same recipe: the asset is priced by BondLookupPricer under the recipe&#39;s model rule for it, from the quote that rule reads under the identifiers a holding of the asset is keyed by, with the quote&#39;s scale factor, the instrument&#39;s price scale factor where the recipe says so, and an InflationLinkedBond&#39;s index ratio at the valuation date. The swap&#39;s own quote of the asset is then not read. Where the recipe&#39;s rule for the asset has SpreadAnchoredRisk the spot is the anchored price, so Risk/Rates, Risk/Credit and Risk/Inflation carry the asset leg&#39;s risk, discounted to the reset payment, as well as the funding leg&#39;s. The PV method is unchanged: the spot is held flat to the reset. A recipe whose rule for the asset is not BondLookupPricer fails the valuation. Off by default.
+        /// </summary>
+        /// <value>Read by a TotalReturnSwap whose asset leg has a ResetSchedule and whose asset is a Bond, ComplexBond or InflationLinkedBond. If set to true the swap&#39;s spot is the asset&#39;s own clean price per 100 of face, exactly as a holding of the asset is valued under the same recipe: the asset is priced by BondLookupPricer under the recipe&#39;s model rule for it, from the quote that rule reads under the identifiers a holding of the asset is keyed by, with the quote&#39;s scale factor, the instrument&#39;s price scale factor where the recipe says so, and an InflationLinkedBond&#39;s index ratio at the valuation date. The swap&#39;s own quote of the asset is then not read. Where the recipe&#39;s rule for the asset has SpreadAnchoredRisk the spot is the anchored price, so Risk/Rates, Risk/Credit and Risk/Inflation carry the asset leg&#39;s risk, discounted to the reset payment, as well as the funding leg&#39;s. The PV method is unchanged: the spot is held flat to the reset. A recipe whose rule for the asset is not BondLookupPricer fails the valuation. Off by default.</value>
+        [DataMember(Name = "priceAssetWithItsOwnModel", EmitDefaultValue = true)]
+        public bool? PriceAssetWithItsOwnModel { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -102,6 +111,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  ExcludeIncomeFromPV: ").Append(ExcludeIncomeFromPV).Append("\n");
             sb.Append("  FundingLegAccruedOnly: ").Append(FundingLegAccruedOnly).Append("\n");
             sb.Append("  ApplyUnderlyingPriceScaleFactor: ").Append(ApplyUnderlyingPriceScaleFactor).Append("\n");
+            sb.Append("  PriceAssetWithItsOwnModel: ").Append(PriceAssetWithItsOwnModel).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -160,6 +170,11 @@ namespace Lusid.Sdk.Model
                     this.ApplyUnderlyingPriceScaleFactor == input.ApplyUnderlyingPriceScaleFactor ||
                     (this.ApplyUnderlyingPriceScaleFactor != null &&
                     this.ApplyUnderlyingPriceScaleFactor.Equals(input.ApplyUnderlyingPriceScaleFactor))
+                ) && base.Equals(input) && 
+                (
+                    this.PriceAssetWithItsOwnModel == input.PriceAssetWithItsOwnModel ||
+                    (this.PriceAssetWithItsOwnModel != null &&
+                    this.PriceAssetWithItsOwnModel.Equals(input.PriceAssetWithItsOwnModel))
                 );
         }
 
@@ -188,6 +203,10 @@ namespace Lusid.Sdk.Model
                 if (this.ApplyUnderlyingPriceScaleFactor != null)
                 {
                     hashCode = (hashCode * 59) + this.ApplyUnderlyingPriceScaleFactor.GetHashCode();
+                }
+                if (this.PriceAssetWithItsOwnModel != null)
+                {
+                    hashCode = (hashCode * 59) + this.PriceAssetWithItsOwnModel.GetHashCode();
                 }
                 return hashCode;
             }
