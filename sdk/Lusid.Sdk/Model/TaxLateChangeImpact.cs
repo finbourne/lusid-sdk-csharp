@@ -42,7 +42,7 @@ namespace Lusid.Sdk.Model
         /// <param name="asAt">The asAt the tax records as they stand were read at. (required).</param>
         /// <param name="hasLateChanges">Whether any item of the tax records changed, or any transaction or instrument event that can reach them was written, since the return went Final. (required).</param>
         /// <param name="impactDigest">Identifies the late changes found: two reads that find the same changed items and the same late transactions give the same digest, whatever asAt each was made at. Absent when the return is not Final..</param>
-        /// <param name="acknowledged">Whether the late changes this digest identifies have been acknowledged. Acknowledgements are not recorded yet, so this is always false. (required).</param>
+        /// <param name="acknowledged">Whether the late changes this digest identifies have been acknowledged: true when the latest acknowledgement recorded by asAt is of this digest. It goes back to false when the period&#39;s records change again. (required).</param>
         /// <param name="figures">The headline figures of the return as it was finalised and as it stands. Empty when the return is not Final. (required).</param>
         /// <param name="changedItemCounts">The number of changed items at each level of the tax records. Empty when the return is not Final. (required).</param>
         /// <param name="provisionsCompared">Whether the provisions are among the items compared. False where the provisions of more than 12 valuation points would have to be computed again, in which case the other levels are still compared. (required).</param>
@@ -50,7 +50,7 @@ namespace Lusid.Sdk.Model
         /// <param name="lateTransactionCount">The number of late transactions, however many are listed. (required).</param>
         /// <param name="instrumentEvents">The instrument events on instruments the Fund holds or has traded that were created, amended or cancelled since the return went Final. (required).</param>
         /// <param name="corrections">corrections (required).</param>
-        /// <param name="acknowledgements">The acknowledgements recorded against the return&#39;s late changes. Acknowledgements are not recorded yet, so this is always empty. (required).</param>
+        /// <param name="acknowledgements">The acknowledgements recorded against the return&#39;s late changes by asAt, oldest first. Each is of the late changes as they stood when it was made, which its impactDigest identifies. (required).</param>
         public TaxLateChangeImpact(TaxAccountingPeriod taxPeriod = default(TaxAccountingPeriod), string returnStatus = default(string), DateTimeOffset? finalAsAt = default(DateTimeOffset?), DateTimeOffset asAt = default(DateTimeOffset), bool hasLateChanges = default(bool), string impactDigest = default(string), bool acknowledged = default(bool), List<TaxLateChangeFigure> figures = default(List<TaxLateChangeFigure>), List<TaxLateChangeItemCount> changedItemCounts = default(List<TaxLateChangeItemCount>), bool provisionsCompared = default(bool), List<TaxLateTransaction> lateTransactions = default(List<TaxLateTransaction>), int lateTransactionCount = default(int), List<TaxChangeCause> instrumentEvents = default(List<TaxChangeCause>), TaxLateChangeCorrections corrections = default(TaxLateChangeCorrections), List<TaxLateChangeAcknowledgement> acknowledgements = default(List<TaxLateChangeAcknowledgement>))
         {
             // to ensure "taxPeriod" is required (not null)
@@ -152,9 +152,9 @@ namespace Lusid.Sdk.Model
         public string ImpactDigest { get; set; }
 
         /// <summary>
-        /// Whether the late changes this digest identifies have been acknowledged. Acknowledgements are not recorded yet, so this is always false.
+        /// Whether the late changes this digest identifies have been acknowledged: true when the latest acknowledgement recorded by asAt is of this digest. It goes back to false when the period&#39;s records change again.
         /// </summary>
-        /// <value>Whether the late changes this digest identifies have been acknowledged. Acknowledgements are not recorded yet, so this is always false.</value>
+        /// <value>Whether the late changes this digest identifies have been acknowledged: true when the latest acknowledgement recorded by asAt is of this digest. It goes back to false when the period&#39;s records change again.</value>
         [DataMember(Name = "acknowledged", IsRequired = true, EmitDefaultValue = true)]
         public bool Acknowledged { get; set; }
 
@@ -207,9 +207,9 @@ namespace Lusid.Sdk.Model
         public TaxLateChangeCorrections Corrections { get; set; }
 
         /// <summary>
-        /// The acknowledgements recorded against the return&#39;s late changes. Acknowledgements are not recorded yet, so this is always empty.
+        /// The acknowledgements recorded against the return&#39;s late changes by asAt, oldest first. Each is of the late changes as they stood when it was made, which its impactDigest identifies.
         /// </summary>
-        /// <value>The acknowledgements recorded against the return&#39;s late changes. Acknowledgements are not recorded yet, so this is always empty.</value>
+        /// <value>The acknowledgements recorded against the return&#39;s late changes by asAt, oldest first. Each is of the late changes as they stood when it was made, which its impactDigest identifies.</value>
         [DataMember(Name = "acknowledgements", IsRequired = true, EmitDefaultValue = true)]
         public List<TaxLateChangeAcknowledgement> Acknowledgements { get; set; }
 

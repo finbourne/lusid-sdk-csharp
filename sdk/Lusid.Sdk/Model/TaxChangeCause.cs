@@ -36,9 +36,9 @@ namespace Lusid.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="TaxChangeCause" /> class.
         /// </summary>
-        /// <param name="type">The kind of change. Available values: TransactionAdded, TransactionAmended, TransactionCancelled, InstrumentEvent, Price, Classification, Override, ConfigurationVersion. Price and ConfigurationVersion are never produced, and further values may be added. (required).</param>
-        /// <param name="id">The identifier of the change: the transaction id for a transaction cause, the instrument event id for an InstrumentEvent, and instrument:property for a Classification or an Override. (required).</param>
-        /// <param name="description">A description of the change. (required).</param>
+        /// <param name="type">The kind of change. Available values: TransactionAdded, TransactionAmended, TransactionCancelled, InstrumentEvent, Price, Classification, Override, ConfigurationVersion, Acknowledgement. Price and ConfigurationVersion are never produced, and further values may be added. (required).</param>
+        /// <param name="id">The identifier of the change: the transaction id for a transaction cause, the instrument event id for an InstrumentEvent, instrument:property for a Classification or an Override, and the row&#39;s itemId for an Acknowledgement. (required).</param>
+        /// <param name="description">A description of the change. The reason given, for an Acknowledgement. (required).</param>
         /// <param name="portfolio">portfolio.</param>
         /// <param name="userId">The user who made the change. Absent where the records do not carry it..</param>
         /// <param name="asAt">The asAt the change was made at. Absent where the records do not carry it..</param>
@@ -68,23 +68,23 @@ namespace Lusid.Sdk.Model
         }
 
         /// <summary>
-        /// The kind of change. Available values: TransactionAdded, TransactionAmended, TransactionCancelled, InstrumentEvent, Price, Classification, Override, ConfigurationVersion. Price and ConfigurationVersion are never produced, and further values may be added.
+        /// The kind of change. Available values: TransactionAdded, TransactionAmended, TransactionCancelled, InstrumentEvent, Price, Classification, Override, ConfigurationVersion, Acknowledgement. Price and ConfigurationVersion are never produced, and further values may be added.
         /// </summary>
-        /// <value>The kind of change. Available values: TransactionAdded, TransactionAmended, TransactionCancelled, InstrumentEvent, Price, Classification, Override, ConfigurationVersion. Price and ConfigurationVersion are never produced, and further values may be added.</value>
+        /// <value>The kind of change. Available values: TransactionAdded, TransactionAmended, TransactionCancelled, InstrumentEvent, Price, Classification, Override, ConfigurationVersion, Acknowledgement. Price and ConfigurationVersion are never produced, and further values may be added.</value>
         [DataMember(Name = "type", IsRequired = true, EmitDefaultValue = true)]
         public string Type { get; set; }
 
         /// <summary>
-        /// The identifier of the change: the transaction id for a transaction cause, the instrument event id for an InstrumentEvent, and instrument:property for a Classification or an Override.
+        /// The identifier of the change: the transaction id for a transaction cause, the instrument event id for an InstrumentEvent, instrument:property for a Classification or an Override, and the row&#39;s itemId for an Acknowledgement.
         /// </summary>
-        /// <value>The identifier of the change: the transaction id for a transaction cause, the instrument event id for an InstrumentEvent, and instrument:property for a Classification or an Override.</value>
+        /// <value>The identifier of the change: the transaction id for a transaction cause, the instrument event id for an InstrumentEvent, instrument:property for a Classification or an Override, and the row&#39;s itemId for an Acknowledgement.</value>
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
         public string Id { get; set; }
 
         /// <summary>
-        /// A description of the change.
+        /// A description of the change. The reason given, for an Acknowledgement.
         /// </summary>
-        /// <value>A description of the change.</value>
+        /// <value>A description of the change. The reason given, for an Acknowledgement.</value>
         [DataMember(Name = "description", IsRequired = true, EmitDefaultValue = true)]
         public string Description { get; set; }
 

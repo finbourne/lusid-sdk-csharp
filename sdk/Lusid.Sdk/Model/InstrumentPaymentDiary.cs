@@ -37,8 +37,9 @@ namespace Lusid.Sdk.Model
         /// <param name="varVersion">varVersion.</param>
         /// <param name="legs">Aggregated sets of Cashflows..</param>
         /// <param name="href">The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime..</param>
+        /// <param name="warnings">warnings.</param>
         /// <param name="links">links.</param>
-        public InstrumentPaymentDiary(string instrumentIdType = default(string), string instrumentId = default(string), string instrumentScope = default(string), ModelVersion varVersion = default(ModelVersion), List<InstrumentPaymentDiaryLeg> legs = default(List<InstrumentPaymentDiaryLeg>), string href = default(string), List<Link> links = default(List<Link>))
+        public InstrumentPaymentDiary(string instrumentIdType = default(string), string instrumentId = default(string), string instrumentScope = default(string), ModelVersion varVersion = default(ModelVersion), List<InstrumentPaymentDiaryLeg> legs = default(List<InstrumentPaymentDiaryLeg>), string href = default(string), List<Warning> warnings = default(List<Warning>), List<Link> links = default(List<Link>))
         {
             this.InstrumentIdType = instrumentIdType;
             this.InstrumentId = instrumentId;
@@ -46,6 +47,7 @@ namespace Lusid.Sdk.Model
             this.VarVersion = varVersion;
             this.Legs = legs;
             this.Href = href;
+            this.Warnings = warnings;
             this.Links = links;
         }
 
@@ -91,6 +93,12 @@ namespace Lusid.Sdk.Model
         public string Href { get; set; }
 
         /// <summary>
+        /// Gets or Sets Warnings
+        /// </summary>
+        [DataMember(Name = "warnings", EmitDefaultValue = true)]
+        public List<Warning> Warnings { get; set; }
+
+        /// <summary>
         /// Gets or Sets Links
         /// </summary>
         [DataMember(Name = "links", EmitDefaultValue = true)]
@@ -110,6 +118,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
             sb.Append("  Legs: ").Append(Legs).Append("\n");
             sb.Append("  Href: ").Append(Href).Append("\n");
+            sb.Append("  Warnings: ").Append(Warnings).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -178,6 +187,12 @@ namespace Lusid.Sdk.Model
                     this.Href.Equals(input.Href))
                 ) && 
                 (
+                    this.Warnings == input.Warnings ||
+                    this.Warnings != null &&
+                    input.Warnings != null &&
+                    this.Warnings.SequenceEqual(input.Warnings)
+                ) && 
+                (
                     this.Links == input.Links ||
                     this.Links != null &&
                     input.Links != null &&
@@ -217,6 +232,10 @@ namespace Lusid.Sdk.Model
                 if (this.Href != null)
                 {
                     hashCode = (hashCode * 59) + this.Href.GetHashCode();
+                }
+                if (this.Warnings != null)
+                {
+                    hashCode = (hashCode * 59) + this.Warnings.GetHashCode();
                 }
                 if (this.Links != null)
                 {

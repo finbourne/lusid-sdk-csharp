@@ -14,8 +14,8 @@ Name | Type | Description | Notes
 **CashFlowType** | **string** | The type of cashflow. | [optional] 
 **IsCashFlowDetermined** | **bool** | Is the cashflow determined as of the effective date time. | [optional] 
 **IsCashFlowHistoric** | **bool** | Has the cashflow been paid, i.e. has it become a historic cashflow, as of the date and time pointed to be effectiveAt. | [optional] 
-**DiscountFactor** | **decimal** | Weighting factor to discount cashflow to the present value. | [optional] 
-**DiscountedExpectedCashFlowAmount** | **decimal** | The expected cashflow amount taking into account the discount factor. | [optional] 
+**DiscountFactor** | **decimal?** | Weighting factor to discount cashflow to the present value. | [optional] 
+**DiscountedExpectedCashFlowAmount** | **decimal?** | The expected cashflow amount taking into account the discount factor. | [optional] 
 **DayCountFraction** | **decimal?** | The day count fraction, if appropriate. | [optional] 
 **ForwardRate** | **decimal?** | Forward rate for cash flow if appropriate. (as in for a rates fixed or floating leg) | [optional] 
 **ResetRate** | **decimal?** | The value of the reset, if any. | [optional] 
@@ -29,7 +29,7 @@ string currency = "example currency";
 string payOrReceive = "example payOrReceive";
 string cashFlowType = "example cashFlowType";
 bool isCashFlowDetermined = //"True";
-bool isCashFlowHistoric = //"True";decimal? discountFactor = "example discountFactor";decimal? discountedExpectedCashFlowAmount = "example discountedExpectedCashFlowAmount";
+bool isCashFlowHistoric = //"True";
 
 InstrumentPaymentDiaryRow instrumentPaymentDiaryRowInstance = new InstrumentPaymentDiaryRow(
     quantity: quantity,

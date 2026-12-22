@@ -46,7 +46,7 @@ namespace Lusid.Sdk.Model
         /// <param name="forwardRate">Forward rate for cash flow if appropriate. (as in for a rates fixed or floating leg).</param>
         /// <param name="resetRate">The value of the reset, if any..</param>
         /// <param name="spread">The spread that exists on the payoff..</param>
-        public InstrumentPaymentDiaryRow(decimal quantity = default(decimal), string currency = default(string), DateTimeOffset paymentDate = default(DateTimeOffset), string payOrReceive = default(string), DateTimeOffset accrualStart = default(DateTimeOffset), DateTimeOffset accrualEnd = default(DateTimeOffset), string cashFlowType = default(string), bool isCashFlowDetermined = default(bool), bool isCashFlowHistoric = default(bool), decimal discountFactor = default(decimal), decimal discountedExpectedCashFlowAmount = default(decimal), decimal? dayCountFraction = default(decimal?), decimal? forwardRate = default(decimal?), decimal? resetRate = default(decimal?), decimal? spread = default(decimal?))
+        public InstrumentPaymentDiaryRow(decimal quantity = default(decimal), string currency = default(string), DateTimeOffset paymentDate = default(DateTimeOffset), string payOrReceive = default(string), DateTimeOffset accrualStart = default(DateTimeOffset), DateTimeOffset accrualEnd = default(DateTimeOffset), string cashFlowType = default(string), bool isCashFlowDetermined = default(bool), bool isCashFlowHistoric = default(bool), decimal? discountFactor = default(decimal?), decimal? discountedExpectedCashFlowAmount = default(decimal?), decimal? dayCountFraction = default(decimal?), decimal? forwardRate = default(decimal?), decimal? resetRate = default(decimal?), decimal? spread = default(decimal?))
         {
             this.Quantity = quantity;
             this.Currency = currency;
@@ -133,14 +133,14 @@ namespace Lusid.Sdk.Model
         /// </summary>
         /// <value>Weighting factor to discount cashflow to the present value.</value>
         [DataMember(Name = "discountFactor", EmitDefaultValue = true)]
-        public decimal DiscountFactor { get; set; }
+        public decimal? DiscountFactor { get; set; }
 
         /// <summary>
         /// The expected cashflow amount taking into account the discount factor.
         /// </summary>
         /// <value>The expected cashflow amount taking into account the discount factor.</value>
         [DataMember(Name = "discountedExpectedCashFlowAmount", EmitDefaultValue = true)]
-        public decimal DiscountedExpectedCashFlowAmount { get; set; }
+        public decimal? DiscountedExpectedCashFlowAmount { get; set; }
 
         /// <summary>
         /// The day count fraction, if appropriate.
@@ -272,11 +272,13 @@ namespace Lusid.Sdk.Model
                 ) && 
                 (
                     this.DiscountFactor == input.DiscountFactor ||
-                    this.DiscountFactor.Equals(input.DiscountFactor)
+                    (this.DiscountFactor != null &&
+                    this.DiscountFactor.Equals(input.DiscountFactor))
                 ) && 
                 (
                     this.DiscountedExpectedCashFlowAmount == input.DiscountedExpectedCashFlowAmount ||
-                    this.DiscountedExpectedCashFlowAmount.Equals(input.DiscountedExpectedCashFlowAmount)
+                    (this.DiscountedExpectedCashFlowAmount != null &&
+                    this.DiscountedExpectedCashFlowAmount.Equals(input.DiscountedExpectedCashFlowAmount))
                 ) && 
                 (
                     this.DayCountFraction == input.DayCountFraction ||
@@ -336,8 +338,14 @@ namespace Lusid.Sdk.Model
                 }
                 hashCode = (hashCode * 59) + this.IsCashFlowDetermined.GetHashCode();
                 hashCode = (hashCode * 59) + this.IsCashFlowHistoric.GetHashCode();
-                hashCode = (hashCode * 59) + this.DiscountFactor.GetHashCode();
-                hashCode = (hashCode * 59) + this.DiscountedExpectedCashFlowAmount.GetHashCode();
+                if (this.DiscountFactor != null)
+                {
+                    hashCode = (hashCode * 59) + this.DiscountFactor.GetHashCode();
+                }
+                if (this.DiscountedExpectedCashFlowAmount != null)
+                {
+                    hashCode = (hashCode * 59) + this.DiscountedExpectedCashFlowAmount.GetHashCode();
+                }
                 if (this.DayCountFraction != null)
                 {
                     hashCode = (hashCode * 59) + this.DayCountFraction.GetHashCode();
