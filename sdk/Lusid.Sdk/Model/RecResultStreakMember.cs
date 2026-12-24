@@ -37,7 +37,7 @@ namespace Lusid.Sdk.Model
         /// Initializes a new instance of the <see cref="RecResultStreakMember" /> class.
         /// </summary>
         /// <param name="result">result (required).</param>
-        /// <param name="streakTypes">Which streaks the member shares with the requested result: always Core; Difference when every link between them has unchanged aggregate rule differences; Open when it, the requested result and every member between them have an open exception. The requested result is always Difference. Available values: Core, Difference, Open. (required).</param>
+        /// <param name="streakTypes">Which streaks the member shares with the requested result: always Core; Difference when, on every link between them, the difference of each aggregate rule is unchanged and each non-numeric rule with a difference above zero has the same two values; Open when it, the requested result and every member between them have an open exception. The requested result is always Difference. Available values: Core, Difference, Open. (required).</param>
         /// <param name="relation">Where the member sits relative to the requested result: Predecessor in an earlier instance, Requested for the result itself, Successor in a later instance. Available values: Predecessor, Requested, Successor. (required).</param>
         public RecResultStreakMember(RecResult result = default(RecResult), List<string> streakTypes = default(List<string>), string relation = default(string))
         {
@@ -68,9 +68,9 @@ namespace Lusid.Sdk.Model
         public RecResult Result { get; set; }
 
         /// <summary>
-        /// Which streaks the member shares with the requested result: always Core; Difference when every link between them has unchanged aggregate rule differences; Open when it, the requested result and every member between them have an open exception. The requested result is always Difference. Available values: Core, Difference, Open.
+        /// Which streaks the member shares with the requested result: always Core; Difference when, on every link between them, the difference of each aggregate rule is unchanged and each non-numeric rule with a difference above zero has the same two values; Open when it, the requested result and every member between them have an open exception. The requested result is always Difference. Available values: Core, Difference, Open.
         /// </summary>
-        /// <value>Which streaks the member shares with the requested result: always Core; Difference when every link between them has unchanged aggregate rule differences; Open when it, the requested result and every member between them have an open exception. The requested result is always Difference. Available values: Core, Difference, Open.</value>
+        /// <value>Which streaks the member shares with the requested result: always Core; Difference when, on every link between them, the difference of each aggregate rule is unchanged and each non-numeric rule with a difference above zero has the same two values; Open when it, the requested result and every member between them have an open exception. The requested result is always Difference. Available values: Core, Difference, Open.</value>
         [DataMember(Name = "streakTypes", IsRequired = true, EmitDefaultValue = true)]
         public List<string> StreakTypes { get; set; }
 

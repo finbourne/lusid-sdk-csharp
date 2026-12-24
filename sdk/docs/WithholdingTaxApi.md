@@ -20,6 +20,7 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 | [**ListWithholdingTaxConfigurations**](WithholdingTaxApi.md#listwithholdingtaxconfigurations) | **GET** /api/withholdingtax/configurations | [EARLY ACCESS] ListWithholdingTaxConfigurations: List Withholding Tax Configurations. |
 | [**ListWithholdingTaxDatasetDefinitions**](WithholdingTaxApi.md#listwithholdingtaxdatasetdefinitions) | **GET** /api/withholdingtax/datasetdefinitions | [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions. |
 | [**PatchWithholdingTaxDatasetDefinition**](WithholdingTaxApi.md#patchwithholdingtaxdatasetdefinition) | **PATCH** /api/withholdingtax/datasetdefinitions/{scope}/{code} | [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition. |
+| [**QueryWithholdingTaxClaimCorrections**](WithholdingTaxApi.md#querywithholdingtaxclaimcorrections) | **POST** /api/withholdingtax/claims/corrections/$query | [EARLY ACCESS] QueryWithholdingTaxClaimCorrections: Query the corrections of the instructions of a Withholding Tax reclaim claim. |
 | [**QueryWithholdingTaxClaims**](WithholdingTaxApi.md#querywithholdingtaxclaims) | **POST** /api/withholdingtax/claims/$query | [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios. |
 | [**ResolveWithholdingTax**](WithholdingTaxApi.md#resolvewithholdingtax) | **POST** /api/withholdingtax/$resolve | [EARLY ACCESS] ResolveWithholdingTax: Resolve the Withholding Tax rate that booking would apply. |
 | [**UpsertWithholdingTaxConfiguration**](WithholdingTaxApi.md#upsertwithholdingtaxconfiguration) | **POST** /api/withholdingtax/configurations/{scope}/{code} | [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration. |
@@ -1899,6 +1900,121 @@ catch (ApiException e)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The amended Withholding Tax dataset. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
+<a id="querywithholdingtaxclaimcorrections"></a>
+# **QueryWithholdingTaxClaimCorrections**
+> ResourceListOfWithholdingTaxClaimCorrections QueryWithholdingTaxClaimCorrections (QueryWithholdingTaxClaimCorrectionsRequest queryWithholdingTaxClaimCorrectionsRequest, DateTimeOffset? asAt = null)
+
+[EARLY ACCESS] QueryWithholdingTaxClaimCorrections: Query the corrections of the instructions of a Withholding Tax reclaim claim.
+
+Lists what later writes changed on the receipts, write-offs and confirmations of held cash of one claim: a  change of the amount, of the actual settlement datetime or of the kind, a cancellation, a reactivation, a deletion  and a rebooking, each with the asAt datetime at which it was entered. A change to anything else, such as a reason  code, is not a correction. The instructions are those that the claims query lists for the claim at the  effective datetime, and the deleted instructions that it would list. A correction that was entered after the  asAt datetime of the request is not listed. With includeYearEnd, a booking that is late for the last year-end  of the portfolio's fund is listed too, and each correction says if it is since that year-end.                The claims of one instrument event that differ in custodian account, currency, pay date or direction have the  same id, so the response has one item for each claim with the id. It is empty when the portfolio has no claim  with the id. The request is refused when the claims query refuses the caller for the portfolio.
+
+### Example
+```csharp
+using System.Collections.Generic;
+using Lusid.Sdk.Api;
+using Lusid.Sdk.Client;
+using Lusid.Sdk.Extensions;
+using Lusid.Sdk.Model;
+using Newtonsoft.Json;
+
+namespace Examples
+{
+    public static class Program
+    {
+        public static void Main()
+        {
+            var secretsFilename = "secrets.json";
+            var path = Path.Combine(Directory.GetCurrentDirectory(), secretsFilename);
+            // Replace with the relevant values
+            File.WriteAllText(
+                path, 
+                @"{
+                    ""api"": {
+                        ""tokenUrl"": ""<your-token-url>"",
+                        ""lusidUrl"": ""https://<your-domain>.lusid.com/api"",
+                        ""username"": ""<your-username>"",
+                        ""password"": ""<your-password>"",
+                        ""clientId"": ""<your-client-id>"",
+                        ""clientSecret"": ""<your-client-secret>""
+                    }
+                }");
+
+            // uncomment the below to use configuration overrides
+            // var opts = new ConfigurationOptions();
+            // opts.TimeoutMs = 30_000;
+
+            // uncomment the below to use an api factory with overrides
+            // var apiInstance = ApiFactoryBuilder.Build(secretsFilename, opts: opts).Api<WithholdingTaxApi>();
+
+            var apiInstance = ApiFactoryBuilder.Build(secretsFilename).Api<WithholdingTaxApi>();
+            var queryWithholdingTaxClaimCorrectionsRequest = new QueryWithholdingTaxClaimCorrectionsRequest(); // QueryWithholdingTaxClaimCorrectionsRequest | The portfolio, the id of the claim, and the effective datetime at which to read the claim.
+            var asAt = DateTimeOffset.Parse("2013-10-20T19:20:30+01:00");  // DateTimeOffset? | The asAt datetime at which to read the claim and its corrections. Defaults to the latest version if not specified. (optional) 
+
+            try
+            {
+                // uncomment the below to set overrides at the request level
+                // ResourceListOfWithholdingTaxClaimCorrections result = apiInstance.QueryWithholdingTaxClaimCorrections(queryWithholdingTaxClaimCorrectionsRequest, asAt, opts: opts);
+
+                // [EARLY ACCESS] QueryWithholdingTaxClaimCorrections: Query the corrections of the instructions of a Withholding Tax reclaim claim.
+                ResourceListOfWithholdingTaxClaimCorrections result = apiInstance.QueryWithholdingTaxClaimCorrections(queryWithholdingTaxClaimCorrectionsRequest, asAt);
+                Console.WriteLine(JsonConvert.SerializeObject(result, Formatting.Indented));
+            }
+            catch (ApiException e)
+            {
+                Console.WriteLine("Exception when calling WithholdingTaxApi.QueryWithholdingTaxClaimCorrections: " + e.Message);
+                Console.WriteLine("Status Code: " + e.ErrorCode);
+                Console.WriteLine(e.StackTrace);
+            }
+        }
+    }
+}
+```
+#### Using the QueryWithholdingTaxClaimCorrectionsWithHttpInfo variant
+This returns an ApiResponse object which contains the response data, status code and headers.
+
+```csharp
+try
+{
+    // [EARLY ACCESS] QueryWithholdingTaxClaimCorrections: Query the corrections of the instructions of a Withholding Tax reclaim claim.
+    ApiResponse<ResourceListOfWithholdingTaxClaimCorrections> response = apiInstance.QueryWithholdingTaxClaimCorrectionsWithHttpInfo(queryWithholdingTaxClaimCorrectionsRequest, asAt);
+    Console.WriteLine("Status Code: " + response.StatusCode);
+    Console.WriteLine("Response Headers: " + JsonConvert.SerializeObject(response.Headers, Formatting.Indented));
+    Console.WriteLine("Response Body: " + JsonConvert.SerializeObject(response.Data, Formatting.Indented));
+}
+catch (ApiException e)
+{
+    Console.WriteLine("Exception when calling WithholdingTaxApi.QueryWithholdingTaxClaimCorrectionsWithHttpInfo: " + e.Message);
+    Console.WriteLine("Status Code: " + e.ErrorCode);
+    Console.WriteLine(e.StackTrace);
+}
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **queryWithholdingTaxClaimCorrectionsRequest** | [**QueryWithholdingTaxClaimCorrectionsRequest**](QueryWithholdingTaxClaimCorrectionsRequest.md) | The portfolio, the id of the claim, and the effective datetime at which to read the claim. |  |
+| **asAt** | **DateTimeOffset?** | The asAt datetime at which to read the claim and its corrections. Defaults to the latest version if not specified. | [optional]  |
+
+### Return type
+
+[**ResourceListOfWithholdingTaxClaimCorrections**](ResourceListOfWithholdingTaxClaimCorrections.md)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+ - **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The corrections of the instructions of the claims with the id. |  -  |
 | **400** | The details of the input related failure |  -  |
 | **0** | Error response |  -  |
 

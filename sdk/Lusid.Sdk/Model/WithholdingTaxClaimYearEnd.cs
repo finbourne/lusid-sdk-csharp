@@ -45,10 +45,12 @@ namespace Lusid.Sdk.Model
         /// <param name="outstanding">The amount that the claim still owed at the year-end, in the claim currency. Null when the year-end reported no dividend of the claim, or reported the dividends in another currency..</param>
         /// <param name="held">The cash that the claim held beyond its amount at the year-end, in the claim currency, with the sign of the claim amount. Null when the year-end reported no dividend of the claim, or reported the dividends in another currency..</param>
         /// <param name="windfall">The held cash of the claim that confirmations had taken as windfall at the year-end, in the claim currency, with the sign of the claim amount. Null when the year-end reported no dividend of the claim, or reported the dividends in another currency..</param>
-        public WithholdingTaxClaimYearEnd(DateTimeOffset effectiveAt = default(DateTimeOffset), DateTimeOffset asAt = default(DateTimeOffset), decimal? claimAmount = default(decimal?), string status = default(string), decimal? received = default(decimal?), decimal? writtenOff = default(decimal?), decimal? outstanding = default(decimal?), decimal? held = default(decimal?), decimal? windfall = default(decimal?))
+        /// <param name="correctedSince">Whether the claim was corrected since the year-end: true when the claim at the year-end datetime, read at the asAt of the list, differs from what the year-end reported in claim amount, received, written off, held or windfall. A dividend that the year-end reported in the claim and that is in no claim now also counts. A booking that is dated after the year-end is in neither, so it is not a correction. (required).</param>
+        public WithholdingTaxClaimYearEnd(DateTimeOffset effectiveAt = default(DateTimeOffset), DateTimeOffset asAt = default(DateTimeOffset), decimal? claimAmount = default(decimal?), string status = default(string), decimal? received = default(decimal?), decimal? writtenOff = default(decimal?), decimal? outstanding = default(decimal?), decimal? held = default(decimal?), decimal? windfall = default(decimal?), bool correctedSince = default(bool))
         {
             this.EffectiveAt = effectiveAt;
             this.AsAt = asAt;
+            this.CorrectedSince = correctedSince;
             this.ClaimAmount = claimAmount;
             this.Status = status;
             this.Received = received;
@@ -122,6 +124,13 @@ namespace Lusid.Sdk.Model
         public decimal? Windfall { get; set; }
 
         /// <summary>
+        /// Whether the claim was corrected since the year-end: true when the claim at the year-end datetime, read at the asAt of the list, differs from what the year-end reported in claim amount, received, written off, held or windfall. A dividend that the year-end reported in the claim and that is in no claim now also counts. A booking that is dated after the year-end is in neither, so it is not a correction.
+        /// </summary>
+        /// <value>Whether the claim was corrected since the year-end: true when the claim at the year-end datetime, read at the asAt of the list, differs from what the year-end reported in claim amount, received, written off, held or windfall. A dividend that the year-end reported in the claim and that is in no claim now also counts. A booking that is dated after the year-end is in neither, so it is not a correction.</value>
+        [DataMember(Name = "correctedSince", IsRequired = true, EmitDefaultValue = true)]
+        public bool CorrectedSince { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -138,6 +147,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Outstanding: ").Append(Outstanding).Append("\n");
             sb.Append("  Held: ").Append(Held).Append("\n");
             sb.Append("  Windfall: ").Append(Windfall).Append("\n");
+            sb.Append("  CorrectedSince: ").Append(CorrectedSince).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -217,6 +227,10 @@ namespace Lusid.Sdk.Model
                     this.Windfall == input.Windfall ||
                     (this.Windfall != null &&
                     this.Windfall.Equals(input.Windfall))
+                ) && 
+                (
+                    this.CorrectedSince == input.CorrectedSince ||
+                    this.CorrectedSince.Equals(input.CorrectedSince)
                 );
         }
 
@@ -265,6 +279,7 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.Windfall.GetHashCode();
                 }
+                hashCode = (hashCode * 59) + this.CorrectedSince.GetHashCode();
                 return hashCode;
             }
         }

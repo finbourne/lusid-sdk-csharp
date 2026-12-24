@@ -39,7 +39,8 @@ namespace Lusid.Sdk.Model
         /// <param name="identifierType">The unique identifier type to search for the instrument, for example &#39;Figi&#39;. (required).</param>
         /// <param name="identifier">A value of that type to identify the instrument to upsert properties for, for example &#39;BBG000BLNNV0&#39;. (required).</param>
         /// <param name="properties">A set of instrument properties and associated values to store for the instrument. Each property must be from the &#39;Instrument&#39; domain..</param>
-        public UpsertInstrumentPropertyRequest(string identifierType = default(string), string identifier = default(string), List<Property> properties = default(List<Property>))
+        /// <param name="propertiesPattern">How the properties are applied. &#39;IndividualProperties&#39; (the default) upserts each property on its own. &#39;TimeSeriesReplace&#39; treats the properties as the points of one time-variant property&#39;s time series: each point needs an effectiveFrom and no effectiveUntil, holds until the next point, and a point with no value leaves a gap. The points replace the property&#39;s timeline from the first point onwards, and the key must not appear in any other item for the same instrument. Available values: IndividualProperties, TimeSeriesReplace..</param>
+        public UpsertInstrumentPropertyRequest(string identifierType = default(string), string identifier = default(string), List<Property> properties = default(List<Property>), string propertiesPattern = default(string))
         {
             // to ensure "identifierType" is required (not null)
             if (identifierType == null)
@@ -54,6 +55,7 @@ namespace Lusid.Sdk.Model
             }
             this.Identifier = identifier;
             this.Properties = properties;
+            this.PropertiesPattern = propertiesPattern;
         }
 
         /// <summary>
@@ -78,6 +80,13 @@ namespace Lusid.Sdk.Model
         public List<Property> Properties { get; set; }
 
         /// <summary>
+        /// How the properties are applied. &#39;IndividualProperties&#39; (the default) upserts each property on its own. &#39;TimeSeriesReplace&#39; treats the properties as the points of one time-variant property&#39;s time series: each point needs an effectiveFrom and no effectiveUntil, holds until the next point, and a point with no value leaves a gap. The points replace the property&#39;s timeline from the first point onwards, and the key must not appear in any other item for the same instrument. Available values: IndividualProperties, TimeSeriesReplace.
+        /// </summary>
+        /// <value>How the properties are applied. &#39;IndividualProperties&#39; (the default) upserts each property on its own. &#39;TimeSeriesReplace&#39; treats the properties as the points of one time-variant property&#39;s time series: each point needs an effectiveFrom and no effectiveUntil, holds until the next point, and a point with no value leaves a gap. The points replace the property&#39;s timeline from the first point onwards, and the key must not appear in any other item for the same instrument. Available values: IndividualProperties, TimeSeriesReplace.</value>
+        [DataMember(Name = "propertiesPattern", EmitDefaultValue = true)]
+        public string PropertiesPattern { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -88,6 +97,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  IdentifierType: ").Append(IdentifierType).Append("\n");
             sb.Append("  Identifier: ").Append(Identifier).Append("\n");
             sb.Append("  Properties: ").Append(Properties).Append("\n");
+            sb.Append("  PropertiesPattern: ").Append(PropertiesPattern).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -138,6 +148,11 @@ namespace Lusid.Sdk.Model
                     this.Properties != null &&
                     input.Properties != null &&
                     this.Properties.SequenceEqual(input.Properties)
+                ) && 
+                (
+                    this.PropertiesPattern == input.PropertiesPattern ||
+                    (this.PropertiesPattern != null &&
+                    this.PropertiesPattern.Equals(input.PropertiesPattern))
                 );
         }
 
@@ -161,6 +176,10 @@ namespace Lusid.Sdk.Model
                 if (this.Properties != null)
                 {
                     hashCode = (hashCode * 59) + this.Properties.GetHashCode();
+                }
+                if (this.PropertiesPattern != null)
+                {
+                    hashCode = (hashCode * 59) + this.PropertiesPattern.GetHashCode();
                 }
                 return hashCode;
             }

@@ -382,8 +382,8 @@ Class | Method | HTTP request | Description
 *FundsApi* | [**AddAllocationGroups**](docs/FundsApi.md#addallocationgroups) | **POST** /api/funds/{scope}/{code}/allocationgroups | [EARLY ACCESS] AddAllocationGroups: Add Allocation Groups to a Fund.
 *FundsApi* | [**AddSeries**](docs/FundsApi.md#addseries) | **POST** /api/funds/{scope}/{code}/series | [EARLY ACCESS] AddSeries: Add Series to a Fund.
 *FundsApi* | [**AddShareClasses**](docs/FundsApi.md#addshareclasses) | **POST** /api/funds/{scope}/{code}/shareclasses | [EXPERIMENTAL] AddShareClasses: Add ShareClasses to a Fund.
-*FundsApi* | [**AdvanceTaxReturn**](docs/FundsApi.md#advancetaxreturn) | **POST** /api/funds/{scope}/{code}/tax/return/advance | [EARLY ACCESS] AdvanceTaxReturn: [EARLY ACCESS] AdvanceTaxReturn: Advance the tax return one workflow step.
-*FundsApi* | [**ApproveTaxProvision**](docs/FundsApi.md#approvetaxprovision) | **POST** /api/funds/{scope}/{code}/valuationpoints/{diaryEntryCode}/tax/provision/approve | [EARLY ACCESS] ApproveTaxProvision: [EARLY ACCESS] ApproveTaxProvision: Approve the deferred-tax provision of a Valuation Point.
+*FundsApi* | [**AdvanceTaxReturn**](docs/FundsApi.md#advancetaxreturn) | **POST** /api/funds/{scope}/{code}/tax/return/$advance | [EARLY ACCESS] AdvanceTaxReturn: [EARLY ACCESS] AdvanceTaxReturn: Advance the tax return one workflow step.
+*FundsApi* | [**ApproveTaxProvision**](docs/FundsApi.md#approvetaxprovision) | **POST** /api/funds/{scope}/{code}/valuationpoints/{diaryEntryCode}/tax/provision/$approve | [EARLY ACCESS] ApproveTaxProvision: [EARLY ACCESS] ApproveTaxProvision: Approve the deferred-tax provision of a Valuation Point.
 *FundsApi* | [**CalculateManagementFees**](docs/FundsApi.md#calculatemanagementfees) | **POST** /api/funds/{scope}/{code}/fees/$calculate | [EARLY ACCESS] CalculateManagementFees: [EXPERIMENTAL] CalculateManagementFees: Calculate the management fee per partner for a period.
 *FundsApi* | [**CancelAdjustHoldingsForFund**](docs/FundsApi.md#canceladjustholdingsforfund) | **DELETE** /api/funds/{scope}/{code}/holdings | [EXPERIMENTAL] CancelAdjustHoldingsForFund: Cancel adjust holdings for Fund
 *FundsApi* | [**CheckPartnershipTransactionTypes**](docs/FundsApi.md#checkpartnershiptransactiontypes) | **GET** /api/funds/{scope}/{code}/partnershipaccounting/typecheck | [EARLY ACCESS] CheckPartnershipTransactionTypes: [EXPERIMENTAL] CheckPartnershipTransactionTypes: Check the Fund's transaction types against its partnership configuration pack.
@@ -391,6 +391,7 @@ Class | Method | HTTP request | Description
 *FundsApi* | [**CreateFee**](docs/FundsApi.md#createfee) | **POST** /api/funds/{scope}/{code}/fees | [EARLY ACCESS] CreateFee: Create a Fee.
 *FundsApi* | [**CreateFund**](docs/FundsApi.md#createfund) | **POST** /api/funds/{scope} | [EARLY ACCESS] CreateFund: Create a Fund.
 *FundsApi* | [**CreateFundV2**](docs/FundsApi.md#createfundv2) | **POST** /api/funds/v2/{scope} | [EARLY ACCESS] CreateFundV2: Create a Fund V2 (Preview).
+*FundsApi* | [**CreatePartnerAllocationTable**](docs/FundsApi.md#createpartnerallocationtable) | **POST** /api/funds/{scope}/{code}/partnerallocationtables | [EARLY ACCESS] CreatePartnerAllocationTable: [EXPERIMENTAL] CreatePartnerAllocationTable: Supply a partner allocation table for a period of the Fund.
 *FundsApi* | [**CreateValuationPoint**](docs/FundsApi.md#createvaluationpoint) | **POST** /api/funds/{scope}/{code}/valuationpoints/$create | [EARLY ACCESS] CreateValuationPoint: Create a Valuation Point.
 *FundsApi* | [**DeactivateNavTypes**](docs/FundsApi.md#deactivatenavtypes) | **POST** /api/funds/{scope}/{code}/deactivateNavTypes | [EARLY ACCESS] DeactivateNavTypes: Deactivate NAV types on a Fund.
 *FundsApi* | [**DeleteBookmark**](docs/FundsApi.md#deletebookmark) | **DELETE** /api/funds/{scope}/{code}/bookmarks/{bookmarkCode} | [EARLY ACCESS] DeleteBookmark: Delete a Bookmark.
@@ -398,10 +399,12 @@ Class | Method | HTTP request | Description
 *FundsApi* | [**DeleteFee**](docs/FundsApi.md#deletefee) | **DELETE** /api/funds/{scope}/{code}/fees/{feeCode} | [EARLY ACCESS] DeleteFee: Delete a Fee.
 *FundsApi* | [**DeleteFund**](docs/FundsApi.md#deletefund) | **DELETE** /api/funds/{scope}/{code} | [EARLY ACCESS] DeleteFund: Delete a Fund.
 *FundsApi* | [**DeleteNavActivityAdjustments**](docs/FundsApi.md#deletenavactivityadjustments) | **POST** /api/funds/{scope}/{code}/navAdjustment/$delete | [EARLY ACCESS] DeleteNavActivityAdjustments: Delete Nav activity adjustments.
+*FundsApi* | [**DeletePartnerAllocationTable**](docs/FundsApi.md#deletepartnerallocationtable) | **DELETE** /api/funds/{scope}/{code}/partnerallocationtables/{tableCode} | [EARLY ACCESS] DeletePartnerAllocationTable: [EXPERIMENTAL] DeletePartnerAllocationTable: Delete a partner allocation table.
 *FundsApi* | [**DeleteSeries**](docs/FundsApi.md#deleteseries) | **DELETE** /api/funds/{scope}/{code}/shareclasses/{shareClassCode}/series/{seriesIdentifier} | [EARLY ACCESS] DeleteSeries: [EARLY ACCESS] DeleteSeries: Remove a Series from a Share Class of a Fund.
 *FundsApi* | [**DeleteTaxCostRecord**](docs/FundsApi.md#deletetaxcostrecord) | **DELETE** /api/funds/{scope}/{code}/taxcostrecords/{taxCostRecordCode} | [EXPERIMENTAL] DeleteTaxCostRecord: [EXPERIMENTAL] DeleteTaxCostRecord: Delete a Tax Cost Record.
 *FundsApi* | [**DeleteValuationPoint**](docs/FundsApi.md#deletevaluationpoint) | **DELETE** /api/funds/{scope}/{code}/valuationpoints/{diaryEntryCode} | [EARLY ACCESS] DeleteValuationPoint: Delete a Valuation Point.
 *FundsApi* | [**DiffPartnerStatement**](docs/FundsApi.md#diffpartnerstatement) | **GET** /api/funds/{scope}/{code}/partners/{investorRecordId}/statements/{statementId}/$diff | [EARLY ACCESS] DiffPartnerStatement: [EXPERIMENTAL] DiffPartnerStatement: Compare two of a partner's statements.
+*FundsApi* | [**DryRunPartnerAllocationTable**](docs/FundsApi.md#dryrunpartnerallocationtable) | **POST** /api/funds/{scope}/{code}/partnerallocationtables/{tableCode}/$dryrun | [EARLY ACCESS] DryRunPartnerAllocationTable: [EXPERIMENTAL] DryRunPartnerAllocationTable: Dry-run a partner allocation table.
 *FundsApi* | [**FinaliseCandidateValuationPoint**](docs/FundsApi.md#finalisecandidatevaluationpoint) | **POST** /api/funds/{scope}/{code}/valuationpoints/$finalisecandidate | [EARLY ACCESS] FinaliseCandidateValuationPoint: Finalise a Candidate Valuation Point.
 *FundsApi* | [**GetA2BDataForFund**](docs/FundsApi.md#geta2bdataforfund) | **POST** /api/funds/{scope}/{code}/valuationpoints/a2b/$query | [EARLY ACCESS] GetA2BDataForFund: Get A2B data for a Fund.
 *FundsApi* | [**GetA2BMovementsForFund**](docs/FundsApi.md#geta2bmovementsforfund) | **POST** /api/funds/{scope}/{code}/valuationpoints/a2bmovements/$query | [EARLY ACCESS] GetA2BMovementsForFund: Get A2B movements for transaction portfolios in a Fund.
@@ -415,6 +418,7 @@ Class | Method | HTTP request | Description
 *FundsApi* | [**GetHoldingContributorsForFund**](docs/FundsApi.md#getholdingcontributorsforfund) | **POST** /api/funds/{scope}/{code}/holdings/{holdingId}/contributors | [EARLY ACCESS] GetHoldingContributorsForFund: Get holdings contributors for transaction portfolios in a Fund.
 *FundsApi* | [**GetHoldingsForFund**](docs/FundsApi.md#getholdingsforfund) | **POST** /api/funds/{scope}/{code}/$holdings | [EARLY ACCESS] GetHoldingsForFund: Get holdings for transaction portfolios in a Fund.
 *FundsApi* | [**GetOpenCloseMovementReportForFund**](docs/FundsApi.md#getopenclosemovementreportforfund) | **POST** /api/funds/{scope}/{code}/valuationpoints/openclose/$query | [EARLY ACCESS] GetOpenCloseMovementReportForFund: Get the open, close and movement report for a Fund.
+*FundsApi* | [**GetPartnerAllocationTable**](docs/FundsApi.md#getpartnerallocationtable) | **GET** /api/funds/{scope}/{code}/partnerallocationtables/{tableCode} | [EARLY ACCESS] GetPartnerAllocationTable: [EXPERIMENTAL] GetPartnerAllocationTable: Get a partner allocation table of the Fund.
 *FundsApi* | [**GetPartnerCapitalAccount**](docs/FundsApi.md#getpartnercapitalaccount) | **GET** /api/funds/{scope}/{code}/partners/{irScope}/{irCode}/capitalaccount | [EARLY ACCESS] GetPartnerCapitalAccount: [EARLY ACCESS] GetPartnerCapitalAccount: Get a partner's capital account statement.
 *FundsApi* | [**GetPartnerPerformance**](docs/FundsApi.md#getpartnerperformance) | **GET** /api/funds/{scope}/{code}/partners/{irScope}/{irCode}/performance | [EARLY ACCESS] GetPartnerPerformance: [EARLY ACCESS] GetPartnerPerformance: Get a partner's performance measures.
 *FundsApi* | [**GetPartnerUnfundedReconciliation**](docs/FundsApi.md#getpartnerunfundedreconciliation) | **GET** /api/funds/{scope}/{code}/partners/{investorRecordId}/unfundedreconciliation | [EARLY ACCESS] GetPartnerUnfundedReconciliation: [EARLY ACCESS] GetPartnerUnfundedReconciliation: Get a partner's unfunded commitment statement.
@@ -450,6 +454,7 @@ Class | Method | HTTP request | Description
 *FundsApi* | [**ListFundCalendarEntries**](docs/FundsApi.md#listfundcalendarentries) | **GET** /api/funds/{scope}/{code}/calendars | [EARLY ACCESS] ListFundCalendarEntries: List Fund Calendar Entries.
 *FundsApi* | [**ListFunds**](docs/FundsApi.md#listfunds) | **GET** /api/funds | [EARLY ACCESS] ListFunds: List Funds.
 *FundsApi* | [**ListNavActivityAdjustments**](docs/FundsApi.md#listnavactivityadjustments) | **GET** /api/funds/{scope}/{code}/navAdjustment | [EARLY ACCESS] ListNavActivityAdjustments: List NAV adjustment activities applied to a valuation point
+*FundsApi* | [**ListPartnerAllocationTables**](docs/FundsApi.md#listpartnerallocationtables) | **GET** /api/funds/{scope}/{code}/partnerallocationtables | [EARLY ACCESS] ListPartnerAllocationTables: [EXPERIMENTAL] ListPartnerAllocationTables: List the partner allocation tables of the Fund.
 *FundsApi* | [**ListPartnerCapitalAccounts**](docs/FundsApi.md#listpartnercapitalaccounts) | **GET** /api/funds/{scope}/{code}/capitalaccounts | [EARLY ACCESS] ListPartnerCapitalAccounts: [EARLY ACCESS] ListPartnerCapitalAccounts: List the capital account statements of a fund's partners.
 *FundsApi* | [**ListPartnerStatements**](docs/FundsApi.md#listpartnerstatements) | **GET** /api/funds/{scope}/{code}/partners/{investorRecordId}/statements | [EARLY ACCESS] ListPartnerStatements: [EXPERIMENTAL] ListPartnerStatements: List the statements produced for a partner.
 *FundsApi* | [**ListTaxChanges**](docs/FundsApi.md#listtaxchanges) | **GET** /api/funds/{scope}/{code}/tax/changes | [EARLY ACCESS] ListTaxChanges: [EARLY ACCESS] ListTaxChanges: List what changed in the tax records of a Fund between two asAt times.
@@ -472,11 +477,12 @@ Class | Method | HTTP request | Description
 *FundsApi* | [**QueryCashStatementLocalCurrency**](docs/FundsApi.md#querycashstatementlocalcurrency) | **POST** /api/funds/{scope}/{code}/valuationpoints/cashstatementlocalcurrency/$query | [EARLY ACCESS] QueryCashStatementLocalCurrency: [EXPERIMENTAL] QueryCashStatementLocalCurrency: Query the local-currency cash statement for a Fund valuation point.
 *FundsApi* | [**ReactivateNavTypes**](docs/FundsApi.md#reactivatenavtypes) | **POST** /api/funds/{scope}/{code}/reactivateNavTypes | [EXPERIMENTAL] ReactivateNavTypes: [EXPERIMENTAL] ReactivateNavTypes: Reactivate previously deactivated NAV types on a Fund.
 *FundsApi* | [**RecalculateApportionmentFactors**](docs/FundsApi.md#recalculateapportionmentfactors) | **POST** /api/funds/{scope}/{code}/valuationpoints/{valuationPointCode}/$recalculateapportionmentfactors | [EXPERIMENTAL] RecalculateApportionmentFactors: Recalculates the apportionment factors for the period after the Fund's last Final Valuation Point.
+*FundsApi* | [**ReplacePartnerAllocationTable**](docs/FundsApi.md#replacepartnerallocationtable) | **PUT** /api/funds/{scope}/{code}/partnerallocationtables/{tableCode} | [EARLY ACCESS] ReplacePartnerAllocationTable: [EXPERIMENTAL] ReplacePartnerAllocationTable: Replace the content of a partner allocation table.
 *FundsApi* | [**ReseedFacilityBalance**](docs/FundsApi.md#reseedfacilitybalance) | **POST** /api/funds/{scope}/{code}/facilities/{facilityCode}/$reseed | [EARLY ACCESS] ReseedFacilityBalance: [EARLY ACCESS] ReseedFacilityBalance: Re-seed a Facility's balance from its booked draws and repayments.
 *FundsApi* | [**ResplitPrepaidManagementFees**](docs/FundsApi.md#resplitprepaidmanagementfees) | **POST** /api/funds/{scope}/{code}/fees/$resplit | [EARLY ACCESS] ResplitPrepaidManagementFees: [EXPERIMENTAL] ResplitPrepaidManagementFees: Re-split the Fund's prepaid management fee periods.
 *FundsApi* | [**RevertValuationPointToEstimate**](docs/FundsApi.md#revertvaluationpointtoestimate) | **POST** /api/funds/{scope}/{code}/valuationpoints/$reverttoestimate | [EARLY ACCESS] RevertValuationPointToEstimate: Reverts a Final Valuation Point to Estimate.
 *FundsApi* | [**RunPartnerAllocations**](docs/FundsApi.md#runpartnerallocations) | **POST** /api/funds/{scope}/{code}/partnerallocations/$run | [EARLY ACCESS] RunPartnerAllocations: [EXPERIMENTAL] RunPartnerAllocations: Allocate a period's income to the Fund's partners.
-*FundsApi* | [**SendBackTaxReturn**](docs/FundsApi.md#sendbacktaxreturn) | **POST** /api/funds/{scope}/{code}/tax/return/send-back | [EARLY ACCESS] SendBackTaxReturn: [EARLY ACCESS] SendBackTaxReturn: Send the tax return back one workflow step.
+*FundsApi* | [**SendBackTaxReturn**](docs/FundsApi.md#sendbacktaxreturn) | **POST** /api/funds/{scope}/{code}/tax/return/$sendback | [EARLY ACCESS] SendBackTaxReturn: [EARLY ACCESS] SendBackTaxReturn: Send the tax return back one workflow step.
 *FundsApi* | [**SetExternalDealingEstimatesCompleteness**](docs/FundsApi.md#setexternaldealingestimatescompleteness) | **POST** /api/funds/{scope}/{code}/dealingestimates/$external/completeness | [EARLY ACCESS] SetExternalDealingEstimatesCompleteness: [EARLY ACCESS] SetExternalDealingEstimatesCompleteness: Declare a dealing point's external dealing estimates complete or not
 *FundsApi* | [**SetHoldingsForFund**](docs/FundsApi.md#setholdingsforfund) | **PUT** /api/funds/{scope}/{code}/holdings | [EXPERIMENTAL] SetHoldingsForFund: Set holdings for a Fund.
 *FundsApi* | [**SetHoldingsForNavTypesForFund**](docs/FundsApi.md#setholdingsfornavtypesforfund) | **PUT** /api/funds/{scope}/{code}/navtypes/holdings | [EXPERIMENTAL] SetHoldingsForNavTypesForFund: [EXPERIMENTAL] SetHoldingsForNavTypesForFund: Set holdings for multiple NAV types of a Fund.
@@ -901,6 +907,10 @@ Class | Method | HTTP request | Description
 *TaxRuleSetsApi* | [**GetTaxRuleSet**](docs/TaxRuleSetsApi.md#gettaxruleset) | **GET** /api/tax/rulesets/{scope}/{code} | [EXPERIMENTAL] GetTaxRuleSet: Retrieve the definition of single tax rule set.
 *TaxRuleSetsApi* | [**ListTaxRuleSets**](docs/TaxRuleSetsApi.md#listtaxrulesets) | **GET** /api/tax/rulesets | [EXPERIMENTAL] ListTaxRuleSets: List tax rule sets.
 *TaxRuleSetsApi* | [**UpdateTaxRuleSet**](docs/TaxRuleSetsApi.md#updatetaxruleset) | **PUT** /api/tax/rulesets/{scope}/{code} | [EXPERIMENTAL] UpdateTaxRuleSet: Update a tax rule set.
+*TaxpayerScopesApi* | [**DeleteTaxpayerScope**](docs/TaxpayerScopesApi.md#deletetaxpayerscope) | **DELETE** /api/taxpayerscopes/{scope}/{code} | [EARLY ACCESS] DeleteTaxpayerScope: Delete a Taxpayer Scope.
+*TaxpayerScopesApi* | [**GetTaxpayerScope**](docs/TaxpayerScopesApi.md#gettaxpayerscope) | **GET** /api/taxpayerscopes/{scope}/{code} | [EARLY ACCESS] GetTaxpayerScope: Get a Taxpayer Scope.
+*TaxpayerScopesApi* | [**ListTaxpayerScopes**](docs/TaxpayerScopesApi.md#listtaxpayerscopes) | **GET** /api/taxpayerscopes | [EARLY ACCESS] ListTaxpayerScopes: List Taxpayer Scopes.
+*TaxpayerScopesApi* | [**UpsertTaxpayerScope**](docs/TaxpayerScopesApi.md#upserttaxpayerscope) | **PUT** /api/taxpayerscopes/{scope}/{code} | [EARLY ACCESS] UpsertTaxpayerScope: Upsert a Taxpayer Scope.
 *TimelinesApi* | [**BatchCreateClosedPeriodCandidates**](docs/TimelinesApi.md#batchcreateclosedperiodcandidates) | **POST** /api/timelines/{scope}/{code}/closedperiods/candidate/$batchCreate | [EXPERIMENTAL] BatchCreateClosedPeriodCandidates: Atomically create an ordered series of confirmed closed period candidates against a timeline entity
 *TimelinesApi* | [**BatchCreateClosedPeriods**](docs/TimelinesApi.md#batchcreateclosedperiods) | **POST** /api/timelines/{scope}/{code}/closedperiods/$batchCreate | [EXPERIMENTAL] BatchCreateClosedPeriods: Atomically create an ordered series of confirmed closed periods against a timeline entity
 *TimelinesApi* | [**ConfirmClosedPeriod**](docs/TimelinesApi.md#confirmclosedperiod) | **POST** /api/timelines/{scope}/{code}/closedperiods/{closedPeriodId}/$confirm | [EXPERIMENTAL] ConfirmClosedPeriod: Confirm a Closed Period against a Timeline Entity
@@ -1022,6 +1032,7 @@ Class | Method | HTTP request | Description
 *WithholdingTaxApi* | [**ListWithholdingTaxConfigurations**](docs/WithholdingTaxApi.md#listwithholdingtaxconfigurations) | **GET** /api/withholdingtax/configurations | [EARLY ACCESS] ListWithholdingTaxConfigurations: List Withholding Tax Configurations.
 *WithholdingTaxApi* | [**ListWithholdingTaxDatasetDefinitions**](docs/WithholdingTaxApi.md#listwithholdingtaxdatasetdefinitions) | **GET** /api/withholdingtax/datasetdefinitions | [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions.
 *WithholdingTaxApi* | [**PatchWithholdingTaxDatasetDefinition**](docs/WithholdingTaxApi.md#patchwithholdingtaxdatasetdefinition) | **PATCH** /api/withholdingtax/datasetdefinitions/{scope}/{code} | [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition.
+*WithholdingTaxApi* | [**QueryWithholdingTaxClaimCorrections**](docs/WithholdingTaxApi.md#querywithholdingtaxclaimcorrections) | **POST** /api/withholdingtax/claims/corrections/$query | [EARLY ACCESS] QueryWithholdingTaxClaimCorrections: Query the corrections of the instructions of a Withholding Tax reclaim claim.
 *WithholdingTaxApi* | [**QueryWithholdingTaxClaims**](docs/WithholdingTaxApi.md#querywithholdingtaxclaims) | **POST** /api/withholdingtax/claims/$query | [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios.
 *WithholdingTaxApi* | [**ResolveWithholdingTax**](docs/WithholdingTaxApi.md#resolvewithholdingtax) | **POST** /api/withholdingtax/$resolve | [EARLY ACCESS] ResolveWithholdingTax: Resolve the Withholding Tax rate that booking would apply.
 *WithholdingTaxApi* | [**UpsertWithholdingTaxConfiguration**](docs/WithholdingTaxApi.md#upsertwithholdingtaxconfiguration) | **POST** /api/withholdingtax/configurations/{scope}/{code} | [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration.
@@ -2094,6 +2105,7 @@ Class | Method | HTTP request | Description
  - [LineageMember](docs/LineageMember.md)
  - [Link](docs/Link.md)
  - [LiquidationPaymentEvent](docs/LiquidationPaymentEvent.md)
+ - [LiquidityScheduleRow](docs/LiquidityScheduleRow.md)
  - [ListAggregationBlock](docs/ListAggregationBlock.md)
  - [ListAggregationReconciliation](docs/ListAggregationReconciliation.md)
  - [ListAggregationResponse](docs/ListAggregationResponse.md)
@@ -2352,6 +2364,7 @@ Class | Method | HTTP request | Description
  - [PagedResourceListOfOrderInstruction](docs/PagedResourceListOfOrderInstruction.md)
  - [PagedResourceListOfPackage](docs/PagedResourceListOfPackage.md)
  - [PagedResourceListOfParticipation](docs/PagedResourceListOfParticipation.md)
+ - [PagedResourceListOfPartnerAllocationTableSummary](docs/PagedResourceListOfPartnerAllocationTableSummary.md)
  - [PagedResourceListOfPaymentInstruction](docs/PagedResourceListOfPaymentInstruction.md)
  - [PagedResourceListOfPerson](docs/PagedResourceListOfPerson.md)
  - [PagedResourceListOfPlacement](docs/PagedResourceListOfPlacement.md)
@@ -2380,6 +2393,7 @@ Class | Method | HTTP request | Description
  - [PagedResourceListOfStagingRuleSet](docs/PagedResourceListOfStagingRuleSet.md)
  - [PagedResourceListOfTaxChange](docs/PagedResourceListOfTaxChange.md)
  - [PagedResourceListOfTaxCostRecord](docs/PagedResourceListOfTaxCostRecord.md)
+ - [PagedResourceListOfTaxpayerScope](docs/PagedResourceListOfTaxpayerScope.md)
  - [PagedResourceListOfTimeline](docs/PagedResourceListOfTimeline.md)
  - [PagedResourceListOfTransactionTemplate](docs/PagedResourceListOfTransactionTemplate.md)
  - [PagedResourceListOfTransactionTemplateSpecification](docs/PagedResourceListOfTransactionTemplateSpecification.md)
@@ -2407,6 +2421,13 @@ Class | Method | HTTP request | Description
  - [PartnerAllocationPoolSources](docs/PartnerAllocationPoolSources.md)
  - [PartnerAllocationRunRequest](docs/PartnerAllocationRunRequest.md)
  - [PartnerAllocationRunResult](docs/PartnerAllocationRunResult.md)
+ - [PartnerAllocationTable](docs/PartnerAllocationTable.md)
+ - [PartnerAllocationTableBucketOutcome](docs/PartnerAllocationTableBucketOutcome.md)
+ - [PartnerAllocationTableContentRequest](docs/PartnerAllocationTableContentRequest.md)
+ - [PartnerAllocationTableDryRunResult](docs/PartnerAllocationTableDryRunResult.md)
+ - [PartnerAllocationTableRequest](docs/PartnerAllocationTableRequest.md)
+ - [PartnerAllocationTableRow](docs/PartnerAllocationTableRow.md)
+ - [PartnerAllocationTableSummary](docs/PartnerAllocationTableSummary.md)
  - [PartnerCapitalAccount](docs/PartnerCapitalAccount.md)
  - [PartnerCapitalAccountMemo](docs/PartnerCapitalAccountMemo.md)
  - [PartnerCapitalAccountRow](docs/PartnerCapitalAccountRow.md)
@@ -2588,6 +2609,7 @@ Class | Method | HTTP request | Description
  - [QueryInstrumentEventsRequest](docs/QueryInstrumentEventsRequest.md)
  - [QueryRelationalDatasetRequest](docs/QueryRelationalDatasetRequest.md)
  - [QueryTradeTicketsRequest](docs/QueryTradeTicketsRequest.md)
+ - [QueryWithholdingTaxClaimCorrectionsRequest](docs/QueryWithholdingTaxClaimCorrectionsRequest.md)
  - [QueryWithholdingTaxClaimsRequest](docs/QueryWithholdingTaxClaimsRequest.md)
  - [QueryableKey](docs/QueryableKey.md)
  - [QueryableKeysForMetricsRequest](docs/QueryableKeysForMetricsRequest.md)
@@ -2859,6 +2881,7 @@ Class | Method | HTTP request | Description
  - [ResourceListOfValueType](docs/ResourceListOfValueType.md)
  - [ResourceListOfVirtualTransactionOverrideRecord](docs/ResourceListOfVirtualTransactionOverrideRecord.md)
  - [ResourceListOfWithholdingTaxClaim](docs/ResourceListOfWithholdingTaxClaim.md)
+ - [ResourceListOfWithholdingTaxClaimCorrections](docs/ResourceListOfWithholdingTaxClaimCorrections.md)
  - [ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery](docs/ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery.md)
  - [ResourceListWithWarningsOfFundPartner](docs/ResourceListWithWarningsOfFundPartner.md)
  - [ResourceListWithWarningsOfPartnerCapitalAccount](docs/ResourceListWithWarningsOfPartnerCapitalAccount.md)
@@ -2907,6 +2930,7 @@ Class | Method | HTTP request | Description
  - [RunStandardComplianceV3Request](docs/RunStandardComplianceV3Request.md)
  - [SaveAllocationsRequest](docs/SaveAllocationsRequest.md)
  - [ScalingMethodology](docs/ScalingMethodology.md)
+ - [ScenarioCashFlowRule](docs/ScenarioCashFlowRule.md)
  - [ScenarioDefinition](docs/ScenarioDefinition.md)
  - [ScenarioDiagnostics](docs/ScenarioDiagnostics.md)
  - [ScenarioPreviewAppliedShift](docs/ScenarioPreviewAppliedShift.md)
@@ -3115,6 +3139,8 @@ Class | Method | HTTP request | Description
  - [TaxTakeOnCheckSummary](docs/TaxTakeOnCheckSummary.md)
  - [TaxTakeOnLoadedRecord](docs/TaxTakeOnLoadedRecord.md)
  - [TaxTakeOnReconciliationResponse](docs/TaxTakeOnReconciliationResponse.md)
+ - [TaxpayerScope](docs/TaxpayerScope.md)
+ - [TaxpayerScopeTaxYearEnd](docs/TaxpayerScopeTaxYearEnd.md)
  - [TemplateField](docs/TemplateField.md)
  - [TenderEvent](docs/TenderEvent.md)
  - [TenderOfferElection](docs/TenderOfferElection.md)
@@ -3326,6 +3352,7 @@ Class | Method | HTTP request | Description
  - [UpsertSubscriptionRequest](docs/UpsertSubscriptionRequest.md)
  - [UpsertTaxCostRecordsResponse](docs/UpsertTaxCostRecordsResponse.md)
  - [UpsertTaxTreatmentOverrideRequest](docs/UpsertTaxTreatmentOverrideRequest.md)
+ - [UpsertTaxpayerScopeRequest](docs/UpsertTaxpayerScopeRequest.md)
  - [UpsertTransactionPropertiesResponse](docs/UpsertTransactionPropertiesResponse.md)
  - [UpsertTransferAgencyOrderRequest](docs/UpsertTransferAgencyOrderRequest.md)
  - [UpsertTransferAgencyTransactionFromOrderRequest](docs/UpsertTransferAgencyTransactionFromOrderRequest.md)
@@ -3398,6 +3425,7 @@ Class | Method | HTTP request | Description
  - [VolatilitySwap](docs/VolatilitySwap.md)
  - [Warning](docs/Warning.md)
  - [WarrantsExerciseEvent](docs/WarrantsExerciseEvent.md)
+ - [WashSaleTakeOn](docs/WashSaleTakeOn.md)
  - [WeekendMask](docs/WeekendMask.md)
  - [WeightedAllocationServiceRunRequest](docs/WeightedAllocationServiceRunRequest.md)
  - [WeightedInstrument](docs/WeightedInstrument.md)
@@ -3407,9 +3435,11 @@ Class | Method | HTTP request | Description
  - [WhtParameters](docs/WhtParameters.md)
  - [WithholdingTaxAlternativeMatch](docs/WithholdingTaxAlternativeMatch.md)
  - [WithholdingTaxClaim](docs/WithholdingTaxClaim.md)
+ - [WithholdingTaxClaimCorrections](docs/WithholdingTaxClaimCorrections.md)
  - [WithholdingTaxClaimDeadline](docs/WithholdingTaxClaimDeadline.md)
  - [WithholdingTaxClaimFutureBooking](docs/WithholdingTaxClaimFutureBooking.md)
  - [WithholdingTaxClaimInstruction](docs/WithholdingTaxClaimInstruction.md)
+ - [WithholdingTaxClaimInstructionCorrection](docs/WithholdingTaxClaimInstructionCorrection.md)
  - [WithholdingTaxClaimInstructionPart](docs/WithholdingTaxClaimInstructionPart.md)
  - [WithholdingTaxClaimPart](docs/WithholdingTaxClaimPart.md)
  - [WithholdingTaxClaimYearEnd](docs/WithholdingTaxClaimYearEnd.md)

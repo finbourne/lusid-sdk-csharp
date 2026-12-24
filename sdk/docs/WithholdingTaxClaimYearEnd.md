@@ -13,12 +13,14 @@ Name | Type | Description | Notes
 **Outstanding** | **decimal?** | The amount that the claim still owed at the year-end, in the claim currency. Null when the year-end reported no dividend of the claim, or reported the dividends in another currency. | [optional] 
 **Held** | **decimal?** | The cash that the claim held beyond its amount at the year-end, in the claim currency, with the sign of the claim amount. Null when the year-end reported no dividend of the claim, or reported the dividends in another currency. | [optional] 
 **Windfall** | **decimal?** | The held cash of the claim that confirmations had taken as windfall at the year-end, in the claim currency, with the sign of the claim amount. Null when the year-end reported no dividend of the claim, or reported the dividends in another currency. | [optional] 
+**CorrectedSince** | **bool** | Whether the claim was corrected since the year-end: true when the claim at the year-end datetime, read at the asAt of the list, differs from what the year-end reported in claim amount, received, written off, held or windfall. A dividend that the year-end reported in the claim and that is in no claim now also counts. A booking that is dated after the year-end is in neither, so it is not a correction. | 
 
 ```csharp
 using Lusid.Sdk.Model;
 using System;
 
 string status = "example status";
+bool correctedSince = //"True";
 
 WithholdingTaxClaimYearEnd withholdingTaxClaimYearEndInstance = new WithholdingTaxClaimYearEnd(
     effectiveAt: effectiveAt,
@@ -29,7 +31,8 @@ WithholdingTaxClaimYearEnd withholdingTaxClaimYearEndInstance = new WithholdingT
     writtenOff: writtenOff,
     outstanding: outstanding,
     held: held,
-    windfall: windfall);
+    windfall: windfall,
+    correctedSince: correctedSince);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

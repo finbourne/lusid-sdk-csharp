@@ -38,6 +38,7 @@ Name | Type | Description | Notes
 **MaturedInstrumentValuation** | **string** | How a position in an instrument that has matured is valued. One of \&quot;Fail\&quot; (default: the request fails  with a maturity error, as it always has), \&quot;ZeroPv\&quot; (the position is valued at zero with the maturity  error attached as a diagnostic) or \&quot;ValueAsHeld\&quot; (a Bond, ComplexBond or InflationLinked position  that is still held is valued at its recorded quantity times the supplied price, with zero accrued  interest, at and after maturity, under SimpleStatic, BondLookupPricer or OverrideOnlyPricer, and a  FlexibleLoan position likewise at its balance times the price under FlexibleLoanPricer with  usePriceQuoteForCleanPV; a missing price fails as it would before maturity, and other instrument types  and models behave as under \&quot;ZeroPv\&quot;). Supersedes returnZeroPv.instrumentMatured: when this is  absent, that flag set to true behaves as \&quot;ZeroPv\&quot; and false as \&quot;Fail\&quot;. Available values: Fail, ZeroPv, ValueAsHeld. | [optional] 
 **InflationLinkedBondIndexationEvents** | **bool** | Generate a daily InflationIndexationEvent for each inflation-linked bond on every day its index ratio changes.  The event books a memo transaction whose units carry the day&#39;s indexed-face change (the principal uplift) and  whose total consideration is zero; its movement is record-only, so nothing moves. Defaults to false.  The memo uses the InflationIndexation transaction type, which ships only in LUSID&#39;s default transaction type  source: a customised default source must add it, with its record-only movement, or every holding gets a  \&quot;not configured\&quot; transaction diagnostic for each day. | [optional] 
 **SwapNotionalStepTransactions** | **bool** | Book a SwapNotionalStep memo transaction for each notional step of a swap leg that carries an amortisation  schedule and exchanges no notional. The memo&#39;s units carry the leg&#39;s notional change for the units held and its  total consideration is zero; the type has no movements, so nothing moves. A leg that exchanges notional is  left out: its notional changes are the business of its principal cash flows, not of this memo. A leg that  amortises through a cash-flow override alone has no step schedule and books nothing. Defaults to false.  The memo uses the SwapNotionalStep transaction type, which ships only in LUSID&#39;s default transaction type  source: a customised default source must add it, with no movements, or every holding gets a \&quot;not configured\&quot;  transaction diagnostic for each step. | [optional] 
+**PriceZeroUnitHoldingsForPerUnitMeasures** | **bool** | Price a holding with zero units (a closed position) when the valuation request asks for a per-unit measure  of its instrument: a key that is not scaled by units (such as Valuation/CleanPriceKey, Valuation/InstrumentPV  or Valuation/InstrumentAccrued), a model analytic (such as Analytic/YieldToMaturity or  Analytic/ModifiedDuration) or a Quotes key. The row&#39;s per-unit measures are then those of its instrument, as  on any other holding of it, and its holding-level measures (Valuation/PV, Valuation/Accrued, exposure) stay  zero. A row of a matured instrument is not priced, and a request that names no per-unit measure is  unchanged. When the row&#39;s pricing fails, for example on missing market data, the row reports the failure  in its measures and Aggregation/Errors, as an unpriced row with units does, and the request does not fail. Defaults to false: a zero-unit row is not  priced, its unscaled valuation keys read zero and its analytics and quotes are empty. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -80,6 +81,7 @@ bool useLoanFacilityRolloverTemplate = //"True";
 string maturedInstrumentValuation = "example maturedInstrumentValuation";
 bool inflationLinkedBondIndexationEvents = //"True";
 bool swapNotionalStepTransactions = //"True";
+bool priceZeroUnitHoldingsForPerUnitMeasures = //"True";
 
 PricingOptions pricingOptionsInstance = new PricingOptions(
     modelSelection: modelSelection,
@@ -114,7 +116,8 @@ PricingOptions pricingOptionsInstance = new PricingOptions(
     useLoanFacilityRolloverTemplate: useLoanFacilityRolloverTemplate,
     maturedInstrumentValuation: maturedInstrumentValuation,
     inflationLinkedBondIndexationEvents: inflationLinkedBondIndexationEvents,
-    swapNotionalStepTransactions: swapNotionalStepTransactions);
+    swapNotionalStepTransactions: swapNotionalStepTransactions,
+    priceZeroUnitHoldingsForPerUnitMeasures: priceZeroUnitHoldingsForPerUnitMeasures);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

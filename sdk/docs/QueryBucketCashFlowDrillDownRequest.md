@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **StartingBalance** | **string** | The balance the ladder opens with: &#39;Zero&#39; (default) or &#39;PortfolioCashBalance&#39;. &#39;PortfolioCashBalance&#39; is not supported with a CashType of &#39;TradeDate&#39;. Available values: PortfolioCashBalance, Zero. | [optional] 
 **BucketingSchedule** | [**BucketingSchedule**](BucketingSchedule.md) |  | 
 **RoundingMethod** | **string** | How a cash flow is allocated to a period. Only RoundUp, the default, is supported; RoundDown is refused. Which period a cash flow on a boundary falls in is decided by StartInclusive and EndInclusive. Available values: RoundUp, RoundDown. | [optional] 
+**Scenario** | [**ResourceId**](ResourceId.md) |  | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -39,6 +40,8 @@ string fxRateType = "example fxRateType";
 string startingBalance = "example startingBalance";
 BucketingSchedule bucketingSchedule = new BucketingSchedule();
 string roundingMethod = "example roundingMethod";
+ResourceId? scenario = new ResourceId();
+
 
 QueryBucketCashFlowDrillDownRequest queryBucketCashFlowDrillDownRequestInstance = new QueryBucketCashFlowDrillDownRequest(
     asAt: asAt,
@@ -57,7 +60,8 @@ QueryBucketCashFlowDrillDownRequest queryBucketCashFlowDrillDownRequestInstance 
     windowStart: windowStart,
     startingBalance: startingBalance,
     bucketingSchedule: bucketingSchedule,
-    roundingMethod: roundingMethod);
+    roundingMethod: roundingMethod,
+    scenario: scenario);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **Counterparty** | **string** | The counterparty for this allocation. | [optional] 
 **ExecutionIds** | [**List&lt;ResourceId&gt;**](ResourceId.md) | The executions associated with this allocation | [optional] 
 **CustodianAccountId** | [**ResourceId**](ResourceId.md) |  | [optional] 
+**Amount** | **decimal?** | The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation&#39;s value and its booked total consideration. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -64,7 +65,8 @@ AllocationRequest allocationRequestInstance = new AllocationRequest(
     settlementCurrencyFxRate: settlementCurrencyFxRate,
     counterparty: counterparty,
     executionIds: executionIds,
-    custodianAccountId: custodianAccountId);
+    custodianAccountId: custodianAccountId,
+    amount: amount);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

@@ -11,6 +11,8 @@ Name | Type | Description | Notes
 **ShortCode** | **string** | A short, memorable identifier for the scenario, for use in reporting. Optional on upsert:  when omitted, reads return a value inferred from the display name (falling back to the  code) rather than null; the inferred value is computed fresh on every read and is never  persisted. When supplied, the value is stored and returned verbatim. Independent of  scenarioType. | [optional] 
 **ScenarioType** | **string** | Classifies the scenario. Required on upsert; supported string (enumeration) values are:  [Historical, Regulatory, Hypothetical]. Independent of shortCode. Available values: Historical, Regulatory, Hypothetical. | 
 **Shifts** | [**List&lt;ScenarioShiftDefinition&gt;**](ScenarioShiftDefinition.md) |  | [optional] 
+**CashFlowRules** | [**List&lt;ScenarioCashFlowRule&gt;**](ScenarioCashFlowRule.md) | What the scenario does to cash flows: a haircut, a delay of the payment date, or both. Rules are read in order and only the first rule that matches a cash flow applies to it. At most 200. Empty when not given. | [optional] 
+**LiquiditySchedule** | [**List&lt;LiquidityScheduleRow&gt;**](LiquidityScheduleRow.md) | How fast holdings can be sold or redeemed under the scenario. Rows are read in order and only the first row that matches a holding applies to it. At most 200. Empty when not given. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -23,6 +25,8 @@ string description = "example description";
 string shortCode = "example shortCode";
 string scenarioType = "scenarioType";
 List<ScenarioShiftDefinition> shifts = new List<ScenarioShiftDefinition>();
+List<ScenarioCashFlowRule> cashFlowRules = new List<ScenarioCashFlowRule>();
+List<LiquidityScheduleRow> liquiditySchedule = new List<LiquidityScheduleRow>();
 
 ScenarioDefinition scenarioDefinitionInstance = new ScenarioDefinition(
     scope: scope,
@@ -31,7 +35,9 @@ ScenarioDefinition scenarioDefinitionInstance = new ScenarioDefinition(
     description: description,
     shortCode: shortCode,
     scenarioType: scenarioType,
-    shifts: shifts);
+    shifts: shifts,
+    cashFlowRules: cashFlowRules,
+    liquiditySchedule: liquiditySchedule);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

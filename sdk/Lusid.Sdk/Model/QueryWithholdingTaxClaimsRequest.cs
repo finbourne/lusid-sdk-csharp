@@ -40,7 +40,7 @@ namespace Lusid.Sdk.Model
         /// <param name="tradeDateFrom">The earliest dividend trade date to list closed claims for, as a datetime or cut label. A claim that still owes money or holds cash at the effective datetime is listed even when its trade date is earlier. Defaults to the claims of every dividend up to tradeDateTo..</param>
         /// <param name="tradeDateTo">The latest dividend trade date to list claims for, as a datetime or cut label. Defaults to the effective datetime, and a later date also lists up to the effective datetime. A claim is listed by the earliest trade date of its dividends, so a listed claim also shows its dividends that trade after this date..</param>
         /// <param name="effectiveAt">The effective datetime or cut label of the list. Each claim shows what was received and written off up to this datetime, and its age at this datetime. Defaults to the current LUSID system datetime..</param>
-        /// <param name="includeYearEnd">Whether each claim gets its yearEnd block: the claim as the last year-end of the portfolio&#39;s fund reported it. The block makes the list read each portfolio that has a fund year-end a second time, so ask for it only when it is shown. Defaults to false..</param>
+        /// <param name="includeYearEnd">Whether each claim gets its yearEnd block: the claim as the last year-end of the portfolio&#39;s fund reported it. The block makes the list read each portfolio that has a fund year-end two more times, so ask for it only when it is shown. Defaults to false..</param>
         public QueryWithholdingTaxClaimsRequest(List<PortfolioEntityId> portfolioEntityIds = default(List<PortfolioEntityId>), DateTimeOrCutLabel tradeDateFrom = default(DateTimeOrCutLabel), DateTimeOrCutLabel tradeDateTo = default(DateTimeOrCutLabel), DateTimeOrCutLabel effectiveAt = default(DateTimeOrCutLabel), bool includeYearEnd = default(bool))
         {
             // to ensure "portfolioEntityIds" is required (not null)
@@ -84,9 +84,9 @@ namespace Lusid.Sdk.Model
         public DateTimeOrCutLabel EffectiveAt { get; set; }
 
         /// <summary>
-        /// Whether each claim gets its yearEnd block: the claim as the last year-end of the portfolio&#39;s fund reported it. The block makes the list read each portfolio that has a fund year-end a second time, so ask for it only when it is shown. Defaults to false.
+        /// Whether each claim gets its yearEnd block: the claim as the last year-end of the portfolio&#39;s fund reported it. The block makes the list read each portfolio that has a fund year-end two more times, so ask for it only when it is shown. Defaults to false.
         /// </summary>
-        /// <value>Whether each claim gets its yearEnd block: the claim as the last year-end of the portfolio&#39;s fund reported it. The block makes the list read each portfolio that has a fund year-end a second time, so ask for it only when it is shown. Defaults to false.</value>
+        /// <value>Whether each claim gets its yearEnd block: the claim as the last year-end of the portfolio&#39;s fund reported it. The block makes the list read each portfolio that has a fund year-end two more times, so ask for it only when it is shown. Defaults to false.</value>
         [DataMember(Name = "includeYearEnd", EmitDefaultValue = true)]
         public bool IncludeYearEnd { get; set; }
 

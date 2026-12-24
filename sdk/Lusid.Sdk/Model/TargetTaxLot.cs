@@ -53,7 +53,8 @@ namespace Lusid.Sdk.Model
         /// <param name="balance">The balance of the tax-lot in the settlement currency. Only used for a position in a FlexibleDeposit or a standalone FlexibleLoan, where the balance of the tax-lot is set, or adjusted, to this value. If populated for any other instrument, the value is ignored..</param>
         /// <param name="accruedInterest">The accrued interest of the tax-lot at the start of the effective date, in the settlement currency. Only used for a position in a FlexibleDeposit or a standalone FlexibleLoan, where the accrued interest of the tax-lot is set, or adjusted, to this value. If populated for any other instrument, the value is ignored..</param>
         /// <param name="suppliedEffectiveYield">The effective yield of the tax-lot, as an annual rate compounded on the bond&#39;s coupon frequency, for example 0.05 for 5%. If supplied, the tax-lot&#39;s cost is amortised at this yield from the adjustment date forward, in place of the yield LUSID solves, and any balance the yield leaves is recognised on the date the amortisation runs to; if not supplied, a tax-lot that already has a supplied effective yield keeps it. A yield supplied before a call or put date the tax-lot is amortised to ends with that date, after which the cost is amortised at the yield LUSID solves unless a yield is supplied on or after that date; a yield supplied on or after that date, whether or not its value has changed, is used from the day after it is supplied towards the next call, put or maturity. A valuation on the date of an adjustment that carries a yield reports no amortisation diagnostics for the tax-lot, because the tax-lot is stated on that date; this shows on a call or put date where the yield is restated, on the date a corrected yield arrives and on a take-on date..</param>
-        public TargetTaxLot(decimal units = default(decimal), CurrencyAndAmount cost = default(CurrencyAndAmount), decimal? portfolioCost = default(decimal?), decimal? price = default(decimal?), DateTimeOffset? purchaseDate = default(DateTimeOffset?), DateTimeOffset? settlementDate = default(DateTimeOffset?), decimal? notionalCost = default(decimal?), decimal? variationMargin = default(decimal?), decimal? variationMarginPortfolioCcy = default(decimal?), decimal? amortisedCost = default(decimal?), decimal? currentFace = default(decimal?), ChargeableGainsTakeOn chargeableGainsTakeOn = default(ChargeableGainsTakeOn), decimal? variationMarginAccrued = default(decimal?), decimal? variationMarginAccruedPortfolioCcy = default(decimal?), decimal? balance = default(decimal?), decimal? accruedInterest = default(decimal?), decimal? suppliedEffectiveYield = default(decimal?))
+        /// <param name="washSaleTakeOn">washSaleTakeOn.</param>
+        public TargetTaxLot(decimal units = default(decimal), CurrencyAndAmount cost = default(CurrencyAndAmount), decimal? portfolioCost = default(decimal?), decimal? price = default(decimal?), DateTimeOffset? purchaseDate = default(DateTimeOffset?), DateTimeOffset? settlementDate = default(DateTimeOffset?), decimal? notionalCost = default(decimal?), decimal? variationMargin = default(decimal?), decimal? variationMarginPortfolioCcy = default(decimal?), decimal? amortisedCost = default(decimal?), decimal? currentFace = default(decimal?), ChargeableGainsTakeOn chargeableGainsTakeOn = default(ChargeableGainsTakeOn), decimal? variationMarginAccrued = default(decimal?), decimal? variationMarginAccruedPortfolioCcy = default(decimal?), decimal? balance = default(decimal?), decimal? accruedInterest = default(decimal?), decimal? suppliedEffectiveYield = default(decimal?), WashSaleTakeOn washSaleTakeOn = default(WashSaleTakeOn))
         {
             this.Units = units;
             this.Cost = cost;
@@ -72,6 +73,7 @@ namespace Lusid.Sdk.Model
             this.Balance = balance;
             this.AccruedInterest = accruedInterest;
             this.SuppliedEffectiveYield = suppliedEffectiveYield;
+            this.WashSaleTakeOn = washSaleTakeOn;
         }
 
         /// <summary>
@@ -192,6 +194,12 @@ namespace Lusid.Sdk.Model
         public decimal? SuppliedEffectiveYield { get; set; }
 
         /// <summary>
+        /// Gets or Sets WashSaleTakeOn
+        /// </summary>
+        [DataMember(Name = "washSaleTakeOn", EmitDefaultValue = false)]
+        public WashSaleTakeOn WashSaleTakeOn { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -216,6 +224,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Balance: ").Append(Balance).Append("\n");
             sb.Append("  AccruedInterest: ").Append(AccruedInterest).Append("\n");
             sb.Append("  SuppliedEffectiveYield: ").Append(SuppliedEffectiveYield).Append("\n");
+            sb.Append("  WashSaleTakeOn: ").Append(WashSaleTakeOn).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -334,6 +343,11 @@ namespace Lusid.Sdk.Model
                     this.SuppliedEffectiveYield == input.SuppliedEffectiveYield ||
                     (this.SuppliedEffectiveYield != null &&
                     this.SuppliedEffectiveYield.Equals(input.SuppliedEffectiveYield))
+                ) && 
+                (
+                    this.WashSaleTakeOn == input.WashSaleTakeOn ||
+                    (this.WashSaleTakeOn != null &&
+                    this.WashSaleTakeOn.Equals(input.WashSaleTakeOn))
                 );
         }
 
@@ -410,6 +424,10 @@ namespace Lusid.Sdk.Model
                 if (this.SuppliedEffectiveYield != null)
                 {
                     hashCode = (hashCode * 59) + this.SuppliedEffectiveYield.GetHashCode();
+                }
+                if (this.WashSaleTakeOn != null)
+                {
+                    hashCode = (hashCode * 59) + this.WashSaleTakeOn.GetHashCode();
                 }
                 return hashCode;
             }

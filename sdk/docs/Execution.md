@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **SettlementCurrencyFxRate** | **decimal** | The exectuion&#39;s settlement currency rate. | 
 **Counterparty** | **string** | The market entity this placement is placed with. | 
 **AveragePrice** | **decimal?** | The average price of all executions for a given placement at the time of upsert | [optional] 
+**Amount** | **decimal?** | The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution&#39;s value. | [optional] 
 **VarVersion** | [**ModelVersion**](ModelVersion.md) |  | [optional] 
 **DataModelMembership** | [**DataModelMembership**](DataModelMembership.md) |  | [optional] 
 **Links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] 
@@ -65,6 +66,7 @@ Execution executionInstance = new Execution(
     settlementCurrencyFxRate: settlementCurrencyFxRate,
     counterparty: counterparty,
     averagePrice: averagePrice,
+    amount: amount,
     varVersion: varVersion,
     dataModelMembership: dataModelMembership,
     links: links);
