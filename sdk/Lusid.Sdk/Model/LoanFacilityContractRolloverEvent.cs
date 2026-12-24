@@ -41,8 +41,9 @@ namespace Lusid.Sdk.Model
         /// <param name="date">Effective date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request..</param>
         /// <param name="rolloverConstituents">Source and target contracts of the rollover. That is, a set of contracts and their respective changes to balance  Expect at least one contract to as the source of the rollover and at least one target contract. (required).</param>
         /// <param name="withInterest">If set to true, then active contracts whose balance is reduced by the rollover will have their accrued interest  repaid pro rata to the balance reduction. (required).</param>
+        /// <param name="agencyFxRate">Agency FX rate the contracts rolled into take, as facility currency per unit of contract currency. When set,  the rolled balance is carried at this rate and the facility&#39;s unfunded amount moves by the difference from  the rate the sources gave it up at. When absent the balance keeps the sources&#39; rate.  The rate is read only when the recipe books rollovers by template (UseLoanFacilityRolloverTemplate), and is  ignored otherwise. Must be positive and at most 10,000,000.  This is an optional field..</param>
         /// <param name="instrumentEventType">The Type of Event. Available values: TransitionEvent, InformationalEvent, OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent, AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent, RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent, AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent, FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent, ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent, FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent, CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent, BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent, MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent, IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent, OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent, TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent, AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent, LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent, DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent, RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent, FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent, ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent, CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent, ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent, DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent, InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent, LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent, WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent, PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent, DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent, PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent, BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent, DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent, AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent, DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent, GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent, CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent, FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent, FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent, PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent, CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent, FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent, MbsMaturityEvent. (required) (default to InstrumentEventTypeEnum.LoanFacilityContractRolloverEvent).</param>
-        public LoanFacilityContractRolloverEvent(DateTimeOffset date = default(DateTimeOffset), List<RolloverConstituent> rolloverConstituents = default(List<RolloverConstituent>), bool withInterest = default(bool), InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
+        public LoanFacilityContractRolloverEvent(DateTimeOffset date = default(DateTimeOffset), List<RolloverConstituent> rolloverConstituents = default(List<RolloverConstituent>), bool withInterest = default(bool), decimal? agencyFxRate = default(decimal?), InstrumentEventTypeEnum instrumentEventType = default(InstrumentEventTypeEnum)) : base(instrumentEventType)
         {
             // to ensure "rolloverConstituents" is required (not null)
             if (rolloverConstituents == null)
@@ -52,6 +53,7 @@ namespace Lusid.Sdk.Model
             this.RolloverConstituents = rolloverConstituents;
             this.WithInterest = withInterest;
             this.Date = date;
+            this.AgencyFxRate = agencyFxRate;
         }
 
         /// <summary>
@@ -76,6 +78,13 @@ namespace Lusid.Sdk.Model
         public bool WithInterest { get; set; }
 
         /// <summary>
+        /// Agency FX rate the contracts rolled into take, as facility currency per unit of contract currency. When set,  the rolled balance is carried at this rate and the facility&#39;s unfunded amount moves by the difference from  the rate the sources gave it up at. When absent the balance keeps the sources&#39; rate.  The rate is read only when the recipe books rollovers by template (UseLoanFacilityRolloverTemplate), and is  ignored otherwise. Must be positive and at most 10,000,000.  This is an optional field.
+        /// </summary>
+        /// <value>Agency FX rate the contracts rolled into take, as facility currency per unit of contract currency. When set,  the rolled balance is carried at this rate and the facility&#39;s unfunded amount moves by the difference from  the rate the sources gave it up at. When absent the balance keeps the sources&#39; rate.  The rate is read only when the recipe books rollovers by template (UseLoanFacilityRolloverTemplate), and is  ignored otherwise. Must be positive and at most 10,000,000.  This is an optional field.</value>
+        [DataMember(Name = "agencyFxRate", EmitDefaultValue = true)]
+        public decimal? AgencyFxRate { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -87,6 +96,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Date: ").Append(Date).Append("\n");
             sb.Append("  RolloverConstituents: ").Append(RolloverConstituents).Append("\n");
             sb.Append("  WithInterest: ").Append(WithInterest).Append("\n");
+            sb.Append("  AgencyFxRate: ").Append(AgencyFxRate).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -136,6 +146,11 @@ namespace Lusid.Sdk.Model
                 (
                     this.WithInterest == input.WithInterest ||
                     this.WithInterest.Equals(input.WithInterest)
+                ) && base.Equals(input) && 
+                (
+                    this.AgencyFxRate == input.AgencyFxRate ||
+                    (this.AgencyFxRate != null &&
+                    this.AgencyFxRate.Equals(input.AgencyFxRate))
                 );
         }
 
@@ -157,6 +172,10 @@ namespace Lusid.Sdk.Model
                     hashCode = (hashCode * 59) + this.RolloverConstituents.GetHashCode();
                 }
                 hashCode = (hashCode * 59) + this.WithInterest.GetHashCode();
+                if (this.AgencyFxRate != null)
+                {
+                    hashCode = (hashCode * 59) + this.AgencyFxRate.GetHashCode();
+                }
                 return hashCode;
             }
         }
