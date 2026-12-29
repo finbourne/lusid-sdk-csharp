@@ -38,6 +38,9 @@ namespace Lusid.Sdk.Model
         /// </summary>
         /// <param name="status">The Status of the Nav Type: Active, Inactive or InFlux. A follower added to a leader that already has finalised valuation points is InFlux until those points have been back-filled for it; it cannot be reported on while InFlux. Available values: Active, Inactive, InFlux. (required).</param>
         /// <param name="reportingFromValuationPointCode">The code of the earliest of the leader&#39;s finalised valuation points a back-filled follower Nav Type can be reported from. That point carries the true-up of every earlier period the back-fill could not value and is reported with the status Initialising. Read-only; not set on a leader, on a follower that needed no back-fill, or while the follower is InFlux..</param>
+        /// <param name="taxLotSelectionCostBasisEffectiveFrom">The effective date the Nav Type&#39;s tax lot selection cost basis is in force from. Absent when the current basis has been in force since the Nav Type was created. Read-only..</param>
+        /// <param name="accountingMethodEffectiveFrom">The effective date the Nav Type&#39;s accounting method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only..</param>
+        /// <param name="amortisationMethodEffectiveFrom">The effective date the Nav Type&#39;s amortisation method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only..</param>
         /// <param name="code">The Code for the Nav Type. Must be unique within the Fund..</param>
         /// <param name="displayName">The Display Name for the Nav Type. Must be unique within the Fund..</param>
         /// <param name="description">The Description for the Nav Type..</param>
@@ -47,9 +50,9 @@ namespace Lusid.Sdk.Model
         /// <param name="settlementConfiguration">settlementConfiguration (required).</param>
         /// <param name="valuationRecipeId">valuationRecipeId (required).</param>
         /// <param name="holdingRecipeId">holdingRecipeId (required).</param>
-        /// <param name="accountingMethod">Determines the accounting treatment given to the simple position portfolio&#39;s tax lots. A non-default value is required. Available values: AverageCost, FirstInFirstOut, LastInFirstOut, HighestCostFirst, LowestCostFirst, ProRateByUnits, ProRateByCost, ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut, LongTermHighestCostFirst, LongTermHighestCostFirstPortfolioCurrency, HighestCostFirstPortfolioCurrency, LowestCostFirstPortfolioCurrency, MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency. (required).</param>
+        /// <param name="accountingMethod">Determines the accounting treatment given to the simple position portfolio&#39;s tax lots. A non-default value is required. Once the Nav Type has a finalised valuation point it is changed only from an effective date, by patching the Nav Type with an effectiveAt: disposals before that date keep the lots they relieved. A finalised valuation point on or after that date keeps its figures, and the difference is trued up in the next open valuation point. A change to or from AverageCost cannot be made from an effective date. Available values: AverageCost, FirstInFirstOut, LastInFirstOut, HighestCostFirst, LowestCostFirst, ProRateByUnits, ProRateByCost, ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut, LongTermHighestCostFirst, LongTermHighestCostFirstPortfolioCurrency, HighestCostFirstPortfolioCurrency, LowestCostFirstPortfolioCurrency, MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency. (required).</param>
         /// <param name="subHoldingKeys">A set of unique transaction properties to group the derived transaction portfolio&#39;s holdings by, perhaps for strategy tagging. Each property must be from the &#39;Transaction&#39; domain and identified by a key in the format {domain}/{scope}/{code}, for example &#39;Transaction/strategies/quantsignal&#39;. See https://support.lusid.com/docs/how-do-i-register-sub-holding-keys-shks-with-a-portfolio for more information..</param>
-        /// <param name="amortisationMethod">The amortisation method used by the portfolio for the calculation. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate. (required).</param>
+        /// <param name="amortisationMethod">The amortisation method used by the portfolio for the calculation. Once the Nav Type has a finalised valuation point it is changed only from an effective date, by patching the Nav Type with an effectiveAt: amortisation booked to that date is kept and the new method applies from it. A finalised valuation point on or after that date keeps its figures, and the difference is trued up in the next open valuation point. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate. (required).</param>
         /// <param name="amortisationHorizon">amortisationHorizon.</param>
         /// <param name="transactionTypeScope">The scope of the transaction types. (required).</param>
         /// <param name="cashGainLossCalculationDate">The option when the Cash Gain Loss to be calulated, TransactionDate/SettlementDate. A non-default value is required. Available values: SettlementDate, TransactionDate. (required).</param>
@@ -65,7 +68,8 @@ namespace Lusid.Sdk.Model
         /// <param name="lossDeferralRegime">The loss deferral regime the Nav Type&#39;s derived portfolio is elected into. This can be: Default or UsWashSales. Omit it, or supply Default, to leave the derived portfolio inheriting its parent portfolio&#39;s regime. UsWashSales elects the derived portfolio into the US wash sale rule, on top of the Nav Type&#39;s accounting method; it requires the Fund&#39;s base currency to be USD and an accounting method other than AverageCost, cannot be combined with the UkChargeableGains chargeable gains regime on the same Nav Type, and is only available to domains that have been enabled for it. Available values: Default, UsWashSales..</param>
         /// <param name="cashCostReliefMethod">How this Nav Type relieves base cost when a cash position&#39;s local balance reduces towards zero. This can be: AverageCost or SettlementAmount. Omit it, or supply AverageCost, and a cash disposal releases the position&#39;s average base cost and posts the difference to the contra leg as realised FX on the settlement date. Under SettlementAmount, a cash disposal releases the base amount at which the contra leg of the same transaction is posted, so the settlement nets to nil in base currency and no realised FX is posted on the cash leg; the cash position then carries the unrecognised FX in its base cost until the deemed exposure event recognises it. It cannot be combined with calculateTradeDateToSettlementFxPnL, whether set on the Nav Type&#39;s settlement configuration or inherited from a portfolio&#39;s; a valuation point on the Nav Type fails while a transaction type in its scope turns calculateTradeDateToSettlementFxPnL on for a movement; and it can be changed on an existing Nav Type only while the Nav Type has no positions. Available values: AverageCost, SettlementAmount..</param>
         /// <param name="shareClassClosureResidualAccount">The code of the account in this Nav Type&#39;s chart of accounts that a share class&#39;s residual NAV is written off into when the class is redeemed to zero units in issue with a residual within the Fund&#39;s share class closure tolerance: a fund-level P&amp;L account, so the residual is apportioned to the remaining classes like any other fund P&amp;L. System journal entry lines book the residual on it twice, under the class&#39;s key and at fund level, so the class gives it up and the fund takes it with dealing untouched; they appear in the journal entry lines and trial balance from the valuation point that wrote it off onwards. Omit it to leave such a class keeping its residual, which the valuation point reports..</param>
-        public NavType(string status = default(string), string reportingFromValuationPointCode = default(string), string code = default(string), string displayName = default(string), string description = default(string), ResourceId chartOfAccountsId = default(ResourceId), List<string> postingModuleCodes = default(List<string>), List<string> cleardownModuleCodes = default(List<string>), NavSettlementConfiguration settlementConfiguration = default(NavSettlementConfiguration), ResourceId valuationRecipeId = default(ResourceId), ResourceId holdingRecipeId = default(ResourceId), string accountingMethod = default(string), List<string> subHoldingKeys = default(List<string>), string amortisationMethod = default(string), AmortisationHorizon amortisationHorizon = default(AmortisationHorizon), string transactionTypeScope = default(string), string cashGainLossCalculationDate = default(string), ResourceId amortisationRuleSetId = default(ResourceId), string leaderNavTypeCode = default(string), string transactionTemplateScope = default(string), string transactionExclusionFilter = default(string), string pricingBasis = default(string), SwingPricingRule swingPricing = default(SwingPricingRule), ResourceId notionalDealingCostTableId = default(ResourceId), ResourceId valuationTemplateId = default(ResourceId), string chargeableGainsRegime = default(string), string lossDeferralRegime = default(string), string cashCostReliefMethod = default(string), string shareClassClosureResidualAccount = default(string))
+        /// <param name="taxLotSelectionCostBasis">The cost a cost-ranking accounting method (such as HighestCostFirst) ranks tax lots on in the Nav Type&#39;s derived portfolios. This can be: Cost or AmortisedCost. Omit it, or supply Default, and the Nav Type follows the tax lot selection cost basis of its portfolio. Until the Nav Type has a finalised valuation point a change applies to its whole history. After that it is changed only from an effective date, by patching the Nav Type with an effectiveAt: disposals before that date keep the lots they relieved, and only disposals on or after it use the new basis. A finalised valuation point on or after the effective date keeps its figures, and the difference is trued up in the next open valuation point. Replacing a whole Nav Type in a Fund patch without this field, or with Default, leaves its basis as it is: to have the Nav Type follow its portfolio again, patch this field of the Nav Type. A Nav Type created before this field existed shows the basis its portfolio had when the Nav Type was created. Available values: Default, Cost, AmortisedCost..</param>
+        public NavType(string status = default(string), string reportingFromValuationPointCode = default(string), DateTimeOffset? taxLotSelectionCostBasisEffectiveFrom = default(DateTimeOffset?), DateTimeOffset? accountingMethodEffectiveFrom = default(DateTimeOffset?), DateTimeOffset? amortisationMethodEffectiveFrom = default(DateTimeOffset?), string code = default(string), string displayName = default(string), string description = default(string), ResourceId chartOfAccountsId = default(ResourceId), List<string> postingModuleCodes = default(List<string>), List<string> cleardownModuleCodes = default(List<string>), NavSettlementConfiguration settlementConfiguration = default(NavSettlementConfiguration), ResourceId valuationRecipeId = default(ResourceId), ResourceId holdingRecipeId = default(ResourceId), string accountingMethod = default(string), List<string> subHoldingKeys = default(List<string>), string amortisationMethod = default(string), AmortisationHorizon amortisationHorizon = default(AmortisationHorizon), string transactionTypeScope = default(string), string cashGainLossCalculationDate = default(string), ResourceId amortisationRuleSetId = default(ResourceId), string leaderNavTypeCode = default(string), string transactionTemplateScope = default(string), string transactionExclusionFilter = default(string), string pricingBasis = default(string), SwingPricingRule swingPricing = default(SwingPricingRule), ResourceId notionalDealingCostTableId = default(ResourceId), ResourceId valuationTemplateId = default(ResourceId), string chargeableGainsRegime = default(string), string lossDeferralRegime = default(string), string cashCostReliefMethod = default(string), string shareClassClosureResidualAccount = default(string), string taxLotSelectionCostBasis = default(string))
         {
             // to ensure "status" is required (not null)
             if (status == null)
@@ -128,6 +132,9 @@ namespace Lusid.Sdk.Model
             }
             this.TransactionTemplateScope = transactionTemplateScope;
             this.ReportingFromValuationPointCode = reportingFromValuationPointCode;
+            this.TaxLotSelectionCostBasisEffectiveFrom = taxLotSelectionCostBasisEffectiveFrom;
+            this.AccountingMethodEffectiveFrom = accountingMethodEffectiveFrom;
+            this.AmortisationMethodEffectiveFrom = amortisationMethodEffectiveFrom;
             this.Code = code;
             this.DisplayName = displayName;
             this.Description = description;
@@ -146,6 +153,7 @@ namespace Lusid.Sdk.Model
             this.LossDeferralRegime = lossDeferralRegime;
             this.CashCostReliefMethod = cashCostReliefMethod;
             this.ShareClassClosureResidualAccount = shareClassClosureResidualAccount;
+            this.TaxLotSelectionCostBasis = taxLotSelectionCostBasis;
         }
 
         /// <summary>
@@ -161,6 +169,27 @@ namespace Lusid.Sdk.Model
         /// <value>The code of the earliest of the leader&#39;s finalised valuation points a back-filled follower Nav Type can be reported from. That point carries the true-up of every earlier period the back-fill could not value and is reported with the status Initialising. Read-only; not set on a leader, on a follower that needed no back-fill, or while the follower is InFlux.</value>
         [DataMember(Name = "reportingFromValuationPointCode", EmitDefaultValue = true)]
         public string ReportingFromValuationPointCode { get; set; }
+
+        /// <summary>
+        /// The effective date the Nav Type&#39;s tax lot selection cost basis is in force from. Absent when the current basis has been in force since the Nav Type was created. Read-only.
+        /// </summary>
+        /// <value>The effective date the Nav Type&#39;s tax lot selection cost basis is in force from. Absent when the current basis has been in force since the Nav Type was created. Read-only.</value>
+        [DataMember(Name = "taxLotSelectionCostBasisEffectiveFrom", EmitDefaultValue = true)]
+        public DateTimeOffset? TaxLotSelectionCostBasisEffectiveFrom { get; set; }
+
+        /// <summary>
+        /// The effective date the Nav Type&#39;s accounting method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only.
+        /// </summary>
+        /// <value>The effective date the Nav Type&#39;s accounting method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only.</value>
+        [DataMember(Name = "accountingMethodEffectiveFrom", EmitDefaultValue = true)]
+        public DateTimeOffset? AccountingMethodEffectiveFrom { get; set; }
+
+        /// <summary>
+        /// The effective date the Nav Type&#39;s amortisation method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only.
+        /// </summary>
+        /// <value>The effective date the Nav Type&#39;s amortisation method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only.</value>
+        [DataMember(Name = "amortisationMethodEffectiveFrom", EmitDefaultValue = true)]
+        public DateTimeOffset? AmortisationMethodEffectiveFrom { get; set; }
 
         /// <summary>
         /// The Code for the Nav Type. Must be unique within the Fund.
@@ -222,9 +251,9 @@ namespace Lusid.Sdk.Model
         public ResourceId HoldingRecipeId { get; set; }
 
         /// <summary>
-        /// Determines the accounting treatment given to the simple position portfolio&#39;s tax lots. A non-default value is required. Available values: AverageCost, FirstInFirstOut, LastInFirstOut, HighestCostFirst, LowestCostFirst, ProRateByUnits, ProRateByCost, ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut, LongTermHighestCostFirst, LongTermHighestCostFirstPortfolioCurrency, HighestCostFirstPortfolioCurrency, LowestCostFirstPortfolioCurrency, MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency.
+        /// Determines the accounting treatment given to the simple position portfolio&#39;s tax lots. A non-default value is required. Once the Nav Type has a finalised valuation point it is changed only from an effective date, by patching the Nav Type with an effectiveAt: disposals before that date keep the lots they relieved. A finalised valuation point on or after that date keeps its figures, and the difference is trued up in the next open valuation point. A change to or from AverageCost cannot be made from an effective date. Available values: AverageCost, FirstInFirstOut, LastInFirstOut, HighestCostFirst, LowestCostFirst, ProRateByUnits, ProRateByCost, ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut, LongTermHighestCostFirst, LongTermHighestCostFirstPortfolioCurrency, HighestCostFirstPortfolioCurrency, LowestCostFirstPortfolioCurrency, MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency.
         /// </summary>
-        /// <value>Determines the accounting treatment given to the simple position portfolio&#39;s tax lots. A non-default value is required. Available values: AverageCost, FirstInFirstOut, LastInFirstOut, HighestCostFirst, LowestCostFirst, ProRateByUnits, ProRateByCost, ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut, LongTermHighestCostFirst, LongTermHighestCostFirstPortfolioCurrency, HighestCostFirstPortfolioCurrency, LowestCostFirstPortfolioCurrency, MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency.</value>
+        /// <value>Determines the accounting treatment given to the simple position portfolio&#39;s tax lots. A non-default value is required. Once the Nav Type has a finalised valuation point it is changed only from an effective date, by patching the Nav Type with an effectiveAt: disposals before that date keep the lots they relieved. A finalised valuation point on or after that date keeps its figures, and the difference is trued up in the next open valuation point. A change to or from AverageCost cannot be made from an effective date. Available values: AverageCost, FirstInFirstOut, LastInFirstOut, HighestCostFirst, LowestCostFirst, ProRateByUnits, ProRateByCost, ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut, LongTermHighestCostFirst, LongTermHighestCostFirstPortfolioCurrency, HighestCostFirstPortfolioCurrency, LowestCostFirstPortfolioCurrency, MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency.</value>
         [DataMember(Name = "accountingMethod", IsRequired = true, EmitDefaultValue = true)]
         public string AccountingMethod { get; set; }
 
@@ -236,9 +265,9 @@ namespace Lusid.Sdk.Model
         public List<string> SubHoldingKeys { get; set; }
 
         /// <summary>
-        /// The amortisation method used by the portfolio for the calculation. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate.
+        /// The amortisation method used by the portfolio for the calculation. Once the Nav Type has a finalised valuation point it is changed only from an effective date, by patching the Nav Type with an effectiveAt: amortisation booked to that date is kept and the new method applies from it. A finalised valuation point on or after that date keeps its figures, and the difference is trued up in the next open valuation point. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate.
         /// </summary>
-        /// <value>The amortisation method used by the portfolio for the calculation. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate.</value>
+        /// <value>The amortisation method used by the portfolio for the calculation. Once the Nav Type has a finalised valuation point it is changed only from an effective date, by patching the Nav Type with an effectiveAt: amortisation booked to that date is kept and the new method applies from it. A finalised valuation point on or after that date keeps its figures, and the difference is trued up in the next open valuation point. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate.</value>
         [DataMember(Name = "amortisationMethod", IsRequired = true, EmitDefaultValue = true)]
         public string AmortisationMethod { get; set; }
 
@@ -343,6 +372,13 @@ namespace Lusid.Sdk.Model
         public string ShareClassClosureResidualAccount { get; set; }
 
         /// <summary>
+        /// The cost a cost-ranking accounting method (such as HighestCostFirst) ranks tax lots on in the Nav Type&#39;s derived portfolios. This can be: Cost or AmortisedCost. Omit it, or supply Default, and the Nav Type follows the tax lot selection cost basis of its portfolio. Until the Nav Type has a finalised valuation point a change applies to its whole history. After that it is changed only from an effective date, by patching the Nav Type with an effectiveAt: disposals before that date keep the lots they relieved, and only disposals on or after it use the new basis. A finalised valuation point on or after the effective date keeps its figures, and the difference is trued up in the next open valuation point. Replacing a whole Nav Type in a Fund patch without this field, or with Default, leaves its basis as it is: to have the Nav Type follow its portfolio again, patch this field of the Nav Type. A Nav Type created before this field existed shows the basis its portfolio had when the Nav Type was created. Available values: Default, Cost, AmortisedCost.
+        /// </summary>
+        /// <value>The cost a cost-ranking accounting method (such as HighestCostFirst) ranks tax lots on in the Nav Type&#39;s derived portfolios. This can be: Cost or AmortisedCost. Omit it, or supply Default, and the Nav Type follows the tax lot selection cost basis of its portfolio. Until the Nav Type has a finalised valuation point a change applies to its whole history. After that it is changed only from an effective date, by patching the Nav Type with an effectiveAt: disposals before that date keep the lots they relieved, and only disposals on or after it use the new basis. A finalised valuation point on or after the effective date keeps its figures, and the difference is trued up in the next open valuation point. Replacing a whole Nav Type in a Fund patch without this field, or with Default, leaves its basis as it is: to have the Nav Type follow its portfolio again, patch this field of the Nav Type. A Nav Type created before this field existed shows the basis its portfolio had when the Nav Type was created. Available values: Default, Cost, AmortisedCost.</value>
+        [DataMember(Name = "taxLotSelectionCostBasis", EmitDefaultValue = true)]
+        public string TaxLotSelectionCostBasis { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -352,6 +388,9 @@ namespace Lusid.Sdk.Model
             sb.Append("class NavType {\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  ReportingFromValuationPointCode: ").Append(ReportingFromValuationPointCode).Append("\n");
+            sb.Append("  TaxLotSelectionCostBasisEffectiveFrom: ").Append(TaxLotSelectionCostBasisEffectiveFrom).Append("\n");
+            sb.Append("  AccountingMethodEffectiveFrom: ").Append(AccountingMethodEffectiveFrom).Append("\n");
+            sb.Append("  AmortisationMethodEffectiveFrom: ").Append(AmortisationMethodEffectiveFrom).Append("\n");
             sb.Append("  Code: ").Append(Code).Append("\n");
             sb.Append("  DisplayName: ").Append(DisplayName).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
@@ -379,6 +418,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  LossDeferralRegime: ").Append(LossDeferralRegime).Append("\n");
             sb.Append("  CashCostReliefMethod: ").Append(CashCostReliefMethod).Append("\n");
             sb.Append("  ShareClassClosureResidualAccount: ").Append(ShareClassClosureResidualAccount).Append("\n");
+            sb.Append("  TaxLotSelectionCostBasis: ").Append(TaxLotSelectionCostBasis).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -423,6 +463,21 @@ namespace Lusid.Sdk.Model
                     this.ReportingFromValuationPointCode == input.ReportingFromValuationPointCode ||
                     (this.ReportingFromValuationPointCode != null &&
                     this.ReportingFromValuationPointCode.Equals(input.ReportingFromValuationPointCode))
+                ) && 
+                (
+                    this.TaxLotSelectionCostBasisEffectiveFrom == input.TaxLotSelectionCostBasisEffectiveFrom ||
+                    (this.TaxLotSelectionCostBasisEffectiveFrom != null &&
+                    this.TaxLotSelectionCostBasisEffectiveFrom.Equals(input.TaxLotSelectionCostBasisEffectiveFrom))
+                ) && 
+                (
+                    this.AccountingMethodEffectiveFrom == input.AccountingMethodEffectiveFrom ||
+                    (this.AccountingMethodEffectiveFrom != null &&
+                    this.AccountingMethodEffectiveFrom.Equals(input.AccountingMethodEffectiveFrom))
+                ) && 
+                (
+                    this.AmortisationMethodEffectiveFrom == input.AmortisationMethodEffectiveFrom ||
+                    (this.AmortisationMethodEffectiveFrom != null &&
+                    this.AmortisationMethodEffectiveFrom.Equals(input.AmortisationMethodEffectiveFrom))
                 ) && 
                 (
                     this.Code == input.Code ||
@@ -561,6 +616,11 @@ namespace Lusid.Sdk.Model
                     this.ShareClassClosureResidualAccount == input.ShareClassClosureResidualAccount ||
                     (this.ShareClassClosureResidualAccount != null &&
                     this.ShareClassClosureResidualAccount.Equals(input.ShareClassClosureResidualAccount))
+                ) && 
+                (
+                    this.TaxLotSelectionCostBasis == input.TaxLotSelectionCostBasis ||
+                    (this.TaxLotSelectionCostBasis != null &&
+                    this.TaxLotSelectionCostBasis.Equals(input.TaxLotSelectionCostBasis))
                 );
         }
 
@@ -580,6 +640,18 @@ namespace Lusid.Sdk.Model
                 if (this.ReportingFromValuationPointCode != null)
                 {
                     hashCode = (hashCode * 59) + this.ReportingFromValuationPointCode.GetHashCode();
+                }
+                if (this.TaxLotSelectionCostBasisEffectiveFrom != null)
+                {
+                    hashCode = (hashCode * 59) + this.TaxLotSelectionCostBasisEffectiveFrom.GetHashCode();
+                }
+                if (this.AccountingMethodEffectiveFrom != null)
+                {
+                    hashCode = (hashCode * 59) + this.AccountingMethodEffectiveFrom.GetHashCode();
+                }
+                if (this.AmortisationMethodEffectiveFrom != null)
+                {
+                    hashCode = (hashCode * 59) + this.AmortisationMethodEffectiveFrom.GetHashCode();
                 }
                 if (this.Code != null)
                 {
@@ -688,6 +760,10 @@ namespace Lusid.Sdk.Model
                 if (this.ShareClassClosureResidualAccount != null)
                 {
                     hashCode = (hashCode * 59) + this.ShareClassClosureResidualAccount.GetHashCode();
+                }
+                if (this.TaxLotSelectionCostBasis != null)
+                {
+                    hashCode = (hashCode * 59) + this.TaxLotSelectionCostBasis.GetHashCode();
                 }
                 return hashCode;
             }

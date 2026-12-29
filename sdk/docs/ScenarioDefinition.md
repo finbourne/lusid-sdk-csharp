@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **Shifts** | [**List&lt;ScenarioShiftDefinition&gt;**](ScenarioShiftDefinition.md) |  | [optional] 
 **CashFlowRules** | [**List&lt;ScenarioCashFlowRule&gt;**](ScenarioCashFlowRule.md) | What the scenario does to cash flows: a haircut, a delay of the payment date, or both. Rules are read in order and only the first rule that matches a cash flow applies to it. At most 200. Empty when not given. | [optional] 
 **LiquiditySchedule** | [**List&lt;LiquidityScheduleRow&gt;**](LiquidityScheduleRow.md) | How fast holdings can be sold or redeemed under the scenario. Rows are read in order and only the first row that matches a holding applies to it. At most 200. Empty when not given. | [optional] 
+**CashFlowForecastOverrides** | [**List&lt;ScenarioCashFlowForecastOverride&gt;**](ScenarioCashFlowForecastOverride.md) | Documents this scenario&#39;s loaded cash flows are read from on the cash ladder, in order and ahead of the document the recipe names. At most 10. Empty when not given. | [optional] 
 
 ```csharp
 using Lusid.Sdk.Model;
@@ -27,6 +28,7 @@ string scenarioType = "scenarioType";
 List<ScenarioShiftDefinition> shifts = new List<ScenarioShiftDefinition>();
 List<ScenarioCashFlowRule> cashFlowRules = new List<ScenarioCashFlowRule>();
 List<LiquidityScheduleRow> liquiditySchedule = new List<LiquidityScheduleRow>();
+List<ScenarioCashFlowForecastOverride> cashFlowForecastOverrides = new List<ScenarioCashFlowForecastOverride>();
 
 ScenarioDefinition scenarioDefinitionInstance = new ScenarioDefinition(
     scope: scope,
@@ -37,7 +39,8 @@ ScenarioDefinition scenarioDefinitionInstance = new ScenarioDefinition(
     scenarioType: scenarioType,
     shifts: shifts,
     cashFlowRules: cashFlowRules,
-    liquiditySchedule: liquiditySchedule);
+    liquiditySchedule: liquiditySchedule,
+    cashFlowForecastOverrides: cashFlowForecastOverrides);
 ```
 
 [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

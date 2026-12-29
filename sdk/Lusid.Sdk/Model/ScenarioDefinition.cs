@@ -45,7 +45,8 @@ namespace Lusid.Sdk.Model
         /// <param name="shifts">shifts.</param>
         /// <param name="cashFlowRules">What the scenario does to cash flows: a haircut, a delay of the payment date, or both. Rules are read in order and only the first rule that matches a cash flow applies to it. At most 200. Empty when not given..</param>
         /// <param name="liquiditySchedule">How fast holdings can be sold or redeemed under the scenario. Rows are read in order and only the first row that matches a holding applies to it. At most 200. Empty when not given..</param>
-        public ScenarioDefinition(string scope = default(string), string code = default(string), string displayName = default(string), string description = default(string), string shortCode = default(string), string scenarioType = default(string), List<ScenarioShiftDefinition> shifts = default(List<ScenarioShiftDefinition>), List<ScenarioCashFlowRule> cashFlowRules = default(List<ScenarioCashFlowRule>), List<LiquidityScheduleRow> liquiditySchedule = default(List<LiquidityScheduleRow>))
+        /// <param name="cashFlowForecastOverrides">Documents this scenario&#39;s loaded cash flows are read from on the cash ladder, in order and ahead of the document the recipe names. At most 10. Empty when not given..</param>
+        public ScenarioDefinition(string scope = default(string), string code = default(string), string displayName = default(string), string description = default(string), string shortCode = default(string), string scenarioType = default(string), List<ScenarioShiftDefinition> shifts = default(List<ScenarioShiftDefinition>), List<ScenarioCashFlowRule> cashFlowRules = default(List<ScenarioCashFlowRule>), List<LiquidityScheduleRow> liquiditySchedule = default(List<LiquidityScheduleRow>), List<ScenarioCashFlowForecastOverride> cashFlowForecastOverrides = default(List<ScenarioCashFlowForecastOverride>))
         {
             // to ensure "scope" is required (not null)
             if (scope == null)
@@ -71,6 +72,7 @@ namespace Lusid.Sdk.Model
             this.Shifts = shifts;
             this.CashFlowRules = cashFlowRules;
             this.LiquiditySchedule = liquiditySchedule;
+            this.CashFlowForecastOverrides = cashFlowForecastOverrides;
         }
 
         /// <summary>
@@ -132,6 +134,13 @@ namespace Lusid.Sdk.Model
         public List<LiquidityScheduleRow> LiquiditySchedule { get; set; }
 
         /// <summary>
+        /// Documents this scenario&#39;s loaded cash flows are read from on the cash ladder, in order and ahead of the document the recipe names. At most 10. Empty when not given.
+        /// </summary>
+        /// <value>Documents this scenario&#39;s loaded cash flows are read from on the cash ladder, in order and ahead of the document the recipe names. At most 10. Empty when not given.</value>
+        [DataMember(Name = "cashFlowForecastOverrides", EmitDefaultValue = true)]
+        public List<ScenarioCashFlowForecastOverride> CashFlowForecastOverrides { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -148,6 +157,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  Shifts: ").Append(Shifts).Append("\n");
             sb.Append("  CashFlowRules: ").Append(CashFlowRules).Append("\n");
             sb.Append("  LiquiditySchedule: ").Append(LiquiditySchedule).Append("\n");
+            sb.Append("  CashFlowForecastOverrides: ").Append(CashFlowForecastOverrides).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -230,6 +240,12 @@ namespace Lusid.Sdk.Model
                     this.LiquiditySchedule != null &&
                     input.LiquiditySchedule != null &&
                     this.LiquiditySchedule.SequenceEqual(input.LiquiditySchedule)
+                ) && 
+                (
+                    this.CashFlowForecastOverrides == input.CashFlowForecastOverrides ||
+                    this.CashFlowForecastOverrides != null &&
+                    input.CashFlowForecastOverrides != null &&
+                    this.CashFlowForecastOverrides.SequenceEqual(input.CashFlowForecastOverrides)
                 );
         }
 
@@ -277,6 +293,10 @@ namespace Lusid.Sdk.Model
                 if (this.LiquiditySchedule != null)
                 {
                     hashCode = (hashCode * 59) + this.LiquiditySchedule.GetHashCode();
+                }
+                if (this.CashFlowForecastOverrides != null)
+                {
+                    hashCode = (hashCode * 59) + this.CashFlowForecastOverrides.GetHashCode();
                 }
                 return hashCode;
             }
