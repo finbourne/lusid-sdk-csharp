@@ -18,7 +18,6 @@ Name | Type | Description | Notes
 **TradingConventions** | [**TradingConventions**](TradingConventions.md) |  | [optional] 
 **RoundingConventionsPrice** | [**List&lt;ShareClassRoundingConvention&gt;**](ShareClassRoundingConvention.md) | Rounding conventions used for the ShareClass quotes. | [optional] 
 **RoundingConventionsUnits** | [**List&lt;SimpleRoundingConvention&gt;**](SimpleRoundingConvention.md) | Rounding conventions used for the ShareClass units. | [optional] 
-**TimeZoneConventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] 
 **DistributionPaymentType** | **string** | The tax treatment applied to distributions. Available values: Invalid, Gross, Net. | [optional] 
 **Hedging** | **string** | Indicates whether the ShareClass applies currency hedging. Available values: Invalid, None, ApplyHedging. | [optional] 
 **WhtParameters** | [**WhtParameters**](WhtParameters.md) |  | [optional] 
@@ -40,8 +39,6 @@ TradingConventions? tradingConventions = new TradingConventions();
 
 List<ShareClassRoundingConvention> roundingConventionsPrice = new List<ShareClassRoundingConvention>();
 List<SimpleRoundingConvention> roundingConventionsUnits = new List<SimpleRoundingConvention>();
-TimeZoneConventions? timeZoneConventions = new TimeZoneConventions();
-
 string distributionPaymentType = "example distributionPaymentType";
 string hedging = "example hedging";
 WhtParameters? whtParameters = new WhtParameters();
@@ -62,7 +59,6 @@ ShareClass shareClassInstance = new ShareClass(
     tradingConventions: tradingConventions,
     roundingConventionsPrice: roundingConventionsPrice,
     roundingConventionsUnits: roundingConventionsUnits,
-    timeZoneConventions: timeZoneConventions,
     distributionPaymentType: distributionPaymentType,
     hedging: hedging,
     whtParameters: whtParameters);

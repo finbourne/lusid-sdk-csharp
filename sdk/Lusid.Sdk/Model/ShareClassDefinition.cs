@@ -49,11 +49,10 @@ namespace Lusid.Sdk.Model
         /// <param name="tradingConventions">tradingConventions.</param>
         /// <param name="roundingConventionsPrice">Rounding conventions used for the ShareClass quotes..</param>
         /// <param name="roundingConventionsUnits">Rounding conventions used for the ShareClass units..</param>
-        /// <param name="timeZoneConventions">timeZoneConventions.</param>
         /// <param name="distributionPaymentType">The tax treatment applied to distributions. Available values: Invalid, Gross, Net..</param>
         /// <param name="hedging">Indicates whether the ShareClass applies currency hedging. Available values: Invalid, None, ApplyHedging..</param>
         /// <param name="whtParameters">whtParameters.</param>
-        public ShareClassDefinition(Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), string name = default(string), string description = default(string), string shareClassShortCode = default(string), decimal? launchPrice = default(decimal?), DateTimeOffset? launchDate = default(DateTimeOffset?), Dictionary<string, Property> properties = default(Dictionary<string, Property>), string investorType = default(string), string distributionType = default(string), string domCcy = default(string), TradingConventions tradingConventions = default(TradingConventions), List<ShareClassRoundingConvention> roundingConventionsPrice = default(List<ShareClassRoundingConvention>), List<SimpleRoundingConvention> roundingConventionsUnits = default(List<SimpleRoundingConvention>), TimeZoneConventions timeZoneConventions = default(TimeZoneConventions), string distributionPaymentType = default(string), string hedging = default(string), WhtParameters whtParameters = default(WhtParameters))
+        public ShareClassDefinition(Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), string name = default(string), string description = default(string), string shareClassShortCode = default(string), decimal? launchPrice = default(decimal?), DateTimeOffset? launchDate = default(DateTimeOffset?), Dictionary<string, Property> properties = default(Dictionary<string, Property>), string investorType = default(string), string distributionType = default(string), string domCcy = default(string), TradingConventions tradingConventions = default(TradingConventions), List<ShareClassRoundingConvention> roundingConventionsPrice = default(List<ShareClassRoundingConvention>), List<SimpleRoundingConvention> roundingConventionsUnits = default(List<SimpleRoundingConvention>), string distributionPaymentType = default(string), string hedging = default(string), WhtParameters whtParameters = default(WhtParameters))
         {
             // to ensure "instrumentIdentifiers" is required (not null)
             if (instrumentIdentifiers == null)
@@ -93,7 +92,6 @@ namespace Lusid.Sdk.Model
             this.TradingConventions = tradingConventions;
             this.RoundingConventionsPrice = roundingConventionsPrice;
             this.RoundingConventionsUnits = roundingConventionsUnits;
-            this.TimeZoneConventions = timeZoneConventions;
             this.DistributionPaymentType = distributionPaymentType;
             this.Hedging = hedging;
             this.WhtParameters = whtParameters;
@@ -190,12 +188,6 @@ namespace Lusid.Sdk.Model
         public List<SimpleRoundingConvention> RoundingConventionsUnits { get; set; }
 
         /// <summary>
-        /// Gets or Sets TimeZoneConventions
-        /// </summary>
-        [DataMember(Name = "timeZoneConventions", EmitDefaultValue = false)]
-        public TimeZoneConventions TimeZoneConventions { get; set; }
-
-        /// <summary>
         /// The tax treatment applied to distributions. Available values: Invalid, Gross, Net.
         /// </summary>
         /// <value>The tax treatment applied to distributions. Available values: Invalid, Gross, Net.</value>
@@ -236,7 +228,6 @@ namespace Lusid.Sdk.Model
             sb.Append("  TradingConventions: ").Append(TradingConventions).Append("\n");
             sb.Append("  RoundingConventionsPrice: ").Append(RoundingConventionsPrice).Append("\n");
             sb.Append("  RoundingConventionsUnits: ").Append(RoundingConventionsUnits).Append("\n");
-            sb.Append("  TimeZoneConventions: ").Append(TimeZoneConventions).Append("\n");
             sb.Append("  DistributionPaymentType: ").Append(DistributionPaymentType).Append("\n");
             sb.Append("  Hedging: ").Append(Hedging).Append("\n");
             sb.Append("  WhtParameters: ").Append(WhtParameters).Append("\n");
@@ -345,11 +336,6 @@ namespace Lusid.Sdk.Model
                     this.RoundingConventionsUnits.SequenceEqual(input.RoundingConventionsUnits)
                 ) && 
                 (
-                    this.TimeZoneConventions == input.TimeZoneConventions ||
-                    (this.TimeZoneConventions != null &&
-                    this.TimeZoneConventions.Equals(input.TimeZoneConventions))
-                ) && 
-                (
                     this.DistributionPaymentType == input.DistributionPaymentType ||
                     (this.DistributionPaymentType != null &&
                     this.DistributionPaymentType.Equals(input.DistributionPaymentType))
@@ -426,10 +412,6 @@ namespace Lusid.Sdk.Model
                 if (this.RoundingConventionsUnits != null)
                 {
                     hashCode = (hashCode * 59) + this.RoundingConventionsUnits.GetHashCode();
-                }
-                if (this.TimeZoneConventions != null)
-                {
-                    hashCode = (hashCode * 59) + this.TimeZoneConventions.GetHashCode();
                 }
                 if (this.DistributionPaymentType != null)
                 {

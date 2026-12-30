@@ -48,10 +48,11 @@ namespace Lusid.Sdk.Model
         /// <param name="roundingConventions">Rounding conventions for analytics, if any..</param>
         /// <param name="assetBacked">If this flag is set to true, then the outstanding notional and principal repayments will be calculated based  on pool factors in the quote store. Usually AssetBacked bonds also require a RollConvention setting of   within the FlowConventions any given rates schedule (to ensure payment dates always happen on the same day  of the month) and US Agency MBSs with Pay Delay features also require their rates schedules to include an  ExDividendConfiguration to drive the lag between interest accrual and payment..</param>
         /// <param name="assetPoolIdentifier">Identifier used to retrieve pool factor information about this bond from the quote store. This is typically  the bond&#39;s ISIN, but can also be ClientInternal. Please ensure you align the MarketDataKeyRule with the  correct Quote (Quote.ClientInternal.* or Quote.Isin.*).</param>
+        /// <param name="poolFactorFrequency">Optional. How often the pool factor is applied on an asset-backed bond, as a whole number of months written  like \&quot;1M\&quot;, when that is more often than the bond pays. Each coupon period is cut into sub-periods of this  length. The principal, write-off and deferral flows follow the pool factor of each sub-period, and the coupon  is paid on the average pool factor of the sub-periods weighted by their year fractions. Leave it empty to  apply the pool factor once for each coupon period, as before. Only a fixed rate asset-backed bond with  explicit flow conventions accepts it. Valuation off the holding current face (MbsValuationUsingHoldingCurrentFace) is not supported with it yet..</param>
         /// <param name="tradingConventions">tradingConventions.</param>
         /// <param name="timeZoneConventions">timeZoneConventions.</param>
         /// <param name="instrumentType">Available values: QuotedSecurity, InterestRateSwap, FxForward, Future, ExoticInstrument, FxOption, CreditDefaultSwap, InterestRateSwaption, Bond, EquityOption, FixedLeg, FloatingLeg, BespokeCashFlowsLeg, Unknown, TermDeposit, ContractForDifference, EquitySwap, CashPerpetual, CapFloor, CashSettled, CdsIndex, Basket, FundingLeg, FxSwap, ForwardRateAgreement, SimpleInstrument, Repo, Equity, ExchangeTradedOption, ReferenceInstrument, ComplexBond, InflationLinkedBond, InflationSwap, SimpleCashFlowLoan, TotalReturnSwap, InflationLeg, FundShareClass, FlexibleLoan, UnsettledCash, Cash, MasteredInstrument, LoanFacility, FlexibleDeposit, FlexibleRepo, ToBeAnnounced, VolatilitySwap, ToBeAnnouncedOption, CommodityForward, BondOption, CdsOption, CommodityCalendarSwap, BondForward, PreferredShare, CapitalInterest, WholeLoanFacility, StripBond. (required) (default to InstrumentTypeEnum.ComplexBond).</param>
-        public ComplexBond(Dictionary<string, string> identifiers = default(Dictionary<string, string>), string calculationType = default(string), List<Schedule> schedules = default(List<Schedule>), decimal? originalIssuePrice = default(decimal?), decimal? parPerUnit = default(decimal?), DateTimeOffset? issueDate = default(DateTimeOffset?), LusidInstrument underlying = default(LusidInstrument), List<RoundingConvention> roundingConventions = default(List<RoundingConvention>), bool? assetBacked = default(bool?), string assetPoolIdentifier = default(string), TradingConventions tradingConventions = default(TradingConventions), TimeZoneConventions timeZoneConventions = default(TimeZoneConventions), InstrumentTypeEnum instrumentType = default(InstrumentTypeEnum)) : base(instrumentType)
+        public ComplexBond(Dictionary<string, string> identifiers = default(Dictionary<string, string>), string calculationType = default(string), List<Schedule> schedules = default(List<Schedule>), decimal? originalIssuePrice = default(decimal?), decimal? parPerUnit = default(decimal?), DateTimeOffset? issueDate = default(DateTimeOffset?), LusidInstrument underlying = default(LusidInstrument), List<RoundingConvention> roundingConventions = default(List<RoundingConvention>), bool? assetBacked = default(bool?), string assetPoolIdentifier = default(string), string poolFactorFrequency = default(string), TradingConventions tradingConventions = default(TradingConventions), TimeZoneConventions timeZoneConventions = default(TimeZoneConventions), InstrumentTypeEnum instrumentType = default(InstrumentTypeEnum)) : base(instrumentType)
         {
             this.Identifiers = identifiers;
             this.CalculationType = calculationType;
@@ -63,6 +64,7 @@ namespace Lusid.Sdk.Model
             this.RoundingConventions = roundingConventions;
             this.AssetBacked = assetBacked;
             this.AssetPoolIdentifier = assetPoolIdentifier;
+            this.PoolFactorFrequency = poolFactorFrequency;
             this.TradingConventions = tradingConventions;
             this.TimeZoneConventions = timeZoneConventions;
         }
@@ -137,6 +139,13 @@ namespace Lusid.Sdk.Model
         public string AssetPoolIdentifier { get; set; }
 
         /// <summary>
+        /// Optional. How often the pool factor is applied on an asset-backed bond, as a whole number of months written  like \&quot;1M\&quot;, when that is more often than the bond pays. Each coupon period is cut into sub-periods of this  length. The principal, write-off and deferral flows follow the pool factor of each sub-period, and the coupon  is paid on the average pool factor of the sub-periods weighted by their year fractions. Leave it empty to  apply the pool factor once for each coupon period, as before. Only a fixed rate asset-backed bond with  explicit flow conventions accepts it. Valuation off the holding current face (MbsValuationUsingHoldingCurrentFace) is not supported with it yet.
+        /// </summary>
+        /// <value>Optional. How often the pool factor is applied on an asset-backed bond, as a whole number of months written  like \&quot;1M\&quot;, when that is more often than the bond pays. Each coupon period is cut into sub-periods of this  length. The principal, write-off and deferral flows follow the pool factor of each sub-period, and the coupon  is paid on the average pool factor of the sub-periods weighted by their year fractions. Leave it empty to  apply the pool factor once for each coupon period, as before. Only a fixed rate asset-backed bond with  explicit flow conventions accepts it. Valuation off the holding current face (MbsValuationUsingHoldingCurrentFace) is not supported with it yet.</value>
+        [DataMember(Name = "poolFactorFrequency", EmitDefaultValue = true)]
+        public string PoolFactorFrequency { get; set; }
+
+        /// <summary>
         /// Gets or Sets TradingConventions
         /// </summary>
         [DataMember(Name = "tradingConventions", EmitDefaultValue = false)]
@@ -167,6 +176,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  RoundingConventions: ").Append(RoundingConventions).Append("\n");
             sb.Append("  AssetBacked: ").Append(AssetBacked).Append("\n");
             sb.Append("  AssetPoolIdentifier: ").Append(AssetPoolIdentifier).Append("\n");
+            sb.Append("  PoolFactorFrequency: ").Append(PoolFactorFrequency).Append("\n");
             sb.Append("  TradingConventions: ").Append(TradingConventions).Append("\n");
             sb.Append("  TimeZoneConventions: ").Append(TimeZoneConventions).Append("\n");
             sb.Append("}\n");
@@ -258,6 +268,11 @@ namespace Lusid.Sdk.Model
                     this.AssetPoolIdentifier.Equals(input.AssetPoolIdentifier))
                 ) && base.Equals(input) && 
                 (
+                    this.PoolFactorFrequency == input.PoolFactorFrequency ||
+                    (this.PoolFactorFrequency != null &&
+                    this.PoolFactorFrequency.Equals(input.PoolFactorFrequency))
+                ) && base.Equals(input) && 
+                (
                     this.TradingConventions == input.TradingConventions ||
                     (this.TradingConventions != null &&
                     this.TradingConventions.Equals(input.TradingConventions))
@@ -318,6 +333,10 @@ namespace Lusid.Sdk.Model
                 {
                     hashCode = (hashCode * 59) + this.AssetPoolIdentifier.GetHashCode();
                 }
+                if (this.PoolFactorFrequency != null)
+                {
+                    hashCode = (hashCode * 59) + this.PoolFactorFrequency.GetHashCode();
+                }
                 if (this.TradingConventions != null)
                 {
                     hashCode = (hashCode * 59) + this.TradingConventions.GetHashCode();
@@ -373,6 +392,18 @@ namespace Lusid.Sdk.Model
             if (this.AssetPoolIdentifier != null && this.AssetPoolIdentifier.Length < 0)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for AssetPoolIdentifier, length must be greater than 0.", new [] { "AssetPoolIdentifier" });
+            }
+
+            // PoolFactorFrequency (string) maxLength
+            if (this.PoolFactorFrequency != null && this.PoolFactorFrequency.Length > 10)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PoolFactorFrequency, length must be less than 10.", new [] { "PoolFactorFrequency" });
+            }
+
+            // PoolFactorFrequency (string) minLength
+            if (this.PoolFactorFrequency != null && this.PoolFactorFrequency.Length < 0)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PoolFactorFrequency, length must be greater than 0.", new [] { "PoolFactorFrequency" });
             }
 
             yield break;

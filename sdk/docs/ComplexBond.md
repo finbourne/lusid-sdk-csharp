@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **RoundingConventions** | [**List&lt;RoundingConvention&gt;**](RoundingConvention.md) | Rounding conventions for analytics, if any. | [optional] 
 **AssetBacked** | **bool?** | If this flag is set to true, then the outstanding notional and principal repayments will be calculated based  on pool factors in the quote store. Usually AssetBacked bonds also require a RollConvention setting of   within the FlowConventions any given rates schedule (to ensure payment dates always happen on the same day  of the month) and US Agency MBSs with Pay Delay features also require their rates schedules to include an  ExDividendConfiguration to drive the lag between interest accrual and payment. | [optional] 
 **AssetPoolIdentifier** | **string** | Identifier used to retrieve pool factor information about this bond from the quote store. This is typically  the bond&#39;s ISIN, but can also be ClientInternal. Please ensure you align the MarketDataKeyRule with the  correct Quote (Quote.ClientInternal.* or Quote.Isin.*) | [optional] 
+**PoolFactorFrequency** | **string** | Optional. How often the pool factor is applied on an asset-backed bond, as a whole number of months written  like \&quot;1M\&quot;, when that is more often than the bond pays. Each coupon period is cut into sub-periods of this  length. The principal, write-off and deferral flows follow the pool factor of each sub-period, and the coupon  is paid on the average pool factor of the sub-periods weighted by their year fractions. Leave it empty to  apply the pool factor once for each coupon period, as before. Only a fixed rate asset-backed bond with  explicit flow conventions accepts it. Valuation off the holding current face (MbsValuationUsingHoldingCurrentFace) is not supported with it yet. | [optional] 
 **TradingConventions** | [**TradingConventions**](TradingConventions.md) |  | [optional] 
 **TimeZoneConventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] 
 
@@ -31,6 +32,7 @@ LusidInstrument? underlying = new LusidInstrument();
 List<RoundingConvention> roundingConventions = new List<RoundingConvention>();
 bool? assetBacked = //"True";
 string assetPoolIdentifier = "example assetPoolIdentifier";
+string poolFactorFrequency = "example poolFactorFrequency";
 TradingConventions? tradingConventions = new TradingConventions();
 
 TimeZoneConventions? timeZoneConventions = new TimeZoneConventions();
@@ -47,6 +49,7 @@ ComplexBond complexBondInstance = new ComplexBond(
     roundingConventions: roundingConventions,
     assetBacked: assetBacked,
     assetPoolIdentifier: assetPoolIdentifier,
+    poolFactorFrequency: poolFactorFrequency,
     tradingConventions: tradingConventions,
     timeZoneConventions: timeZoneConventions);
 ```
