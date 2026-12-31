@@ -169,8 +169,9 @@ namespace Lusid.Sdk.Model
         /// <param name="chargeableGainsRegime">The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio&#39;s accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains..</param>
         /// <param name="lossDeferralRegime">The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. Defaults to Default if not specified, which means no loss deferral rule is applied. UsWashSales elects the portfolio into the US wash sale rule, which applies on top of the portfolio&#39;s accounting method. It requires a USD base currency and an accounting method other than AverageCost, cannot be combined with the UkChargeableGains chargeable gains regime, and is only available to domains that have been enabled for it. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UsWashSales..</param>
         /// <param name="amortisationHorizon">amortisationHorizon.</param>
+        /// <param name="amortisationRecognitionSchedule">amortisationRecognitionSchedule.</param>
         /// <param name="timeZoneConventions">timeZoneConventions.</param>
-        public CreateDerivedTransactionPortfolioRequest(string displayName = default(string), string description = default(string), string code = default(string), ResourceId parentPortfolioId = default(ResourceId), DateTimeOffset? created = default(DateTimeOffset?), DateTimeOffset? enablementDate = default(DateTimeOffset?), ResourceId corporateActionSourceId = default(ResourceId), AccountingMethodEnum ?accountingMethod = default(AccountingMethodEnum?), List<string> subHoldingKeys = default(List<string>), List<string> instrumentScopes = default(List<string>), string amortisationMethod = default(string), string transactionTypeScope = default(string), string cashGainLossCalculationDate = default(string), ResourceId amortisationRuleSetId = default(ResourceId), InstrumentEventConfiguration instrumentEventConfiguration = default(InstrumentEventConfiguration), PortfolioSettlementConfiguration settlementConfiguration = default(PortfolioSettlementConfiguration), string transactionExclusionFilter = default(string), string taxLotSelectionCostBasis = default(string), FractionalUnitsTrueUpConfiguration fractionalUnitsTrueUpConfiguration = default(FractionalUnitsTrueUpConfiguration), string holdingsFungibility = default(string), string chargeableGainsRegime = default(string), string lossDeferralRegime = default(string), AmortisationHorizon amortisationHorizon = default(AmortisationHorizon), PortfolioTimeZoneConventions timeZoneConventions = default(PortfolioTimeZoneConventions))
+        public CreateDerivedTransactionPortfolioRequest(string displayName = default(string), string description = default(string), string code = default(string), ResourceId parentPortfolioId = default(ResourceId), DateTimeOffset? created = default(DateTimeOffset?), DateTimeOffset? enablementDate = default(DateTimeOffset?), ResourceId corporateActionSourceId = default(ResourceId), AccountingMethodEnum ?accountingMethod = default(AccountingMethodEnum?), List<string> subHoldingKeys = default(List<string>), List<string> instrumentScopes = default(List<string>), string amortisationMethod = default(string), string transactionTypeScope = default(string), string cashGainLossCalculationDate = default(string), ResourceId amortisationRuleSetId = default(ResourceId), InstrumentEventConfiguration instrumentEventConfiguration = default(InstrumentEventConfiguration), PortfolioSettlementConfiguration settlementConfiguration = default(PortfolioSettlementConfiguration), string transactionExclusionFilter = default(string), string taxLotSelectionCostBasis = default(string), FractionalUnitsTrueUpConfiguration fractionalUnitsTrueUpConfiguration = default(FractionalUnitsTrueUpConfiguration), string holdingsFungibility = default(string), string chargeableGainsRegime = default(string), string lossDeferralRegime = default(string), AmortisationHorizon amortisationHorizon = default(AmortisationHorizon), AmortisationRecognitionSchedule amortisationRecognitionSchedule = default(AmortisationRecognitionSchedule), PortfolioTimeZoneConventions timeZoneConventions = default(PortfolioTimeZoneConventions))
         {
             // to ensure "displayName" is required (not null)
             if (displayName == null)
@@ -210,6 +211,7 @@ namespace Lusid.Sdk.Model
             this.ChargeableGainsRegime = chargeableGainsRegime;
             this.LossDeferralRegime = lossDeferralRegime;
             this.AmortisationHorizon = amortisationHorizon;
+            this.AmortisationRecognitionSchedule = amortisationRecognitionSchedule;
             this.TimeZoneConventions = timeZoneConventions;
         }
 
@@ -361,6 +363,12 @@ namespace Lusid.Sdk.Model
         public AmortisationHorizon AmortisationHorizon { get; set; }
 
         /// <summary>
+        /// Gets or Sets AmortisationRecognitionSchedule
+        /// </summary>
+        [DataMember(Name = "amortisationRecognitionSchedule", EmitDefaultValue = false)]
+        public AmortisationRecognitionSchedule AmortisationRecognitionSchedule { get; set; }
+
+        /// <summary>
         /// Gets or Sets TimeZoneConventions
         /// </summary>
         [DataMember(Name = "timeZoneConventions", EmitDefaultValue = false)]
@@ -397,6 +405,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  ChargeableGainsRegime: ").Append(ChargeableGainsRegime).Append("\n");
             sb.Append("  LossDeferralRegime: ").Append(LossDeferralRegime).Append("\n");
             sb.Append("  AmortisationHorizon: ").Append(AmortisationHorizon).Append("\n");
+            sb.Append("  AmortisationRecognitionSchedule: ").Append(AmortisationRecognitionSchedule).Append("\n");
             sb.Append("  TimeZoneConventions: ").Append(TimeZoneConventions).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -550,6 +559,11 @@ namespace Lusid.Sdk.Model
                     this.AmortisationHorizon.Equals(input.AmortisationHorizon))
                 ) && 
                 (
+                    this.AmortisationRecognitionSchedule == input.AmortisationRecognitionSchedule ||
+                    (this.AmortisationRecognitionSchedule != null &&
+                    this.AmortisationRecognitionSchedule.Equals(input.AmortisationRecognitionSchedule))
+                ) && 
+                (
                     this.TimeZoneConventions == input.TimeZoneConventions ||
                     (this.TimeZoneConventions != null &&
                     this.TimeZoneConventions.Equals(input.TimeZoneConventions))
@@ -653,6 +667,10 @@ namespace Lusid.Sdk.Model
                 if (this.AmortisationHorizon != null)
                 {
                     hashCode = (hashCode * 59) + this.AmortisationHorizon.GetHashCode();
+                }
+                if (this.AmortisationRecognitionSchedule != null)
+                {
+                    hashCode = (hashCode * 59) + this.AmortisationRecognitionSchedule.GetHashCode();
                 }
                 if (this.TimeZoneConventions != null)
                 {

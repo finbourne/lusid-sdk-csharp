@@ -221,10 +221,11 @@ namespace Lusid.Sdk.Model
         /// <param name="chargeableGainsRegime">The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio&#39;s accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains..</param>
         /// <param name="lossDeferralRegime">The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. Defaults to Default if not specified, which means no loss deferral rule is applied. UsWashSales elects the portfolio into the US wash sale rule, which applies on top of the portfolio&#39;s accounting method. It requires a USD base currency and an accounting method other than AverageCost, cannot be combined with the UkChargeableGains chargeable gains regime, and is only available to domains that have been enabled for it. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UsWashSales..</param>
         /// <param name="amortisationHorizon">amortisationHorizon.</param>
+        /// <param name="amortisationRecognitionSchedule">amortisationRecognitionSchedule.</param>
         /// <param name="whtParameters">whtParameters.</param>
         /// <param name="timeZoneConventions">timeZoneConventions.</param>
         /// <param name="links">links.</param>
-        public Portfolio(string href = default(string), ResourceId id = default(ResourceId), TypeEnum type = default(TypeEnum), string displayName = default(string), string description = default(string), DateTimeOffset created = default(DateTimeOffset), DateTimeOffset? enablementDate = default(DateTimeOffset?), ResourceId parentPortfolioId = default(ResourceId), List<ResourceId> parentPortfolioIds = default(List<ResourceId>), ModelVersion varVersion = default(ModelVersion), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo), bool isDerived = default(bool), string baseCurrency = default(string), Dictionary<string, Property> properties = default(Dictionary<string, Property>), List<Relationship> relationships = default(List<Relationship>), List<string> instrumentScopes = default(List<string>), AccountingMethodEnum ?accountingMethod = default(AccountingMethodEnum?), string amortisationMethod = default(string), string transactionTypeScope = default(string), string cashGainLossCalculationDate = default(string), InstrumentEventConfiguration instrumentEventConfiguration = default(InstrumentEventConfiguration), ResourceId amortisationRuleSetId = default(ResourceId), string taxRuleSetScope = default(string), PortfolioSettlementConfiguration settlementConfiguration = default(PortfolioSettlementConfiguration), string transactionExclusionFilter = default(string), string taxLotSelectionCostBasis = default(string), FractionalUnitsTrueUpConfiguration fractionalUnitsTrueUpConfiguration = default(FractionalUnitsTrueUpConfiguration), string holdingsFungibility = default(string), string chargeableGainsRegime = default(string), string lossDeferralRegime = default(string), AmortisationHorizon amortisationHorizon = default(AmortisationHorizon), WhtParameters whtParameters = default(WhtParameters), PortfolioTimeZoneConventions timeZoneConventions = default(PortfolioTimeZoneConventions), List<Link> links = default(List<Link>))
+        public Portfolio(string href = default(string), ResourceId id = default(ResourceId), TypeEnum type = default(TypeEnum), string displayName = default(string), string description = default(string), DateTimeOffset created = default(DateTimeOffset), DateTimeOffset? enablementDate = default(DateTimeOffset?), ResourceId parentPortfolioId = default(ResourceId), List<ResourceId> parentPortfolioIds = default(List<ResourceId>), ModelVersion varVersion = default(ModelVersion), StagedModificationsInfo stagedModifications = default(StagedModificationsInfo), bool isDerived = default(bool), string baseCurrency = default(string), Dictionary<string, Property> properties = default(Dictionary<string, Property>), List<Relationship> relationships = default(List<Relationship>), List<string> instrumentScopes = default(List<string>), AccountingMethodEnum ?accountingMethod = default(AccountingMethodEnum?), string amortisationMethod = default(string), string transactionTypeScope = default(string), string cashGainLossCalculationDate = default(string), InstrumentEventConfiguration instrumentEventConfiguration = default(InstrumentEventConfiguration), ResourceId amortisationRuleSetId = default(ResourceId), string taxRuleSetScope = default(string), PortfolioSettlementConfiguration settlementConfiguration = default(PortfolioSettlementConfiguration), string transactionExclusionFilter = default(string), string taxLotSelectionCostBasis = default(string), FractionalUnitsTrueUpConfiguration fractionalUnitsTrueUpConfiguration = default(FractionalUnitsTrueUpConfiguration), string holdingsFungibility = default(string), string chargeableGainsRegime = default(string), string lossDeferralRegime = default(string), AmortisationHorizon amortisationHorizon = default(AmortisationHorizon), AmortisationRecognitionSchedule amortisationRecognitionSchedule = default(AmortisationRecognitionSchedule), WhtParameters whtParameters = default(WhtParameters), PortfolioTimeZoneConventions timeZoneConventions = default(PortfolioTimeZoneConventions), List<Link> links = default(List<Link>))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -267,6 +268,7 @@ namespace Lusid.Sdk.Model
             this.ChargeableGainsRegime = chargeableGainsRegime;
             this.LossDeferralRegime = lossDeferralRegime;
             this.AmortisationHorizon = amortisationHorizon;
+            this.AmortisationRecognitionSchedule = amortisationRecognitionSchedule;
             this.WhtParameters = whtParameters;
             this.TimeZoneConventions = timeZoneConventions;
             this.Links = links;
@@ -467,6 +469,12 @@ namespace Lusid.Sdk.Model
         public AmortisationHorizon AmortisationHorizon { get; set; }
 
         /// <summary>
+        /// Gets or Sets AmortisationRecognitionSchedule
+        /// </summary>
+        [DataMember(Name = "amortisationRecognitionSchedule", EmitDefaultValue = false)]
+        public AmortisationRecognitionSchedule AmortisationRecognitionSchedule { get; set; }
+
+        /// <summary>
         /// Gets or Sets WhtParameters
         /// </summary>
         [DataMember(Name = "whtParameters", EmitDefaultValue = false)]
@@ -523,6 +531,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  ChargeableGainsRegime: ").Append(ChargeableGainsRegime).Append("\n");
             sb.Append("  LossDeferralRegime: ").Append(LossDeferralRegime).Append("\n");
             sb.Append("  AmortisationHorizon: ").Append(AmortisationHorizon).Append("\n");
+            sb.Append("  AmortisationRecognitionSchedule: ").Append(AmortisationRecognitionSchedule).Append("\n");
             sb.Append("  WhtParameters: ").Append(WhtParameters).Append("\n");
             sb.Append("  TimeZoneConventions: ").Append(TimeZoneConventions).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
@@ -718,6 +727,11 @@ namespace Lusid.Sdk.Model
                     this.AmortisationHorizon.Equals(input.AmortisationHorizon))
                 ) && 
                 (
+                    this.AmortisationRecognitionSchedule == input.AmortisationRecognitionSchedule ||
+                    (this.AmortisationRecognitionSchedule != null &&
+                    this.AmortisationRecognitionSchedule.Equals(input.AmortisationRecognitionSchedule))
+                ) && 
+                (
                     this.WhtParameters == input.WhtParameters ||
                     (this.WhtParameters != null &&
                     this.WhtParameters.Equals(input.WhtParameters))
@@ -858,6 +872,10 @@ namespace Lusid.Sdk.Model
                 if (this.AmortisationHorizon != null)
                 {
                     hashCode = (hashCode * 59) + this.AmortisationHorizon.GetHashCode();
+                }
+                if (this.AmortisationRecognitionSchedule != null)
+                {
+                    hashCode = (hashCode * 59) + this.AmortisationRecognitionSchedule.GetHashCode();
                 }
                 if (this.WhtParameters != null)
                 {

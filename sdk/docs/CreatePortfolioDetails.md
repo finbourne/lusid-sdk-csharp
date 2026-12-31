@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **ChargeableGainsRegime** | **string** | The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains. | [optional] 
 **LossDeferralRegime** | **string** | The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. If not supplied, the portfolio&#39;s current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UsWashSales. | [optional] 
 **AmortisationHorizon** | [**AmortisationHorizon**](AmortisationHorizon.md) |  | [optional] 
+**AmortisationRecognitionSchedule** | [**AmortisationRecognitionSchedule**](AmortisationRecognitionSchedule.md) |  | [optional] 
 **WhtParameters** | [**WhtParameters**](WhtParameters.md) |  | [optional] 
 **TimeZoneConventions** | [**PortfolioTimeZoneConventions**](PortfolioTimeZoneConventions.md) |  | [optional] 
 
@@ -28,6 +29,8 @@ string chargeableGainsRegime = "example chargeableGainsRegime";
 string lossDeferralRegime = "example lossDeferralRegime";
 AmortisationHorizon? amortisationHorizon = new AmortisationHorizon();
 
+AmortisationRecognitionSchedule? amortisationRecognitionSchedule = new AmortisationRecognitionSchedule();
+
 WhtParameters? whtParameters = new WhtParameters();
 
 PortfolioTimeZoneConventions? timeZoneConventions = new PortfolioTimeZoneConventions();
@@ -41,6 +44,7 @@ CreatePortfolioDetails createPortfolioDetailsInstance = new CreatePortfolioDetai
     chargeableGainsRegime: chargeableGainsRegime,
     lossDeferralRegime: lossDeferralRegime,
     amortisationHorizon: amortisationHorizon,
+    amortisationRecognitionSchedule: amortisationRecognitionSchedule,
     whtParameters: whtParameters,
     timeZoneConventions: timeZoneConventions);
 ```
