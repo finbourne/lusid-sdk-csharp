@@ -42,11 +42,10 @@ namespace Lusid.Sdk.Model
         /// <param name="instrumentIdentifiers">The instrument ordered..</param>
         /// <param name="quantity">The quantity of given instrument..</param>
         /// <param name="weight">The proportion of the total portfolio value..</param>
-        /// <param name="price">price.</param>
         /// <param name="properties">Client-defined properties associated with this execution..</param>
         /// <param name="amount">amount.</param>
         /// <param name="instructionType">Whether the instruction is a change to the holding or a target for it, one of: Change, Target. Defaults to Target for a weight-only instruction and to Change otherwise..</param>
-        public OrderInstructionRequest(ResourceId id = default(ResourceId), DateTimeOffset createdDate = default(DateTimeOffset), ResourceId portfolioId = default(ResourceId), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), decimal? quantity = default(decimal?), decimal? weight = default(decimal?), CurrencyAndAmount price = default(CurrencyAndAmount), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), CurrencyAndAmount amount = default(CurrencyAndAmount), string instructionType = default(string))
+        public OrderInstructionRequest(ResourceId id = default(ResourceId), DateTimeOffset createdDate = default(DateTimeOffset), ResourceId portfolioId = default(ResourceId), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), decimal? quantity = default(decimal?), decimal? weight = default(decimal?), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), CurrencyAndAmount amount = default(CurrencyAndAmount), string instructionType = default(string))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -59,7 +58,6 @@ namespace Lusid.Sdk.Model
             this.InstrumentIdentifiers = instrumentIdentifiers;
             this.Quantity = quantity;
             this.Weight = weight;
-            this.Price = price;
             this.Properties = properties;
             this.Amount = amount;
             this.InstructionType = instructionType;
@@ -106,12 +104,6 @@ namespace Lusid.Sdk.Model
         public decimal? Weight { get; set; }
 
         /// <summary>
-        /// Gets or Sets Price
-        /// </summary>
-        [DataMember(Name = "price", EmitDefaultValue = false)]
-        public CurrencyAndAmount Price { get; set; }
-
-        /// <summary>
         /// Client-defined properties associated with this execution.
         /// </summary>
         /// <value>Client-defined properties associated with this execution.</value>
@@ -145,7 +137,6 @@ namespace Lusid.Sdk.Model
             sb.Append("  InstrumentIdentifiers: ").Append(InstrumentIdentifiers).Append("\n");
             sb.Append("  Quantity: ").Append(Quantity).Append("\n");
             sb.Append("  Weight: ").Append(Weight).Append("\n");
-            sb.Append("  Price: ").Append(Price).Append("\n");
             sb.Append("  Properties: ").Append(Properties).Append("\n");
             sb.Append("  Amount: ").Append(Amount).Append("\n");
             sb.Append("  InstructionType: ").Append(InstructionType).Append("\n");
@@ -216,11 +207,6 @@ namespace Lusid.Sdk.Model
                     this.Weight.Equals(input.Weight))
                 ) && 
                 (
-                    this.Price == input.Price ||
-                    (this.Price != null &&
-                    this.Price.Equals(input.Price))
-                ) && 
-                (
                     this.Properties == input.Properties ||
                     this.Properties != null &&
                     input.Properties != null &&
@@ -270,10 +256,6 @@ namespace Lusid.Sdk.Model
                 if (this.Weight != null)
                 {
                     hashCode = (hashCode * 59) + this.Weight.GetHashCode();
-                }
-                if (this.Price != null)
-                {
-                    hashCode = (hashCode * 59) + this.Price.GetHashCode();
                 }
                 if (this.Properties != null)
                 {

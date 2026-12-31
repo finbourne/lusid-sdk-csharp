@@ -12,7 +12,6 @@ Name | Type | Description | Notes
 **InstrumentIdentifiers** | **Dictionary&lt;string, string&gt;** | The instrument ordered. | 
 **Quantity** | **decimal?** | The quantity of given instrument. | [optional] 
 **Weight** | **decimal?** | The proportion of the total portfolio value. | [optional] 
-**Price** | [**CurrencyAndAmount**](CurrencyAndAmount.md) |  | [optional] 
 **InstrumentScope** | **string** | The scope in which the instrument lies | [optional] 
 **LusidInstrumentId** | **string** | The LUSID instrument id for the instrument ordered. | [optional] 
 **VarVersion** | [**ModelVersion**](ModelVersion.md) |  | [optional] 
@@ -30,8 +29,6 @@ Dictionary<string, PerpetualProperty> properties = new Dictionary<string, Perpet
 ResourceId? portfolioId = new ResourceId();
 
 Dictionary<string, string> instrumentIdentifiers = new Dictionary<string, string>();
-CurrencyAndAmount? price = new CurrencyAndAmount();
-
 string instrumentScope = "example instrumentScope";
 string lusidInstrumentId = "example lusidInstrumentId";
 ModelVersion? varVersion = new ModelVersion();
@@ -51,7 +48,6 @@ OrderInstruction orderInstructionInstance = new OrderInstruction(
     instrumentIdentifiers: instrumentIdentifiers,
     quantity: quantity,
     weight: weight,
-    price: price,
     instrumentScope: instrumentScope,
     lusidInstrumentId: lusidInstrumentId,
     varVersion: varVersion,

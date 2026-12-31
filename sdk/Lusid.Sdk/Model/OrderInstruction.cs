@@ -43,7 +43,6 @@ namespace Lusid.Sdk.Model
         /// <param name="instrumentIdentifiers">The instrument ordered. (required).</param>
         /// <param name="quantity">The quantity of given instrument..</param>
         /// <param name="weight">The proportion of the total portfolio value..</param>
-        /// <param name="price">price.</param>
         /// <param name="instrumentScope">The scope in which the instrument lies.</param>
         /// <param name="lusidInstrumentId">The LUSID instrument id for the instrument ordered..</param>
         /// <param name="varVersion">varVersion.</param>
@@ -51,7 +50,7 @@ namespace Lusid.Sdk.Model
         /// <param name="amount">amount.</param>
         /// <param name="instructionType">Whether the instruction is a change to the holding or a target for it, one of: Change, Target. Defaults to Target for a weight-only instruction and to Change otherwise..</param>
         /// <param name="links">links.</param>
-        public OrderInstruction(ResourceId id = default(ResourceId), DateTimeOffset createdDate = default(DateTimeOffset), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), ResourceId portfolioId = default(ResourceId), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), decimal? quantity = default(decimal?), decimal? weight = default(decimal?), CurrencyAndAmount price = default(CurrencyAndAmount), string instrumentScope = default(string), string lusidInstrumentId = default(string), ModelVersion varVersion = default(ModelVersion), DataModelMembership dataModelMembership = default(DataModelMembership), CurrencyAndAmount amount = default(CurrencyAndAmount), string instructionType = default(string), List<Link> links = default(List<Link>))
+        public OrderInstruction(ResourceId id = default(ResourceId), DateTimeOffset createdDate = default(DateTimeOffset), Dictionary<string, PerpetualProperty> properties = default(Dictionary<string, PerpetualProperty>), ResourceId portfolioId = default(ResourceId), Dictionary<string, string> instrumentIdentifiers = default(Dictionary<string, string>), decimal? quantity = default(decimal?), decimal? weight = default(decimal?), string instrumentScope = default(string), string lusidInstrumentId = default(string), ModelVersion varVersion = default(ModelVersion), DataModelMembership dataModelMembership = default(DataModelMembership), CurrencyAndAmount amount = default(CurrencyAndAmount), string instructionType = default(string), List<Link> links = default(List<Link>))
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -70,7 +69,6 @@ namespace Lusid.Sdk.Model
             this.PortfolioId = portfolioId;
             this.Quantity = quantity;
             this.Weight = weight;
-            this.Price = price;
             this.InstrumentScope = instrumentScope;
             this.LusidInstrumentId = lusidInstrumentId;
             this.VarVersion = varVersion;
@@ -126,12 +124,6 @@ namespace Lusid.Sdk.Model
         /// <value>The proportion of the total portfolio value.</value>
         [DataMember(Name = "weight", EmitDefaultValue = true)]
         public decimal? Weight { get; set; }
-
-        /// <summary>
-        /// Gets or Sets Price
-        /// </summary>
-        [DataMember(Name = "price", EmitDefaultValue = false)]
-        public CurrencyAndAmount Price { get; set; }
 
         /// <summary>
         /// The scope in which the instrument lies
@@ -193,7 +185,6 @@ namespace Lusid.Sdk.Model
             sb.Append("  InstrumentIdentifiers: ").Append(InstrumentIdentifiers).Append("\n");
             sb.Append("  Quantity: ").Append(Quantity).Append("\n");
             sb.Append("  Weight: ").Append(Weight).Append("\n");
-            sb.Append("  Price: ").Append(Price).Append("\n");
             sb.Append("  InstrumentScope: ").Append(InstrumentScope).Append("\n");
             sb.Append("  LusidInstrumentId: ").Append(LusidInstrumentId).Append("\n");
             sb.Append("  VarVersion: ").Append(VarVersion).Append("\n");
@@ -274,11 +265,6 @@ namespace Lusid.Sdk.Model
                     this.Weight.Equals(input.Weight))
                 ) && 
                 (
-                    this.Price == input.Price ||
-                    (this.Price != null &&
-                    this.Price.Equals(input.Price))
-                ) && 
-                (
                     this.InstrumentScope == input.InstrumentScope ||
                     (this.InstrumentScope != null &&
                     this.InstrumentScope.Equals(input.InstrumentScope))
@@ -352,10 +338,6 @@ namespace Lusid.Sdk.Model
                 if (this.Weight != null)
                 {
                     hashCode = (hashCode * 59) + this.Weight.GetHashCode();
-                }
-                if (this.Price != null)
-                {
-                    hashCode = (hashCode * 59) + this.Price.GetHashCode();
                 }
                 if (this.InstrumentScope != null)
                 {
