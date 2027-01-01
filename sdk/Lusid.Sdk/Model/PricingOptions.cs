@@ -65,7 +65,8 @@ namespace Lusid.Sdk.Model
         /// <param name="inflationLinkedBondIndexationEvents">Generate a daily InflationIndexationEvent for each inflation-linked bond on every day its index ratio changes.  The event books a memo transaction whose units carry the day&#39;s indexed-face change (the principal uplift) and  whose total consideration is zero; its movement is record-only, so nothing moves. Defaults to false.  The memo uses the InflationIndexation transaction type, which ships only in LUSID&#39;s default transaction type  source: a customised default source must add it, with its record-only movement, or every holding gets a  \&quot;not configured\&quot; transaction diagnostic for each day..</param>
         /// <param name="swapNotionalStepTransactions">Book a SwapNotionalStep memo transaction for each notional step of a swap leg that carries an amortisation  schedule and exchanges no notional. The memo&#39;s units carry the leg&#39;s notional change for the units held and its  total consideration is zero; the type has no movements, so nothing moves. A leg that exchanges notional is  left out: its notional changes are the business of its principal cash flows, not of this memo. A leg that  amortises through a cash-flow override alone has no step schedule and books nothing. Defaults to false.  The memo uses the SwapNotionalStep transaction type, which ships only in LUSID&#39;s default transaction type  source: a customised default source must add it, with no movements, or every holding gets a \&quot;not configured\&quot;  transaction diagnostic for each step..</param>
         /// <param name="priceZeroUnitHoldingsForPerUnitMeasures">Price a holding with zero units (a closed position) when the valuation request asks for a per-unit measure  of its instrument: a key that is not scaled by units (such as Valuation/CleanPriceKey, Valuation/InstrumentPV  or Valuation/InstrumentAccrued), a model analytic (such as Analytic/YieldToMaturity or  Analytic/ModifiedDuration) or a Quotes key. The row&#39;s per-unit measures are then those of its instrument, as  on any other holding of it, and its holding-level measures (Valuation/PV, Valuation/Accrued, exposure) stay  zero. A row of a matured instrument is not priced, and a request that names no per-unit measure is  unchanged. When the row&#39;s pricing fails, for example on missing market data, the row reports the failure  in its measures and Aggregation/Errors, as an unpriced row with units does, and the request does not fail. Defaults to false: a zero-unit row is not  priced, its unscaled valuation keys read zero and its analytics and quotes are empty..</param>
-        public PricingOptions(ModelSelection modelSelection = default(ModelSelection), bool useInstrumentTypeToDeterminePricer = default(bool), bool allowAnyInstrumentsWithSecUidToPriceOffLookup = default(bool), bool allowPartiallySuccessfulEvaluation = default(bool), string riskEngine = default(string), string findOrCalculate = default(string), bool produceSeparateResultForLinearOtcLegs = default(bool), bool fxForwardContractsAsUnitsInBothLegs = default(bool), bool enableUseOfCachedUnitResults = default(bool), bool windowValuationOnInstrumentStartEnd = default(bool), bool removeContingentCashflowsInPaymentDiary = default(bool), bool useChildSubHoldingKeysForPortfolioExpansion = default(bool), bool validateDomesticAndQuoteCurrenciesAreConsistent = default(bool), bool mbsValuationUsingHoldingCurrentFace = default(bool), bool fixedIncomeValuationsUsingCurrentFace = default(bool), bool convertSrsCashFlowsToPortfolioCurrency = default(bool), string conservedQuantityForLookthroughExpansion = default(string), ReturnZeroPvOptions returnZeroPv = default(ReturnZeroPvOptions), bool enableLegLevelInferenceForCustomSrsColumns = default(bool), bool useInstrumentScaleFactorAsDefault = default(bool), bool scaleInstrumentAccruedOverrideByContractSize = default(bool), RiskBumpOptions riskBumpOptions = default(RiskBumpOptions), Dictionary<string, string> fundingCurveByCurrency = default(Dictionary<string, string>), bool defaultPoolFactorsToUnity = default(bool), bool findOrCalculateWriteThrough = default(bool), InflationConvexityOptions inflationConvexity = default(InflationConvexityOptions), bool allowFallbackOnModelDecline = default(bool), List<NamedPrice> namedPrices = default(List<NamedPrice>), bool suppressAutomaticLoanPrincipalRepayment = default(bool), bool useLoanFacilityRolloverTemplate = default(bool), string maturedInstrumentValuation = default(string), bool inflationLinkedBondIndexationEvents = default(bool), bool swapNotionalStepTransactions = default(bool), bool priceZeroUnitHoldingsForPerUnitMeasures = default(bool))
+        /// <param name="capitalInterestPacingForecast">[EXPERIMENTAL] Project the future capital calls and distributions of each capital interest holding with the  Takahashi-Alexander pacing model, using the factors of the dataset default/PacingFactors and of the scenario&#39;s  factorSeries, and show them on the cash ladder with source type PacingModel. A holding with its own loaded cash  flows keeps those. Defaults to false: the ladder is unchanged..</param>
+        public PricingOptions(ModelSelection modelSelection = default(ModelSelection), bool useInstrumentTypeToDeterminePricer = default(bool), bool allowAnyInstrumentsWithSecUidToPriceOffLookup = default(bool), bool allowPartiallySuccessfulEvaluation = default(bool), string riskEngine = default(string), string findOrCalculate = default(string), bool produceSeparateResultForLinearOtcLegs = default(bool), bool fxForwardContractsAsUnitsInBothLegs = default(bool), bool enableUseOfCachedUnitResults = default(bool), bool windowValuationOnInstrumentStartEnd = default(bool), bool removeContingentCashflowsInPaymentDiary = default(bool), bool useChildSubHoldingKeysForPortfolioExpansion = default(bool), bool validateDomesticAndQuoteCurrenciesAreConsistent = default(bool), bool mbsValuationUsingHoldingCurrentFace = default(bool), bool fixedIncomeValuationsUsingCurrentFace = default(bool), bool convertSrsCashFlowsToPortfolioCurrency = default(bool), string conservedQuantityForLookthroughExpansion = default(string), ReturnZeroPvOptions returnZeroPv = default(ReturnZeroPvOptions), bool enableLegLevelInferenceForCustomSrsColumns = default(bool), bool useInstrumentScaleFactorAsDefault = default(bool), bool scaleInstrumentAccruedOverrideByContractSize = default(bool), RiskBumpOptions riskBumpOptions = default(RiskBumpOptions), Dictionary<string, string> fundingCurveByCurrency = default(Dictionary<string, string>), bool defaultPoolFactorsToUnity = default(bool), bool findOrCalculateWriteThrough = default(bool), InflationConvexityOptions inflationConvexity = default(InflationConvexityOptions), bool allowFallbackOnModelDecline = default(bool), List<NamedPrice> namedPrices = default(List<NamedPrice>), bool suppressAutomaticLoanPrincipalRepayment = default(bool), bool useLoanFacilityRolloverTemplate = default(bool), string maturedInstrumentValuation = default(string), bool inflationLinkedBondIndexationEvents = default(bool), bool swapNotionalStepTransactions = default(bool), bool priceZeroUnitHoldingsForPerUnitMeasures = default(bool), bool capitalInterestPacingForecast = default(bool))
         {
             this.ModelSelection = modelSelection;
             this.UseInstrumentTypeToDeterminePricer = useInstrumentTypeToDeterminePricer;
@@ -101,6 +102,7 @@ namespace Lusid.Sdk.Model
             this.InflationLinkedBondIndexationEvents = inflationLinkedBondIndexationEvents;
             this.SwapNotionalStepTransactions = swapNotionalStepTransactions;
             this.PriceZeroUnitHoldingsForPerUnitMeasures = priceZeroUnitHoldingsForPerUnitMeasures;
+            this.CapitalInterestPacingForecast = capitalInterestPacingForecast;
         }
 
         /// <summary>
@@ -337,6 +339,13 @@ namespace Lusid.Sdk.Model
         public bool PriceZeroUnitHoldingsForPerUnitMeasures { get; set; }
 
         /// <summary>
+        /// [EXPERIMENTAL] Project the future capital calls and distributions of each capital interest holding with the  Takahashi-Alexander pacing model, using the factors of the dataset default/PacingFactors and of the scenario&#39;s  factorSeries, and show them on the cash ladder with source type PacingModel. A holding with its own loaded cash  flows keeps those. Defaults to false: the ladder is unchanged.
+        /// </summary>
+        /// <value>[EXPERIMENTAL] Project the future capital calls and distributions of each capital interest holding with the  Takahashi-Alexander pacing model, using the factors of the dataset default/PacingFactors and of the scenario&#39;s  factorSeries, and show them on the cash ladder with source type PacingModel. A holding with its own loaded cash  flows keeps those. Defaults to false: the ladder is unchanged.</value>
+        [DataMember(Name = "capitalInterestPacingForecast", EmitDefaultValue = true)]
+        public bool CapitalInterestPacingForecast { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -378,6 +387,7 @@ namespace Lusid.Sdk.Model
             sb.Append("  InflationLinkedBondIndexationEvents: ").Append(InflationLinkedBondIndexationEvents).Append("\n");
             sb.Append("  SwapNotionalStepTransactions: ").Append(SwapNotionalStepTransactions).Append("\n");
             sb.Append("  PriceZeroUnitHoldingsForPerUnitMeasures: ").Append(PriceZeroUnitHoldingsForPerUnitMeasures).Append("\n");
+            sb.Append("  CapitalInterestPacingForecast: ").Append(CapitalInterestPacingForecast).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -560,6 +570,10 @@ namespace Lusid.Sdk.Model
                 (
                     this.PriceZeroUnitHoldingsForPerUnitMeasures == input.PriceZeroUnitHoldingsForPerUnitMeasures ||
                     this.PriceZeroUnitHoldingsForPerUnitMeasures.Equals(input.PriceZeroUnitHoldingsForPerUnitMeasures)
+                ) && 
+                (
+                    this.CapitalInterestPacingForecast == input.CapitalInterestPacingForecast ||
+                    this.CapitalInterestPacingForecast.Equals(input.CapitalInterestPacingForecast)
                 );
         }
 
@@ -636,6 +650,7 @@ namespace Lusid.Sdk.Model
                 hashCode = (hashCode * 59) + this.InflationLinkedBondIndexationEvents.GetHashCode();
                 hashCode = (hashCode * 59) + this.SwapNotionalStepTransactions.GetHashCode();
                 hashCode = (hashCode * 59) + this.PriceZeroUnitHoldingsForPerUnitMeasures.GetHashCode();
+                hashCode = (hashCode * 59) + this.CapitalInterestPacingForecast.GetHashCode();
                 return hashCode;
             }
         }
