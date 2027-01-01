@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **TaxLotSelectionCostBasisEffectiveFrom** | **DateTimeOffset?** | The effective date the Nav Type&#39;s tax lot selection cost basis is in force from. Absent when the current basis has been in force since the Nav Type was created. Read-only. | [optional] 
 **AccountingMethodEffectiveFrom** | **DateTimeOffset?** | The effective date the Nav Type&#39;s accounting method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only. | [optional] 
 **AmortisationMethodEffectiveFrom** | **DateTimeOffset?** | The effective date the Nav Type&#39;s amortisation method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only. | [optional] 
+**AppliedAmortisationHorizon** | [**AmortisationHorizon**](AmortisationHorizon.md) |  | [optional] 
 **Code** | **string** | The Code for the Nav Type. Must be unique within the Fund. | [optional] 
 **DisplayName** | **string** | The Display Name for the Nav Type. Must be unique within the Fund. | [optional] 
 **Description** | **string** | The Description for the Nav Type. | [optional] 
@@ -44,6 +45,8 @@ using System;
 
 string status = "status";
 string reportingFromValuationPointCode = "example reportingFromValuationPointCode";
+AmortisationHorizon? appliedAmortisationHorizon = new AmortisationHorizon();
+
 string code = "example code";
 string displayName = "example displayName";
 string description = "example description";
@@ -84,6 +87,7 @@ NavType navTypeInstance = new NavType(
     taxLotSelectionCostBasisEffectiveFrom: taxLotSelectionCostBasisEffectiveFrom,
     accountingMethodEffectiveFrom: accountingMethodEffectiveFrom,
     amortisationMethodEffectiveFrom: amortisationMethodEffectiveFrom,
+    appliedAmortisationHorizon: appliedAmortisationHorizon,
     code: code,
     displayName: displayName,
     description: description,
